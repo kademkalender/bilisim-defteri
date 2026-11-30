@@ -44,6 +44,12 @@ Dersteki ve arayüzdeki metnin tonu (öğrenciye görev dili, geri bildirim kal�
 | Bulmaca | 6–8 kelime, kelimeler derste geçmiş olmalı. Boşluklu kelime yok |
 | Ders akışı | Toplam 80 dakika (40+40) |
 
+### Yarım ders (`yakinda: true`)
+
+- Sunum ve defter hazır ama etkinlik ve test henüz yazılmadıysa ders dosyasına `yakinda: true` eklenir. Dosyada yalnızca `slides` ve `notebook` (ve isteğe bağlı `hook`) olur.
+- Öğrenci Sunum ve Deftere yaz bölümlerini açar; Etkinlik ve Mini test gri "Yakında" kartı olarak görünür, tıklanmaz. Öğretmende yalnızca Sunum ve Deftere yaz sekmeleri var; Ders planı, çalışma kâğıdı ve Çalışma kâğıtları listesi bu dersi göstermez.
+- `dogrula.js` etkinlik, test, bulmaca ve akış kontrollerini atlar, bir uyarıyla dersin yarım olduğunu hatırlatır. Ders tamamlanınca `yakinda` satırı silinir; o zaman bütün kurallar geçerlidir.
+
 ### Tahmin et slaytı
 
 - İletişim süreci (6. sınıf) için hazır simülasyon slaytı var: `{ iletisim: true, h: "İletişim süreci nasıl işler?", b: "a" }`. Öğrenci Başlat'a basar, mesajın gönderenden alıcıya gidişini ve geri bildirimi izler, Gürültü ekle ile bozulmayı dener, bileşen düğmeleriyle tanımları okur. Kuralları katalogda (İletişim simülasyonu).

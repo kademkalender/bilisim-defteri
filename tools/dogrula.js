@@ -113,6 +113,9 @@ function checkLesson(f, L) {
   if (!findOutcome(L.outcome)) err(f, "outcome kodu \"" + L.outcome + "\" program.js'te bulunamadı");
 
   var covers = L.covers || [];
+  // yakinda: true -> yalnızca Sunum ve Deftere yaz hazır; etkinlik, test, bulmaca ve akış kontrolleri ders tamamlanınca açılır
+  var soon = !!L.yakinda;
+  if (soon) warn(f, "yakinda: true, ders yarım (Etkinlik ve Mini test yok). Tamamlanınca bu alanı silin");
 
   // HATA: covers'taki her bileşen için en az bir slayt, bir defter maddesi, bir test sorusu
   var slideB = {}, nbB = {}, quizB = {};
@@ -122,7 +125,7 @@ function checkLesson(f, L) {
   covers.forEach(function (k) {
     if (!slideB[k]) err(f, "süreç bileşeni \"" + k + "\" için slayt (b alanı) yok");
     if (!nbB[k]) err(f, "süreç bileşeni \"" + k + "\" için defter maddesi (b alanı) yok");
-    if (!quizB[k]) err(f, "süreç bileşeni \"" + k + "\" için test sorusu (b alanı) yok");
+    if (!quizB[k] && !soon) err(f, "süreç bileşeni \"" + k + "\" için test sorusu (b alanı) yok");
   });
 
   // HATA/UYARI: slayt görselleri (img/side) — alt metni zorunlu, dosya var mı, boyut
@@ -146,7 +149,7 @@ function checkLesson(f, L) {
   // HATA: activities.lab/tahta/kagit dolu mu + b kapsamı + kagit.sheet
   // UYARI: adım sayısı 5-9, lab'da program/menü adımlarında pardus/windows
   var A = L.activities || {};
-  ["lab", "tahta", "kagit"].forEach(function (envKey) {
+  (soon ? [] : ["lab", "tahta", "kagit"]).forEach(function (envKey) {
     var a = A[envKey];
     if (!a || !a.title || !a.goal || !a.steps || !a.steps.length) {
       err(f, "activities." + envKey + " dolu değil (title/goal/steps gerekli)");
@@ -240,14 +243,14 @@ function checkLesson(f, L) {
   var nbCount = (L.notebook || []).length;
   if (nbCount < 3 || nbCount > 5) warn(f, "defter madde sayısı " + nbCount + " (önerilen 3-5)");
   var quizCount = (L.quiz || []).length;
-  if (quizCount < 3 || quizCount > 5) warn(f, "test soru sayısı " + quizCount + " (önerilen 3-5)");
+  if (!soon && (quizCount < 3 || quizCount > 5)) warn(f, "test soru sayısı " + quizCount + " (önerilen 3-5)");
   var cwCount = (L.crossword || []).length;
-  if (cwCount < 6 || cwCount > 8) warn(f, "bulmaca kelime sayısı " + cwCount + " (önerilen 6-8)");
+  if (!soon && (cwCount < 6 || cwCount > 8)) warn(f, "bulmaca kelime sayısı " + cwCount + " (önerilen 6-8)");
 
   // UYARI: ders akışı toplamı 80 dk
   var total = 0;
   (L.flow || []).forEach(function (step) { if (typeof step.m === "number") total += step.m; });
-  if (total !== 80) warn(f, "ders akışı toplamı " + total + " dk (beklenen 80 dk)");
+  if (!soon && total !== 80) warn(f, "ders akışı toplamı " + total + " dk (beklenen 80 dk)");
 
   // UYARI: U+1F900 ve sonrası yeni emojiler (2015+), eski Windows ve Pardus'ta kutu görünebilir
   var newEmoji = JSON.stringify(L).match(/[\u{1F900}-\u{1FAFF}]/gu);

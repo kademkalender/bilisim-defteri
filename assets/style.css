@@ -318,6 +318,10 @@ html.role-ogrenci .tabs{display:none}
 .sec-card.done .badge{background:var(--c);color:var(--action-on-primary)}
 .sec-defter.done .badge{color:var(--text-primary)}
 .sec-card.next .badge{background:var(--accent-light);color:var(--text-primary)}
+/* Yakında: bölüm henüz hazır değil (ders dosyasında yakinda: true). Düğme değil, tıklanmaz; gri zemin, kesik kenar */
+.sec-card.soon{background:var(--surface-subtle);color:var(--text-secondary);box-shadow:inset 0 0 0 2px var(--border-default)}
+.sec-card.soon .sq{background:var(--border-default);color:var(--text-secondary)}
+.sec-card.soon .badge{background:var(--surface-default);color:var(--text-secondary);border-radius:var(--radius-pill);padding:3px var(--space-3);font-size:var(--fs-sm)}
 .sec-cta{display:flex;justify-content:center}
 /* Bölümün içinde: geri düğmesi ve renkli kare başlık */
 .sec-back{min-height:48px;margin-left:auto}

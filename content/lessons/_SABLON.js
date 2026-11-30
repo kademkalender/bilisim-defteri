@@ -13,6 +13,8 @@ BD.lesson({
   outcome: "BTY.5.1.1",              // program.js'teki kod
   covers: ["a", "b"],                // bu dersin işlediği süreç bileşenleri
   duration: "2 ders saati (40+40 dk)",
+  // yakinda: true,                  // yarım ders: yalnızca slides ve notebook. Öğrencide Etkinlik ve Mini test "Yakında" kartı,
+                                     // öğretmende Ders planı ve çalışma kâğıdı yok. Ders tamamlanınca bu satırı silin.
   hook: "Derse başlarken sorulacak, öğrencinin günlük hayatından bir soru.",
 
   // Slaytlar. b: hangi süreç bileşenine hizmet ettiği. Son slayt end: true (yazdırmada atlanır).

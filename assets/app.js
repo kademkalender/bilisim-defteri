@@ -86,6 +86,7 @@
     if (isStudent()) return '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse gir</a></div>';
     var head = planCodes(p).map(function (c) { var o = outcome(c); return '<p><span class="tag code">' + c + '</span> ' + esc(o ? o.title : "") + '</p>'; }).join("");
     if (!L) return head + '<p class="hint">Bu haftanın dersi henüz hazır değil.</p>';
+    if (L.yakinda) return head + '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse git</a></div><p class="hint">Bu derste şimdilik Sunum ve Deftere yaz hazır.</p>';
     return head + '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse git</a><a class="btn" href="#yazdir-' + L.id + '">' + icon("yazdir") + ' Çalışma kâğıdı</a></div>' +
       '<details class="wk-flow"><summary>Ders akışı (' + esc(L.duration) + ')</summary>' + flowHtml(L) + '</details>';
   }
@@ -173,7 +174,7 @@
         '<p class="wk-label">' + label + '</p>' +
         '<h2><span class="sr">' + p.w + '. hafta: </span>' + esc(p.title) + '</h2>' +
         (T && !p.event ? '<p class="wk-codes">' + planCodes(p).map(function (c) { return '<span class="tag">' + c + '</span>'; }).join(" ") + '</p>' : "") +
-        (L ? '<div class="row"><a class="btn on-color" href="#ders-' + L.id + '">' + (T ? "Derse git" : "Başla") + '</a>' + (T ? '<a class="btn on-color-line" href="#yazdir-' + L.id + '">' + icon("yazdir") + ' Çalışma kâğıdı</a>' : "") + '</div>' : '<p>' + (p.event ? esc(p.note) : "Bu haftanın dersi henüz hazır değil.") + '</p>' + (fb ? '<div class="row"><button type="button" class="btn on-color" data-wk="' + fb.w + '">' + (fb.w < p.w ? "Son hazır ders: " : "İlk hazır ders: ") + fb.w + '. hafta</button></div>' : "")) +
+        (L ? '<div class="row"><a class="btn on-color" href="#ders-' + L.id + '">' + (T ? "Derse git" : "Başla") + '</a>' + (T && !L.yakinda ? '<a class="btn on-color-line" href="#yazdir-' + L.id + '">' + icon("yazdir") + ' Çalışma kâğıdı</a>' : "") + '</div>' : '<p>' + (p.event ? esc(p.note) : "Bu haftanın dersi henüz hazır değil.") + '</p>' + (fb ? '<div class="row"><button type="button" class="btn on-color" data-wk="' + fb.w + '">' + (fb.w < p.w ? "Son hazır ders: " : "İlk hazır ders: ") + fb.w + '. hafta</button></div>' : "")) +
       '</div>' + mascot("wk-mascot") + '</div>' + '<div class="wk-nav">' + weekStrip(g, plan, p.w, nowW) + '</div></div>';
   }
   function weekList(g) {
@@ -412,7 +413,7 @@
   }
   // Öğrencinin bölüm kartları: biten "Bitti ✓", ilk bitmeyen "Sıradaki", alttaki düğme sıradaki bölümü açar
   function updateHub() {
-    var cards = $$(".sec-card"); if (!cards.length) return;
+    var cards = $$(".sec-card[data-tab]"); if (!cards.length) return; // .soon (Yakında) kartları sayılmaz
     var done = 0, next = null;
     cards.forEach(function (c) {
       var key = c.getAttribute("data-tab"), d = $("#t-" + key).classList.contains("done"), b = $(".badge", c);
@@ -434,7 +435,7 @@
   }
 
   // Açık sekme bellekte durur: ortam değişince yerinde kalır, sayfa yenilenince (sonraki sınıf) ilk sekmeye döner.
-  function firstTab() { return isStudent() ? "hub" : "akis"; }
+  function firstTab(id) { var L = lessonById(id); return isStudent() ? "hub" : L && L.yakinda ? "slayt" : "akis"; } // yakında dersinde Ders planı yok
   var lessonTab = {}, tabBack = null; // tabBack: ekrandaki dersin sekmesini geçmişten değiştirir
   function viewLesson(id) {
     var L = lessonById(id);
@@ -445,8 +446,11 @@
     var hasCw = L.crossword && L.crossword.length;
     var hasSort = !!window.gameKind(L) && envNow() !== "kagit", GI = hasSort ? gameInfo(L) : null; // oyun etkinlikten sonra kendi bölümünde, altta gözden kaçmasın
 
-    var tabs = (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
-    var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : firstTab();
+    // yakinda: true olan derste yalnızca Sunum ve Deftere yaz hazır; Etkinlik ve Mini test öğrencide "Yakında" kartı, öğretmende Ders planı yok
+    var soon = !!L.yakinda;
+    var tabs = soon ? (T ? [] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"]])
+      : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
+    var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : tabs[0][0];
     var panel = function (key, title, text, body) {
       var i = tabs.map(function (t) { return t[0]; }).indexOf(key), nx = key === "hub" ? null : tabs[i + 1];
       var head = key === "hub" ? '<h2 class="label-h hub-h">' + title + '</h2>'
@@ -466,9 +470,11 @@
         (T ? '<span class="band-code">' + L.outcome + '</span></div>' : '<div class="band-prog" id="bandProg"><span></span><div class="bar"><span></span></div></div>' +
         '<div class="band-cta" id="bandCta"' + (active === "hub" ? "" : " hidden") + '><button type="button" class="btn on-color" id="secNext" data-tab="slayt">Başla: Sunum</button></div></div>' +
         panel("hub", "Bölümler", "", '<div class="sec-cards">' + tabs.slice(1).map(function (t, i) {
-          var n = { slayt: L.slides.length + " slayt", defter: L.notebook.length + " madde", etkinlik: L.sim ? L.sim.tasks.length + " görev" : L.activities.lab.steps.length + " görev", oyun: hasSort ? GI[3] : "", test: L.quiz.length + " soru", bulmaca: hasCw ? L.crossword.length + " kelime" : "" }[t[0]];
+          var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
           return '<button type="button" class="sec-card sec-' + t[0] + '" data-tab="' + t[0] + '"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true" data-n="' + (i + 1) + '">' + (i + 1) + '</span><b>' + t[1] + '</b><small>' + n + '</small></button>';
-        }).join("") + '</div>' + (L.hook ? '<div class="hook"><b>Düşün</b>' + esc(L.hook) + '</div>' : "") + '<div class="sec-cta"><div id="secDone" class="sec-done" hidden>' + mascot() + '<p class="progress full">Bu dersin bütün görevlerini bitirdin! İstediğin bölüme tekrar bakabilirsin.</p></div></div>')) +
+        }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].map(function (t) {
+          return '<div class="sec-card soon" role="img" aria-label="' + t[1] + ', yakında"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true">Yakında</span><b>' + t[1] + '</b><small>Hazırlanıyor</small></div>';
+        }).join("") : "") + '</div>' + (L.hook ? '<div class="hook"><b>Düşün</b>' + esc(L.hook) + '</div>' : "") + '<div class="sec-cta"><div id="secDone" class="sec-done" hidden>' + mascot() + '<p class="progress full">Bu dersin bütün görevlerini bitirdin! İstediğin bölüme tekrar bakabilirsin.</p></div></div>')) +
 
       '<div class="tabs" id="tabs" role="tablist" aria-label="Ders bölümleri">' + tabs.map(function (t, i) {
         var on = t[0] === active;
@@ -481,9 +487,9 @@
         '<div class="dots" id="dots">' + L.slides.map(function (_, i) { return '<button type="button" aria-label="' + (i + 1) + '. slayt" class="' + (i === 0 ? "on" : "") + '" data-i="' + i + '"></button>'; }).join("") + '</div>' +
         '<button type="button" id="fs">Tam ekran</button></div></div>' +
         '<div class="hint">' + (T ? "Slayta tıklayıp ← → ok tuşlarıyla geçebilirsiniz. Tam ekrandan Esc ile çıkılır." : "Slayta tıklayıp ← → ok tuşlarıyla geçebilirsin. Tam ekrandan Esc ile çıkılır.") + '</div>' +
-        (T ? '<div class="hook"><b>Derse başlarken</b>' + esc(L.hook) + '</div>' : "")) +
+        (T && L.hook ? '<div class="hook"><b>Derse başlarken</b>' + esc(L.hook) + '</div>' : "")) +
 
-      (T ? panel("akis", "Ders planı", "Dersin 80 dakikalık akışı, ölçme aracı ve notlar. Bu bölümü öğrenciler görmez.",
+      (T && !soon ? panel("akis", "Ders planı", "Dersin 80 dakikalık akışı, ölçme aracı ve notlar. Bu bölümü öğrenciler görmez.",
         '<div class="card outcome"><div class="title">Kazanım: <code>' + L.outcome + '</code> ' + esc(oc ? oc.title : "") + '</div>' +
         '<ul class="bil-list">' + (oc ? oc.parts : []).map(function (p) {
           var on = L.covers.indexOf(p.k) >= 0;
@@ -505,17 +511,17 @@
         L.notebook.map(function (n, i) { var d = nbDone.indexOf(i) >= 0; return '<li class="' + (d ? "done" : "") + '"><input type="checkbox" id="nb-' + i + '" data-i="' + i + '"' + (d ? " checked" : "") + '><label for="nb-' + i + '">' + n.t + '</label></li>'; }).join("") +
         '</ul><div class="nb-foot"><span class="progress" id="nbProg" role="status"></span></div></div>')) +
 
-      panel("etkinlik", "Etkinlik", T ? (L.sim && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
+      (soon ? "" : panel("etkinlik", "Etkinlik", T ? (L.sim && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
         (T ? '<div class="env-switch"><span class="lbl">Sınıf ortamı:</span>' + envBtns + '<span class="hint">Seçime göre etkinlik değişir.</span></div>' +
           (S.env === "kagit" ? '<div class="hook"><b>Bilgisayarsız sınıf</b>Bu dersin tamamını çalışma kâğıdıyla yapabilirsiniz. <a href="#yazdir-' + id + '">Çalışma kâğıdını aç</a></div>' : "") : "") +
         (L.infoCards ? '<h3 style="font-size:var(--fs-lg)">Bilgi kartları <span class="hint" style="font-weight:400">internet olmadan araştırma için</span></h3><div class="info-cards">' + L.infoCards.map(function (c) { return '<div class="info-card"><h3>' + esc(c.h) + '</h3><p>' + esc(c.p) + '</p></div>'; }).join("") + '</div>' : "") +
-        '<div id="actWrap">' + activityHtml(L) + '</div>') +
+        '<div id="actWrap">' + activityHtml(L) + '</div>')) +
 
       (hasSort ? panel("oyun", GI[0], T ? GI[1] : GI[2], gameHtml(L)) : "") +
 
-      panel("test", "Mini test", T ? L.quiz.length + " soru, tek tek gelir" + (quizSecs() ? ", her soruda " + quizSecs() + " saniye (Sınıf ayarlarından kapatılabilir)" : "") + ". Yanlış cevapta öğrenci önce ipucu görür, ikinci yanlışta" + (quizSecs() ? " ya da süre dolunca" : "") + " doğru cevabı ve nedenini."
+      (soon ? "" : panel("test", "Mini test", T ? L.quiz.length + " soru, tek tek gelir" + (quizSecs() ? ", her soruda " + quizSecs() + " saniye (Sınıf ayarlarından kapatılabilir)" : "") + ". Yanlış cevapta öğrenci önce ipucu görür, ikinci yanlışta" + (quizSecs() ? " ya da süre dolunca" : "") + " doğru cevabı ve nedenini."
           : L.quiz.length + " soru" + (quizSecs() ? ", her biri için " + quizSecs() + " saniyen var" : "") + ". Ne kadar öğrendiğini kontrol et.",
-        quizHtml(L.quiz, true)) +
+        quizHtml(L.quiz, true))) +
 
       (hasCw ? panel("bulmaca", "Haftanın bulmacası", T ? "Bulmaca dersin anahtar kelimeleriyle kurulur. Boş hâli çalışma kâğıdında da var." : "Bir kutuya tıkla ve yaz. Aynı kutuya tekrar tıklarsan yön değişir. İpucuna tıklayınca o kelimeye gidersin.", '<div class="cw" id="cw"></div>') : "") +
 
@@ -769,9 +775,9 @@
     });
     if ($("#nbProg")) nbProg();
 
-    bindActivity(L);
+    if (!L.yakinda) bindActivity(L);
 
-    bindQuiz($("#b-test"), L.quiz, "quiz:" + id, function (all) { setTabDone("test", all); }, { secs: quizSecs() });
+    if (!L.yakinda) bindQuiz($("#b-test"), L.quiz, "quiz:" + id, function (all) { setTabDone("test", all); }, { secs: quizSecs() });
 
     if (L.crossword && L.crossword.length) bindCrossword(L);
 
@@ -1184,7 +1190,7 @@
     return '<nav class="crumbs"><a href="#home">Ana sayfa</a> › Çalışma kâğıtları</nav>' +
       '<div class="section-h"><h1>Çalışma kâğıtları</h1><p>Her ders için yazdırılabilir sayfa: konu özeti, deftere yaz, bilgisayarsız etkinlik, test, boş bulmaca ve isteğe bağlı cevap anahtarı. Yalnızca hazır dersler listelenir.</p></div>' +
       ["5", "6"].map(function (g) {
-        var rows = lessons.filter(function (l) { return String(l.grade) === g; }).map(function (l) {
+        var rows = lessons.filter(function (l) { return String(l.grade) === g && !l.yakinda; }).map(function (l) {
           return '<li><a class="week" href="#yazdir-' + l.id + '"><span><b class="wk">' + l.week + '. hafta</b> · ' + esc(l.title) + '</span><span class="row"><span class="tag code">' + l.outcome + '</span><span aria-hidden="true">→</span></span></a></li>';
         }).join("");
         return '<section class="unit"><div class="unit-h"><h2><span class="tn-sq" aria-hidden="true" style="background:var(' + (g === "6" ? "--grade-6" : "--action-primary") + ')">' + g + '</span>' + g + '. sınıf</h2></div>' + (rows ? '<ul class="weeks">' + rows + '</ul>' : '<div class="unit-note">Bu sınıfın hazır dersi henüz yok.</div>') + '</section>';
@@ -1225,7 +1231,7 @@
   /* ---------- Yazdırılabilir çalışma kâğıdı ---------- */
   var printOpts = store.get("printOpts", { konu: true, defter: true, etkinlik: true, test: true, bulmaca: true, cevap: false, gorsel: false });
   function viewPrint(id) {
-    var L = lessonById(id); if (!L) return viewNotFound();
+    var L = lessonById(id); if (!L || L.yakinda) return viewNotFound();
     var oc = outcome(L.outcome), A = L.activities.kagit;
     var box = function (k, label) { return '<label><input type="checkbox" data-po="' + k + '"' + (printOpts[k] ? " checked" : "") + '> ' + label + '</label>'; };
     var h = '<div class="print-bar no-print"><a class="btn" href="#ders-' + id + '">← Derse dön</a><button type="button" class="btn primary" id="doPrint">' + icon("yazdir") + ' Yazdır</button>' +
@@ -1363,7 +1369,7 @@
     if (!S.role) { app.innerHTML = viewRole(); bindRole(); }
     else if (h === "home" || h === "") { app.innerHTML = viewHome(); bindHome(); }
     else if ((m = h.match(/^ders-(.+)$/))) { app.innerHTML = viewLesson(m[1]); if (lessonById(m[1])) bindLesson(m[1]); }
-    else if ((m = h.match(/^yazdir-(.+)$/))) { app.innerHTML = viewPrint(m[1]); if (lessonById(m[1])) bindPrint(m[1]); }
+    else if ((m = h.match(/^yazdir-(.+)$/))) { app.innerHTML = viewPrint(m[1]); if (lessonById(m[1]) && !lessonById(m[1]).yakinda) bindPrint(m[1]); }
     else if (h === "kazanimlar") app.innerHTML = viewMap();
     else if (h === "kagitlar") app.innerHTML = viewSheets();
     else if (h === "dersler") app.innerHTML = viewAll();
@@ -1388,7 +1394,7 @@
   window.addEventListener("hashchange", function () { render(false); });
   window.addEventListener("popstate", function (e) {
     var m = /^#ders-(.+)$/.exec(location.hash); if (!m) return;
-    var key = e.state && e.state.tab || firstTab();
+    var key = e.state && e.state.tab || firstTab(m[1]);
     lessonTab[m[1]] = key;
     if (tabBack && tabBack.id === m[1]) tabBack.show(key);
   });
