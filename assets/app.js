@@ -451,7 +451,7 @@
 
     // yakinda: true olan derste yalnızca Sunum ve Deftere yaz hazır; Etkinlik ve Mini test öğrencide "Yakında" kartı, öğretmende Ders planı yok
     var soon = !!L.yakinda;
-    var tabs = soon ? (T ? [] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"]], L.activities ? [["etkinlik", "Etkinlik"]] : []) // yarım derste etkinlik hazırsa açılır
+    var tabs = soon ? (T ? [] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
       : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
     var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : tabs[0][0];
     var panel = function (key, title, text, body) {

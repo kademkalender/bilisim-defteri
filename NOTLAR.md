@@ -16,6 +16,10 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta: bölüm sırası Sunum → Etkinlik → Deftere yaz
+
+- Kullanıcı isteği: Sunumdan sonra Etkinlik, en son Deftere yaz. Yarım (yakinda) derste Etkinlik varsa sunumdan hemen sonra gelir; Bölümler kartları, numaralar ve "Sonraki bölüm" düğmeleri bu sırayı izler. Tam derslerin sırası değişmedi. Tarayıcıda bakıldı; dogrula.js 0 hata.
+
 ## 2026-11-30 (Claude Code): 11. hafta son düzenleme: Mini test yok, gerçek bilgisayar bölümü kalktı
 
 - Kullanıcı: Etkinlik'in altındaki "Şimdi gerçek bilgisayarında dene" yazısı kalksın, Mini test kalksın, öğretmen kısmı güncellensin. 11. hafta dersi bu hâliyle bitti.
