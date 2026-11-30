@@ -16,6 +16,16 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): Gmail simülasyonu: yalnızca e-posta, rehberli
+
+- Kullanıcı hesap açma kısmının çıkarılmasını, e-posta göndermenin uygulamaların ilk açılış rehberi gibi tek yere odaklanıp adım adım ilerlemesini istedi.
+- assets/gmail.js baştan yazıldı: Google kayıt ekranları, kullanıcı adı/şifre kuralları ve Görevler paneli çıkarıldı. Simülasyon doğrudan Gmail'de açılır (hesap: dersteki gmail.ben).
+- Rehber (BD.gmail.ADIM, 11 adım): Oluştur → Kime → Cc → Cc adresi → Konu → ileti → ataş → dosya → Gönder → cevabı bekle → cevabı aç, sonra "Tebrikler" (Baştan başla / Serbest dene). Ekran kararır, hedef sarı çerçeveyle aydınlanır, balon altına/üstüne/yanına yerleşir. Rehberde yalnızca hedef tıklanır. Yanlış adres ve boş konu/iletide balonda uyarı. Son adımda karartma kalkar, cevap okunur.
+- CSS: .gs* ve .gm-tasks kuralları silindi; .gm-spot, .gm-balon, .gm-rehber eklendi. gm-google-g.png silindi.
+- Ders: gmail.ben eklendi; lab (gerçek gmail.com sayfasına bakma, giriş yapmadan), tahta ve kagit adımları yalnızca e-postaya göre yeniden yazıldı. Katalog bileşeni 6 çeşitle güncellendi.
+- tools/gmail.test.js yeniden yazıldı (6 test), toplam 57/57. dogrula.js: 0 hata, 2 uyarı. Tarayıcıda baştan sona oynandı (yanlış adres, boş konu, klavyeyle Cc, cevap, Serbest dene), telefon genişliğinde ve katalogda bakıldı.
+- [ ] Tahta ortamında bakılmadı. 15. slayt görseli hâlâ ornekposta.com örneğini gösteriyor.
+
 ## 2026-11-30 (Claude Code): 11. hafta Etkinlik: Gmail simülasyonu
 
 - Kullanıcı Etkinlik bölümünü Gmail hesabı oluşturma simülasyonu olarak istedi. Kararlar (kullanıcı): hesap aç + e-posta gönder; öğrenci kendi adıyla; süreçler ve görünüm gerçeğiyle aynı, gerçek Google ve Gmail logoları, "simülasyon" diye belirtilir.

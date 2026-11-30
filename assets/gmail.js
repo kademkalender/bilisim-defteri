@@ -1,153 +1,53 @@
-/* Gmail simülasyonu: Google hesabı açma ve ilk e-postayı gönderme (6. sınıf, BTY.6.3.3 b).
-   Ekranlar ve hata iletileri gerçek Google kayıt akışını izler: ad → temel bilgiler (13 yaş altında veli) →
-   Gmail adresi → şifre → kurtarma e-postası → inceleme → şartlar → Gmail gelen kutusu → yeni ileti → öğretmenden cevap.
-   Yazılanlar yalnızca bellekte durur: hiçbir yere gönderilmez, localStorage'a da yazılmaz (yalnızca "bitti" işareti).
-   Ders dosyasında: gmail: { ogretmen: "...@gmail.com", arkadas: "...@gmail.com", dosyalar: ["odev.pdf", ...] }
-   BD.gmail.yeni(), ileri(), gonder(), cevapla(), teslim(), ac(): durum işlemleri, DOM'a dokunmaz.
-   BD.gmail.html(st, o): işaretleme (katalog da bunu kullanır). BD.gmail.mount(el, o): olaylar.
+/* Gmail simülasyonu: öğretmene ilk e-postayı gönderme (6. sınıf, BTY.6.3.3 b).
+   Görünüm gerçek Gmail'e benzer. Uygulamaların ilk açılış rehberi gibi: ekran kararır, yalnızca sıradaki yer aydınlanır,
+   yanındaki balon ne yapılacağını söyler; öğrenci o adımı yapınca sonrakine geçilir. Öteki yerler o sırada tıklanmaz.
+   Sıra: Oluştur → Kime → Cc → Cc adresi → Konu → ileti → ataş → dosya → Gönder → öğretmenin cevabı → cevabı aç.
+   Rehber bitince Gmail serbestçe denenir. Yazılanlar yalnızca bellekte durur, hiçbir yere gönderilmez.
+   Ders dosyasında: gmail: { ben: "...@gmail.com", ogretmen: "...@gmail.com", arkadas: "...@gmail.com", dosyalar: ["odev.pdf", ...] }
+   BD.gmail.yeni(o), olustur(), adresEkle(), gonder(), teslim(), ac(), ilerle(), devam(): durum işlemleri, DOM'a dokunmaz.
+   BD.gmail.html(st, o): işaretleme, yerlestir(el, st, o): spotu ve balonu hedefe taşır (katalog ikisini de kullanır). BD.gmail.mount(el, o): olaylar, spot ışığı ve balonun yeri.
    Test: node --test tools/gmail.test.js */
 (function () {
   "use strict";
   var BD = window.BD = window.BD || {};
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-  var TRC = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
-  var ascii = function (s) { return String(s).toLocaleLowerCase("tr").replace(/[çğıöşü]/g, function (c) { return TRC[c]; }).replace(/[^a-z0-9]/g, ""); };
   var EPOSTA = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
   var low = function (s) { return String(s).trim().toLowerCase(); };
-
-  var GOREV = ["Adını ve soyadını yaz.", "Doğum tarihini ve cinsiyetini gir.", "Kendine bir Gmail adresi seç.", "Güçlü bir şifre oluştur.",
-    "Şartları kabul et, hesabını aç.", "Öğretmenine e-posta gönder.", "Öğretmeninden gelen cevabı aç."];
-
-  var yeni = function () {
-    return { ekran: "ad", f: { ad: "", soyad: "", gun: "", ay: "", yil: "", cins: "", veli: "", secim: "", kadi: "", sifre: "", sifre2: "", goster: false, kurtarma: "" },
-      err: {}, gorev: [0, 0, 0, 0, 0, 0, 0], hesap: null, kutu: [], klasor: "gelen", acik: null, yaz: null, ara: { kime: "", cc: "", bcc: "" }, not: "", uyari: "", bekleyen: null, sira: 1 };
-  };
-
+  var icinde = function (liste, a) { return liste.map(low).indexOf(low(a)) >= 0; };
   var saat = function (o) { var d = (o && o.bugun) || new Date(); return (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); };
-  var yas = function (f, bugun) {
-    var b = bugun || new Date(), y = b.getFullYear() - +f.yil;
-    if (b.getMonth() + 1 < +f.ay || (b.getMonth() + 1 === +f.ay && b.getDate() < +f.gun)) y--;
-    return y;
-  };
-  var oneriler = function (f) {
-    var a = ascii(f.ad), s = ascii(f.soyad), h = 0, k = a + "|" + s;
-    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 100000;
-    var n = 1000 + h % 9000; if (String(n) === String(f.yil)) n++;
-    return [(a + s).slice(0, 24) + n, (s ? a + "." + s : a + ".mail").slice(0, 26) + (10 + h % 90)];
-  };
-  // Gmail kullanıcı adı kuralları. Doğum yılı kuralı alıştırmanındır (Google'da yok): [ileti, ipucu mu]
-  var kadiHata = function (k, f) {
-    k = String(k).trim();
-    if (!k) return ["Gmail adresi girin"];
-    if (/[^a-zA-Z0-9.]/.test(k)) return ["Yalnızca harflere (a-z), rakamlara (0-9) ve noktalara (.) izin verilir"];
-    if (k.replace(/\./g, "").length < 6 || k.length > 30) return ["Kullanıcı adınız 6 ile 30 karakter arasında olmalıdır"];
-    if (/^\.|\.$/.test(k)) return ["Kullanıcı adının ilk ve son karakteri bir harf (a-z) veya rakam (0-9) olmalıdır"];
-    if (/\.\./.test(k)) return ["Kullanıcı adında art arda nokta (.) kullanılamaz"];
-    var a = ascii(f.ad), s = ascii(f.soyad), d = k.toLowerCase().replace(/\./g, "");
-    if ([a + s, s + a, a, "zeynepyilmaz", "ahmetyilmaz", "ogrenci123"].indexOf(d) >= 0) return ["Bu kullanıcı adı alınmış. Başka bir ad deneyin."];
-    if (f.yil && k.indexOf(String(f.yil)) >= 0) return ["Kullanıcı adında doğum yılın olmasın. Doğum tarihi kişisel bir bilgidir.", true];
-    return null;
-  };
-  var sifreHata = function (f) {
-    var s = f.sifre, e = {};
-    if (!s) e.sifre = "Şifre girin";
-    else if (s.length < 8) e.sifre = "8 veya daha fazla karakter kullanın";
-    else if (!/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(s) || !/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(s) || (ascii(f.ad).length > 2 && ascii(s).indexOf(ascii(f.ad)) >= 0) || /^(12345678|sifre123|password1?)$/i.test(s))
-      e.sifre = "Daha güçlü bir şifre seçin. Harf, rakam ve simgelerin bir karışımını kullanın";
-    else if (!f.sifre2) e.sifre2 = "Şifrenizi onaylayın";
-    else if (f.sifre2 !== s) e.sifre2 = "Şifreler eşleşmedi. Tekrar deneyin.";
-    return e;
-  };
-  var adres = function (st) { var f = st.f; return (f.secim === "ozel" ? f.kadi.trim() : oneriler(f)[+f.secim]).toLowerCase() + "@gmail.com"; };
 
-  var hosgeldin = function (st, o) {
-    var h = st.hesap;
+  var yeni = function (o) {
+    var st = { hesap: { ad: "Öğrenci", adres: o.ben }, kutu: [], klasor: "gelen", acik: null, yaz: null, ara: { kime: "", cc: "", bcc: "" }, not: "", bekleyen: null, sira: 1, adim: 0, rehber: true, uyar: "" };
     st.kutu = [
-      { id: st.sira++, klasor: "gelen", kimden: "Google", kimdenAdres: "no-reply@accounts.google.com", kime: [h.adres], cc: [], konu: "Yeni Google Hesabınızın güvenliği", saat: saat(o), okundu: false, ekler: [],
-        govde: "Merhaba " + h.ad + ",\n\nYeni Google Hesabınız (" + h.adres + ") oluşturuldu.\n\nHesabınızı korumak için şifrenizi kimseyle paylaşmayın. Size şifrenizi soran e-postalara cevap vermeyin.\n\nGoogle Hesapları Ekibi" },
-      { id: st.sira++, klasor: "gelen", kimden: "Bilişim öğretmenin", kimdenAdres: o.ogretmen, kime: [h.adres], cc: [], konu: "Hoş geldin! İlk görevin", saat: saat(o), okundu: false, ekler: [],
-        govde: "Merhaba " + h.ad + ",\n\nE-posta hesabın hazır. Şimdi bana bir e-posta gönder:\n\n• Kime: " + o.ogretmen + "\n• Cc: sınıf arkadaşın (" + o.arkadas + ")\n• Konu: kısa bir başlık yaz\n• İleti: kendini birkaç cümleyle tanıt\n• Ek: " + o.dosyalar[0] + " dosyasını ekle\n\nGörüşmek üzere!\nBilişim öğretmenin" }
+      { id: st.sira++, klasor: "gelen", kimden: "Google", kimdenAdres: "no-reply@accounts.google.com", kime: [o.ben], cc: [], konu: "Gmail'e hoş geldiniz", saat: saat(o), okundu: true, ekler: [],
+        govde: "Merhaba,\n\nGmail hesabınız kullanıma hazır. Hesabınızı korumak için şifrenizi kimseyle paylaşmayın.\n\nGoogle Hesapları Ekibi" },
+      { id: st.sira++, klasor: "gelen", kimden: "Bilişim öğretmenin", kimdenAdres: o.ogretmen, kime: [o.ben], cc: [], konu: "Bugünkü görevin", saat: saat(o), okundu: false, ekler: [],
+        govde: "Merhaba,\n\nBugün bana ilk e-postanı göndereceksin. Arkadaşın da Cc'de olsun, konusunu yaz, ödevini ekle.\n\nBilişim öğretmenin" }
     ];
-  };
-
-  // İleri: bulunulan ekranı denetler, hata yoksa sonrakine geçer
-  var ileri = function (st, o, atla) {
-    var f = st.f, e = {}, b = (o && o.bugun) || new Date();
-    switch (st.ekran) {
-      case "ad":
-        if (!f.ad.trim()) e.ad = "Adınızı girin";
-        else { st.gorev[0] = 1; st.ekran = "bilgi"; }
-        break;
-      case "bilgi":
-        var g = +f.gun, y = +f.yil, d = new Date(y, +f.ay - 1, g);
-        if (!f.gun || !f.ay || !f.yil) e.tarih = "Lütfen doğum tarihinizi eksiksiz girin";
-        else if (!/^\d{4}$/.test(f.yil) || !/^\d{1,2}$/.test(f.gun) || d.getDate() !== g || d.getMonth() !== +f.ay - 1 || d > b || y < 1900) e.tarih = "Lütfen geçerli bir tarih girin";
-        if (!f.cins) e.cins = "Lütfen cinsiyetinizi seçin";
-        if (!e.tarih && !e.cins) {
-          if (yas(f, b) < 13) st.ekran = "veli";
-          else { st.gorev[1] = 1; st.ekran = "adres"; }
-        }
-        break;
-      case "veli":
-        if (!EPOSTA.test(f.veli.trim())) e.veli = "Geçerli bir e-posta adresi girin";
-        else st.ekran = "veliOnay";
-        break;
-      case "veliOnay":
-        st.gorev[1] = 1; st.ekran = "adres";
-        break;
-      case "adres":
-        if (!f.secim) e.secim = "Bir Gmail adresi seçin veya kendi adresinizi oluşturun";
-        else if (f.secim === "ozel") { var k = kadiHata(f.kadi, f); if (k) { e.kadi = k[0]; if (k[1]) e.ipucu = 1; } }
-        if (!e.secim && !e.kadi) { st.gorev[2] = 1; st.ekran = "sifre"; }
-        break;
-      case "sifre":
-        e = sifreHata(f);
-        if (!e.sifre && !e.sifre2) { st.gorev[3] = 1; st.ekran = "kurtarma"; }
-        break;
-      case "kurtarma":
-        if (!atla && f.kurtarma.trim() && !EPOSTA.test(f.kurtarma.trim())) e.kurtarma = "Geçerli bir e-posta adresi girin";
-        else { if (atla) f.kurtarma = ""; st.ekran = "incele"; }
-        break;
-      case "incele":
-        st.ekran = "sartlar";
-        break;
-      case "sartlar":
-        st.gorev[4] = 1; st.hesap = { ad: f.ad.trim(), soyad: f.soyad.trim(), adres: adres(st) }; st.ekran = "gmail";
-        hosgeldin(st, o);
-        break;
-    }
-    st.err = e;
     return st;
   };
 
-  var olustur = function (st, kime, konu) { st.yaz = { kime: kime ? [kime] : [], cc: [], bcc: [], ccAcik: false, bccAcik: false, konu: konu || "", govde: "", ekler: [], hata: "", sor: false, secici: false }; st.ara = { kime: "", cc: "", bcc: "" }; st.not = ""; return st; };
+  var olustur = function (st, kime, konu) { st.yaz = { kime: kime ? [kime] : [], cc: [], bcc: [], ccAcik: false, bccAcik: false, konu: konu || "", govde: "", ekler: [], hata: "", sor: false, secici: false }; st.ara = { kime: "", cc: "", bcc: "" }; st.not = ""; st.acik = null; return st; };
   var adresEkle = function (st, alan) {
     var y = st.yaz; if (!y) return st;
     String(st.ara[alan] || "").split(/[,;\s]+/).forEach(function (a) { if (a) y[alan].push(a); });
     st.ara[alan] = ""; return st;
   };
-  var ac = function (st, id) {
-    st.acik = id; st.not = "";
-    st.kutu.forEach(function (m) { if (m.id === id) { m.okundu = true; if (m.ogretmen && m.tamam) st.gorev[6] = 1; } });
-    return st;
-  };
-  // Öğretmenin cevabı: eksikleri söyler, hepsi tamamsa görev biter
+  var ac = function (st, id) { st.acik = id; st.not = ""; st.kutu.forEach(function (m) { if (m.id === id) m.okundu = true; }); return st; };
+  // Öğretmenin cevabı: eksik varsa söyler (rehber bittikten sonra serbest denemede işe yarar)
   var cevapla = function (st, m, o) {
-    var ogr = low(o.ogretmen), kime = m.kime.map(low), tum = kime.concat(m.cc.map(low), m.bcc.map(low));
-    if (tum.indexOf(ogr) < 0) { st.uyari = "E-postan gitti ama öğretmenine gitmedi. Kime kutusuna öğretmeninin adresini yaz."; return null; }
+    var tum = m.kime.concat(m.cc, m.bcc);
+    if (!icinde(tum, o.ogretmen)) return null;
     var eksik = [];
-    if (kime.indexOf(ogr) < 0) eksik.push("beni Kime kutusuna yazmayı");
-    if (m.cc.map(low).indexOf(low(o.arkadas)) < 0) eksik.push("arkadaşını Cc'ye eklemeyi");
+    if (!icinde(m.kime, o.ogretmen)) eksik.push("beni Kime kutusuna yazmayı");
+    if (!icinde(m.cc, o.arkadas)) eksik.push("arkadaşını Cc'ye eklemeyi");
     if (!m.konu.trim()) eksik.push("konu yazmayı");
     if (!m.govde.trim()) eksik.push("bir ileti yazmayı");
     if (!m.ekler.length) eksik.push("ödevini eklemeyi");
-    var h = st.hesap, tamam = !eksik.length;
-    st.uyari = tamam ? "" : "Öğretmenin bir eksik buldu. Gelen kutundaki cevabı oku, e-postayı yeniden gönder.";
-    if (tamam) st.gorev[5] = 1;
-    return { id: st.sira++, klasor: "gelen", kimden: "Bilişim öğretmenin", kimdenAdres: o.ogretmen, kime: [h.adres], cc: tamam ? [o.arkadas] : [], konu: "Ynt: " + (m.konu.trim() || "(konu yok)"), saat: saat(o), okundu: false, ekler: [], ogretmen: true, tamam: tamam,
-      govde: tamam ? "Merhaba " + h.ad + ",\n\nE-postan ve ekin bana ulaştı. Konuyu yazman ve arkadaşını Cc'ye eklemen çok iyi. Eline sağlık!\n\nBilişim öğretmenin"
-        : "Merhaba " + h.ad + ",\n\nE-postan bana ulaştı ama " + eksik.join(", ") + " unutmuşsun. Eksiği tamamlayıp yeniden gönderir misin?\n\nBilişim öğretmenin" };
+    var tamam = !eksik.length;
+    return { id: st.sira++, klasor: "gelen", kimden: "Bilişim öğretmenin", kimdenAdres: o.ogretmen, kime: [st.hesap.adres], cc: tamam ? [o.arkadas] : [], konu: "Ynt: " + (m.konu.trim() || "(konu yok)"), saat: saat(o), okundu: false, ekler: [], ogretmen: true, tamam: tamam,
+      govde: tamam ? "Merhaba,\n\nE-postan ve ekin bana ulaştı. Konuyu yazman ve arkadaşını Cc'ye eklemen çok iyi. Eline sağlık!\n\nBilişim öğretmenin"
+        : "Merhaba,\n\nE-postan bana ulaştı ama " + eksik.join(", ") + " unutmuşsun. Eksiği tamamlayıp yeniden gönderir misin?\n\nBilişim öğretmenin" };
   };
   var gonder = function (st, o, zorla) {
     var y = st.yaz; if (!y) return st;
@@ -158,12 +58,47 @@
     if (bad) { y.hata = "\"" + bad + "\" adresi tanınmadı. Lütfen tüm adreslerin doğru biçimlendirildiğinden emin olun."; return st; }
     if (!zorla && (!y.konu.trim() || !y.govde.trim())) { y.sor = true; return st; }
     var m = { id: st.sira++, klasor: "gonderilen", kimden: "ben", kimdenAdres: st.hesap.adres, kime: y.kime, cc: y.cc, bcc: y.bcc, konu: y.konu, govde: y.govde, ekler: y.ekler, saat: saat(o), okundu: true };
-    st.kutu.push(m); st.yaz = null; st.not = "İleti gönderildi."; st.uyari = "";
+    st.kutu.push(m); st.yaz = null; st.not = "İleti gönderildi."; st.klasor = "gelen";
     st.bekleyen = cevapla(st, m, o);
     return st;
   };
   var teslim = function (st) { if (st.bekleyen) { st.kutu.push(st.bekleyen); st.bekleyen = null; st.not = "Yeni bir iletin var."; } return st; };
-  var bitti = function (st) { return st.gorev.every(function (x) { return x; }); };
+  var cevap = function (st) { return st.kutu.filter(function (m) { return m.ogretmen && m.tamam; })[0]; };
+
+  // ---------- Rehber ----------
+  // hedef: aydınlanacak yer; tamam: adım bitti mi; izin: o adımda çalışan düğmeler; devam: balonda Devam düğmesi (yazı adımları)
+  var ADIM = [
+    { hedef: function () { return ".gml-compose"; }, izin: ["olustur"], tamam: function (st) { return !!st.yaz; },
+      metin: function () { return "Yeni bir e-posta yazalım. <b>Oluştur</b> düğmesine bas."; } },
+    { hedef: function () { return '[data-r="kime"]'; }, izin: ["adresSil"], tamam: function (st, o) { return st.yaz && icinde(st.yaz.kime, o.ogretmen); },
+      metin: function (st, o) { return "<b>Kime</b> kutusuna öğretmeninin adresini yaz, sonra <b>Enter</b>'a bas:<code>" + esc(o.ogretmen) + "</code>"; },
+      uyar: function (st, o) { return st.yaz && st.yaz.kime.length && !icinde(st.yaz.kime, o.ogretmen) ? "Bu adres öğretmeninin adresi değil. × ile sil, yeniden yaz." : ""; } },
+    { hedef: function () { return '[data-a="ccAc"]'; }, izin: ["ccAc"], tamam: function (st) { return st.yaz && st.yaz.ccAcik; },
+      metin: function () { return "Arkadaşın da bu e-postayı görsün. <b>Cc</b>'ye bas. Cc'deki kişiye e-postanın bir kopyası gider."; } },
+    { hedef: function () { return '[data-r="cc"]'; }, izin: ["adresSil"], tamam: function (st, o) { return st.yaz && icinde(st.yaz.cc, o.arkadas); },
+      metin: function (st, o) { return "<b>Cc</b> kutusuna arkadaşının adresini yaz, sonra <b>Enter</b>'a bas:<code>" + esc(o.arkadas) + "</code>"; },
+      uyar: function (st, o) { return st.yaz && st.yaz.cc.length && !icinde(st.yaz.cc, o.arkadas) ? "Bu adres arkadaşının adresi değil. × ile sil, yeniden yaz." : ""; } },
+    { hedef: function () { return '[data-r="konu"]'; }, izin: [], devam: function (st) { return st.yaz.konu.trim().length >= 2 ? "" : "Önce Konu kutusuna bir başlık yaz."; },
+      metin: function () { return "<b>Konu</b> kutusuna kısa bir başlık yaz. Örnek: <i>İletişim ödevim</i>. Konu boş bırakılmaz."; } },
+    { hedef: function () { return ".gmc textarea"; }, izin: [], devam: function (st) { return st.yaz.govde.trim().length >= 5 ? "" : "Önce iletini yaz: en az birkaç kelime."; },
+      metin: function () { return "Şimdi iletini yaz: öğretmenine merhaba de, kendini bir iki cümleyle tanıt."; } },
+    { hedef: function () { return '[data-a="secici"]'; }, izin: ["secici"], tamam: function (st) { return st.yaz && st.yaz.secici; },
+      metin: function () { return "Ödevini ekleyelim. Alttaki <b>ataş</b> simgesine bas."; } },
+    { hedef: function (st, o) { return '[data-a="ekle"][data-v="' + o.dosyalar[0] + '"]'; }, izin: ["ekle"], tamam: function (st, o) { return st.yaz && st.yaz.ekler.indexOf(o.dosyalar[0]) >= 0; },
+      metin: function (st, o) { return "<b>" + esc(o.dosyalar[0]) + "</b> dosyasını seç."; } },
+    { hedef: function () { return ".gmc-send"; }, izin: ["gonder", "gonderZorla", "sorKapat"], tamam: function (st) { return !st.yaz && st.kutu.some(function (m) { return m.klasor === "gonderilen"; }); },
+      metin: function () { return "Her şey hazır! <b>Gönder</b>'e bas."; } },
+    { hedef: function () { return null; }, izin: [], tamam: function (st) { return !!cevap(st); },
+      metin: function () { return "E-postan gönderildi. Öğretmeninin cevabı geliyor…"; } },
+    { hedef: function (st) { return '[data-a="ac"][data-v="' + cevap(st).id + '"]'; }, izin: ["ac"], tamam: function (st) { return cevap(st).okundu; },
+      metin: function () { return "Öğretmeninden cevap geldi! Açmak için iletiye bas."; } },
+    { hedef: function () { return null; }, izin: ["rehberKapat", "bastan"], son: true,
+      metin: function () { return "<b>Tebrikler!</b> İlk e-postanı gönderdin, öğretmeninin cevabını okudun. İstersen Gmail'i serbestçe dene."; } }
+  ];
+  var SON = ADIM.length - 1;
+  var ilerle = function (st, o) { st.uyar = ""; while (st.rehber && st.adim < SON && ADIM[st.adim].tamam && ADIM[st.adim].tamam(st, o)) st.adim++; return st; };
+  var devam = function (st, o) { var d = ADIM[st.adim].devam, m = d ? d(st, o) : ""; st.uyar = m; if (!m) { st.adim++; ilerle(st, o); } return st; };
+  var bitti = function (st) { return st.adim >= SON; };
 
   // ---------- Görünüm ----------
   var P = { menu: "M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z", ara: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
@@ -173,70 +108,10 @@
     saat: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z",
     gonder: "M2.01 21 23 12 2.01 3 2 10l15 2-15 2z", taslak: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z",
     atas: "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z",
-    hata: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z", geri: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
+    geri: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
     kilit: "M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z",
-    tik: "M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z", kapat: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" };
+    kapat: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" };
   var svg = function (k) { return '<svg class="gm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[k] + '"/></svg>'; };
-
-  var hataP = function (id, m) { return m ? '<p class="gs-err" id="gm-' + id + '-e">' + svg("hata") + esc(m) + '</p>' : ""; };
-  var alan = function (st, k, etiket, tip, hataK) {
-    var m = st.err[hataK || k];
-    return '<div class="gs-f' + (m ? " bad" : "") + '"><input id="gm-' + k + '" data-k="' + k + '" type="' + (tip || "text") + '" value="' + esc(st.f[k]) + '" placeholder=" " autocomplete="off" spellcheck="false"' +
-      (m ? ' aria-invalid="true" aria-describedby="gm-' + (hataK || k) + '-e"' : "") + '><label for="gm-' + k + '">' + etiket + '</label></div>';
-  };
-  var secim = function (st, k, etiket, ops, hataK) {
-    var m = st.err[hataK || k];
-    return '<div class="gs-f gs-sel' + (m ? " bad" : "") + '"><select id="gm-' + k + '" data-k="' + k + '"' + (m ? ' aria-invalid="true" aria-describedby="gm-' + (hataK || k) + '-e"' : "") + '><option value=""></option>' +
-      ops.map(function (x) { return '<option value="' + x[0] + '"' + (String(st.f[k]) === String(x[0]) ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select><label for="gm-' + k + '">' + etiket + '</label></div>';
-  };
-
-  var EKRAN = {
-    ad: ["Google Hesabı oluşturun", "Adınızı girin", function (st) { return alan(st, "ad", "Ad") + hataP("ad", st.err.ad) + alan(st, "soyad", "Soyadı (isteğe bağlı)"); }],
-    bilgi: ["Temel bilgiler", "Doğum gününüzü ve cinsiyetinizi girin", function (st) {
-      return '<div class="gs-row3">' + alan(st, "gun", "Gün", "text", "tarih") + secim(st, "ay", "Ay", AYLAR.map(function (a, i) { return [i + 1, a]; }), "tarih") + alan(st, "yil", "Yıl", "text", "tarih") + '</div>' + hataP("tarih", st.err.tarih) +
-        secim(st, "cins", "Cinsiyet", [["k", "Kadın"], ["e", "Erkek"], ["b", "Belirtmek istemiyorum"]]) + hataP("cins", st.err.cins) +
-        '<p class="gs-link">Neden doğum günü ve cinsiyet bilgilerini istiyoruz?</p>';
-    }],
-    veli: ["Velinizle birlikte devam edin", "13 yaşından küçük olduğunuz için bu hesabı veliniz yönetecek", function (st) {
-      return '<p class="gs-text">Velinizin e-posta adresini girin. Veliniz hesabınızı Family Link uygulamasıyla onaylar ve yönetir.</p>' + alan(st, "veli", "Velinizin e-posta adresi", "email") + hataP("veli", st.err.veli);
-    }],
-    veliOnay: ["Velinizin onayı bekleniyor", "", function (st) {
-      return '<p class="gs-text"><b>' + esc(st.f.veli) + '</b> adresine bir onay isteği gönderildi.</p><p class="gs-text gs-sim">Gerçekte velin bu isteği kendi telefonunda ya da bilgisayarında onaylar. Alıştırmada onay hazır.</p>';
-    }],
-    adres: ["Gmail adresinizi seçin", "Bir Gmail adresi seçin veya kendi adresinizi oluşturun", function (st) {
-      var o = oneriler(st.f), r = function (v, t) { return '<label class="gs-radio"><input type="radio" name="gm-secim" data-k="secim" value="' + v + '"' + (st.f.secim === v ? " checked" : "") + '><span>' + t + '</span></label>'; };
-      return '<div class="gs-radios" role="radiogroup" aria-label="Gmail adresi">' + r("0", esc(o[0]) + "@gmail.com") + r("1", esc(o[1]) + "@gmail.com") + r("ozel", "Kendi Gmail adresinizi oluşturun") + '</div>' + hataP("secim", st.err.secim) +
-        (st.f.secim === "ozel" ? '<div class="gs-suffix">' + alan(st, "kadi", "Gmail adresi") + '<span>@gmail.com</span></div>' +
-          (st.err.kadi ? (st.err.ipucu ? '<p class="gs-tip" id="gm-kadi-e">' + esc(st.err.kadi) + '</p>' : hataP("kadi", st.err.kadi)) : '<p class="gs-help">Harf, rakam ve nokta kullanabilirsiniz</p>') : "");
-    }],
-    sifre: ["Güçlü bir şifre oluşturun", "Harf, rakam ve simgelerin bir karışımını kullanarak güçlü bir şifre oluşturun", function (st) {
-      var t = st.f.goster ? "text" : "password";
-      return alan(st, "sifre", "Şifre", t) + hataP("sifre", st.err.sifre) + alan(st, "sifre2", "Onayla", t) + hataP("sifre2", st.err.sifre2) +
-        '<label class="gs-check"><input type="checkbox" data-k="goster"' + (st.f.goster ? " checked" : "") + '><span>Şifreyi göster</span></label>' +
-        '<p class="gs-text gs-sim">Alıştırma: gerçek şifreni yazma, uydurma bir şifre seç.</p>';
-    }],
-    kurtarma: ["Kurtarma e-posta adresi ekleyin", "Hesabınızda olağan dışı bir etkinlik olursa veya hesabınıza erişemezseniz size bu adresten ulaşırız", function (st) {
-      return alan(st, "kurtarma", "Kurtarma e-posta adresi", "email") + hataP("kurtarma", st.err.kurtarma);
-    }],
-    incele: ["Hesap bilgilerinizi inceleyin", "Bu e-posta adresiyle oturum açabilirsiniz", function (st) {
-      var a = adres(st), ad = (st.f.ad + " " + st.f.soyad).trim();
-      return '<div class="gs-review"><span class="gm-av">' + esc(ad.charAt(0).toLocaleUpperCase("tr")) + '</span><span><b>' + esc(ad) + '</b><small>' + esc(a) + '</small></span></div>';
-    }],
-    sartlar: ["Gizlilik ve Şartlar", "Google Hesabı oluşturmak için Hizmet Şartları'nı kabul etmeniz gerekir", function () {
-      return '<div class="gs-terms" tabindex="0" aria-label="Şartlar metni"><p>Bir Google Hesabı oluşturduğunuzda adınız, e-posta adresiniz ve kullandığınız hizmetlerle ilgili bazı bilgiler işlenir.</p>' +
-        '<p>Hesap ayarlarınızdan hangi bilgilerin saklanacağını seçebilirsiniz. Şifrenizi kimseyle paylaşmamak sizin sorumluluğunuzdadır.</p></div>' +
-        '<p class="gs-text gs-sim">Gerçek hesapta bu metni dikkatle oku; anlamadığın yeri velinle birlikte oku.</p>';
-    }]
-  };
-  var DUGME = { veliOnay: "Velim onayladı", sartlar: "Kabul ediyorum" };
-
-  var kayitHtml = function (st, o) {
-    var E = EKRAN[st.ekran];
-    return '<div class="gs"><div class="gs-card"><div class="gs-left"><img src="' + o.img + 'gm-google-g.png" alt="Google" class="gs-logo"><h3 class="gs-h">' + E[0] + '</h3>' + (E[1] ? '<p class="gs-sub">' + E[1] + '</p>' : "") + '</div>' +
-      '<div class="gs-right">' + E[2](st) + '<div class="gs-btns">' + (st.ekran === "kurtarma" ? '<button type="button" class="gs-skip" data-a="atla">Atla</button>' : "") +
-      '<button type="button" class="gs-next" data-a="ileri">' + (DUGME[st.ekran] || "İleri") + '</button></div></div></div>' +
-      '<div class="gs-foot" aria-hidden="true"><span>Türkçe</span><span>Yardım</span><span>Gizlilik</span><span>Şartlar</span></div></div>';
-  };
 
   var kisi = function (m) { return m.kimden === "ben" ? "Alıcı: " + m.kime.join(", ") : m.kimden; };
   var ozet = function (s) { return s.replace(/\s+/g, " ").slice(0, 90); };
@@ -248,10 +123,10 @@
   var yeniIleti = function (st, o) {
     var y = st.yaz;
     return '<div class="gmc" role="dialog" aria-label="Yeni İleti"><div class="gmc-h"><span>Yeni İleti</span><button type="button" data-a="kapat" aria-label="Kapat">' + svg("kapat") + '</button></div>' +
-      '<div class="gmc-r"><span class="gmc-l">Kime</span>' + chips(st, "kime") + '<span class="gmc-ccb">' + (y.ccAcik ? "" : '<button type="button" data-a="ccAc">Cc</button>') + (y.bccAcik ? "" : '<button type="button" data-a="bccAc">Bcc</button>') + '</span></div>' +
-      (y.ccAcik ? '<div class="gmc-r"><span class="gmc-l">Cc</span>' + chips(st, "cc") + '</div>' : "") +
-      (y.bccAcik ? '<div class="gmc-r"><span class="gmc-l">Bcc</span>' + chips(st, "bcc") + '</div>' : "") +
-      '<div class="gmc-r"><input data-k="konu" placeholder="Konu" aria-label="Konu" value="' + esc(y.konu) + '" autocomplete="off"></div>' +
+      '<div class="gmc-r" data-r="kime"><span class="gmc-l">Kime</span>' + chips(st, "kime") + '<span class="gmc-ccb">' + (y.ccAcik ? "" : '<button type="button" data-a="ccAc">Cc</button>') + (y.bccAcik ? "" : '<button type="button" data-a="bccAc">Bcc</button>') + '</span></div>' +
+      (y.ccAcik ? '<div class="gmc-r" data-r="cc"><span class="gmc-l">Cc</span>' + chips(st, "cc") + '</div>' : "") +
+      (y.bccAcik ? '<div class="gmc-r" data-r="bcc"><span class="gmc-l">Bcc</span>' + chips(st, "bcc") + '</div>' : "") +
+      '<div class="gmc-r" data-r="konu"><input data-k="konu" placeholder="Konu" aria-label="Konu" value="' + esc(y.konu) + '" autocomplete="off"></div>' +
       '<textarea data-k="govde" aria-label="İleti gövdesi">' + esc(y.govde) + '</textarea>' +
       (y.ekler.length ? '<div class="gmc-ekler">' + y.ekler.map(function (a, i) { return '<span class="gmc-ek">' + svg("atas") + '<b>' + esc(a) + '</b><button type="button" data-a="ekSil" data-v="' + i + '" aria-label="' + esc(a) + ' ekini kaldır">' + svg("kapat") + '</button></span>'; }).join("") + '</div>' : "") +
       (y.hata ? '<p class="gmc-err" role="alert">' + esc(y.hata) + '</p>' : "") +
@@ -265,7 +140,7 @@
     var okunmamis = st.kutu.filter(function (x) { return x.klasor === "gelen" && !x.okundu; }).length;
     var nav = function (k, ad, ik, n) { return '<button type="button" class="gml-n' + (st.klasor === k && !m ? " on" : "") + '"' + (k ? ' data-a="klasor" data-v="' + k + '"' : ' disabled') + '>' + svg(ik) + '<span>' + ad + '</span>' + (n ? '<b>' + n + '</b>' : "") + '</button>'; };
     var govde = m ? '<div class="gml-read"><button type="button" class="gml-back" data-a="geri" aria-label="Geri">' + svg("geri") + '</button><h3>' + esc(m.konu || "(konu yok)") + '</h3>' +
-      '<div class="gml-meta"><span class="gm-av">' + esc((m.kimden === "ben" ? h.ad : m.kimden).charAt(0).toLocaleUpperCase("tr")) + '</span><span><b>' + esc(m.kimden === "ben" ? h.ad + " " + h.soyad : m.kimden) + '</b> <small>&lt;' + esc(m.kimdenAdres) + '&gt;</small><small class="gml-to">alıcı: ' + esc(m.kime.join(", ")) + (m.cc.length ? " · Cc: " + esc(m.cc.join(", ")) : "") + '</small></span><small class="gml-t">' + m.saat + '</small></div>' +
+      '<div class="gml-meta"><span class="gm-av">' + esc((m.kimden === "ben" ? h.ad : m.kimden).charAt(0).toLocaleUpperCase("tr")) + '</span><span><b>' + esc(m.kimden === "ben" ? h.ad : m.kimden) + '</b> <small>&lt;' + esc(m.kimdenAdres) + '&gt;</small><small class="gml-to">alıcı: ' + esc(m.kime.join(", ")) + (m.cc.length ? " · Cc: " + esc(m.cc.join(", ")) : "") + '</small></span><small class="gml-t">' + m.saat + '</small></div>' +
       '<div class="gml-text">' + esc(m.govde) + '</div>' + (m.ekler.length ? '<div class="gmc-ekler">' + m.ekler.map(function (a) { return '<span class="gmc-ek">' + svg("atas") + '<b>' + esc(a) + '</b></span>'; }).join("") + '</div>' : "") +
       (m.kimden === "ben" ? "" : '<button type="button" class="gml-reply" data-a="yanitla">Yanıtla</button>') + '</div>'
       : '<div class="gml-list" role="list">' + (liste.length ? liste.map(function (x) {
@@ -277,81 +152,98 @@
       nav("gelen", "Gelen Kutusu", "gelen", okunmamis) + nav("", "Yıldızlı", "yildiz") + nav("", "Ertelenenler", "saat") + nav("gonderilen", "Gönderilmiş", "gonder") + nav("", "Taslaklar", "taslak") + '</nav>' +
       '<div class="gml-main">' + govde + '</div></div>' + (st.yaz ? yeniIleti(st, o) : "") + (st.not ? '<div class="gml-toast" role="status">' + esc(st.not) + '</div>' : "") + '</div>';
   };
-
+  // Balon: adım sayacı, yönerge, uyarı, gerekirse Devam ya da son düğmeleri. Yeri mount'ta hedefin yanına göre ayarlanır.
+  var balonHtml = function (st, o) {
+    var A = ADIM[st.adim], u = st.uyar || (A.uyar ? A.uyar(st, o) : "");
+    return (A.son ? "" : '<div class="gm-spot" aria-hidden="true"></div>') + '<div class="gm-balon' + (A.son ? " son" : A.hedef(st, o) ? "" : " orta") + '" role="status" aria-live="polite">' +
+      (A.son ? "" : '<small class="gm-say">Adım ' + (st.adim + 1) + ' / ' + SON + '</small>') + '<p>' + A.metin(st, o) + '</p>' + (u ? '<p class="gm-uyar">' + esc(u) + '</p>' : "") +
+      (A.devam ? '<button type="button" class="gm-b1" data-a="devam">Devam</button>' : "") +
+      (A.son ? '<div class="gm-b2"><button type="button" class="gm-b0" data-a="bastan">Baştan başla</button><button type="button" class="gm-b1" data-a="rehberKapat">Serbest dene</button></div>' : "") + '</div>';
+  };
   var html = function (st, o) {
-    var g = st.gorev, gmail = st.ekran === "gmail";
-    var gorevler = '<aside class="gm-tasks" aria-label="Görevler"><h3>Görevler</h3><ol>' + GOREV.map(function (t, i) {
-      return '<li class="' + (g[i] ? "done" : "") + '"><span class="gm-ck" aria-hidden="true">' + (g[i] ? svg("tik") : i + 1) + '</span><span>' + t + (g[i] ? '<span class="sr"> (tamam)</span>' : "") +
-        (i === 5 ? '<small>Kime: ' + esc(o.ogretmen) + '<br>Cc: ' + esc(o.arkadas) + '<br>Konu yaz, ileti yaz, <b>' + esc(o.dosyalar[0]) + '</b> dosyasını ekle.</small>' : "") + '</span></li>';
-    }).join("") + '</ol>' + (st.uyari ? '<p class="gm-warn" role="status">' + esc(st.uyari) + '</p>' : "") +
-      (bitti(st) ? '<p class="gm-done" role="status">Görev tamam! Hesabını açtın ve ilk e-postanı gönderdin.</p>' : "") + '</aside>';
-    return '<div class="gm"><p class="gm-band">' + svg("kilit") + '<span><b>Simülasyon.</b> Yazdıkların hiçbir yere gönderilmez ve kaydedilmez. Gerçek şifreni yazma.</span></p>' +
-      '<div class="gm-grid"><div class="gm-win"><div class="gm-bar" aria-hidden="true"><span class="gm-dots"><i></i><i></i><i></i></span><span class="gm-url">' + svg("kilit") + (gmail ? "mail.google.com/mail/u/0/#inbox" : "accounts.google.com/signup") + '</span></div>' +
-      '<div class="gm-page">' + (gmail ? gmailHtml(st, o) : kayitHtml(st, o)) + '</div></div>' + gorevler + '</div></div>';
+    return '<div class="gm' + (st.rehber ? " gm-rehber" : "") + '"><p class="gm-band">' + svg("kilit") + '<span><b>Simülasyon.</b> Yazdıkların hiçbir yere gönderilmez ve kaydedilmez.</span></p>' +
+      '<div class="gm-win"><div class="gm-bar" aria-hidden="true"><span class="gm-dots"><i></i><i></i><i></i></span><span class="gm-url">' + svg("kilit") + 'mail.google.com/mail/u/0/#inbox</span></div>' +
+      '<div class="gm-page">' + gmailHtml(st, o) + (st.rehber ? balonHtml(st, o) : "") + '</div></div></div>';
   };
 
   // ---------- Olaylar ----------
+  // Spot ışığı hedefin üstüne, balon boş bir kenarına: önce alt, sonra üst, sol, sağ
+  var yerlestir = function (el, st, o) {
+    var page = el.querySelector(".gm-page"), spot = el.querySelector(".gm-spot"), bal = el.querySelector(".gm-balon"); if (!spot) return;
+    var sel = ADIM[st.adim].hedef(st, o), t = sel ? el.querySelector(sel) : null, P0 = page.getBoundingClientRect();
+    Array.prototype.forEach.call(el.querySelectorAll(".gm-hedef"), function (x) { x.classList.remove("gm-hedef"); });
+    if (!t) { spot.style.cssText = "left:50%;top:50%;width:0;height:0"; return; }
+    t.classList.add("gm-hedef");
+    var r = t.getBoundingClientRect(), x = r.left - P0.left - 6, y = r.top - P0.top - 6, w = r.width + 12, h = r.height + 12, bw = bal.offsetWidth, bh = bal.offsetHeight, W = page.clientWidth, H = page.clientHeight, g = 14;
+    spot.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px";
+    var cl = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, bx, by;
+    if (y + h + g + bh <= H) { by = y + h + g; bx = cl(x, 8, W - bw - 8); }
+    else if (y - g - bh >= 0) { by = y - g - bh; bx = cl(x, 8, W - bw - 8); }
+    else if (x - g - bw >= 0) { bx = x - g - bw; by = cl(y, 8, H - bh - 8); }
+    else { bx = cl(x + w + g, 8, W - bw - 8); by = cl(y, 8, H - bh - 8); }
+    bal.style.left = bx + "px"; bal.style.top = by + "px";
+  };
+  var HER_ZAMAN = ["devam"]; // rehberde her adımda çalışan
   var mount = function (el, o) {
-    var st = yeni(), zaman = null;
+    var st = yeni(o), zaman = null;
     var ciz = function (odak) {
       el.innerHTML = html(st, o);
-      var hedef = odak ? el.querySelector(odak) : null;
-      if (!hedef && odak !== false && st.ekran !== "gmail") { var e1 = el.querySelector('[aria-invalid="true"]'); hedef = e1 || el.querySelector(".gs-right input, .gs-right select, .gs-next"); }
-      if (hedef) { hedef.focus(); if (hedef.setSelectionRange && hedef.type !== "email" && hedef.value) try { hedef.setSelectionRange(hedef.value.length, hedef.value.length); } catch (e) {} }
+      if (st.rehber) { yerlestir(el, st, o); if (!odak && odak !== false) { var t = el.querySelector(".gm-hedef"); odak = t ? (t.matches("input,textarea,button") ? t : t.querySelector("input")) : el.querySelector(".gm-balon button"); } }
+      var hedef = typeof odak === "string" ? el.querySelector(odak) : odak || null;
+      if (hedef) { hedef.focus(); if (hedef.setSelectionRange && hedef.value) try { hedef.setSelectionRange(hedef.value.length, hedef.value.length); } catch (e) {} }
       if (o.onDone) o.onDone(bitti(st));
     };
     var yap = function (a, v) {
+      if (st.rehber && HER_ZAMAN.indexOf(a) < 0 && ADIM[st.adim].izin.indexOf(a) < 0) return; // rehberde yalnızca aydınlanan yer çalışır
       var y = st.yaz;
-      if (a === "ileri" || a === "atla") { ileri(st, o, a === "atla"); return ciz(); }
-      if (a === "olustur") { olustur(st); return ciz('[data-k="kime"]'); }
+      if (a === "devam") { devam(st, o); return ciz(); }
+      if (a === "rehberKapat") { st.rehber = false; return ciz(".gml-compose"); }
+      if (a === "bastan") { clearTimeout(zaman); st = yeni(o); return ciz(); }
+      if (a === "olustur") { olustur(st); ilerle(st, o); return ciz(st.rehber ? null : '[data-k="kime"]'); }
       if (a === "kapat") { st.yaz = null; return ciz(".gml-compose"); }
       if (a === "klasor") { st.klasor = v; st.acik = null; st.not = ""; return ciz('[data-a="klasor"][data-v="' + v + '"]'); }
-      if (a === "ac") { ac(st, +v); return ciz(".gml-back"); }
+      if (a === "ac") { ac(st, +v); ilerle(st, o); return ciz(st.rehber ? null : ".gml-back"); }
       if (a === "geri") { st.acik = null; return ciz(".gml-row"); }
       if (a === "yanitla") { var m = st.kutu.filter(function (x) { return x.id === st.acik; })[0]; olustur(st, m.kimdenAdres, "Ynt: " + m.konu); return ciz('[data-k="konu"]'); }
       if (!y) return;
-      if (a === "ccAc") { y.ccAcik = true; return ciz('[data-k="cc"]'); }
+      if (a === "ccAc") { y.ccAcik = true; ilerle(st, o); return ciz(st.rehber ? null : '[data-k="cc"]'); }
       if (a === "bccAc") { y.bccAcik = true; return ciz('[data-k="bcc"]'); }
       if (a === "adresSil") { var p = v.split(":"); y[p[0]].splice(+p[1], 1); return ciz('[data-k="' + p[0] + '"]'); }
-      if (a === "secici") { y.secici = true; return ciz(".gmc-pick button"); }
+      if (a === "secici") { y.secici = true; ilerle(st, o); return ciz(st.rehber ? null : ".gmc-pick button"); }
       if (a === "seciciKapat") { y.secici = false; return ciz('[data-a="secici"]'); }
-      if (a === "ekle") { if (y.ekler.indexOf(v) < 0) y.ekler.push(v); y.secici = false; return ciz('[data-a="secici"]'); }
+      if (a === "ekle") { if (y.ekler.indexOf(v) < 0) y.ekler.push(v); y.secici = false; ilerle(st, o); return ciz(st.rehber ? null : '[data-a="secici"]'); }
       if (a === "ekSil") { y.ekler.splice(+v, 1); return ciz('[data-a="secici"]'); }
       if (a === "sorKapat") { y.sor = false; return ciz('[data-k="konu"]'); }
       if (a === "gonder" || a === "gonderZorla") {
         gonder(st, o, a === "gonderZorla");
-        if (!st.yaz) { clearTimeout(zaman); zaman = setTimeout(function () { teslim(st); ciz(); }, o.gecikme === undefined ? 2500 : o.gecikme); return ciz(".gml-compose"); }
+        if (!st.yaz) { ilerle(st, o); clearTimeout(zaman); zaman = setTimeout(function () { teslim(st); ilerle(st, o); ciz(); }, o.gecikme === undefined ? 2500 : o.gecikme); return ciz(st.rehber ? null : ".gml-compose"); }
         return ciz(st.yaz.sor ? '[data-a="gonderZorla"]' : '[data-k="kime"]');
       }
     };
+    var adresKoy = function (k) { adresEkle(st, k); ilerle(st, o); ciz(st.rehber && ADIM[st.adim].hedef(st, o) !== '[data-r="' + k + '"]' ? null : '[data-k="' + k + '"]'); };
     el.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (b && el.contains(b) && !b.disabled) yap(b.getAttribute("data-a"), b.getAttribute("data-v")); });
     el.addEventListener("input", function (e) {
-      var k = e.target.getAttribute("data-k"); if (!k) return;
-      if (e.target.getAttribute("data-chip")) { st.ara[k] = e.target.value; if (/[,;\s]/.test(e.target.value) && e.target.value.trim()) { adresEkle(st, k); ciz('[data-k="' + k + '"]'); } }
-      else if (st.yaz && (k === "konu" || k === "govde")) st.yaz[k] = e.target.value;
-      else if (k in st.f && e.target.type !== "radio" && e.target.type !== "checkbox") st.f[k] = e.target.value;
-    });
-    el.addEventListener("change", function (e) {
-      var k = e.target.getAttribute("data-k"); if (!k || st.ekran === "gmail") return;
-      if (e.target.type === "radio") { st.f.secim = e.target.value; st.err = {}; ciz(e.target.value === "ozel" ? '[data-k="kadi"]' : '[data-k="secim"][value="' + e.target.value + '"]'); }
-      else if (e.target.type === "checkbox") { st.f.goster = e.target.checked; ciz('[data-k="goster"]'); }
-      else if (e.target.tagName === "SELECT") st.f[k] = e.target.value;
+      var k = e.target.getAttribute("data-k"); if (!k || !st.yaz) return;
+      if (e.target.getAttribute("data-chip")) { st.ara[k] = e.target.value; if (/[,;\s]/.test(e.target.value) && e.target.value.trim()) adresKoy(k); }
+      else st.yaz[k] = e.target.value;
     });
     el.addEventListener("keydown", function (e) {
       var t = e.target, k = t.getAttribute && t.getAttribute("data-k");
       if (t.getAttribute && t.getAttribute("data-chip")) {
-        if (e.key === "Enter" || e.key === "," || e.key === ";") { e.preventDefault(); if (st.ara[k].trim()) { adresEkle(st, k); ciz('[data-k="' + k + '"]'); } }
+        if (e.key === "Enter" || e.key === "," || e.key === ";") { e.preventDefault(); if (st.ara[k].trim()) adresKoy(k); }
         else if (e.key === "Backspace" && !t.value && st.yaz[k].length) { st.yaz[k].pop(); ciz('[data-k="' + k + '"]'); }
         return;
       }
-      if (e.key === "Enter" && k && st.ekran !== "gmail" && t.tagName !== "TEXTAREA") { e.preventDefault(); if (t.tagName === "SELECT") st.f[k] = t.value; yap("ileri"); }
-      if (e.key === "Escape" && st.yaz) { if (st.yaz.secici || st.yaz.sor) { st.yaz.secici = false; st.yaz.sor = false; ciz('[data-k="konu"]'); } }
+      if (e.key === "Enter" && k === "konu" && st.rehber && ADIM[st.adim].devam) { e.preventDefault(); yap("devam"); }
+      if (e.key === "Escape" && st.yaz && (st.yaz.secici || st.yaz.sor) && !st.rehber) { st.yaz.secici = false; st.yaz.sor = false; ciz('[data-k="konu"]'); }
     });
-    // Yazılan adres Enter, virgül ya da Gönder ile kutucuğa döner (odak kaybında çizilmez: tıklanan düğme yerinden oynamasın)
+    var boyut = function () { if (st.rehber && el.isConnected) yerlestir(el, st, o); };
+    window.addEventListener("resize", boyut);
     ciz(false); // ilk açılışta odak alınmaz, sayfa simülasyona kaymasın
-    return { st: st };
+    // Bölüm gizliyken (hidden) ölçü sıfırdır: görününce balon yerine otursun
+    if (window.ResizeObserver) new ResizeObserver(boyut).observe(el);
+    return { st: function () { return st; } };
   };
 
-  BD.gmail = { GOREV: GOREV, yeni: yeni, ileri: ileri, olustur: olustur, adresEkle: adresEkle, gonder: gonder, cevapla: cevapla, teslim: teslim, ac: ac, bitti: bitti,
-    kadiHata: kadiHata, sifreHata: sifreHata, oneriler: oneriler, yas: yas, html: html, mount: mount };
+  BD.gmail = { ADIM: ADIM, yeni: yeni, olustur: olustur, adresEkle: adresEkle, gonder: gonder, cevapla: cevapla, teslim: teslim, ac: ac, ilerle: ilerle, devam: devam, bitti: bitti, html: html, yerlestir: yerlestir, mount: mount };
 })();

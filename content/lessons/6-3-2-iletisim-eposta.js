@@ -11,43 +11,42 @@ BD.lesson({
   covers: ["a", "b", "c"],
   duration: "2 ders saati (40+40 dk)",
   yakinda: true,
-  // Etkinlik (BTY.6.3.3 b): Gmail simülasyonu, assets/gmail.js. Öğrenci kendi adıyla Google hesabı açar, öğretmene Cc'li ve ekli e-posta gönderir.
+  // Etkinlik (BTY.6.3.3 b): Gmail simülasyonu, assets/gmail.js. Rehber adım adım yol gösterir: öğretmene Cc'li ve ekli ilk e-posta.
   // Adresler uydurmadır; simülasyon hiçbir yere bağlanmaz. Mini test henüz yok (yakinda).
-  gmail: { ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "sinif-fotografi.jpg", "notlarim.txt"] },
+  gmail: { ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "sinif-fotografi.jpg", "notlarim.txt"] },
   activities: {
     lab: {
-      title: "Gmail hesabı açıyorum, ilk e-postamı gönderiyorum", kod: "BTY.6.3.3", b: ["b"],
-      goal: "Gerçek Gmail sayfasını aç, Hesap oluştur bağlantısını bul ve simülasyondaki ekranlarla karşılaştır. Gerçek hesabı evde velinle açarsın.",
-      needs: ["Her öğrenciye ya da her iki öğrenciye bir bilgisayar", "İnternet bağlantısı (yalnızca bu bölüm için)"],
+      title: "İlk e-postamı gönderiyorum", kod: "BTY.6.3.3", b: ["b"],
+      goal: "Simülasyonda ilk e-postanı gönderdin. Şimdi gerçek Gmail sayfasına bak; giriş yapma.",
+      needs: ["Her öğrenciye ya da her iki öğrenciye bir bilgisayar", "İnternet bağlantısı (yalnızca gerçek sayfaya bakmak için)"],
       steps: [
-        { t: "Tarayıcıyı aç.", pardus: "Uygulamalar menüsünden Firefox'u aç.", windows: "Başlat menüsünden Chrome ya da Edge'i aç." },
-        "Adres çubuğuna gmail.com yaz ve Enter'a bas.",
-        "Açılan sayfada \"Hesap oluştur\" bağlantısını bul ve öğretmenine göster. Hesabı açma: 13 yaşından küçüklerin hesabını veli açar.",
-        "Simülasyondaki ekranları gerçek sayfayla karşılaştır: Hangi ekranlar aynıydı?"
+        { t: "Gerçek Gmail sayfasını aç.", pardus: "Uygulamalar menüsünden Firefox'u aç, adres çubuğuna gmail.com yaz ve Enter'a bas.", windows: "Başlat menüsünden Chrome ya da Edge'i aç, adres çubuğuna gmail.com yaz ve Enter'a bas." },
+        "Oturum açma sayfasını incele: E-posta adresi nereye yazılıyor? Şifre hangi ekranda soruluyor?",
+        "Okulda giriş yapma, şifre yazma. Gerçek hesabını evde velinle birlikte kullanırsın.",
+        "Simülasyondaki sayfayla karşılaştır: Gmail logosu ve adres çubuğundaki adres aynı mı?"
       ]
     },
     tahta: {
-      title: "Gmail hesabını tahtada birlikte açıyoruz", kod: "BTY.6.3.3", b: ["b"],
-      goal: "Gmail simülasyonunu tahtada sınıfça yap: hesap aç, kuralları dene, öğretmene e-posta gönder.",
+      title: "İlk e-postayı tahtada birlikte gönderiyoruz", kod: "BTY.6.3.3", b: ["b"],
+      goal: "Gmail simülasyonunu tahtada sınıfça yap: rehberin her adımını bir gönüllü yapar.",
       needs: ["Etkileşimli tahta ya da projeksiyon"],
       steps: [
         "Öğretmen Etkinlik bölümündeki Gmail simülasyonunu tahtada açar.",
-        "Sınıf uydurma bir karakter için hesap açar: öğrenciler ad, kullanıcı adı ve şifre önerir, gönüllü öğrenci tahtada yazar.",
-        "Kullanıcı adında Türkçe karakter ve doğum yılı denenir; çıkan uyarılar sınıfça okunur.",
-        "Zayıf ve güçlü şifre örnekleri denenir: Hangisi kabul edildi, neden?",
-        "Öğretmene e-posta yazılır: Kime, Cc, Konu, ileti ve ek sınıfça doldurulur.",
-        "Cevap gelince sınıfça okunur: Eksik bir şey var mıydı?"
+        "Her adımda sınıf balondaki yönergeyi yüksek sesle okur, bir gönüllü tahtada yapar.",
+        "Cc adımında sorulur: Cc'deki kişi e-postayı görür mü? Cevap verebilir mi?",
+        "Konu ve ileti sınıfça önerilir, gönüllü yazar.",
+        "Cevap gelince sınıfça okunur. Serbest dene'de konusuz bir e-posta gönderilir: Gmail ne sordu?"
       ]
     },
     kagit: {
       title: "E-posta formunu dolduruyorum", kod: "BTY.6.3.3", b: ["b"],
-      goal: "Kâğıttaki hesap ve e-posta formlarını kurallara uygun doldur.",
+      goal: "Kâğıttaki boş e-posta formunu eksiksiz doldur.",
       needs: ["Yazdırılmış çalışma kâğıdı"],
       steps: [
-        "Boş kayıt formuna uydurma bir ad ve kullanıcı adı yaz.",
-        "Kullanıcı adını kontrol et: Türkçe karakter, boşluk ve doğum yılı olmamalı.",
-        "Güçlü bir şifre örneği yaz (gerçek şifren değil) ve neden güçlü olduğunu açıkla.",
-        "Boş e-posta formunu doldur: Kime öğretmenin, Cc arkadaşın, Konu, ileti ve ek dosyanın adı.",
+        "Kime kutusuna öğretmeninin adresini yaz.",
+        "Cc kutusuna arkadaşının adresini yaz.",
+        "Konu kutusuna kısa bir başlık, ileti kısmına iki üç cümle yaz.",
+        "Ek kısmına göndereceğin dosyanın adını yaz.",
         "Formunu sıra arkadaşınla değiştirin, eksik bölüm var mı birbirinize bakın."
       ]
     }

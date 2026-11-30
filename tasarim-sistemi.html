@@ -645,21 +645,24 @@ body{background:var(--surface-subtle)}
   });
 
   add({ id: "gmail", group: "Ders içeriği", name: "Gmail simülasyonu", cls: ".gm",
-    desc: "Google hesabı açma ve ilk e-postayı gönderme alıştırması. Ekranlar, hata iletileri ve Gmail görünümü gerçeğine benzer; yazılanlar hiçbir yere gitmez.",
+    desc: "Öğretmene ilk e-postayı gönderme alıştırması. Gmail gerçeğine benzer; uygulamaların ilk açılış rehberi gibi ekran kararır, yalnızca sıradaki yer aydınlanır ve yanındaki balon ne yapılacağını söyler. Yazılanlar hiçbir yere gitmez.",
     where: "Etkinlik bölümü, dersin gmail alanı varsa (laboratuvar ve tahta; kâğıtta yok). İşaretleme ve olaylar: BD.gmail (assets/gmail.js).",
-    rules: ["Üstte yeşil \"Simülasyon\" şeridi her zaman görünür: yazılanlar gönderilmez, kaydedilmez, gerçek şifre yazılmaz.", "Tarayıcı penceresi içinde: adres çubuğunda accounts.google.com/signup, hesap açılınca mail.google.com. Gerçek Google ve Gmail logoları; renkler yalnızca bu bileşende (<code>--gm-*</code>).", "Kayıt sırası gerçek akış: ad, temel bilgiler, 13 yaşından küçükse veli e-postası ve onay, Gmail adresi (iki öneri ya da kendi adresi), şifre, kurtarma e-postası (Atla), inceleme, Gizlilik ve Şartlar.", "Hata iletileri Google'ın Türkçe metinleri, alanın altında kırmızı. Gmail'de olmayan tek kural (kullanıcı adında doğum yılı) sarı ipucu kutusunda.", "Gmail: Oluştur, Gelen Kutusu ve Gönderilmiş çalışır; Yıldızlı, Ertelenenler, Taslaklar görünür ama tıklanmaz. Yeni İleti penceresinde Kime, Cc, Bcc kutucukları (Enter ya da virgülle), Konu, ileti, ek (dosya seçici) ve Gönder.", "Konu ya da ileti boşsa Gmail'deki gibi onay sorulur. Öğretmenin cevabı birkaç saniye sonra gelir; eksik varsa söyler.", "Sağda Görevler: 7 adım, tamamlanan yeşil ✓. Odak her ekranda ilk alana ya da hatalı alana geçer; Enter İleri'dir."],
-    props: [{ k: "ekran", l: "Ekran", t: "seg", d: "ad", o: [["ad", "Ad"], ["hata", "Kullanıcı adı hatası"], ["sifre", "Şifre"], ["gelen", "Gelen kutusu"], ["yeni", "Yeni ileti"]] }],
+    rules: ["Üstte yeşil \"Simülasyon\" şeridi her zaman görünür: yazılanlar gönderilmez, kaydedilmez.", "Tarayıcı penceresi içinde, adres çubuğunda mail.google.com. Gerçek Gmail logosu; renkler yalnızca bu bileşende (<code>--gm-*</code>).", "Rehber 11 adım: Oluştur, Kime (öğretmenin adresi), Cc, Cc adresi, Konu, ileti, ataş, dosya, Gönder, cevabı bekle, cevabı aç. Sonunda \"Tebrikler!\" balonu: Baştan başla ya da Serbest dene.", "Spot ışığı (<code>.gm-spot</code>) hedefin çevresinde sarı çerçeve, gerisi %55 karartılır. Rehberde yalnızca hedef ve balon tıklanır (<code>.gm-hedef</code>); öteki düğmeler kodda da çalışmaz.", "Balon (<code>.gm-balon</code>, <code>aria-live</code>) hedefin altına, sığmazsa üstüne, soluna ya da sağına yerleşir; hedef yoksa ortada. Üstünde \"Adım 3 / 11\", yazılacak adres <code>code</code> kutusunda.", "Adım yapılınca kendiliğinden geçilir. Yazı adımlarında (Konu, ileti) balonda Devam; boşsa balonda kırmızı uyarı. Yanlış adres yazılırsa uyarı: × ile silinir.", "Odak her adımda aydınlanan yere geçer. Serbest denemede Gmail tümüyle çalışır: konu ya da ileti boşsa Gmail'deki gibi onay sorulur, öğretmenin cevabı eksikleri söyler."],
+    props: [{ k: "adim", l: "Adım", t: "seg", d: "0", o: [["0", "Oluştur"], ["1", "Kime"], ["5", "İleti"], ["8", "Gönder"], ["10", "Cevap geldi"], ["11", "Tebrikler"], ["serbest", "Serbest"]] }],
     render: function (p) {
-      var G = BD.gmail, o = { img: "content/img/6-3-2-iletisim-eposta/", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "notlarim.txt"] }, st = G.yeni(), f = st.f;
-      if (p.ekran !== "ad") { f.ad = "Elif"; f.soyad = "Kaya"; f.gun = "5"; f.ay = "3"; f.yil = "2010"; f.cins = "k"; st.ekran = "bilgi"; G.ileri(st, o); G.ileri(st, o); }
-      if (p.ekran === "hata") { f.secim = "ozel"; f.kadi = "elifkaya2010"; G.ileri(st, o); }
-      if (p.ekran === "sifre") { f.secim = "0"; G.ileri(st, o); f.sifre = "kedi"; G.ileri(st, o); }
-      if (p.ekran === "gelen" || p.ekran === "yeni") { f.secim = "0"; G.ileri(st, o); f.sifre = f.sifre2 = "Mavi-Kedi42"; G.ileri(st, o); G.ileri(st, o, true); G.ileri(st, o); G.ileri(st, o); }
-      if (p.ekran === "yeni") { G.olustur(st); st.yaz.kime = [o.ogretmen]; st.yaz.ccAcik = true; st.yaz.cc = [o.arkadas]; st.yaz.konu = "İletişim ödevim"; st.yaz.govde = "Merhaba öğretmenim, ödevim ekte."; st.yaz.ekler = ["iletisim-odevi.pdf"]; }
-      return G.html(st, o);
+      var G = BD.gmail, o = { img: "content/img/6-3-2-iletisim-eposta/", ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "notlarim.txt"] }, st = G.yeni(o), n = p.adim === "serbest" ? 11 : +p.adim;
+      if (n >= 1) { G.olustur(st); }
+      if (n >= 2) { st.yaz.kime = [o.ogretmen]; st.yaz.ccAcik = true; st.yaz.cc = [o.arkadas]; st.yaz.konu = "İletişim ödevim"; }
+      if (n >= 6) { st.yaz.govde = "Merhaba öğretmenim, ödevim ekte."; st.yaz.ekler = [o.dosyalar[0]]; }
+      if (n >= 9) { G.gonder(st, o); G.teslim(st); }
+      if (n >= 11) G.ac(st, st.kutu[st.kutu.length - 1].id);
+      st.adim = n; st.rehber = p.adim !== "serbest";
+      var id = "gmk" + Math.random().toString(36).slice(2);
+      setTimeout(function () { var el = document.getElementById(id); if (el) G.yerlestir(el, st, o); }, 0);
+      return '<div id="' + id + '">' + G.html(st, o) + '</div>';
     },
     width: "full",
-    variants: [["Kayıt: ad", {}], ["Kullanıcı adı ipucu", { ekran: "hata" }], ["Şifre hatası", { ekran: "sifre" }], ["Gelen kutusu", { ekran: "gelen" }], ["Yeni ileti", { ekran: "yeni" }]]
+    variants: [["Adım 1: Oluştur", {}], ["Adım 2: Kime", { adim: "1" }], ["Adım 9: Gönder", { adim: "8" }], ["Cevap geldi", { adim: "10" }], ["Tebrikler", { adim: "11" }], ["Serbest", { adim: "serbest" }]]
   });
 
   add({ id: "test", group: "Ders içeriği", name: "Test sorusu", cls: ".q, .opts",
