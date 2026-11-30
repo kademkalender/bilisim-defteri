@@ -16,6 +16,20 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 6. sınıf 11. hafta: Sunum ve Deftere yaz
+**Ne yapıldı**
+- `content/lessons/6-3-2-iletisim-eposta.js`: 13 slayt (iletişim simülasyonu dahil) ve 5 defter maddesi, 11. hafta sunumundan. plan.js 11. hafta bağlandı.
+- Yarım ders desteği (`yakinda: true`): öğrencide Etkinlik ve Mini test gri "Yakında" kartı (`.sec-card.soon`, katalogda); öğretmende yalnızca Sunum ve Deftere yaz, yazdırma sayfası ve Çalışma kâğıtları listesi dersi göstermez. `dogrula.js` bu derste etkinlik/test/bulmaca/akış kontrollerini atlar, uyarı verir.
+- Bölüm kartlarındaki sayılar yalnızca var olan bölüm için hesaplanıyor (önceden yarım derste hata veriyordu).
+- Tarayıcıda öğrenci ve öğretmen rolünde denendi, konsol temiz; mevcut dersler değişmedi.
+**Kararlar**
+- Kullanıcı isteği: 11. haftada şimdilik yalnızca öğrenci tarafı (Sunum + Deftere yaz), diğer bölümler pasif.
+- E-posta slaytları BTY.6.3.3 ile ilgili; ders kazanımı BTY.6.3.2 olduğu için b alanı verilmedi.
+**Yarım kalan işler**
+- [ ] 11. hafta: Etkinlik (lab, tahta, kâğıt), Mini test, bulmaca, ders planı; bitince `yakinda` satırını sil. Slayt sayısı 13 (önerilen 7-11), dogrula uyarı veriyor.
+
+---
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · İletişim süreci simülasyonu
 **Ne yapıldı**
 - 6. sınıf 11. hafta Claude Slaytlar sunumu (İletişim Teknolojileri ve E-Posta, 1. ders) hazırlandı; site dışında.
