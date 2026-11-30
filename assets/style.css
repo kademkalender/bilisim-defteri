@@ -586,6 +586,13 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .deck-bar button.go-sec{background:var(--action-primary);color:var(--action-on-primary)}
 .deck-bar button.go-sec:hover{background:var(--action-primary-hover)}
 .deck-bar .count{font-weight:700;font-size:var(--fs-md);min-width:70px;text-align:center}
+/* Tam ekran: Önceki ve sayaç solda, "Slayttan çık" ortada kırmızı, Sonraki en sağda; düğmeler öğrencide de küçük */
+.deck-bar.fs-bar{position:relative;justify-content:flex-start}
+.deck-bar.fs-bar .dots{display:none}
+.deck-bar.fs-bar .count + button{margin-left:auto}
+html .deck-bar.fs-bar button{min-height:40px;padding:0 var(--space-4)}
+.deck-bar button.fs-exit{position:absolute;top:0;bottom:0;margin:auto;height:40px;left:0;right:0;width:max-content;background:var(--feedback-error);color:#fff}
+.deck-bar button.fs-exit:hover{background:#A81D26}
 /* Nokta 12 px görünür, dokunma alanı 24 px; dokunmatik tahtada 40 px */
 .dots{display:flex;gap:var(--space-1);flex:1;justify-content:center;flex-wrap:wrap}
 .deck-bar .dots button,.deck-bar .dots button:hover{width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:transparent}

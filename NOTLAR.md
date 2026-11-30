@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): Sunum tam ekran çubuğu: Slayttan çık ortada
+
+- Kullanıcı tam ekrandaki alt çubuğu büyük buldu. Tam ekranda (.fs-bar) düğmeler 40 px (öğrencide de), noktalar gizli; Önceki ve sayaç solda, Sonraki en sağda.
+- "✕ Kapat" düğmesinin adı "✕ Slayttan çık" oldu; ortada, kırmızı (--feedback-error, .fs-exit). Esc yine çıkarır.
+- Katalogda Slayt bileşenine "Tam ekran" çeşidi ve kuralı eklendi. 1536×864'te ölçüldü: çık düğmesi tam ortada, Sonraki sağ kenarda. dogrula.js: 0 hata.
+
 ## 2026-11-30 (Claude Code): 11. hafta: forum slaytında sade logo satırı
 
 - Forum slaytının alttaki logo bandı dikkat dağıtıyordu. Beyaz kart kaldırıldı; yerine tek satırlık, küçük logolu "Örnek:" satırı geldi.

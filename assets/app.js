@@ -721,7 +721,8 @@
       if (e.target.closest(".isim, .eslestir, .soru")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
-      deck.classList.toggle("fs", on); $("#fs").textContent = on ? "✕ Kapat" : "Tam ekran";
+      deck.classList.toggle("fs", on); $("#fs").textContent = on ? "✕ Slayttan çık" : "Tam ekran";
+      $("#fs").classList.toggle("fs-exit", on); deck.querySelector(".deck-bar").classList.toggle("fs-bar", on); // tam ekranda çıkış ortada kırmızı, Sonraki en sağda
       try { if (on && deck.requestFullscreen) deck.requestFullscreen().catch(function () {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {}); } catch (e) {}
       setTimeout(fit, 60);
     };
