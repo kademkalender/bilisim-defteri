@@ -1,8 +1,8 @@
 /* 6. Sınıf · Tema 3 · BTY.6.3.2 İletişim teknolojilerini sınıflandırabilme (haftada ayrıca BTY.6.3.3)
    Süreç bileşenleri: a) farklı ve eş zamanlı iletişim sürecinde kullanılan bileşenleri belirler
    b) iletişim araçlarını türlerine göre ilişkilendirir  c) iletişim süreci açısından kullanılan araçları gruplandırır
-   YARIM DERS (yakinda: true): şimdilik öğrenci için Sunum ve Deftere yaz. Etkinlik, Mini test, bulmaca ve
-   öğretmen ders planı sonra eklenecek; eklenince yakinda alanı silinir. Slaytlar 11. hafta sunumunun görselleri. */
+   YARIM DERS (yakinda: true): şimdilik öğrenci için Sunum, Deftere yaz ve Etkinlik (Gmail simülasyonu). Mini test,
+   bulmaca ve öğretmen ders planı sonra eklenecek; eklenince yakinda alanı silinir. Slaytlar 11. hafta sunumunun görselleri. */
 BD.lesson({
   id: "6-3-2-iletisim-eposta",
   grade: "6", theme: 3, week: 11,
@@ -11,6 +11,47 @@ BD.lesson({
   covers: ["a", "b", "c"],
   duration: "2 ders saati (40+40 dk)",
   yakinda: true,
+  // Etkinlik (BTY.6.3.3 b): Gmail simülasyonu, assets/gmail.js. Öğrenci kendi adıyla Google hesabı açar, öğretmene Cc'li ve ekli e-posta gönderir.
+  // Adresler uydurmadır; simülasyon hiçbir yere bağlanmaz. Mini test henüz yok (yakinda).
+  gmail: { ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "sinif-fotografi.jpg", "notlarim.txt"] },
+  activities: {
+    lab: {
+      title: "Gmail hesabı açıyorum, ilk e-postamı gönderiyorum", kod: "BTY.6.3.3", b: ["b"],
+      goal: "Gerçek Gmail sayfasını aç, Hesap oluştur bağlantısını bul ve simülasyondaki ekranlarla karşılaştır. Gerçek hesabı evde velinle açarsın.",
+      needs: ["Her öğrenciye ya da her iki öğrenciye bir bilgisayar", "İnternet bağlantısı (yalnızca bu bölüm için)"],
+      steps: [
+        { t: "Tarayıcıyı aç.", pardus: "Uygulamalar menüsünden Firefox'u aç.", windows: "Başlat menüsünden Chrome ya da Edge'i aç." },
+        "Adres çubuğuna gmail.com yaz ve Enter'a bas.",
+        "Açılan sayfada \"Hesap oluştur\" bağlantısını bul ve öğretmenine göster. Hesabı açma: 13 yaşından küçüklerin hesabını veli açar.",
+        "Simülasyondaki ekranları gerçek sayfayla karşılaştır: Hangi ekranlar aynıydı?"
+      ]
+    },
+    tahta: {
+      title: "Gmail hesabını tahtada birlikte açıyoruz", kod: "BTY.6.3.3", b: ["b"],
+      goal: "Gmail simülasyonunu tahtada sınıfça yap: hesap aç, kuralları dene, öğretmene e-posta gönder.",
+      needs: ["Etkileşimli tahta ya da projeksiyon"],
+      steps: [
+        "Öğretmen Etkinlik bölümündeki Gmail simülasyonunu tahtada açar.",
+        "Sınıf uydurma bir karakter için hesap açar: öğrenciler ad, kullanıcı adı ve şifre önerir, gönüllü öğrenci tahtada yazar.",
+        "Kullanıcı adında Türkçe karakter ve doğum yılı denenir; çıkan uyarılar sınıfça okunur.",
+        "Zayıf ve güçlü şifre örnekleri denenir: Hangisi kabul edildi, neden?",
+        "Öğretmene e-posta yazılır: Kime, Cc, Konu, ileti ve ek sınıfça doldurulur.",
+        "Cevap gelince sınıfça okunur: Eksik bir şey var mıydı?"
+      ]
+    },
+    kagit: {
+      title: "E-posta formunu dolduruyorum", kod: "BTY.6.3.3", b: ["b"],
+      goal: "Kâğıttaki hesap ve e-posta formlarını kurallara uygun doldur.",
+      needs: ["Yazdırılmış çalışma kâğıdı"],
+      steps: [
+        "Boş kayıt formuna uydurma bir ad ve kullanıcı adı yaz.",
+        "Kullanıcı adını kontrol et: Türkçe karakter, boşluk ve doğum yılı olmamalı.",
+        "Güçlü bir şifre örneği yaz (gerçek şifren değil) ve neden güçlü olduğunu açıkla.",
+        "Boş e-posta formunu doldur: Kime öğretmenin, Cc arkadaşın, Konu, ileti ve ek dosyanın adı.",
+        "Formunu sıra arkadaşınla değiştirin, eksik bölüm var mı birbirinize bakın."
+      ]
+    }
+  },
   hook: "Başka şehirdeki arkadaşına nasıl ulaşırsın? Telefon, e-posta, mektup, görüntülü görüşme... Peki karşındaki kişi aynı anda mı cevap veriyor, yoksa daha sonra mı?",
 
   // Slaytlar 11. hafta Claude Slaytlar sunumundan (1. ders) birebir görsel olarak alındı: content/img/6-3-2-iletisim-eposta/

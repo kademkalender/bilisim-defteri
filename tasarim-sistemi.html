@@ -154,6 +154,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/eslestir.js"></script>
 <script src="assets/soru.js"></script>
 <script src="assets/defter-sayfa.js"></script>
+<script src="assets/gmail.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -641,6 +642,24 @@ body{background:var(--surface-subtle)}
     },
     width: "full",
     variants: [["Başta", {}], ["Öğrenci yazdı", { yazdi: true }]]
+  });
+
+  add({ id: "gmail", group: "Ders içeriği", name: "Gmail simülasyonu", cls: ".gm",
+    desc: "Google hesabı açma ve ilk e-postayı gönderme alıştırması. Ekranlar, hata iletileri ve Gmail görünümü gerçeğine benzer; yazılanlar hiçbir yere gitmez.",
+    where: "Etkinlik bölümü, dersin gmail alanı varsa (laboratuvar ve tahta; kâğıtta yok). İşaretleme ve olaylar: BD.gmail (assets/gmail.js).",
+    rules: ["Üstte yeşil \"Simülasyon\" şeridi her zaman görünür: yazılanlar gönderilmez, kaydedilmez, gerçek şifre yazılmaz.", "Tarayıcı penceresi içinde: adres çubuğunda accounts.google.com/signup, hesap açılınca mail.google.com. Gerçek Google ve Gmail logoları; renkler yalnızca bu bileşende (<code>--gm-*</code>).", "Kayıt sırası gerçek akış: ad, temel bilgiler, 13 yaşından küçükse veli e-postası ve onay, Gmail adresi (iki öneri ya da kendi adresi), şifre, kurtarma e-postası (Atla), inceleme, Gizlilik ve Şartlar.", "Hata iletileri Google'ın Türkçe metinleri, alanın altında kırmızı. Gmail'de olmayan tek kural (kullanıcı adında doğum yılı) sarı ipucu kutusunda.", "Gmail: Oluştur, Gelen Kutusu ve Gönderilmiş çalışır; Yıldızlı, Ertelenenler, Taslaklar görünür ama tıklanmaz. Yeni İleti penceresinde Kime, Cc, Bcc kutucukları (Enter ya da virgülle), Konu, ileti, ek (dosya seçici) ve Gönder.", "Konu ya da ileti boşsa Gmail'deki gibi onay sorulur. Öğretmenin cevabı birkaç saniye sonra gelir; eksik varsa söyler.", "Sağda Görevler: 7 adım, tamamlanan yeşil ✓. Odak her ekranda ilk alana ya da hatalı alana geçer; Enter İleri'dir."],
+    props: [{ k: "ekran", l: "Ekran", t: "seg", d: "ad", o: [["ad", "Ad"], ["hata", "Kullanıcı adı hatası"], ["sifre", "Şifre"], ["gelen", "Gelen kutusu"], ["yeni", "Yeni ileti"]] }],
+    render: function (p) {
+      var G = BD.gmail, o = { img: "content/img/6-3-2-iletisim-eposta/", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "notlarim.txt"] }, st = G.yeni(), f = st.f;
+      if (p.ekran !== "ad") { f.ad = "Elif"; f.soyad = "Kaya"; f.gun = "5"; f.ay = "3"; f.yil = "2010"; f.cins = "k"; st.ekran = "bilgi"; G.ileri(st, o); G.ileri(st, o); }
+      if (p.ekran === "hata") { f.secim = "ozel"; f.kadi = "elifkaya2010"; G.ileri(st, o); }
+      if (p.ekran === "sifre") { f.secim = "0"; G.ileri(st, o); f.sifre = "kedi"; G.ileri(st, o); }
+      if (p.ekran === "gelen" || p.ekran === "yeni") { f.secim = "0"; G.ileri(st, o); f.sifre = f.sifre2 = "Mavi-Kedi42"; G.ileri(st, o); G.ileri(st, o, true); G.ileri(st, o); G.ileri(st, o); }
+      if (p.ekran === "yeni") { G.olustur(st); st.yaz.kime = [o.ogretmen]; st.yaz.ccAcik = true; st.yaz.cc = [o.arkadas]; st.yaz.konu = "İletişim ödevim"; st.yaz.govde = "Merhaba öğretmenim, ödevim ekte."; st.yaz.ekler = ["iletisim-odevi.pdf"]; }
+      return G.html(st, o);
+    },
+    width: "full",
+    variants: [["Kayıt: ad", {}], ["Kullanıcı adı ipucu", { ekran: "hata" }], ["Şifre hatası", { ekran: "sifre" }], ["Gelen kutusu", { ekran: "gelen" }], ["Yeni ileti", { ekran: "yeni" }]]
   });
 
   add({ id: "test", group: "Ders içeriği", name: "Test sorusu", cls: ".q, .opts",

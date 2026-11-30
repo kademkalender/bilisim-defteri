@@ -16,6 +16,15 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta Etkinlik: Gmail simülasyonu
+
+- Kullanıcı Etkinlik bölümünü Gmail hesabı oluşturma simülasyonu olarak istedi. Kararlar (kullanıcı): hesap aç + e-posta gönder; öğrenci kendi adıyla; süreçler ve görünüm gerçeğiyle aynı, gerçek Google ve Gmail logoları, "simülasyon" diye belirtilir.
+- Yeni: assets/gmail.js (BD.gmail). Gerçek kayıt akışı: ad → temel bilgiler (13 yaş altı veli e-postası ve onay) → Gmail adresi (iki öneri ya da kendi adresi) → şifre → kurtarma (Atla) → inceleme → Gizlilik ve Şartlar → Gmail. Google'ın Türkçe hata iletileri; Gmail'de olmayan tek kural (kullanıcı adında doğum yılı) sarı ipucu.
+- Gmail: gelen kutusu, Gönderilmiş, ileti okuma, Yanıtla, Yeni İleti (Kime/Cc/Bcc kutucukları, Konu, ileti, ek seçici, konusuz onay). Öğretmenin cevabı 2,5 sn sonra gelir, eksikleri söyler (Cc, konu, ileti, ek, Kime). 7 görevlik panel. Yazılanlar bellekte kalır; yalnızca bitti işareti saklanır (gm:<id>).
+- Ders dosyası: gmail alanı (uydurma öğretmen ve arkadaş adresleri, 3 dosya) ve activities (lab, tahta, kagit; kod BTY.6.3.3 b). Yarım derste activities varsa Etkinlik açılır, Mini test hâlâ Yakında. Etkinlik etiketinde A.kod desteği.
+- Logolar: content/img/6-3-2-iletisim-eposta/gm-google-g.png, gm-gmail.png (Wikimedia Commons). Katalogda "Gmail simülasyonu" (5 çeşit). Test: tools/gmail.test.js (9/9), toplam 60/60. dogrula.js: 0 hata. Tarayıcıda baştan sona oynandı (13 yaş altı yol, hatalar, eksik ve tam e-posta, 7/7 görev).
+- [ ] Telefon genişliğinde ve tahta ortamında tarayıcıda bakılmadı. 15. slayt görseli (E-postanın bölümleri) hâlâ ornekposta.com örneğini gösteriyor.
+
 ## 2026-11-30 (Claude Code): Deftere yaz: başlıklar mavi
 
 - A4 defter sayfasında sayfa başlığı, numaralı bölüm başlıkları (alt çizgisiyle) ve ara başlıklar mavi (--action-primary). Katalog kuralı güncellendi.
