@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta: forum slaytında sade logo satırı
+
+- Forum slaytının alttaki logo bandı dikkat dağıtıyordu. Beyaz kart kaldırıldı; yerine tek satırlık, küçük logolu "Örnek:" satırı geldi.
+- Scratch Forumları çıkarıldı. Örnekler: DonanımHaber Forum, Technopat Sosyal, Reddit.
+- Sunum sürüm 29. dogrula.js: 0 hata, 2 uyarı.
+
 ## 2026-11-30 (Claude Code): 11. hafta: forum slaytı logolarla, gelişim slaytı geri
 
 - Forum siteleri slaytı yetersiz bulundu. Yeni hali: tanım, nasıl çalıştığını anlatan dört kart (konu açılır, cevaplar farklı zamanlarda gelir, kategoriler, moderatör), fotoğraf ve örnek forum logoları (Scratch Forumları, DonanımHaber, Technopat Sosyal, Reddit). Logolar Wikimedia Commons.
