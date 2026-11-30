@@ -16,6 +16,11 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: bir kişiye / herkese görselleri
+**Ne yapıldı**
+- Türler slaytının "Kişisel ve kitle" kartında kullanıcının verdiği iki görsel kondu: "Bir kişiye" için tek kişi silueti, "Herkese" için konuşma balonlu renkli insan figürleri (sunum sürüm 18). Mesaj fotoğrafının lisans satırı konuşmacı notundan çıktı.
+- Sitede `09-turler.jpg` yenilendi.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: e-posta görseli Gmail logosu
 **Ne yapıldı**
 - Kullanıcı isteğiyle Türler ve Eş zamanlı slaytlarındaki e-posta fotoğrafı yerine kullanıcının verdiği Gmail logosu kondu (sunum sürüm 17). E-posta fotoğrafının lisans satırı konuşmacı notlarından çıktı.
