@@ -16,6 +16,14 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: tıklanabilir değerlendirme soruları
+**Ne yapıldı**
+- Yeni bileşen `assets/soru.js` (`BD.soru`): dört şıklı, tıklanabilir soru slaytı. Yanlış şık kırmızı ve kapanır ("Bu değil. Tekrar dene."), doğru şık yeşil ve ✓, ötekiler soluk, gerekçe aynı slaytta. Deste görünümü (`.slide-em` kabuğu, `--deck-*`). Test: `tools/soru.test.js`. Katalogda "Soru slaytı".
+- 11. hafta sunumu: 4 soru ve 4 cevap görseli (20-27) yerine 4 soru slaytı. Sunum 24 slayt.
+- Tarayıcıda denendi (yanlış, doğru, slayt ilerlemiyor); unit testler 47/47, `dogrula.js` 0 hata.
+**Kararlar**
+- Kullanıcı isteği: son 4 soru tıklanabilir olsun, soru ve cevap tek slayta düşsün.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: sürükle-bırak eşleştirme slaytı
 **Ne yapıldı**
 - Yeni bileşen `assets/eslestir.js` (`BD.eslestir`): slaytta sürükle-bırak eşleştirme. Kart doğru kutuya sürüklenir (fare, dokunma) ya da önce karta sonra kutuya basılır (etkileşimli tahta, klavye). Doğruda kutu yeşil ve ✓, yanlışta kutu kısa süre kırmızı. Test: `tools/eslestir.test.js`. Katalogda "Eşleştirme slaytı".
