@@ -14,16 +14,19 @@ BD.lesson({
   hook: "Başka şehirdeki arkadaşına nasıl ulaşırsın? Telefon, e-posta, mektup, görüntülü görüşme... Peki karşındaki kişi aynı anda mı cevap veriyor, yoksa daha sonra mı?",
 
   // Slaytlar 11. hafta Claude Slaytlar sunumundan (1. ders) birebir görsel olarak alındı: content/img/6-3-2-iletisim-eposta/
-  // Animasyonlu slaytlar son hâliyle; senaryo önce soru, sonra cevaplar yerinde. Bileşen akışından sonra etkileşimli simülasyon.
+  // Animasyonlu slaytlar son hâliyle. Elif’in mesajı görsel değil, sürükle-bırak eşleştirme (assets/eslestir.js).
   slides: [
     { img: "01-cover.png", alt: "6. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM. İletişim Teknolojileri ve E-Posta. İletişim süreci · İletişim araçlarının türleri Eş zamanlı ve farklı zamanlı iletişim · İletişim yazılımları." },
     { img: "02-dikkat.png", alt: "DÜŞÜNELİM. Başka şehirdeki arkadaşına nasıl ulaşırsın? Telefon. E-posta. Forum. Video görüşme. Anlık mesaj. Mektup. Peki karşındaki kişi aynı anda mı cevap veriyor, yoksa daha sonra mı? Bugün bunu inceleyeceğiz." },
     { img: "03-hedef.png", alt: "BU DERSTE. Neler öğreneceğiz? İletişim süreci. Gönderen, mesaj, kanal, alıcı, geri bildirim, gürültü. İletişim araçları. Gelişimi ve türleri. Eş zamanlı, farklı zamanlı. Cevap hemen mi, sonra mı? İletişim yazılımları. E-posta, forum, anlık mesajlaşma." },
     { img: "04-b1.png", alt: "1. İletişim Süreci. Bir mesaj göndericiden alıcıya nasıl ulaşır?" },
     { img: "05-bilesen.png", alt: "İLETİŞİM SÜRECİ. İletişimin 6 bileşeni. Gönderen. Mesajı oluşturan ve ileten kişi. Mesaj. İletilen duygu, düşünce ya da bilgi. Kanal. Mesajın taşındığı yol: ses, kâğıt, internet. Alıcı. Mesajı alan ve anlamlandıran kişi. Geri bildirim: alıcının verdiği cevap (dönüt). Gürültü: iletişimi bozan her şey.", b: "a" },
-    { iletisim: true, h: "İletişim süreci nasıl işler?", b: "a" },
-    { img: "06-senaryo-soru.png", alt: "BİLEŞENLERİ BULALIM. Elif’in mesajı. Elif, Ankara’daki teyzesine “Karne hediyem için çok teşekkür ederim!” diye bir WhatsApp mesajı yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi okuyunca “Ne demek canım, seni çok seviyorum” diye cevap verir. Gönderen. Alıcı. Mesaj. Kanal. Geri bildirim. Gürültü. Zayıf internet. Teyzesi. WhatsApp, internet. Elif. Teyzenin cevabı. Teşekkür cümlesi.", b: "a" },
-    { img: "06-senaryo.png", alt: "BİLEŞENLERİ BULALIM. Elif’in mesajı. Elif, Ankara’daki teyzesine “Karne hediyem için çok teşekkür ederim!” diye bir WhatsApp mesajı yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi okuyunca “Ne demek canım, seni çok seviyorum” diye cevap verir. Gönderen. Alıcı. Mesaj. Kanal. Geri bildirim. Gürültü. Zayıf internet. Teyzesi. WhatsApp, internet. Elif. Teyzenin cevabı. Teşekkür cümlesi.", b: "a" },
+    { eslestir: {
+      ust: "BİLEŞENLERİ BULALIM",
+      text: "Elif, Ankara’daki teyzesine **“Karne hediyem için çok teşekkür ederim!”** diye bir WhatsApp mesajı yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi okuyunca **“Ne demek canım, seni çok seviyorum”** diye cevap verir.",
+      img: "elif-mesaj.svg", alt: "Elif telefondan mesaj gönderiyor, teyzesi cevap yazıyor",
+      pairs: [["Gönderen", "Elif"], ["Alıcı", "Teyzesi"], ["Mesaj", "Teşekkür cümlesi"], ["Kanal", "WhatsApp, internet"], ["Geri bildirim", "Teyzenin cevabı"], ["Gürültü", "Zayıf internet"]]
+    }, h: "Elif’in mesajı", b: "a" },
     { img: "07-b2.png", alt: "2. İletişim Araçları. Mektuptan görüntülü görüşmeye." },
     { img: "08-gelisim.png", alt: "İLETİŞİM TEKNOLOJİLERİ. İletişim teknolojileri nasıl gelişti? Bilgi, duygu ve düşünceleri başkalarına iletmek için kullandığımız araçlar ve yöntemlerdir. Mektup. Telgraf. Telefon. İnternet. Geleneksel: mektup, basılı gazete, radyo. Dijital: e-posta, anlık mesajlaşma, görüntülü görüşme.", b: "b" },
     { img: "09-turler.png", alt: "İLETİŞİM ARAÇLARININ SINIFLANDIRILMASI. Türler ve örnekler. Yazılı. Mektup, gazete, SMS, e-posta. Sesli. Telefon, radyo, sesli mesaj. Görsel-işitsel. Televizyon, görüntülü görüşme, video. Kişisel ve kitle. Bir kişiye: telefon. Herkese: televizyon, radyo.", b: "b" },

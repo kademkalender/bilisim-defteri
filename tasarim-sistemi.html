@@ -150,6 +150,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/shuffle.js"></script>
 <script src="assets/oyun-core.js"></script>
 <script src="assets/iletisim.js"></script>
+<script src="assets/eslestir.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -581,6 +582,21 @@ body{background:var(--surface-subtle)}
     wrap: function (p, h) { return '<div style="width:760px;max-width:100%;font-size:16.5px">' + h + '</div>'; },
     width: "full",
     variants: [["Başta", {}], ["Kanalda", { step: "2" }], ["Tamamlandı", { step: "5" }], ["Gürültülü, alıcıda", { step: "3", noise: true }], ["Bileşen seçili", { step: "1", sel: "kanal" }]]
+  });
+
+  var EM = { ust: "BİLEŞENLERİ BULALIM", text: "Elif, Ankara’daki teyzesine **teşekkür mesajı** yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi cevap verir.", img: "elif-mesaj.svg", alt: "Elif telefondan mesaj gönderiyor, teyzesi cevap yazıyor", pairs: [["Gönderen", "Elif"], ["Alıcı", "Teyzesi"], ["Mesaj", "Teşekkür cümlesi"], ["Kanal", "WhatsApp, internet"], ["Geri bildirim", "Teyzenin cevabı"], ["Gürültü", "Zayıf internet"]] };
+  add({ id: "eslestir", group: "Ders içeriği", name: "Eşleştirme slaytı", cls: ".eslestir",
+    desc: "Slayt içinde sürükle-bırak eşleştirme: kısa durum metni, renkli etiketli kutular ve altta karışık cevap kartları. Görünümü Claude Slaytlar destesiyle aynı, komşu görsel slaytlarla uyumlu.",
+    where: "Ders slaytı: { eslestir: { ust, text, img, alt, pairs: [[\"Etiket\", \"Cevap\"], …] }, h }. ust, img ve alt isteğe bağlı; metinde **kalın** yazılır. Mantık ve işaretleme assets/eslestir.js içinde.",
+    rules: ["Kart doğru kutuya sürüklenir (fare, dokunma, kalem; <code>pointer</code> olayları). Sürüklemeden de olur: önce karta, sonra kutuya basılır; etkileşimli tahtada ve klavyede bu yol kullanılır.", "Doğru kart kutuya yerleşir: yeşil zemin (<code>--feedback-success-subtle</code>) ve ✓. Yanlışta kart yerine döner, kutu kısa süre kırmızı yanar ve sallanır; bilgi satırı \"Bu kart oraya uymuyor. Tekrar dene.\" der.", "Seçili kart sarı halka alır (<code>aria-pressed</code>). Kutu düğmedir; ekran okuyucu \"Gönderen: boş\" ya da \"Gönderen: Elif\" okur. Klavyeyle yerleştirince odak sıradaki karta geçer.", "Kartlar ders id'sine göre hep aynı karışık sırada (<code>shuffleOrder</code>), cevaplar etiketlerle aynı sırada gelmez.", "Bilgi satırı <code>aria-live=\"polite\"</code>: yönerge, \"6 kutudan 2 tanesi doldu.\", sonunda sarı \"Hepsini buldun!\". İlk karttan sonra \"Baştan başla\" çıkar.", "Simülasyona tıklamak slaytı ilerletmez. Ölçüler <code>em</code>, slaytla büyür. Hareket azaltılınca sallanma olmaz.", "Kutu sayısı 4–6; etiket kısa (en çok 2 kelime), cevap en çok 3 kelime.", "Renkler sitenin değil destenin paletinden (<code>--deck-*</code>): açık zemin, satırlar sırayla mercan, mor, sarı, petrol, yeşil. Sitenin mavi slayt zemini burada kullanılmaz."],
+    props: [{ k: "dolu", l: "Dolu kutu", t: "seg", d: "0", o: [["0", "0"], ["2", "2"], ["6", "Hepsi"]] }, { k: "sec", l: "Seçili kart", t: "bool", d: false }],
+    render: function (p) {
+      var done = [0, 1, 2, 3, 4, 5].slice(0, +p.dolu), left = BD.eslestir.order(6, "katalog").filter(function (i) { return done.indexOf(i) < 0; });
+      return '<div class="deck"><div class="stage"><div class="slide slide-em on"><p class="em-ust">' + EM.ust + '</p><h3>Elif’in mesajı</h3>' + BD.eslestir.html(EM, "katalog", { done: done, sel: bool(p.sec) && left.length ? left[0] : null }, "content/img/6-3-2-iletisim-eposta/") + '</div></div></div>';
+    },
+    wrap: function (p, h) { return '<div style="width:760px;font-size:16.5px">' + h + '</div>'; },
+    width: "full",
+    variants: [["Başta", {}], ["Kart seçili", { sec: true }], ["İki kutu dolu", { dolu: "2" }], ["Hepsi bulundu", { dolu: "6" }]]
   });
 
   add({ id: "defter", group: "Ders içeriği", name: "Defter", cls: ".notebook",

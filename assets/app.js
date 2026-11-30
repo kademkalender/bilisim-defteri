@@ -301,6 +301,7 @@
     var num = '<span class="num">' + (i + 1) + '</span>' + (s.b ? '<span class="bil t-only">süreç bileşeni ' + esc(s.b) + '</span>' : "");
     if (s.type === "title") return '<div class="slide title-slide' + (i === 0 ? " on" : "") + '"><span class="pill">' + esc(s.pill) + '</span><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p>' + num + '</div>';
     if (s.iletisim) return '<div class="slide slide-sim' + (i === 0 ? " on" : "") + '"><h3>' + esc(s.h) + '</h3>' + BD.iletisim.html() + num + '</div>'; // assets/iletisim.js
+    if (s.eslestir) return '<div class="slide slide-em' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + (s.eslestir.ust ? '<p class="em-ust">' + esc(s.eslestir.ust) + '</p>' : "") + '<h3>' + esc(s.h) + '</h3>' + BD.eslestir.html(s.eslestir, id + ":" + i, null, "content/img/" + id + "/") + num + '</div>'; // assets/eslestir.js
     if (s.img) return '<div class="slide slide-img' + (i === 0 ? " on" : "") + '"><div class="slide-img-wrap">' + imgBlock(id, s.img, s.alt) + '</div>' + num + '</div>';
     var body = (s.emoji ? '<div class="big-emoji" aria-hidden="true">' + s.emoji + '</div>' : "") +
       '<h3>' + esc(s.h) + '</h3>' +
@@ -686,6 +687,7 @@
     var fit = function () { var w = stage.clientWidth; stage.style.fontSize = (window.innerWidth <= 560 ? Math.max(11, w / 30) : Math.max(9, w / 46)) + "px"; };
     fit(); window.onresize = fit;
     $$(".isim", stage).forEach(function (el) { BD.iletisim.mount(el); });
+    $$(".slide-em", stage).forEach(function (sl) { var k = +sl.getAttribute("data-i"); BD.eslestir.mount($(".eslestir", sl), L.slides[k].eslestir, id + ":" + k, "content/img/" + id + "/"); });
     var go = function (i) {
       var n = Math.max(0, Math.min(slides.length - 1, i));
       if (n !== cur) { slides[n].classList.remove("in-l", "in-r"); slides[n].classList.add(n > cur ? "in-r" : "in-l"); } // ileri sağdan, geri soldan
@@ -714,7 +716,7 @@
     stage.addEventListener("click", function (e) {
       var rv = e.target.closest(".reveal");
       if (rv) { rv.nextSibling.hidden = false; rv.nextSibling.focus(); rv.hidden = true; return; } // "Tahmin et" slaytı: tıklama slaytı geçirmez
-      if (e.target.closest(".isim")) return; // İletişim simülasyonu: kendi düğmeleri var
+      if (e.target.closest(".isim, .eslestir")) return; // İletişim simülasyonu ve eşleştirme: kendi düğmeleri var
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
       deck.classList.toggle("fs", on); $("#fs").textContent = on ? "✕ Kapat" : "Tam ekran";

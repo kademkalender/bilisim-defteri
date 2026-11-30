@@ -79,7 +79,8 @@ bilisim-defteri/
 │  ├─ shuffle.js               Ders id'sine göre tekrarlanabilir karıştırma
 │  ├─ oyun-core.js             Oyunun türü, turları ve sıradaki kart (gameKind, gameRounds, gamePick)
 │  ├─ hafta.js                 Okul takviminden bugünün kaçıncı öğretim haftası olduğu
-│  └─ iletisim.js              İletişim süreci simülasyonu (slayt: iletisim: true)
+│  ├─ iletisim.js              İletişim süreci simülasyonu (slayt: iletisim: true)
+│  └─ eslestir.js              Sürükle-bırak eşleştirme slaytı (slayt: eslestir)
 ├─ content/
 │  ├─ program.js               Resmi öğrenme çıktıları (MEB'den birebir)
 │  ├─ plan.js                  Haftalık plan, okul takvimi, varsayılan ayarlar
