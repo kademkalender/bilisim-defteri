@@ -16,6 +16,21 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · İletişim süreci simülasyonu
+**Ne yapıldı**
+- 6. sınıf 11. hafta Claude Slaytlar sunumu (İletişim Teknolojileri ve E-Posta, 1. ders) hazırlandı; site dışında.
+- `assets/iletisim.js` (BD.iletisim): slaytta oynayan iletişim süreci. Başlat / Durdur / Devam et / Tekrar izle, Gürültü ekle, altı bileşen düğmesi. Slayt alanı `{ iletisim: true, h }`.
+- `app.js` slideHtml ve mount, `style.css` İletişim simülasyonu bloğu, `index.html` script satırı.
+- Katalog: İletişim simülasyonu (Ders içeriği). Test: `tools/iletisim.test.js`. Belgeler: CLAUDE.md, README, ICERIK-REHBERI, TASARIM-SISTEMI, _SABLON.
+- Tarayıcıda 1366×768'de denendi: normal ve gürültülü akış, konsol temiz. `node --test` ve `dogrula.js` temiz.
+**Kararlar**
+- Önce sadece simülasyon; 6. sınıf iletişim dersi dosyası sonra yazılacak ve bu slaytı kullanacak.
+**Yarım kalan işler**
+- [ ] 6. sınıf iletişim teknolojileri ders dosyası (etkinlikler önce sorulacak).
+- [ ] 2. ders çalışma kâğıdı (docx) yazdırma işi.
+
+---
+
 ## 2026-11-21 · efee7946-cmd + Claude Code (Opus 5.5) · Oyun: dört oyun, konuya göre
 
 **Ne yapıldı**
