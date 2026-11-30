@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta: forum slaytı logolarla, gelişim slaytı geri
+
+- Forum siteleri slaytı yetersiz bulundu. Yeni hali: tanım, nasıl çalıştığını anlatan dört kart (konu açılır, cevaplar farklı zamanlarda gelir, kategoriler, moderatör), fotoğraf ve örnek forum logoları (Scratch Forumları, DonanımHaber, Technopat Sosyal, Reddit). Logolar Wikimedia Commons.
+- "İletişim teknolojileri nasıl gelişti" zaman çizelgesi slaytı 2. bölümün başına geri alındı (08-gelisim.jpg). 2. bölüm kapağı "Gelişim, türler ve kullanım zamanı" oldu.
+- Sunum sürüm 28. Ders 23 slayt. dogrula.js: 0 hata, 2 uyarı (yakinda, slayt sayısı).
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: gmail.com örneği, anlık mesajlaşma logoları
 **Ne yapıldı**
 - "E-posta nedir?" slaytında örnek adres zeynep.yilmaz@gmail.com oldu ("ornekposta" yerine gerçek servis). "E-postanın bölümleri" slaytındaki ornekposta adresleri değişmedi.
