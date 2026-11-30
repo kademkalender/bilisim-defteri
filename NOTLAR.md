@@ -16,6 +16,11 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: türler slaytı beş türle
+**Ne yapıldı**
+- Kullanıcının verdiği şemaya göre Türler slaytı yeniden kuruldu (sunum sürüm 20): yazılı, sesli, görsel, sesli ve görüntülü dört kart; altta bireysel ve kitlesel şeridi. "Görsel" kartında mağara resmi. Önceki "Görsel-işitsel" ve "Kişisel ve kitle" adları kaynaktaki adlarla değişti.
+- Sitede `09-turler.jpg` ve alt metni yenilendi.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: bir kişiye / herkese görselleri
 **Ne yapıldı**
 - Türler slaytının "Kişisel ve kitle" kartında kullanıcının verdiği iki görsel kondu: "Bir kişiye" için tek kişi silueti, "Herkese" için konuşma balonlu renkli insan figürleri (sunum sürüm 18). Mesaj fotoğrafının lisans satırı konuşmacı notundan çıktı.
