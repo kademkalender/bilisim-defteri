@@ -16,6 +16,10 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): Deftere yaz: başlıklar mavi
+
+- A4 defter sayfasında sayfa başlığı, numaralı bölüm başlıkları (alt çizgisiyle) ve ara başlıklar mavi (--action-primary). Katalog kuralı güncellendi.
+
 ## 2026-11-30 (Claude Code): 11. hafta: Deftere yaz düz beyaz A4 sayfa
 
 - Kullanıcı Deftere yaz bölümünü madde listesinden çıkarıp öğretmenin verdiği Word notunu (İLETİŞİM ARAÇLARI 11. HAFTA.docx) düz beyaz A4 sayfa olarak istedi. Dosya düzensizdi; sıralandı ve temizlendi: 1. İletişim sürecinin bileşenleri, 2. Araçların türleri, 3. Kullanım zamanı (eş zamanlı / farklı zamanlı iki sütun), 4. E-posta (adres parçaları kutularda, bölümler tablosu), 5. Nelere dikkat etmeliyiz.
