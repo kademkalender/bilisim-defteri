@@ -16,6 +16,10 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta: forum slaytında yeni Reddit logosu
+
+- Kullanıcının istediği 2023 Reddit logosu (Snoo balonlu, turuncu yazı) kondu; Wikipedia'daki Reddit_logo_2023.svg'den. Sunum sürüm 30, 16-forum.jpg yenilendi.
+
 ## 2026-11-30 (Claude Code): Sunum tam ekran çubuğu: Slayttan çık ortada
 
 - Kullanıcı tam ekrandaki alt çubuğu büyük buldu. Tam ekranda (.fs-bar) düğmeler 40 px (öğrencide de), noktalar gizli; Önceki ve sayaç solda, Sonraki en sağda.
