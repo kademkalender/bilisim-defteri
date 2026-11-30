@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: gmail.com örneği, anlık mesajlaşma logoları
+**Ne yapıldı**
+- "E-posta nedir?" slaytında örnek adres zeynep.yilmaz@gmail.com oldu ("ornekposta" yerine gerçek servis). "E-postanın bölümleri" slaytındaki ornekposta adresleri değişmedi.
+- "Anlık mesajlaşma ve görüşme uygulamaları" üç karta indi (yazılı, sesli, görüntülü); üstte "Mesajlaşma, dosya paylaşımı, grup sohbeti, sesli ve görüntülü görüşme gibi özellikler sunar" cümlesi; altta WhatsApp, Telegram, Signal, BiP, Microsoft Teams, Zoom, Google Meet logoları (Wikimedia Commons). Sunum sürüm 27.
+- Sitede `12-eposta.jpg`, `17-anlik.jpg` ve alt metinleri yenilendi.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: değerlendirme 3 soru
 **Ne yapıldı**
 - Değerlendirme dört sorudan üçe indi, her bölümden bir soru: iletişim süreci (gürültü), iletişim araçları (farklı zamanlı), iletişim yazılımları (kullanıcı adı). CC/BCC sorusu çıktı (sunum sürüm 26, sitede soru slaytı silindi).
