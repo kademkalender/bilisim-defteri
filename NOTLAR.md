@@ -16,6 +16,13 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: 3. bölüme gerçek fotoğraflar
+**Ne yapıldı**
+- 3. bölümde (İletişim Yazılımları) çizimlerin yerine Unsplash'ten 11 fotoğraf kondu (sunum sürüm 21): bölüm kapağı (laptopta kız), E-posta nedir (üç kart büyük fotoğraflı: Gmail açık laptop, klavyede eller, gelen kutusu), Kullanıcı adı (klavye), Hesap açma (anne ve kızı laptopta), Forum (laptop başında konuşan gençler), Anlık mesajlaşma (yazılı, sesli, görüntülü, dosya paylaşımı fotoğrafları). Konuşmacı notlarına "Fotoğraflar: Unsplash." eklendi. "Nelere dikkat etmeliyiz?" ve "E-postanın bölümleri" olduğu gibi kaldı.
+- Sitede bu altı slayt JPEG oldu (`11-b3.jpg` … `17-anlik.jpg`), eski PNG'ler silindi.
+**Kararlar**
+- Kullanıcı: Commons'taki görseller kötü, genel arama yapılsın; lisans şimdilik sorun değil. Unsplash'in ücretsiz (Unsplash+ olmayan) fotoğrafları seçildi.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: türler slaytı beş türle
 **Ne yapıldı**
 - Kullanıcının verdiği şemaya göre Türler slaytı yeniden kuruldu (sunum sürüm 20): yazılı, sesli, görsel, sesli ve görüntülü dört kart; altta bireysel ve kitlesel şeridi. "Görsel" kartında mağara resmi. Önceki "Görsel-işitsel" ve "Kişisel ve kitle" adları kaynaktaki adlarla değişti.
