@@ -18,7 +18,8 @@ Kayıt şablonu:
 
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 6. sınıf 11. hafta: Sunum ve Deftere yaz
 **Ne yapıldı**
-- `content/lessons/6-3-2-iletisim-eposta.js`: 13 slayt (iletişim simülasyonu dahil) ve 5 defter maddesi, 11. hafta sunumundan. plan.js 11. hafta bağlandı.
+- `content/lessons/6-3-2-iletisim-eposta.js`: Sunum, 11. hafta Claude Slaytlar sunumunun kendisi (28 slayt) görsel olarak: `content/img/6-3-2-iletisim-eposta/` (1600x900 PNG, toplam 2,4 MB). Senaryo önce soru, sonra cevaplar yerinde; bileşen slaydından sonra etkileşimli iletişim simülasyonu (toplam 30). 5 defter maddesi. plan.js 11. hafta bağlandı.
+- Görseller sunumun dosyalarından (deck.css, Google yazı tipleri, sunumun simge yazı tipi) başsız Chrome ile çekildi; betik scratchpad'de (cek.py), sunum değişirse yeniden çekilir.
 - Yarım ders desteği (`yakinda: true`): öğrencide Etkinlik ve Mini test gri "Yakında" kartı (`.sec-card.soon`, katalogda); öğretmende yalnızca Sunum ve Deftere yaz, yazdırma sayfası ve Çalışma kâğıtları listesi dersi göstermez. `dogrula.js` bu derste etkinlik/test/bulmaca/akış kontrollerini atlar, uyarı verir.
 - Bölüm kartlarındaki sayılar yalnızca var olan bölüm için hesaplanıyor (önceden yarım derste hata veriyordu).
 - Tarayıcıda öğrenci ve öğretmen rolünde denendi, konsol temiz; mevcut dersler değişmedi.
@@ -26,7 +27,7 @@ Kayıt şablonu:
 - Kullanıcı isteği: 11. haftada şimdilik yalnızca öğrenci tarafı (Sunum + Deftere yaz), diğer bölümler pasif.
 - E-posta slaytları BTY.6.3.3 ile ilgili; ders kazanımı BTY.6.3.2 olduğu için b alanı verilmedi.
 **Yarım kalan işler**
-- [ ] 11. hafta: Etkinlik (lab, tahta, kâğıt), Mini test, bulmaca, ders planı; bitince `yakinda` satırını sil. Slayt sayısı 13 (önerilen 7-11), dogrula uyarı veriyor.
+- [ ] 11. hafta: Etkinlik (lab, tahta, kâğıt), Mini test, bulmaca, ders planı; bitince `yakinda` satırını sil. Slayt sayısı 30 (önerilen 7-11), sunum olduğu gibi alındığı için dogrula uyarı veriyor.
 
 ---
 
