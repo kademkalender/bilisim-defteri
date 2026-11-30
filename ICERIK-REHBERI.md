@@ -46,6 +46,7 @@ Dersteki ve arayüzdeki metnin tonu (öğrenciye görev dili, geri bildirim kal�
 
 ### Tahmin et slaytı
 
+- İletişim süreci (6. sınıf) için hazır simülasyon slaytı var: `{ iletisim: true, h: "İletişim süreci nasıl işler?", b: "a" }`. Öğrenci Başlat'a basar, mesajın gönderenden alıcıya gidişini ve geri bildirimi izler, Gürültü ekle ile bozulmayı dener, bileşen düğmeleriyle tanımları okur. Kuralları katalogda (İletişim simülasyonu).
 - Merak uyandırmak için slayta `reveal` alanı eklenir. Önce `h` ve `p` ile soru görünür, öğretmen sınıfın tahminlerini alır, sonra "Cevabı göster" düğmesine basar.
 - Bir derste 2–3 tane yeterli. Cevap 1–2 cümle. Çalışma kâğıdının konu özetinde cevap da yazılır.
 

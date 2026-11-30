@@ -19,6 +19,7 @@ BD.lesson({
   // Kullanılabilecek alanlar: emoji, h (başlık), p (paragraf), list (madde listesi),
   // cols ([{h, p}] iki ya da dört kutu), tree (eş aralıklı metin: klasör ağacı, akış)
   // Tahmin et slaytı: reveal (cevap). Önce h ve p ile soru görünür, "Cevabı göster" düğmesi cevabı açar.
+  // İletişim süreci simülasyonu (6. sınıf): { iletisim: true, h: "İletişim süreci nasıl işler?", b: "a" } (assets/iletisim.js)
   // Görsel (isteğe bağlı, Canva/PowerPoint'ten 1600x900 PNG — bkz. ICERIK-REHBERI.md):
   //   Tam görsel slayt: { img: "01.png", alt: "Ekran okuyucu için açıklama", b: "a" }
   //   Metin + yan görsel: mevcut alanlarla birlikte { side: "02.png", alt: "..." }

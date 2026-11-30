@@ -78,7 +78,8 @@ bilisim-defteri/
 │  ├─ crossword.js             Bulmaca oluşturucu ve harf temizleme (cwClean)
 │  ├─ shuffle.js               Ders id'sine göre tekrarlanabilir karıştırma
 │  ├─ oyun-core.js             Oyunun türü, turları ve sıradaki kart (gameKind, gameRounds, gamePick)
-│  └─ hafta.js                 Okul takviminden bugünün kaçıncı öğretim haftası olduğu
+│  ├─ hafta.js                 Okul takviminden bugünün kaçıncı öğretim haftası olduğu
+│  └─ iletisim.js              İletişim süreci simülasyonu (slayt: iletisim: true)
 ├─ content/
 │  ├─ program.js               Resmi öğrenme çıktıları (MEB'den birebir)
 │  ├─ plan.js                  Haftalık plan, okul takvimi, varsayılan ayarlar

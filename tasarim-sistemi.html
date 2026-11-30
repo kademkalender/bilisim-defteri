@@ -149,6 +149,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/ikonlar.js"></script>
 <script src="assets/shuffle.js"></script>
 <script src="assets/oyun-core.js"></script>
+<script src="assets/iletisim.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -566,6 +567,19 @@ body{background:var(--surface-subtle)}
     wrap: function (p, h) { return '<div style="width:760px;max-width:100%">' + h + '</div>'; },
     width: "full",
     variants: [["Başlık", { tur: "baslik" }], ["Metin", {}], ["Sütunlar", { tur: "sutun" }], ["Tahmin et, cevap açık", { tur: "tahmin", cevap: true }], ["Öğrenci, son slayt", { son: true }]]
+  });
+
+  add({ id: "iletisim", group: "Ders içeriği", name: "İletişim simülasyonu", cls: ".isim",
+    desc: "Slayt içinde oynayan iletişim süreci: Elif teyzesine mesaj gönderir, mesaj kanaldan geçer, teyzesi cevap verir. Gürültü açılınca mesaj bozulur.",
+    where: "Ders slaytı: { iletisim: true, h: \"…\" }. Mantık ve işaretleme assets/iletisim.js içinde.",
+    rules: ["Altı adım: gönderen, mesaj, kanal, alıcı, geri bildirim, tamamlandı. Başlat ile her adım 2 saniyede (kanal ve geri bildirimde 2,6 sn) kendiliğinden ilerler.", "Oynat düğmesi duruma göre: Başlat, Durdur, Devam et, Tekrar izle.", "Gürültü ekle (<code>aria-pressed</code>): kanalda kırmızı zikzak, baloncuklar kırmızımsı, metin bozuk; alıcı anlamaz, Elif yeniden göndermeli.", "Bileşen düğmeleri tanımı alttaki bilgi satırında gösterir ve sahnedeki parçayı sarıyla vurgular; tekrar basınca kalkar.", "Bilgi satırı <code>aria-live=\"polite\"</code>: ekran okuyucu her adımı duyar.", "Simülasyona tıklamak slaytı ilerletmez. Slayt değişince oynatma durur.", "Ölçüler <code>em</code>, slayt genişliğiyle büyür. Hareketi azalt ayarında baloncuklar kaymadan yerine geçer."],
+    props: [{ k: "step", l: "Adım", t: "seg", d: "-1", o: [["-1", "Başta"], ["0", "1"], ["1", "2"], ["2", "3"], ["3", "4"], ["4", "5"], ["5", "Son"]] }, { k: "noise", l: "Gürültü", t: "bool", d: false }, { k: "sel", l: "Seçili bileşen", t: "seg", d: "", o: [["", "Yok"]].concat(BD.iletisim.PARTS.map(function (x) { return [x[0], x[1]]; })) }],
+    render: function (p) {
+      return '<div class="deck"><div class="stage"><div class="slide slide-sim on"><h3>İletişim süreci nasıl işler?</h3>' + BD.iletisim.html({ step: +p.step, noise: bool(p.noise), sel: p.sel }) + '</div></div></div>';
+    },
+    wrap: function (p, h) { return '<div style="width:760px;max-width:100%;font-size:16.5px">' + h + '</div>'; },
+    width: "full",
+    variants: [["Başta", {}], ["Kanalda", { step: "2" }], ["Tamamlandı", { step: "5" }], ["Gürültülü, alıcıda", { step: "3", noise: true }], ["Bileşen seçili", { step: "1", sel: "kanal" }]]
   });
 
   add({ id: "defter", group: "Ders içeriği", name: "Defter", cls: ".notebook",
