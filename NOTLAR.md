@@ -16,6 +16,18 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: sürükle-bırak eşleştirme slaytı
+**Ne yapıldı**
+- Yeni bileşen `assets/eslestir.js` (`BD.eslestir`): slaytta sürükle-bırak eşleştirme. Kart doğru kutuya sürüklenir (fare, dokunma) ya da önce karta sonra kutuya basılır (etkileşimli tahta, klavye). Doğruda kutu yeşil ve ✓, yanlışta kutu kısa süre kırmızı. Test: `tools/eslestir.test.js`. Katalogda "Eşleştirme slaytı".
+- Görünümü Claude Slaytlar destesiyle aynı (açık zemin, renkli satırlar, sarı not kutusu, telefon çizimi `elif-mesaj.svg`); renkler `:root` içinde `--deck-*` tokenları.
+- 11. hafta sunumu: iletişim simülasyonu slaytı kaldırıldı; Elif'in mesajı (soru ve cevap görselleri) yerine eşleştirme slaytı geldi. Sunum 28 slayt.
+- Tarayıcıda fare, dokunma, tıklama ve klavyeyle denendi; konsol temiz. Testler 51/51, `dogrula.js` 0 hata.
+**Kararlar**
+- Kullanıcı isteği: ders içindeki etkileşimli slayt sitenin mavi slayt görünümünü değil, destenin görünümünü kullanır (komşu görsel slaytlarla uyumlu).
+- Yazı tipi Mulish (destedeki Fredoka/Nunito internetsiz çalışma kuralı yüzünden yüklenmedi).
+**Yarım kalan işler**
+- [ ] 11. hafta: Etkinlik, Mini test, bulmaca, ders planı; bitince `yakinda` satırını sil.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 6. sınıf 11. hafta: Sunum ve Deftere yaz
 **Ne yapıldı**
 - `content/lessons/6-3-2-iletisim-eposta.js`: Sunum, 11. hafta Claude Slaytlar sunumunun kendisi (28 slayt) görsel olarak: `content/img/6-3-2-iletisim-eposta/` (1600x900 PNG, toplam 2,4 MB). Senaryo önce soru, sonra cevaplar yerinde; bileşen slaydından sonra etkileşimli iletişim simülasyonu (toplam 30). 5 defter maddesi. plan.js 11. hafta bağlandı.
