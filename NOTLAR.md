@@ -16,6 +16,16 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: gelişim slaytları gerçek fotoğraflarla
+**Ne yapıldı**
+- Claude Slaytlar sunumunda (sürüm 12) "İletişim teknolojileri nasıl gelişti?" iki slayta çıktı: fotoğraflı zaman çizelgesi (mağara resimleri, güvercin, mektup, telgraf 1844, telefon 1876, radyo 1895, televizyon 1926, bilgisayar ve internet 1991, akıllı telefon 2007; duraklar tıkladıkça açılır) ve "Geleneksel mi, dijital mi?" (dörder fotoğraflı iki sütun, tartışma notu).
+- 14 fotoğraf Wikimedia Commons'tan (kamu malı, CC0, CC BY, CC BY-SA); sunumun dosya deposuna yüklendi. Lisans isteyenlerin adı slaytın altında. Görüntülü görüşme fotoğrafı dizüstündeki marka logosu görünmeyecek şekilde kırpıldı.
+- Sitede: `08-gelisim.jpg` ve `08-gelisim2.jpg` (eski `08-gelisim.png` yerine), sunum 25 slayt. JPEG, çünkü PNG 300 KB sınırını aşıyordu.
+**Kararlar**
+- Kullanıcı isteği: bölüm çok basit görünüyordu; iki slayt ve gerçek fotoğraf. Başka sitenin (bilgebt) görseli kopyalanmadı, yalnızca içerik fikri alındı.
+**Yarım kalan işler**
+- [ ] Fotoğrafların yerel kopyaları ve kaynak listesi yalnızca scratchpad'de (foto/kaynak.json); sunum yeniden çekilecekse cek.py bu klasörü kullanır.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: tıklanabilir değerlendirme soruları
 **Ne yapıldı**
 - Yeni bileşen `assets/soru.js` (`BD.soru`): dört şıklı, tıklanabilir soru slaytı. Yanlış şık kırmızı ve kapanır ("Bu değil. Tekrar dene."), doğru şık yeşil ve ✓, ötekiler soluk, gerekçe aynı slaytta. Deste görünümü (`.slide-em` kabuğu, `--deck-*`). Test: `tools/soru.test.js`. Katalogda "Soru slaytı".
