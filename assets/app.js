@@ -487,7 +487,7 @@
         '<div class="deck" id="deck"><div class="stage" tabindex="0" role="group" aria-label="Ders slaytları">' + L.slides.map(function (s, i) { return slideHtml(id, s, i); }).join("") + '</div>' +
         '<div class="deck-bar"><button type="button" id="prev" aria-label="Önceki slayt">← <span class="w">Önceki</span></button><span class="count" id="count" aria-live="polite">1 / ' + L.slides.length + '</span><button type="button" id="next" aria-label="Sonraki slayt"><span class="w">Sonraki</span> →</button>' +
         '<div class="dots" id="dots">' + L.slides.map(function (_, i) { return '<button type="button" aria-label="' + (i + 1) + '. slayt" class="' + (i === 0 ? "on" : "") + '" data-i="' + i + '"></button>'; }).join("") + '</div>' +
-        '<button type="button" id="fs">Tam ekran</button></div></div>' +
+        '<button type="button" id="fs" class="fs-go">Tam ekran</button></div></div>' +
         '<div class="hint">' + (T ? "Slayta tıklayıp ← → ok tuşlarıyla geçebilirsiniz. Tam ekrandan Esc ile çıkılır." : "Slayta tıklayıp ← → ok tuşlarıyla geçebilirsin. Tam ekrandan Esc ile çıkılır.") + '</div>' +
         (T && L.hook ? '<div class="hook"><b>Derse başlarken</b>' + esc(L.hook) + '</div>' : "")) +
 
@@ -722,7 +722,7 @@
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
       deck.classList.toggle("fs", on); $("#fs").textContent = on ? "✕ Slayttan çık" : "Tam ekran";
-      $("#fs").classList.toggle("fs-exit", on); deck.querySelector(".deck-bar").classList.toggle("fs-bar", on); // tam ekranda çıkış ortada kırmızı, Sonraki en sağda
+      $("#fs").classList.toggle("fs-exit", on); $("#fs").classList.toggle("fs-go", !on); deck.querySelector(".deck-bar").classList.toggle("fs-bar", on); // tam ekranda çıkış ortada kırmızı, Sonraki en sağda
       try { if (on && deck.requestFullscreen) deck.requestFullscreen().catch(function () {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {}); } catch (e) {}
       setTimeout(fit, 60);
     };

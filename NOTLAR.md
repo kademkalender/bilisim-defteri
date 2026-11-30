@@ -16,6 +16,10 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): Sunum: Tam ekran düğmesi yeşil
+
+- Sunum çubuğundaki "Tam ekran" düğmesi yeşil (--feedback-success, .fs-go). Tam ekrandayken kırmızı "Slayttan çık" olur, çıkınca yeniden yeşil. Katalog güncellendi. dogrula.js: 0 hata.
+
 ## 2026-11-30 (Claude Code): 11. hafta: forum slaytında yeni Reddit logosu
 
 - Kullanıcının istediği 2023 Reddit logosu (Snoo balonlu, turuncu yazı) kondu; Wikipedia'daki Reddit_logo_2023.svg'den. Sunum sürüm 30, 16-forum.jpg yenilendi.

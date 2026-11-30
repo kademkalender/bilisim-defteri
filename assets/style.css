@@ -593,6 +593,8 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 html .deck-bar.fs-bar button{min-height:40px;padding:0 var(--space-4)}
 .deck-bar button.fs-exit{position:absolute;top:0;bottom:0;margin:auto;height:40px;left:0;right:0;width:max-content;background:var(--feedback-error);color:#fff}
 .deck-bar button.fs-exit:hover{background:#A81D26}
+.deck-bar button.fs-go{background:var(--feedback-success);color:#fff}
+.deck-bar button.fs-go:hover{background:#0F5E3A}
 /* Nokta 12 px görünür, dokunma alanı 24 px; dokunmatik tahtada 40 px */
 .dots{display:flex;gap:var(--space-1);flex:1;justify-content:center;flex-wrap:wrap}
 .deck-bar .dots button,.deck-bar .dots button:hover{width:24px;height:24px;min-height:0;padding:0;border-radius:50%;background:transparent}
