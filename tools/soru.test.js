@@ -46,5 +46,5 @@ test("ders soruları: dört şık, doğru şık sınırda, gerekçe dolu", funct
     assert.ok(s.soru.ok >= 0 && s.soru.ok < 4, d.id);
     assert.ok(s.soru.why && s.h, d.id);
   }); });
-  assert.ok(n >= 4);
+  assert.ok(n >= 3); // 11. hafta: her bölümden bir soru
 });
