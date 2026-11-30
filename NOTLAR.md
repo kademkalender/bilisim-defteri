@@ -16,6 +16,13 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: e-posta görseli Gmail logosu
+**Ne yapıldı**
+- Kullanıcı isteğiyle Türler ve Eş zamanlı slaytlarındaki e-posta fotoğrafı yerine kullanıcının verdiği Gmail logosu kondu (sunum sürüm 17). E-posta fotoğrafının lisans satırı konuşmacı notlarından çıktı.
+- Sitede `09-turler.jpg` ve `10-zaman.jpg` yenilendi.
+**Kararlar**
+- Sunumda marka logosu kullanmama kuralını kullanıcı bu slaytlar için kaldırdı; logoyu kullanıcı verdi.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: 2. bölüm yalnızca türler ve eş zamanlı
 **Ne yapıldı**
 - Öğretmen isteği: 2. bölümde (İletişim Araçları) yalnızca "Türler ve örnekler" ile "Eş zamanlı mı, farklı zamanlı mı?" kalsın. Claude Slaytlar sunumunda (sürüm 16) gelişim slaytları sıradan çıkarıldı (dosyaları sunumda duruyor, sırada yok). Bölüm kapağının alt başlığı "Türler ve kullanım zamanı" oldu.
