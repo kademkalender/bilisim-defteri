@@ -22,7 +22,7 @@ Kayıt şablonu:
 - Türler slaytı: dört kartın her birinde iki gerçek fotoğraf (mektup/e-posta, telefon/radyo, televizyon/görüntülü görüşme, bir kişiye/herkese) ve "Bir araç birden çok türde olabilir" notu.
 - Eş zamanlı slaytı: iki sütunda ikişer fotoğraf (telefon, görüntülü görüşme / e-posta, mektup), tanım ve örnekler; not şeridinde ölçüt (cevap hemen mi, sonra mı).
 - Fotoğraf lisansları slaytta değil, konuşmacı notunda.
-- Sitede:  silindi,  ve  (PNG yerine) ve  yenilendi; "b" süreç bileşeni Türler slaytına taşındı. Sunum 23 slayt. `dogrula.js`: 0 hata.
+- Sitede: `08-gelisim*.jpg` silindi, `09-turler.jpg` ve `10-zaman.jpg` (PNG yerine) ve `07-b2.png` yenilendi; "b" süreç bileşeni Türler slaytına taşındı. Sunum 23 slayt. `dogrula.js`: 0 hata.
 **Kararlar**
 - Gelişim slaytlarındaki açık sorular (güvercin fotoğrafı, mektup) bu bölüm çıkınca konu dışı kaldı.
 
