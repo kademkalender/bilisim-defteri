@@ -37,8 +37,8 @@
   --notebook-margin:#E58A8A;
   --slide-bg:#12306B;
   --slide-bg-light:#1E4FA3;
-  /* Claude Slaytlar destesinin paleti: yalnızca destenin görünümündeki slaytlar (eşleştirme) */
-  --deck-ink:#1B2440;--deck-soft:#46506B;--deck-bg:#F1F6F9;--deck-paper:#FBFCFD;
+  /* Claude Slaytlar destesinin paleti: yalnızca destenin görünümündeki slaytlar (eşleştirme, soru) */
+  --deck-ink:#1B2440;--deck-soft:#46506B;--deck-bg:#F1F6F9;--deck-paper:#FBFCFD;--deck-line:#D5DEE8;
   --deck-coral:#D94A2B;--deck-petrol:#0E7C7C;--deck-yellow:#FFC23D;--deck-purple:#6448D1;--deck-green:#2F7F45;
   --deck-coral-l:#FBE3DD;--deck-petrol-l:#D7EFEE;--deck-yellow-l:#FFF1CC;--deck-purple-l:#E7E2FA;--deck-green-l:#DDEFE0;
   /* Öğrenci görünümü: tema ve ders bölümü renkleri. Hepsi beyaz yazıyla en az 5,2:1, defter sarısı koyu yazıyla 10,7:1 */
@@ -540,6 +540,29 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .slide .eslestir.all .em-info{color:var(--deck-green);font-weight:900}
 .em-reset{font:inherit;font-size:.6em;font-weight:700;height:2.2em;padding:0 1.1em;border-radius:var(--radius-pill);border:.12em solid var(--deck-ink);background:var(--deck-paper);color:var(--deck-ink);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.em-slot.bad{animation:none}}
+
+/* Soru slaytı (assets/soru.js): destedeki soru ve cevap slaytı tek slaytta. Kabuk .slide-em ile ortak (deste görünümü) */
+.slide.slide-soru{padding-top:6.4%}
+.soru{display:flex;flex-direction:column;margin-top:1.34em}
+.sr-opts{display:grid;grid-template-columns:1fr 1fr;grid-gap:.67em}
+.sr-opt{display:flex;align-items:center;gap:.67em;font:inherit;text-align:left;color:var(--deck-ink);background:var(--deck-paper);border:.1em solid var(--deck-line);border-radius:.67em;padding:.62em .77em;cursor:pointer;transition:border-color .2s,background-color .2s,opacity .3s}
+.sr-opt:hover:not(:disabled){border-color:var(--deck-ink)}
+.sr-opt:disabled{cursor:default}
+.sr-let{flex:none;width:1.82em;height:1.82em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1em;font-weight:900;color:var(--deck-paper)}
+.sr-l0{background:var(--deck-coral)}.sr-l1{background:var(--deck-petrol)}.sr-l2{background:var(--deck-purple)}.sr-l3{background:#B07A00}
+.sr-txt{flex:1;font-size:.86em;line-height:1.25}
+.soru.mono .sr-txt{font-family:var(--font-mono)}
+.sr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr-opt.ok{border:.14em solid var(--deck-green);background:var(--deck-green-l);opacity:1}
+.sr-opt.ok:after{content:"\2713";flex:none;width:1.3em;height:1.3em;border-radius:50%;border:.08em solid var(--deck-green);color:var(--deck-green);font-weight:900;display:flex;align-items:center;justify-content:center}
+.sr-opt.dim{opacity:.35}
+.sr-opt.no{border-color:var(--deck-coral);background:var(--deck-coral-l);animation:em-shake .35s}
+.sr-opt.no .sr-txt{text-decoration:line-through}
+.sr-opt.no .sr-let{opacity:.5}
+.slide .soru .sr-why{font-size:.77em;line-height:1.35;color:var(--deck-soft);margin:.95em 0 0}
+.slide .soru .sr-why b{color:var(--deck-green)}
+.slide .soru .sr-why:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.sr-opt.no{animation:none}}
 
 /* Slayt görselleri: tam görsel ve metin + yan görsel */
 .slide.slide-img{padding:0;align-items:center}

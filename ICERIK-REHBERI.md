@@ -53,6 +53,7 @@ Dersteki ve arayüzdeki metnin tonu (öğrenciye görev dili, geri bildirim kal�
 ### Tahmin et slaytı
 
 - İletişim süreci (6. sınıf) için hazır simülasyon slaytı var: `{ iletisim: true, h: "İletişim süreci nasıl işler?", b: "a" }`. Öğrenci Başlat'a basar, mesajın gönderenden alıcıya gidişini ve geri bildirimi izler, Gürültü ekle ile bozulmayı dener, bileşen düğmeleriyle tanımları okur. Kuralları katalogda (İletişim simülasyonu).
+- Sunum sonundaki değerlendirme soruları: `{ soru: { ust: "SORU 1 / 4", opts: ["A şıkkı", "B", "C", "D"], ok: 1, why: "Gerekçe", mono: false }, h: "Soru metni" }`. Şıka basılınca doğru cevap ve gerekçe aynı slaytta çıkar, ayrı cevap slaytı yazılmaz. `ok` 0'dan başlar (0 = A); doğru cevaplar farklı harflere dağıtılır.
 - Sürükle-bırak eşleştirme slaytı: `{ eslestir: { ust: "BİLEŞENLERİ BULALIM", text: "Kısa durum, **kalın** yazılabilir", img: "cizim.svg", alt: "...", pairs: [["Gönderen", "Elif"], ...] }, h: "Başlık", b: "a" }`. Görünümü Claude Slaytlar destesiyle aynı (açık zemin, renkli satırlar); `ust`, `img` ve `alt` isteğe bağlı, görsel `content/img/<ders-id>/` altında. Öğrenci karışık cevap kartlarını doğru kutuya sürükler ya da önce karta, sonra kutuya basar. 4–6 çift; etiket en çok 2, cevap en çok 3 kelime. Kuralları katalogda (Eşleştirme slaytı).
 - Merak uyandırmak için slayta `reveal` alanı eklenir. Önce `h` ve `p` ile soru görünür, öğretmen sınıfın tahminlerini alır, sonra "Cevabı göster" düğmesine basar.
 - Bir derste 2–3 tane yeterli. Cevap 1–2 cümle. Çalışma kâğıdının konu özetinde cevap da yazılır.

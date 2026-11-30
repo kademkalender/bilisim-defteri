@@ -151,6 +151,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/oyun-core.js"></script>
 <script src="assets/iletisim.js"></script>
 <script src="assets/eslestir.js"></script>
+<script src="assets/soru.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -585,6 +586,19 @@ body{background:var(--surface-subtle)}
   });
 
   var EM = { ust: "BİLEŞENLERİ BULALIM", text: "Elif, Ankara’daki teyzesine **teşekkür mesajı** yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi cevap verir.", img: "elif-mesaj.svg", alt: "Elif telefondan mesaj gönderiyor, teyzesi cevap yazıyor", pairs: [["Gönderen", "Elif"], ["Alıcı", "Teyzesi"], ["Mesaj", "Teşekkür cümlesi"], ["Kanal", "WhatsApp, internet"], ["Geri bildirim", "Teyzenin cevabı"], ["Gürültü", "Zayıf internet"]] };
+  var SQ = { ust: "SORU 1 / 4", opts: ["Kanal", "Gürültü", "Geri bildirim", "Alıcı"], ok: 1, why: "Gürültü, iletişimi bozan her şeydir. Zayıf internet mesajın geç ya da bozuk gitmesine neden olur." };
+  add({ id: "soru", group: "Ders içeriği", name: "Soru slaytı", cls: ".soru",
+    desc: "Sunumun sonundaki dört şıklı soru, tıklanabilir. Destedeki soru ve cevap slaytı tek slaytta. Görünümü Claude Slaytlar destesiyle aynı.",
+    where: "Ders slaytı: { soru: { ust, opts: [4 şık], ok: 0-3, why, mono }, h: \"Soru\" }. Mantık ve işaretleme assets/soru.js içinde.",
+    rules: ["Şık düğmedir; renkli harf yuvarlağı (A mercan, B petrol, C mor, D koyu sarı) ve şık metni. Ekran okuyucu \"B şıkkı: Gürültü\" okur.", "Yanlış şık kırmızı çizilir, üstü çizilir ve kapanır; altta \"Bu değil. Tekrar dene.\" yazar.", "Doğru şık yeşil zemin, yeşil çerçeve ve ✓ alır; öteki şıklar soluklaşır (<code>opacity .35</code>), altta \"Doğru cevap B.\" ve gerekçe çıkar.", "Sınıfta öğrenciler parmakla ya da kartla gösterir, öğretmen sınıfın cevabına basar. Bu yüzden ayrı cevap slaytı yok.", "Şıka basmak slaytı ilerletmez. Klavyeyle yanlışta odak sıradaki açık şıkka, doğruda gerekçeye geçer.", "<code>mono: true</code> şıkları kod yazısıyla gösterir (kullanıcı adı, e-posta adresi)."],
+    props: [{ k: "durum", l: "Durum", t: "seg", d: "bas", o: [["bas", "Başta"], ["yanlis", "Yanlış"], ["dogru", "Doğru"]] }],
+    render: function (p) {
+      return '<div class="deck"><div class="stage"><div class="slide slide-em slide-soru on"><p class="em-ust">' + SQ.ust + '</p><h3>İletişimi bozan zayıf internet bağlantısı hangi bileşendir?</h3>' + BD.soru.html(SQ, { wrong: p.durum === "yanlis" ? [0] : [], done: p.durum === "dogru" }) + '</div></div></div>';
+    },
+    wrap: function (p, h) { return '<div style="width:760px;font-size:16.5px">' + h + '</div>'; },
+    width: "full",
+    variants: [["Başta", {}], ["Yanlış şık", { durum: "yanlis" }], ["Doğru cevap", { durum: "dogru" }]]
+  });
   add({ id: "eslestir", group: "Ders içeriği", name: "Eşleştirme slaytı", cls: ".eslestir",
     desc: "Slayt içinde sürükle-bırak eşleştirme: kısa durum metni, renkli etiketli kutular ve altta karışık cevap kartları. Görünümü Claude Slaytlar destesiyle aynı, komşu görsel slaytlarla uyumlu.",
     where: "Ders slaytı: { eslestir: { ust, text, img, alt, pairs: [[\"Etiket\", \"Cevap\"], …] }, h }. ust, img ve alt isteğe bağlı; metinde **kalın** yazılır. Mantık ve işaretleme assets/eslestir.js içinde.",

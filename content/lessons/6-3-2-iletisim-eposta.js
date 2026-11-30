@@ -14,7 +14,7 @@ BD.lesson({
   hook: "Başka şehirdeki arkadaşına nasıl ulaşırsın? Telefon, e-posta, mektup, görüntülü görüşme... Peki karşındaki kişi aynı anda mı cevap veriyor, yoksa daha sonra mı?",
 
   // Slaytlar 11. hafta Claude Slaytlar sunumundan (1. ders) birebir görsel olarak alındı: content/img/6-3-2-iletisim-eposta/
-  // Animasyonlu slaytlar son hâliyle. Elif’in mesajı görsel değil, sürükle-bırak eşleştirme (assets/eslestir.js).
+  // Animasyonlu slaytlar son hâliyle. Elif’in mesajı görsel değil, sürükle-bırak eşleştirme (assets/eslestir.js). Değerlendirmenin 4 sorusu tıklanabilir soru slaytı (assets/soru.js), cevap slaytları yok.
   slides: [
     { img: "01-cover.png", alt: "6. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM. İletişim Teknolojileri ve E-Posta. İletişim süreci · İletişim araçlarının türleri Eş zamanlı ve farklı zamanlı iletişim · İletişim yazılımları." },
     { img: "02-dikkat.png", alt: "DÜŞÜNELİM. Başka şehirdeki arkadaşına nasıl ulaşırsın? Telefon. E-posta. Forum. Video görüşme. Anlık mesaj. Mektup. Peki karşındaki kişi aynı anda mı cevap veriyor, yoksa daha sonra mı? Bugün bunu inceleyeceğiz." },
@@ -40,14 +40,10 @@ BD.lesson({
     { img: "17-anlik.png", alt: "İLETİŞİM YAZILIMLARI. Anlık mesajlaşma ve görüşme uygulamaları. Yazılı. Mesajlaşma, grup sohbeti. Sesli. Sesli arama, sesli mesaj. Görüntülü. Görüntülü görüşme, toplantı. Dosya paylaşımı. Fotoğraf, belge, ödev. Hem eş zamanlı hem farklı zamanlı kullanılır. Örnek: WhatsApp, Telegram, Signal, BiP, Microsoft Teams, Zoom, Google Meet.", b: "c" },
     { img: "18-kurallar.png", alt: "İLETİŞİM YAZILIMLARI. Nelere dikkat etmeliyiz? Amacımıza uygun yazılımı seçmeliyiz. Kişisel bilgilerimizi korumalıyız. Uygulamaların yaş sınırlarına dikkat etmeliyiz. Güvenilir olmayan bağlantılara tıklamamalıyız. Dijital iletişimde nezaket kurallarına uymalıyız. Başkalarının kişisel haklarına ve gizliliğine saygı göstermeliyiz." },
     { img: "19-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru. Cevabını parmaklarınla göster." },
-    { img: "20-s1.png", alt: "SORU 1 / 4. İletişimi bozan zayıf internet bağlantısı hangi bileşendir? A. Kanal. B. Gürültü. C. Geri bildirim. D. Alıcı." },
-    { img: "21-c1.png", alt: "SORU 1 · CEVAP. İletişimi bozan zayıf internet bağlantısı hangi bileşendir? A. Kanal. B. Gürültü. C. Geri bildirim. D. Alıcı. Doğru cevap B. Gürültü, iletişimi bozan her şeydir. Zayıf internet mesajın geç ya da bozuk gitmesine neden olur." },
-    { img: "22-s2.png", alt: "SORU 2 / 4. Hangisi farklı zamanlı iletişime örnektir? A. Telefon görüşmesi. B. Canlı ders. C. E-posta. D. Video konferans." },
-    { img: "23-c2.png", alt: "SORU 2 · CEVAP. Hangisi farklı zamanlı iletişime örnektir? A. Telefon görüşmesi. B. Canlı ders. C. E-posta. D. Video konferans. Doğru cevap C. E-postada alıcının aynı anda bilgisayar başında olması gerekmez; mesajı uygun olduğunda okur." },
-    { img: "24-s3.png", alt: "SORU 3 / 4. Hangisi doğru bir kullanıcı adıdır? A. zeynep yılmaz. B. şampiyon_çocuk. C. cilginkiz_2015_06. D. ahmetkaya. bty." },
-    { img: "25-c3.png", alt: "SORU 3 · CEVAP. Hangisi doğru bir kullanıcı adıdır? A. zeynep yılmaz. B. şampiyon_çocuk. C. cilginkiz_2015_06. D. ahmetkaya. bty. Doğru cevap D. Türkçe karakter ve boşluk yok, ciddi ve kişisel bilgi içermiyor." },
-    { img: "26-s4.png", alt: "SORU 4 / 4. Asıl alıcı dışında birini de bilgilendirmek istiyorsun. Adresi herkes görebilir. Hangi alanı kullanırsın? A. Bilgi (CC). B. Konu. C. Ek. D. Gizli (BCC)." },
-    { img: "27-c4.png", alt: "SORU 4 · CEVAP. Asıl alıcı dışında birini de bilgilendirmek istiyorsun. Adresi herkes görebilir. Hangi alanı kullanırsın? A. Bilgi (CC). B. Konu. C. Ek. D. Gizli (BCC). Doğru cevap A. CC’ye yazılan kişi bilgilendirilir ve adresi tüm alıcılara görünür. BCC’de adres gizlenir." },
+    { soru: { ust: "SORU 1 / 4", opts: ["Kanal", "Gürültü", "Geri bildirim", "Alıcı"], ok: 1, why: "Gürültü, iletişimi bozan her şeydir. Zayıf internet mesajın geç ya da bozuk gitmesine neden olur." }, h: "İletişimi bozan zayıf internet bağlantısı hangi bileşendir?" },
+    { soru: { ust: "SORU 2 / 4", opts: ["Telefon görüşmesi", "Canlı ders", "E-posta", "Video konferans"], ok: 2, why: "E-postada alıcının aynı anda bilgisayar başında olması gerekmez; mesajı uygun olduğunda okur." }, h: "Hangisi farklı zamanlı iletişime örnektir?" },
+    { soru: { ust: "SORU 3 / 4", opts: ["zeynep yılmaz", "şampiyon_çocuk", "cilginkiz_2015_06", "ahmetkaya.bty"], ok: 3, why: "Türkçe karakter ve boşluk yok, ciddi ve kişisel bilgi içermiyor.", mono: true }, h: "Hangisi doğru bir kullanıcı adıdır?" },
+    { soru: { ust: "SORU 4 / 4", opts: ["Bilgi (CC)", "Konu", "Ek", "Gizli (BCC)"], ok: 0, why: "CC’ye yazılan kişi bilgilendirilir ve adresi tüm alıcılara görünür. BCC’de adres gizlenir." }, h: "Asıl alıcı dışında birini de bilgilendirmek istiyorsun. Adresi herkes görebilir. Hangi alanı kullanırsın?" },
     { img: "28-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? İletişim sürecinin bileşenlerini sayabilirim. İletişim araçlarını eş zamanlı ve farklı zamanlı diye ayırabilirim. Bir e-posta adresinin ve iletinin bölümlerini açıklayabilirim. İletişim yazılımlarını güvenli ve nazik kullanabilirim.", end: true }
   ],
 

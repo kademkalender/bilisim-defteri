@@ -22,6 +22,7 @@ BD.lesson({
   // cols ([{h, p}] iki ya da dört kutu), tree (eş aralıklı metin: klasör ağacı, akış)
   // Tahmin et slaytı: reveal (cevap). Önce h ve p ile soru görünür, "Cevabı göster" düğmesi cevabı açar.
   // İletişim süreci simülasyonu (6. sınıf): { iletisim: true, h: "İletişim süreci nasıl işler?", b: "a" } (assets/iletisim.js)
+  // Tıklanabilir soru (deste görünümü, cevap aynı slaytta): { soru: { ust: "SORU 1 / 4", opts: ["Kanal", "Gürültü", "Geri bildirim", "Alıcı"], ok: 1, why: "Gerekçe" }, h: "Soru metni" } (assets/soru.js)
   // Sürükle-bırak eşleştirme (deste görünümü; ust, img, alt isteğe bağlı): { eslestir: { ust: "ÜST YAZI", text: "Durum, **kalın**", img: "cizim.svg", alt: "...", pairs: [["Gönderen", "Elif"], ["Alıcı", "Teyzesi"]] }, h: "Başlık", b: "a" } (assets/eslestir.js)
   // Görsel (isteğe bağlı, Canva/PowerPoint'ten 1600x900 PNG — bkz. ICERIK-REHBERI.md):
   //   Tam görsel slayt: { img: "01.png", alt: "Ekran okuyucu için açıklama", b: "a" }
