@@ -16,6 +16,16 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: 2. bölüm yalnızca türler ve eş zamanlı
+**Ne yapıldı**
+- Öğretmen isteği: 2. bölümde (İletişim Araçları) yalnızca "Türler ve örnekler" ile "Eş zamanlı mı, farklı zamanlı mı?" kalsın. Claude Slaytlar sunumunda (sürüm 16) gelişim slaytları sıradan çıkarıldı (dosyaları sunumda duruyor, sırada yok). Bölüm kapağının alt başlığı "Türler ve kullanım zamanı" oldu.
+- Türler slaytı: dört kartın her birinde iki gerçek fotoğraf (mektup/e-posta, telefon/radyo, televizyon/görüntülü görüşme, bir kişiye/herkese) ve "Bir araç birden çok türde olabilir" notu.
+- Eş zamanlı slaytı: iki sütunda ikişer fotoğraf (telefon, görüntülü görüşme / e-posta, mektup), tanım ve örnekler; not şeridinde ölçüt (cevap hemen mi, sonra mı).
+- Fotoğraf lisansları slaytta değil, konuşmacı notunda.
+- Sitede:  silindi,  ve  (PNG yerine) ve  yenilendi; "b" süreç bileşeni Türler slaytına taşındı. Sunum 23 slayt. `dogrula.js`: 0 hata.
+**Kararlar**
+- Gelişim slaytlarındaki açık sorular (güvercin fotoğrafı, mektup) bu bölüm çıkınca konu dışı kaldı.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: gelişim slaytları gerçek fotoğraflarla
 **Ne yapıldı**
 - Claude Slaytlar sunumunda (sürüm 12) "İletişim teknolojileri nasıl gelişti?" iki slayta çıktı: fotoğraflı zaman çizelgesi (mağara resimleri, güvercin, mektup, telgraf 1844, telefon 1876, radyo 1895, televizyon 1926, bilgisayar ve internet 1991, akıllı telefon 2007; duraklar tıkladıkça açılır) ve "Geleneksel mi, dijital mi?" (dörder fotoğraflı iki sütun, tartışma notu).
