@@ -10,7 +10,7 @@ BD.lesson({
   outcome: "BTY.6.3.2",
   covers: ["a", "b", "c"],
   duration: "2 ders saati (40+40 dk)",
-  yakinda: true, // Ders planı, oyun ve bulmaca yok
+  yakinda: true, // oyun, bulmaca ve çalışma kâğıdı yok; Ders planı var (flow)
   testYok: true, // bilinçli: Mini test olmayacak, "Yakında" kartı da çıkmaz
   // Etkinlik (BTY.6.3.3 b): Gmail simülasyonu, assets/gmail.js. Rehber adım adım yol gösterir: öğretmene Cc'li ve ekli ilk e-posta.
   // Adresler uydurmadır; simülasyon hiçbir yere bağlanmaz. Mini test yok (testYok).
@@ -52,6 +52,35 @@ BD.lesson({
       ]
     }
   },
+  // Ders planı (öğretmende): sıra Sunum → Etkinlik → Deftere yaz. Değerlendirme soruları sunumun sonunda.
+  flow: [
+    { part: "1. ders" },
+    { m: 5, h: "Dikkat çekme", d: "\"Başka şehirdeki arkadaşına nasıl ulaşırsın?\" sorusu (2. slayt). Cevaplar eş zamanlı ve farklı zamanlı diye ayrılmadan tahtaya yazılır. Hedefler (3. slayt)." },
+    { m: 15, h: "İletişim süreci", d: "Altı bileşen: gönderen, mesaj, kanal, alıcı, geri bildirim, gürültü (4-5. slayt). Elif'in mesajı: sıra grupları bileşenleri eşleştirir, bir gönüllü tahtada sürükler (6. slayt)." },
+    { m: 20, h: "İletişim araçları", d: "Gelişimi, türleri (yazılı, sesli, görsel, sesli ve görüntülü; bireysel ve kitlesel) ve kullanım zamanı: eş zamanlı, farklı zamanlı (7-10. slayt). Derse başta yazılan araçlar sınıfça gruplandırılır." },
+    { part: "2. ders" },
+    { m: 12, h: "İletişim yazılımları", d: "E-posta adresinin bölümleri, kullanıcı adı seçme, hesap açma adımları, e-postanın bölümleri, forum, anlık mesajlaşma ve dikkat edilecekler (11-18. slayt)." },
+    { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 3 soru: öğrenciler cevabı parmakla (1-2-3-4) gösterir, sonra doğru şık açılır. Öz değerlendirme slaytıyla kapanış." },
+    { m: 15, h: "Etkinlik", d: "Gmail simülasyonu: rehber adım adım yol gösterir, öğrenci öğretmene Cc'li ve ekli ilk e-postasını gönderir, cevabı okur. Tahtalı sınıfta gönüllülerle sınıfça, bilgisayarsız sınıfta boş e-posta formuyla." },
+    { m: 8, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. Bitiremeyenler evde tamamlar." }
+  ],
+  assessment: {
+    tool: "Kontrol listesi ve öz değerlendirme",
+    items: [
+      "Bir iletişim örneğinde gönderen, mesaj, kanal, alıcı, geri bildirim ve gürültüyü gösterir. (a)",
+      "İletişim araçlarını yazılı, sesli, görsel, sesli ve görüntülü diye türlerine ayırır. (b)",
+      "İletişim araçlarını eş zamanlı ve farklı zamanlı diye gruplandırır. (c)",
+      "Kime, Cc, Konu, ileti ve ek bölümlerini doğru kullanarak e-posta gönderir. (BTY.6.3.3 b)"
+    ]
+  },
+  teacherNotes: [
+    "Etkinlik bir simülasyondur: öğrenci gerçek hesap açmaz, yazdıkları hiçbir yere gönderilmez. Okulda öğrencilerden gerçek e-posta şifresi istenmemelidir.",
+    "Pek çok e-posta servisi 13 yaşından küçükler için hesabın veli tarafından açılmasını ister. Gerçek hesabın evde veliyle birlikte açılması önerilir.",
+    "Simülasyonda öğretmenin ve arkadaşın adresleri uydurmadır. Rehber bitince öğrenci Serbest dene ile konusuz e-posta göndermeyi ve Bcc'yi deneyebilir.",
+    "Bu derste Mini test yok. Ölçme sunum sonundaki 3 soru ve öz değerlendirme slaytıyla yapılır.",
+    "Kişisel iletişim alışkanlıkları sorulurken öğrenciler kullandıkları uygulamaları ya da kişisel bilgilerini paylaşmaya zorlanmamalıdır."
+  ],
+
   hook: "Başka şehirdeki arkadaşına nasıl ulaşırsın? Telefon, e-posta, mektup, görüntülü görüşme... Peki karşındaki kişi aynı anda mı cevap veriyor, yoksa daha sonra mı?",
 
   // Slaytlar 11. hafta Claude Slaytlar sunumundan (1. ders) birebir görsel olarak alındı: content/img/6-3-2-iletisim-eposta/

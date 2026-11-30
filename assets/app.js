@@ -47,7 +47,7 @@
     var keys = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i) || "", m = /^bd:(act|nb|cw|quiz|sinav|sim|oyun|sort):(.+)$/.exec(k);
+        var k = localStorage.key(i) || "", m = /^bd:(act|nb|nbA4|gm|cw|quiz|sinav|sim|oyun|sort):(.+)$/.exec(k);
         if (k === "bd:last" && (!lessonId || store.get("last") === lessonId)) keys.push(k);
         if (!m) continue;
         var id = m[1] === "act" || /:t$/.test(m[2]) ? m[2].replace(/:[^:]*$/, "") : m[2]; // quiz:<id>:t sayacın bitiş anı
@@ -438,7 +438,7 @@
   }
 
   // Açık sekme bellekte durur: ortam değişince yerinde kalır, sayfa yenilenince (sonraki sınıf) ilk sekmeye döner.
-  function firstTab(id) { var L = lessonById(id); return isStudent() ? "hub" : L && L.yakinda ? "slayt" : "akis"; } // yakında dersinde Ders planı yok
+  function firstTab(id) { var L = lessonById(id); return isStudent() ? "hub" : L && L.yakinda && !L.flow ? "slayt" : "akis"; } // yakında dersinde Ders planı yalnızca flow varsa
   var lessonTab = {}, tabBack = null; // tabBack: ekrandaki dersin sekmesini geçmişten değiştirir
   function viewLesson(id) {
     var L = lessonById(id);
@@ -451,7 +451,7 @@
 
     // yakinda: true olan derste yalnızca Sunum ve Deftere yaz hazır; Etkinlik ve Mini test öğrencide "Yakında" kartı, öğretmende Ders planı yok
     var soon = !!L.yakinda;
-    var tabs = soon ? (T ? [] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
+    var tabs = soon ? (T ? (L.flow ? [["akis", "Ders planı"]] : []) : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
       : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
     var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : tabs[0][0];
     var panel = function (key, title, text, body) {
@@ -492,7 +492,7 @@
         '<div class="hint">' + (T ? "Slayta tıklayıp ← → ok tuşlarıyla geçebilirsiniz. Tam ekrandan Esc ile çıkılır." : "Slayta tıklayıp ← → ok tuşlarıyla geçebilirsin. Tam ekrandan Esc ile çıkılır.") + '</div>' +
         (T && L.hook ? '<div class="hook"><b>Derse başlarken</b>' + esc(L.hook) + '</div>' : "")) +
 
-      (T && !soon ? panel("akis", "Ders planı", "Dersin 80 dakikalık akışı, ölçme aracı ve notlar. Bu bölümü öğrenciler görmez.",
+      (T && (!soon || L.flow) ? panel("akis", "Ders planı", "Dersin 80 dakikalık akışı, ölçme aracı ve notlar. Bu bölümü öğrenciler görmez.",
         '<div class="card outcome"><div class="title">Kazanım: <code>' + L.outcome + '</code> ' + esc(oc ? oc.title : "") + '</div>' +
         '<ul class="bil-list">' + (oc ? oc.parts : []).map(function (p) {
           var on = L.covers.indexOf(p.k) >= 0;
@@ -503,7 +503,7 @@
         (L.sim ? '<h3>Gerçek bilgisayarda kontrol listesi</h3><p class="hint" style="margin:0">Öğrenciler sanal masaüstünü bitirince aynı işleri kendi bilgisayarında yapar. Sınıfı dolaşırken bakın. Yazdırma sayfasında öğrenci adlı gözlem tablosu var.</p><ol class="check-list">' +
           L.activities.lab.steps.map(function (st) { return '<li>' + esc(typeof st === "string" ? st : st.t) + '</li>'; }).join("") + '</ol>' : "") +
         '<h3>Notlar</h3><ul>' + L.teacherNotes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
-        '<div class="row"><a class="btn" href="#yazdir-' + id + '">' + icon("yazdir") + ' Yazdırılacak kâğıt ve cevap anahtarı</a><button type="button" class="btn" id="resetLesson">' + icon("sil") + ' Bu dersin ilerlemesini sıfırla</button><span class="hint" id="resetMsg" role="status"></span></div>' +
+        '<div class="row">' + (soon ? "" : '<a class="btn" href="#yazdir-' + id + '">' + icon("yazdir") + ' Yazdırılacak kâğıt ve cevap anahtarı</a>') + '<button type="button" class="btn" id="resetLesson">' + icon("sil") + ' Bu dersin ilerlemesini sıfırla</button><span class="hint" id="resetMsg" role="status"></span></div>' +
         '<div class="confirm-box" id="resetBox" style="margin-top:8px" hidden><p style="margin:0 0 8px"><b>Emin misiniz?</b> Bu bilgisayarda bu dersin öğrenci ilerlemesi silinecek. Bu işlem geri alınamaz.</p>' +
         '<div class="row"><button type="button" class="btn primary" id="resetYes">Evet, sıfırla</button><button type="button" class="btn" id="resetNo">Vazgeç</button></div></div></div>') : "") +
 

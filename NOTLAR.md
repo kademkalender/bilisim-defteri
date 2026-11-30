@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta: öğretmene Ders planı
+
+- Kullanıcı: Öğretmen kısmında Ders planı yok. Ders dosyasına flow (80 dk: 1. ders dikkat çekme, iletişim süreci, araçlar; 2. ders yazılımlar, değerlendirme, Etkinlik, Deftere yaz), assessment (kontrol listesi ve öz değerlendirme, (a)(b)(c) ve BTY.6.3.3 b) ve teacherNotes eklendi. Akış slayt numaralarıyla ve sunumdaki içerikle yazıldı.
+- app.js: yakinda dersinde flow varsa öğretmende Ders planı sekmesi açılır ve ilk sekme olur. Yarım derste "Yazdırılacak kâğıt" düğmesi gösterilmez (yazdırma sayfası yok). "Bu dersin ilerlemesini sıfırla" artık Gmail (gm) ve A4 defter (nbA4) kayıtlarını da siler.
+- dogrula.js 0 hata, 1 uyarı (slayt sayısı). Tarayıcıda öğretmen rolünde bakıldı: Ders planı → Sunum → Etkinlik → Deftere yaz.
+
 ## 2026-11-30 (Claude Code): 11. hafta: bölüm sırası Sunum → Etkinlik → Deftere yaz
 
 - Kullanıcı isteği: Sunumdan sonra Etkinlik, en son Deftere yaz. Yarım (yakinda) derste Etkinlik varsa sunumdan hemen sonra gelir; Bölümler kartları, numaralar ve "Sonraki bölüm" düğmeleri bu sırayı izler. Tam derslerin sırası değişmedi. Tarayıcıda bakıldı; dogrula.js 0 hata.
