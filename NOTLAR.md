@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: değerlendirme 3 soru
+**Ne yapıldı**
+- Değerlendirme dört sorudan üçe indi, her bölümden bir soru: iletişim süreci (gürültü), iletişim araçları (farklı zamanlı), iletişim yazılımları (kullanıcı adı). CC/BCC sorusu çıktı (sunum sürüm 26, sitede soru slaytı silindi).
+- Kullanıcı adı sorusundaki ve "Kullanıcı adı seçerken dikkat!" slaytındaki "cilginkiz_2015_06" örneği yerine "ali.kaya.12.05.2014" (yanlış: doğum tarihi) kondu.
+- Kullanıcının sunumda yaptığı iki düzenleme korundu: değerlendirme alt başlığı, e-posta slaytındaki @ işaretinin yazı tipi. Sitede `12-eposta.jpg`, `13-kullanici.jpg`, `19-degerlendirme.png` yenilendi.
+
 ## 2026-11-30 · efee7946-cmd + Claude Code (Opus 5.5) · 11. hafta: 3. bölüme gerçek fotoğraflar
 **Ne yapıldı**
 - 3. bölümde (İletişim Yazılımları) çizimlerin yerine Unsplash'ten 11 fotoğraf kondu (sunum sürüm 21): bölüm kapağı (laptopta kız), E-posta nedir (üç kart büyük fotoğraflı: Gmail açık laptop, klavyede eller, gelen kutusu), Kullanıcı adı (klavye), Hesap açma (anne ve kızı laptopta), Forum (laptop başında konuşan gençler), Anlık mesajlaşma (yazılı, sesli, görüntülü, dosya paylaşımı fotoğrafları). Konuşmacı notlarına "Fotoğraflar: Unsplash." eklendi. "Nelere dikkat etmeliyiz?" ve "E-postanın bölümleri" olduğu gibi kaldı.
