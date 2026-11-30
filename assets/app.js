@@ -86,7 +86,7 @@
     if (isStudent()) return '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse gir</a></div>';
     var head = planCodes(p).map(function (c) { var o = outcome(c); return '<p><span class="tag code">' + c + '</span> ' + esc(o ? o.title : "") + '</p>'; }).join("");
     if (!L) return head + '<p class="hint">Bu haftanın dersi henüz hazır değil.</p>';
-    if (L.yakinda) return head + '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse git</a></div><p class="hint">Bu derste şimdilik Sunum, Deftere yaz' + (L.activities ? ' ve Etkinlik' : '') + ' hazır.</p>';
+    if (L.yakinda) return head + '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse git</a></div><p class="hint">' + (L.testYok ? 'Bu derste Sunum, Deftere yaz ve Etkinlik var.' : 'Bu derste şimdilik Sunum, Deftere yaz' + (L.activities ? ' ve Etkinlik' : '') + ' hazır.') + '</p>';
     return head + '<div class="row"><a class="btn primary" href="#ders-' + L.id + '">Derse git</a><a class="btn" href="#yazdir-' + L.id + '">' + icon("yazdir") + ' Çalışma kâğıdı</a></div>' +
       '<details class="wk-flow"><summary>Ders akışı (' + esc(L.duration) + ')</summary>' + flowHtml(L) + '</details>';
   }
@@ -335,12 +335,12 @@
   }
 
   // Sanal masaüstü: lab'da ana etkinlik, tahtada tam genişlikte. Gerçek bilgisayar adımları altta düğmesiz kalır.
-  // Gmail simülasyonu (L.gmail, assets/gmail.js) da aynı yerde: rehberli ilk e-posta
+  // Gmail simülasyonu (L.gmail, assets/gmail.js) da aynı yerde: rehberli ilk e-posta; altında gerçek bilgisayar adımları yok
   var hasSim = function (L) { return !!((L.sim && window.SimUI) || (L.gmail && BD.gmail)) && envNow() !== "kagit"; };
   function simHtml(L) {
     var env = envNow(), A = L.activities.lab;
     var h = '<div id="sim"></div>';
-    if (env === "lab") h += '<div class="card activity" style="margin-top:20px"><h3>Şimdi gerçek bilgisayarında dene</h3>' +
+    if (env === "lab" && !L.gmail) h += '<div class="card activity" style="margin-top:20px"><h3>Şimdi gerçek bilgisayarında dene</h3>' +
       '<div class="goal"><b>' + (isStudent() ? "Görev:" : "Hedef:") + '</b> ' + esc(A.goal) + '</div>' +
       '<ol class="act-steps">' + A.steps.map(function (st, i) { return stepHtml(st, i, false, "", true); }).join("") + '</ol>' +
       '<p class="hint" style="margin:0">' + (isStudent() ? "Bitirince öğretmenine göster." : L.yakinda ? "Sınıfı dolaşırken bakın." : "Kontrol listesi Ders planı bölümünde.") + '</p></div>';
@@ -475,7 +475,7 @@
         panel("hub", "Bölümler", "", '<div class="sec-cards">' + tabs.slice(1).map(function (t, i) {
           var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.defterSayfa ? "1 sayfa" : L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.gmail ? BD.gmail.ADIM.length - 1 : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
           return '<button type="button" class="sec-card sec-' + t[0] + '" data-tab="' + t[0] + '"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true" data-n="' + (i + 1) + '">' + (i + 1) + '</span><b>' + t[1] + '</b><small>' + n + '</small></button>';
-        }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].filter(function (t) { return !(t[0] === "etkinlik" && L.activities); }).map(function (t) {
+        }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].filter(function (t) { return !(t[0] === "etkinlik" && L.activities) && !(t[0] === "test" && L.testYok); }).map(function (t) {
           return '<div class="sec-card soon" role="img" aria-label="' + t[1] + ', yakında"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true">Yakında</span><b>' + t[1] + '</b><small>Hazırlanıyor</small></div>';
         }).join("") : "") + '</div>' + (L.hook ? '<div class="hook"><b>Düşün</b>' + esc(L.hook) + '</div>' : "") + '<div class="sec-cta"><div id="secDone" class="sec-done" hidden>' + mascot() + '<p class="progress full">Bu dersin bütün görevlerini bitirdin! İstediğin bölüme tekrar bakabilirsin.</p></div></div>')) +
 

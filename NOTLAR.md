@@ -16,6 +16,15 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta son düzenleme: Mini test yok, gerçek bilgisayar bölümü kalktı
+
+- Kullanıcı: Etkinlik'in altındaki "Şimdi gerçek bilgisayarında dene" yazısı kalksın, Mini test kalksın, öğretmen kısmı güncellensin. 11. hafta dersi bu hâliyle bitti.
+- Ders dosyasına testYok: true eklendi (bilinçli: Mini test olmayacak). Öğrencinin Bölümler sayfasında Mini test "Yakında" kartı çıkmaz.
+- Gmail simülasyonlu derste lab ortamında simülasyonun altındaki gerçek bilgisayar kartı gösterilmez (iki rolde de).
+- Öğretmenin hafta listesinde "Bu derste şimdilik ... hazır" yerine "Bu derste Sunum, Deftere yaz ve Etkinlik var."
+- dogrula.js: testYok olan derste "ders yarım" uyarısı verilmez. Sonuç: 0 hata, 1 uyarı (slayt sayısı 23). Testler geçti. Tarayıcıda öğrenci ve öğretmen rolünde bakıldı.
+- Not: Ders hâlâ yakinda: true; Ders planı (flow), oyun ve bulmaca yok, öğretmende Ders planı sekmesi ve çalışma kâğıdı açılmaz.
+
 ## 2026-11-30 (Claude Code): Gmail simülasyonu: yalnızca e-posta, rehberli
 
 - Kullanıcı hesap açma kısmının çıkarılmasını, e-posta göndermenin uygulamaların ilk açılış rehberi gibi tek yere odaklanıp adım adım ilerlemesini istedi.

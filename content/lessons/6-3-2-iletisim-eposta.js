@@ -10,9 +10,10 @@ BD.lesson({
   outcome: "BTY.6.3.2",
   covers: ["a", "b", "c"],
   duration: "2 ders saati (40+40 dk)",
-  yakinda: true,
+  yakinda: true, // Ders planı, oyun ve bulmaca yok
+  testYok: true, // bilinçli: Mini test olmayacak, "Yakında" kartı da çıkmaz
   // Etkinlik (BTY.6.3.3 b): Gmail simülasyonu, assets/gmail.js. Rehber adım adım yol gösterir: öğretmene Cc'li ve ekli ilk e-posta.
-  // Adresler uydurmadır; simülasyon hiçbir yere bağlanmaz. Mini test henüz yok (yakinda).
+  // Adresler uydurmadır; simülasyon hiçbir yere bağlanmaz. Mini test yok (testYok).
   gmail: { ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "sinif-fotografi.jpg", "notlarim.txt"] },
   activities: {
     lab: {

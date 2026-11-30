@@ -115,7 +115,7 @@ function checkLesson(f, L) {
   var covers = L.covers || [];
   // yakinda: true -> yalnızca Sunum ve Deftere yaz hazır; etkinlik, test, bulmaca ve akış kontrolleri ders tamamlanınca açılır
   var soon = !!L.yakinda;
-  if (soon) warn(f, "yakinda: true, ders yarım (" + (L.activities ? "Mini test" : "Etkinlik ve Mini test") + " yok). Tamamlanınca bu alanı silin");
+  if (soon && !L.testYok) warn(f, "yakinda: true, ders yarım (" + (L.activities ? "Mini test" : "Etkinlik ve Mini test") + " yok). Tamamlanınca bu alanı silin");
 
   // HATA: covers'taki her bileşen için en az bir slayt, bir defter maddesi, bir test sorusu
   var slideB = {}, nbB = {}, quizB = {};
