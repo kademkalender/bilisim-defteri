@@ -472,7 +472,7 @@
         (T ? '<span class="band-code">' + L.outcome + '</span></div>' : '<div class="band-prog" id="bandProg"><span></span><div class="bar"><span></span></div></div>' +
         '<div class="band-cta" id="bandCta"' + (active === "hub" ? "" : " hidden") + '><button type="button" class="btn on-color" id="secNext" data-tab="slayt">Başla: Sunum</button></div></div>' +
         panel("hub", "Bölümler", "", '<div class="sec-cards">' + tabs.slice(1).map(function (t, i) {
-          var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
+          var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.defterSayfa ? "1 sayfa" : L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
           return '<button type="button" class="sec-card sec-' + t[0] + '" data-tab="' + t[0] + '"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true" data-n="' + (i + 1) + '">' + (i + 1) + '</span><b>' + t[1] + '</b><small>' + n + '</small></button>';
         }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].map(function (t) {
           return '<div class="sec-card soon" role="img" aria-label="' + t[1] + ', yakında"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true">Yakında</span><b>' + t[1] + '</b><small>Hazırlanıyor</small></div>';
@@ -506,12 +506,16 @@
         '<div class="confirm-box" id="resetBox" style="margin-top:8px" hidden><p style="margin:0 0 8px"><b>Emin misiniz?</b> Bu bilgisayarda bu dersin öğrenci ilerlemesi silinecek. Bu işlem geri alınamaz.</p>' +
         '<div class="row"><button type="button" class="btn primary" id="resetYes">Evet, sıfırla</button><button type="button" class="btn" id="resetNo">Vazgeç</button></div></div></div>') : "") +
 
+      // defterSayfa varsa öğretmenin ders notu düz beyaz A4 sayfa olarak gelir (assets/defter-sayfa.js); öğrenci bitirince tek düğmeye basar
+      (L.defterSayfa ? panel("defter", "Deftere yaz", T ? "Öğrenciler bu sayfayı defterine geçirir. Tahtaya yansıtabilir ya da yazdırabilirsiniz." : "Bu sayfayı defterine geçir. Bitirince alttaki düğmeye bas.",
+        BD.defterSayfa.html(L.title, L.defterSayfa) +
+        (T ? "" : '<div class="nb-foot a4-foot"><span class="progress" id="a4Prog" role="status"></span><button type="button" class="btn primary" id="a4Done"></button></div>')) :
       panel("defter", "Deftere yaz", T ? "Öğrenciler yalnızca bu maddeleri defterine geçirir. Kısa tutulduğu için derste yazmaya zaman kalır." : "Sadece bu maddeleri defterine geçir. Yazdıkça yanındaki kutuyu işaretle.",
         // Öğretmen maddeleri tahtaya yansıtır: kutu ve sayaç yok, numaralı liste. İşaretler öğrencinin (nb:<id>), öğretmen görmez ve değiştirmez.
         (T ? '<div class="notebook"><h3>' + esc(L.title) + '</h3><ol class="nb-list nb-plain">' + L.notebook.map(function (n) { return '<li>' + n.t + '</li>'; }).join("") + '</ol></div>'
           : '<div class="notebook"><h3>' + esc(L.title) + '</h3><ul class="nb-list" id="nb">' +
         L.notebook.map(function (n, i) { var d = nbDone.indexOf(i) >= 0; return '<li class="' + (d ? "done" : "") + '"><input type="checkbox" id="nb-' + i + '" data-i="' + i + '"' + (d ? " checked" : "") + '><label for="nb-' + i + '">' + n.t + '</label></li>'; }).join("") +
-        '</ul><div class="nb-foot"><span class="progress" id="nbProg" role="status"></span></div></div>')) +
+        '</ul><div class="nb-foot"><span class="progress" id="nbProg" role="status"></span></div></div>'))) +
 
       (soon ? "" : panel("etkinlik", "Etkinlik", T ? (L.sim && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
         (T ? '<div class="env-switch"><span class="lbl">Sınıf ortamı:</span>' + envBtns + '<span class="hint">Seçime göre etkinlik değişir.</span></div>' +
@@ -779,6 +783,10 @@
       if (e.target.checked) { flash(e.target, "pop"); if (arr.length === L.notebook.length) flash($("#nbProg"), "pop"); }
     });
     if ($("#nbProg")) nbProg();
+    // A4 defter sayfası: tek işaret (nbA4:<id>)
+    var a4Key = "nbA4:" + id;
+    var a4Show = function () { var d = store.get(a4Key, false), p = $("#a4Prog"); p.textContent = d ? "✓ Sayfayı defterine yazdın" : ""; p.classList.toggle("full", d); var b = $("#a4Done"); b.textContent = d ? "Geri al" : "Defterime yazdım"; b.className = "btn" + (d ? "" : " primary"); setTabDone("defter", d); };
+    if ($("#a4Done")) { a4Show(); $("#a4Done").onclick = function () { var d = !store.get(a4Key, false); store.set(a4Key, d); a4Show(); if (d) flash($("#a4Prog"), "pop"); }; }
 
     if (!L.yakinda) bindActivity(L);
 
@@ -1258,7 +1266,7 @@
       }).join("");
       if (L.infoCards) h += '<div class="keep"><b>Bilgi kartları</b><ul>' + L.infoCards.map(function (c) { return '<li><b>' + esc(c.h) + ':</b> ' + esc(c.p) + '</li>'; }).join("") + '</ul></div>';
     }
-    if (printOpts.defter) h += '<h2>Defterime yazıyorum</h2><ol>' + L.notebook.map(function (n) { return '<li>' + n.t.replace(/<\/?mark>/g, "") + '</li>'; }).join("") + '</ol>';
+    if (printOpts.defter) h += '<h2>Defterime yazıyorum</h2>' + (L.defterSayfa ? '<div class="a4-print">' + BD.defterSayfa.govde(L.defterSayfa).replace(/<\/?mark>/g, "") + '</div>' : '<ol>' + L.notebook.map(function (n) { return '<li>' + n.t.replace(/<\/?mark>/g, "") + '</li>'; }).join("") + '</ol>');
     if (printOpts.etkinlik) {
       h += '<h2>Etkinlik: ' + esc(A.title) + '</h2><p style="margin:0 0 6px"><b>Hedef:</b> ' + esc(A.goal) + '</p>';
       if (A.needs) h += '<p style="margin:0 0 6px;font-size:.9rem"><b>Gerekenler:</b> ' + A.needs.map(esc).join(", ") + '</p>';

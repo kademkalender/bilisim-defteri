@@ -52,5 +52,67 @@ BD.lesson({
     { t: "<mark>Eş zamanlı</mark> iletişimde aynı anda konuşuruz (telefon, görüntülü görüşme). <mark>Farklı zamanlı</mark> iletişimde cevap sonra gelir (e-posta, mektup, forum).", b: "c" },
     { t: "E-posta adresi: <mark>kullanıcı adı @ alan adı .uzantı</mark>. Kullanıcı adında Türkçe karakter, boşluk ve kişisel bilgi olmaz." },
     { t: "E-postanın bölümleri: <mark>Kime, CC, BCC, Konu, İleti, Ek</mark>. Konu boş bırakılmaz." }
+  ],
+  // Deftere yaz: öğretmenin verdiği ders notu, düz beyaz A4 sayfa (assets/defter-sayfa.js). Madde listesi (notebook) sınav çalışma sorularında kullanılır.
+  defterSayfa: [
+    { h: "İletişim sürecinin bileşenleri" },
+    { dl: [
+      ["Gönderen", "Mesajı oluşturan ve ileten kişidir."],
+      ["Mesaj", "İletilmek istenen bilgi, duygu ya da düşüncedir."],
+      ["Kanal", "Mesajın iletildiği yol ya da araçtır (telefon, e-posta, yüz yüze)."],
+      ["Alıcı", "Mesajı alan ve anlamlandıran kişidir."],
+      ["Geri bildirim", "Alıcının mesaja verdiği cevaptır."],
+      ["Gürültü", "İletişimi bozan her şeydir (ortam sesi, kötü bağlantı, yazım hatası)."]
+    ] },
+    { h: "İletişim araçlarının türleri" },
+    { dl: [
+      ["Yazılı iletişim araçları", "mektup, e-posta, mesaj, yazılı not"],
+      ["Sesli iletişim araçları", "telefon, radyo, sesli mesaj"],
+      ["Görsel iletişim araçları", "fotoğraf, video, resim, sunum"],
+      ["Sesli ve görüntülü iletişim araçları", "görüntülü görüşme (Teams, Zoom, Google Meet), video konferans"]
+    ] },
+    { h: "Kullanım zamanına göre iletişim teknolojileri" },
+    { p: "İletişim teknolojileri, gönderen ve alıcının iletişime katılma zamanına göre <b>eş zamanlı (senkron)</b> ve <b>farklı zamanlı (asenkron)</b> olmak üzere ikiye ayrılır." },
+    { cols: [
+      [
+        { alt: "Eş zamanlı (senkron) iletişim" },
+        { p: "Gönderen ve alıcı iletişime aynı anda katılır. Mesajlar anında iletilir, geri bildirim hemen alınır. Kişilerin aynı anda hazır bulunması gerekir." },
+        { p: "<b>Örnekler:</b>" },
+        { ul: ["Telefon görüşmeleri", "Görüntülü görüşmeler", "Canlı dersler", "Video konferanslar", "Anlık çevrim içi sohbetler", "Telsiz görüşmeleri"] }
+      ],
+      [
+        { alt: "Farklı zamanlı (asenkron) iletişim" },
+        { p: "Gönderen ve alıcının aynı anda katılması gerekmez. Alıcı mesajı daha sonra okur, uygun olduğu bir zamanda cevap verir." },
+        { p: "<b>Örnekler:</b>" },
+        { ul: ["E-posta", "Mektup", "SMS", "İnternet forumları", "Blog yazıları ve yorumları", "Kaydedilmiş sesli ve görüntülü mesajlar"] }
+      ]
+    ] },
+    { h: "E-posta" },
+    { p: "İnternet üzerinden yazı, belge ve resim gönderdiğimiz dijital mektuptur. Hızlı, ücretsiz ve kalıcıdır." },
+    { p: "<b>E-posta servisleri:</b> Gmail, Outlook, Yandex Mail" },
+    { alt: "E-posta adresinin bölümleri" },
+    { adres: [["zeynep.yilmaz", "kullanıcı adı"], ["@", ""], ["gmail", "servis sağlayıcı"], [".com", "uzantı"]] },
+    { ul: [
+      "Kullanıcı adında Türkçe karakter ve boşluk kullanılmaz; doğum tarihi gibi kişisel bilgi eklenmez.",
+      "Hesap açarken güçlü bir şifre seçilir ve şifre kimseyle paylaşılmaz.",
+      "13 yaşından küçüklerin hesabı veliyle birlikte açılır."
+    ] },
+    { alt: "E-postanın bölümleri" },
+    { tablo: { bas: ["Bölüm", "Görevi"], satir: [
+      ["Kime", "Mesajın asıl alıcısı"],
+      ["CC (Bilgi)", "Bilgilendirilen kişiler, bütün alıcılar görür"],
+      ["BCC (Gizli)", "Gizli alıcılar, diğer alıcılar göremez"],
+      ["Konu", "Mesajın kısa başlığı"],
+      ["Ek", "Mesajla gönderilen dosya"]
+    ] } },
+    { h: "İletişim yazılımlarını kullanırken nelere dikkat etmeliyiz?" },
+    { ul: [
+      "İletişim amacımıza uygun yazılımı seçmeliyiz.",
+      "Kişisel bilgilerimizi korumalıyız.",
+      "Uygulamaların yaş sınırlarına dikkat etmeliyiz.",
+      "Güvenilir olmayan bağlantılara tıklamamalıyız.",
+      "Dijital iletişimde nezaket kurallarına uymalıyız.",
+      "Başkalarının kişisel haklarına ve gizliliğine saygı göstermeliyiz."
+    ] }
   ]
 });

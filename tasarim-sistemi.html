@@ -146,12 +146,14 @@ body{background:var(--surface-subtle)}
 <script src="content/lessons/5-1-1-bilisim-teknolojileri.js"></script>
 <script src="content/lessons/5-1-3-dijital-vatandaslik.js"></script>
 <script src="content/lessons/5-1-4-yapay-zeka.js"></script>
+<script src="content/lessons/6-3-2-iletisim-eposta.js"></script>
 <script src="assets/ikonlar.js"></script>
 <script src="assets/shuffle.js"></script>
 <script src="assets/oyun-core.js"></script>
 <script src="assets/iletisim.js"></script>
 <script src="assets/eslestir.js"></script>
 <script src="assets/soru.js"></script>
+<script src="assets/defter-sayfa.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -626,6 +628,19 @@ body{background:var(--surface-subtle)}
     },
     width: "full",
     variants: [["Başlarken", { biten: "0" }], ["Yarısı", {}], ["Bitti", { biten: "5" }]]
+  });
+
+  add({ id: "defter-sayfa", group: "Ders içeriği", name: "Defter sayfası (A4)", cls: ".a4",
+    desc: "Öğretmenin verdiği ders notu, düz beyaz A4 kâğıt gibi. Öğrenci defterine geçirir.",
+    where: "Deftere yaz bölümü, dersin defterSayfa alanı varsa (madde listesinin yerine). Yazdırılan kâğıtta da aynı içerik (.a4-print). İşaretleme: BD.defterSayfa (assets/defter-sayfa.js).",
+    rules: ["Beyaz zemin, koyu yazı, ince kenarlık ve hafif gölge; çizgi, renkli kart ve vurgu rengi yok. Genişlik en çok 794 px (A4), en az A4 yüksekliği; telefonda tam genişlik.", "Başlıklar otomatik numaralanır (1., 2., ...) ve altı ince çizgili. Ara başlık numarasız.", "Bloklar: paragraf, terim: açıklama listesi, madde listesi, iki sütun (telefonda alt alta), parçalara ayrılmış e-posta adresi, tablo.", "Öğrenci: altta tek düğme \"Defterime yazdım\"; basınca \"✓ Sayfayı defterine yazdın\" (<code>role=\"status\"</code>) ve \"Geri al\". İşaret <code>nbA4:&lt;id&gt;</code>. Öğretmende düğme yok."],
+    props: [{ k: "yazdi", l: "Öğrenci yazdı", t: "bool", d: false }],
+    render: function (p) {
+      var D = BD.lessons["6-3-2-iletisim-eposta"], d = bool(p.yazdi);
+      return BD.defterSayfa.html(D.title, D.defterSayfa) + (T() ? "" : '<div class="nb-foot a4-foot"><span class="progress' + (d ? " full" : "") + '" role="status">' + (d ? "✓ Sayfayı defterine yazdın" : "") + '</span><button type="button" class="btn' + (d ? "" : " primary") + '">' + (d ? "Geri al" : "Defterime yazdım") + '</button></div>');
+    },
+    width: "full",
+    variants: [["Başta", {}], ["Öğrenci yazdı", { yazdi: true }]]
   });
 
   add({ id: "test", group: "Ders içeriği", name: "Test sorusu", cls: ".q, .opts",

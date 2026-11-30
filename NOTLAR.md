@@ -16,6 +16,14 @@ Kayıt şablonu:
 
 ---
 
+## 2026-11-30 (Claude Code): 11. hafta: Deftere yaz düz beyaz A4 sayfa
+
+- Kullanıcı Deftere yaz bölümünü madde listesinden çıkarıp öğretmenin verdiği Word notunu (İLETİŞİM ARAÇLARI 11. HAFTA.docx) düz beyaz A4 sayfa olarak istedi. Dosya düzensizdi; sıralandı ve temizlendi: 1. İletişim sürecinin bileşenleri, 2. Araçların türleri, 3. Kullanım zamanı (eş zamanlı / farklı zamanlı iki sütun), 4. E-posta (adres parçaları kutularda, bölümler tablosu), 5. Nelere dikkat etmeliyiz.
+- Düzeltmeler: örnek adres ornekposta.com yerine gmail.com; "meet" yerine Google Meet; görsel araçlarda "görsel" yerine "resim". Dosyanın başındaki "BİLGE BT (EKRAN PAYLAŞIMI İLE)" notu sayfaya konmadı.
+- Yeni: assets/defter-sayfa.js (BD.defterSayfa, DOM'a dokunmaz), ders dosyasında isteğe bağlı defterSayfa alanı. Alan varsa Deftere yaz A4 sayfa gösterir, öğrencide altta "Defterime yazdım" (nbA4:<id>), bölüm kartında "1 sayfa"; yazdırma kâğıdında da aynı içerik. Diğer dersler eski madde listesiyle aynı.
+- notebook maddeleri sınav çalışma soruları için duruyor. Katalogda "Defter sayfası (A4)" bileşeni. Test: tools/defter-sayfa.test.js (4/4). dogrula.js: 0 hata. Telefonda (375 px) taşma yok, sütunlar alt alta.
+- [ ] Yazdırma sayfası (#yazdir) öğretmen rolünde denenmedi.
+
 ## 2026-11-30 (Claude Code): Sunum: Tam ekran düğmesi yeşil
 
 - Sunum çubuğundaki "Tam ekran" düğmesi yeşil (--feedback-success, .fs-go). Tam ekrandayken kırmızı "Slayttan çık" olur, çıkınca yeniden yeşil. Katalog güncellendi. dogrula.js: 0 hata.

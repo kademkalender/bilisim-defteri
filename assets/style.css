@@ -622,6 +622,31 @@ html .deck-bar.fs-bar button{min-height:40px;padding:0 var(--space-4)}
 .nb-plain{list-style:decimal;padding-left:var(--space-5)}
 .nb-plain li{display:list-item;line-height:1.6;padding:var(--space-2) 0 var(--space-2) var(--space-2)}
 .nb-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;line-height:40px}
+/* Defter sayfası (A4): düz beyaz kâğıt, siyah yazı. Öğretmenin ders notu; çizgi, renk ve kart yok. 794 px = A4 genişliği (96 dpi) */
+.a4{background:var(--surface-default);color:var(--text-primary);max-width:794px;min-height:1123px;margin:0 auto;padding:56px 72px 64px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.06);border:1px solid var(--border-default);line-height:1.6}
+.a4-title{font-size:var(--fs-xl);font-weight:800;text-align:center;margin:0 0 var(--space-6)}
+.a4 h3,.a4-print h3{font-size:var(--fs-lg);font-weight:800;margin:var(--space-6) 0 var(--space-2);padding-bottom:4px;border-bottom:1.5px solid var(--text-primary)}
+.a4 h3:first-of-type{margin-top:0}
+.a4 h4,.a4-print h4{font-size:var(--fs-md);font-weight:800;margin:var(--space-4) 0 var(--space-1)}
+.a4 p,.a4-print p{margin:0 0 var(--space-2)}
+.a4 ul,.a4-print ul{margin:0 0 var(--space-2);padding-left:1.4em}
+.a4 li,.a4-print li{margin:2px 0}
+.a4-dl{margin:0 0 var(--space-2)}
+.a4-dl div{margin:3px 0}
+.a4-dl dt{display:inline;font-weight:800}
+.a4-dl dd{display:inline;margin:0}
+.a4-cols{display:flex;gap:var(--space-6);margin-top:var(--space-2)}
+.a4-cols > div{flex:1;min-width:0}
+.a4-cols h4{margin-top:0}
+.a4-adres{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;margin:var(--space-2) 0 var(--space-3)}
+.a4-adres span{display:flex;flex-direction:column;align-items:center}
+.a4-adres b{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:var(--fs-lg);font-weight:700;padding:2px 8px;border:1.5px solid var(--text-primary);border-radius:4px}
+.a4-adres small{font-size:var(--fs-sm);margin-top:2px}
+.a4-tablo{border-collapse:collapse;width:100%;margin:var(--space-1) 0 var(--space-3)}
+.a4-tablo th,.a4-tablo td{border:1px solid var(--text-primary);padding:6px 10px;text-align:left;vertical-align:top}
+.a4-tablo thead th{background:var(--surface-subtle)}
+.a4-tablo tbody th{white-space:nowrap}
+.a4-foot{max-width:794px;margin:var(--space-4) auto 0}
 .progress{font-weight:700}
 .progress.full{color:var(--feedback-success)}
 
@@ -843,6 +868,8 @@ select{font:inherit;min-height:var(--size-control-sm);padding:0 var(--space-3);b
   .deck-bar.to-sec .go-sec{order:9;flex:1 1 100%}
   #fs{white-space:nowrap}
   summary.week{flex-wrap:wrap}
+  .a4{min-height:0;padding:var(--space-5) var(--space-4)}
+  .a4-cols{flex-direction:column;gap:0}
   .notebook{padding-left:52px}
   .notebook:before{left:38px}
   .act-steps li{grid-template-columns:40px 1fr}
