@@ -96,6 +96,8 @@
     if (x.event) return '<li data-w="' + x.w + '"><div class="week soon">' + name + '<span class="row"><span class="tag">Özel hafta</span></span></div></li>';
     var tags = '<span class="row">' + (isStudent() ? "" : planCodes(x).map(function (c) { return '<span class="tag code">' + c + '</span>'; }).join("")) + (x.lesson ? '<span class="tag ready">Hazır</span>' : '<span class="tag soon">Yakında</span>') + '</span>';
     if (isStudent() && !x.lesson) return '<li data-w="' + x.w + '"><div class="week soon">' + name + tags + '</div></li>';
+    var SL = x.lesson && lessonById(x.lesson);
+    if (SL && SL.sadeceSunum) return '<li data-w="' + x.w + '"><a class="week" href="#ders-' + SL.id + '">' + name + tags.replace(/<\/span>$/, '<span aria-hidden="true">→</span></span>') + '</a></li>'; // açılacak bir şey yok: satır doğrudan sunumu açar
     return '<li data-w="' + x.w + '"><details class="week-d"><summary class="week' + (x.lesson ? "" : " soon") + '">' + name + tags + '</summary><div class="week-body">' + weekDetail(x) + '</div></details></li>';
   }
   var CHEV = '<span class="chev" aria-hidden="true"></span>';
@@ -104,7 +106,7 @@
     var li = $('#wkList li[data-w="' + w + '"]'); if (!li) return;
     li.closest("details.unit").open = true;
     var d = $("details.week-d", li), row = $(".week", li);
-    if (d) d.open = true; else row.tabIndex = -1;
+    if (d) d.open = true; else if (row.tagName !== "A") row.tabIndex = -1; // bağlantı satırı zaten odaklanır
     row.classList.add("week-hit");
     row.focus({ preventScroll: true });
     row.scrollIntoView({ block: "center" });
@@ -303,6 +305,7 @@
     if (s.iletisim) return '<div class="slide slide-sim' + (i === 0 ? " on" : "") + '"><h3>' + esc(s.h) + '</h3>' + BD.iletisim.html() + num + '</div>'; // assets/iletisim.js
     if (s.soru) return '<div class="slide slide-em slide-soru' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + (s.soru.ust ? '<p class="em-ust">' + esc(s.soru.ust) + '</p>' : "") + '<h3>' + esc(s.h) + '</h3>' + BD.soru.html(s.soru) + num + '</div>'; // assets/soru.js
     if (s.eslestir) return '<div class="slide slide-em' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + (s.eslestir.ust ? '<p class="em-ust">' + esc(s.eslestir.ust) + '</p>' : "") + '<h3>' + esc(s.h) + '</h3>' + BD.eslestir.html(s.eslestir, id + ":" + i, null, "content/img/" + id + "/") + num + '</div>'; // assets/eslestir.js
+    if (s.video) return '<div class="slide slide-img slide-video' + (i === 0 ? " on" : "") + '"><div class="slide-img-wrap"><video src="' + imgSrc(id, s.video) + '"' + (s.poster ? ' poster="' + imgSrc(id, s.poster) + '"' : "") + ' controls preload="metadata" aria-label="' + esc(s.alt) + '"></video></div>' + num + '</div>'; // videonun kendi denetimleri var, tıklama slaytı geçirmez
     if (s.img) return '<div class="slide slide-img' + (i === 0 ? " on" : "") + '"><div class="slide-img-wrap">' + imgBlock(id, s.img, s.alt) + '</div>' + num + '</div>';
     var body = (s.emoji ? '<div class="big-emoji" aria-hidden="true">' + s.emoji + '</div>' : "") +
       '<h3>' + esc(s.h) + '</h3>' +
@@ -438,7 +441,7 @@
   }
 
   // Açık sekme bellekte durur: ortam değişince yerinde kalır, sayfa yenilenince (sonraki sınıf) ilk sekmeye döner.
-  function firstTab(id) { var L = lessonById(id); return isStudent() ? "hub" : L && L.yakinda && !L.flow ? "slayt" : "akis"; } // yakında dersinde Ders planı yalnızca flow varsa
+  function firstTab(id) { var L = lessonById(id); return L && L.sadeceSunum ? "slayt" : isStudent() ? "hub" : L && L.yakinda && !L.flow ? "slayt" : "akis"; } // yakında dersinde Ders planı yalnızca flow varsa
   var lessonTab = {}, tabBack = null; // tabBack: ekrandaki dersin sekmesini geçmişten değiştirir
   function viewLesson(id) {
     var L = lessonById(id);
@@ -450,14 +453,14 @@
     var hasSort = !!window.gameKind(L) && envNow() !== "kagit", GI = hasSort ? gameInfo(L) : null; // oyun etkinlikten sonra kendi bölümünde, altta gözden kaçmasın
 
     // yakinda: true olan derste yalnızca Sunum ve Deftere yaz hazır; Etkinlik ve Mini test öğrencide "Yakında" kartı, öğretmende Ders planı yok
-    var soon = !!L.yakinda;
-    var tabs = soon ? (T ? (L.flow ? [["akis", "Ders planı"]] : []) : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
+    var soon = !!L.yakinda, only = !!L.sadeceSunum; // only: yalnızca Sunum, sekme şeridi ve Bölümler yok
+    var tabs = only ? [["slayt", "Sunum"]] : soon ? (T ? (L.flow ? [["akis", "Ders planı"]] : []) : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
       : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
     var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : tabs[0][0];
     var panel = function (key, title, text, body) {
       var i = tabs.map(function (t) { return t[0]; }).indexOf(key), nx = key === "hub" ? null : tabs[i + 1];
       var head = key === "hub" ? '<h2 class="label-h hub-h">' + title + '</h2>'
-        : T ? '<h2 class="sr">' + title + '</h2>' + (text ? '<p class="hint block-hint">' + text + '</p>' : "")
+        : T || only ? '<h2 class="sr">' + title + '</h2>' + (text ? '<p class="hint block-hint">' + text + '</p>' : "")
         // Öğrenci: ders bandı bölüm açıkken gizlenir, ders bilgisi ve ilerleme bu tek şeritte
         : '<div class="block-h"><span class="sq sec-' + key + '">' + icon(key) + '</span><div><small class="bh-ctx">' + L.grade + '. sınıf · ' + L.week + '. hafta · ' + esc(L.title) + '</small><h2>' + title + '</h2><p>' + text + '</p></div>' +
           '<div class="band-prog" aria-hidden="true"><span></span><div class="bar"><span></span></div></div>' +
@@ -469,8 +472,8 @@
     };
 
     return '' +
-      '<div class="lesson-band' + (!T && active !== "hub" ? " in-sec" : "") + '" style="background:var(--theme-' + L.theme + ')"><a class="back" href="#home" aria-label="Ana sayfa">' + icon("back") + '</a><div><small>' + L.grade + '. sınıf · ' + L.week + '. hafta' + (T ? ' · Tema ' + L.theme + ': ' + esc(Th.name) + ' · ' + esc(L.duration) : "") + '</small><h1>' + esc(L.title) + '</h1></div>' +
-        (T ? '<span class="band-code">' + L.outcome + '</span></div>' : '<div class="band-prog" id="bandProg"><span></span><div class="bar"><span></span></div></div>' +
+      '<div class="lesson-band' + (!T && !only && active !== "hub" ? " in-sec" : "") + '" style="background:var(--theme-' + L.theme + ')"><a class="back" href="#home" aria-label="Ana sayfa">' + icon("back") + '</a><div><small>' + L.grade + '. sınıf · ' + L.week + '. hafta' + (T ? ' · Tema ' + L.theme + ': ' + esc(Th.name) + ' · ' + esc(L.duration) : "") + '</small><h1>' + esc(L.title) + '</h1></div>' +
+        (T ? '<span class="band-code">' + L.outcome + '</span></div>' : only ? '</div>' : '<div class="band-prog" id="bandProg"><span></span><div class="bar"><span></span></div></div>' +
         '<div class="band-cta" id="bandCta"' + (active === "hub" ? "" : " hidden") + '><button type="button" class="btn on-color" id="secNext" data-tab="slayt">Başla: Sunum</button></div></div>' +
         panel("hub", "Bölümler", "", '<div class="sec-cards">' + tabs.slice(1).map(function (t, i) {
           var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.defterSayfa ? "1 sayfa" : L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.gmail ? BD.gmail.ADIM.length - 1 : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
@@ -479,7 +482,7 @@
           return '<div class="sec-card soon" role="img" aria-label="' + t[1] + ', yakında"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true">Yakında</span><b>' + t[1] + '</b><small>Hazırlanıyor</small></div>';
         }).join("") : "") + '</div>' + (L.hook ? '<div class="hook"><b>Düşün</b>' + esc(L.hook) + '</div>' : "") + '<div class="sec-cta"><div id="secDone" class="sec-done" hidden>' + mascot() + '<p class="progress full">Bu dersin bütün görevlerini bitirdin! İstediğin bölüme tekrar bakabilirsin.</p></div></div>')) +
 
-      '<div class="tabs" id="tabs" role="tablist" aria-label="Ders bölümleri">' + tabs.map(function (t, i) {
+      '<div class="tabs" id="tabs" role="tablist" aria-label="Ders bölümleri"' + (only ? " hidden" : "") + '>' + tabs.map(function (t, i) {
         var on = t[0] === active;
         return '<button type="button" class="tab" role="tab" id="t-' + t[0] + '" data-tab="' + t[0] + '" data-n="' + (i + 1) + '" data-name="' + t[1] + '" aria-controls="b-' + t[0] + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '"><span>' + (i + 1) + '</span>' + t[1] + '</button>';
       }).join("") + '</div>' +
@@ -508,7 +511,7 @@
         '<div class="row"><button type="button" class="btn primary" id="resetYes">Evet, sıfırla</button><button type="button" class="btn" id="resetNo">Vazgeç</button></div></div></div>') : "") +
 
       // defterSayfa varsa öğretmenin ders notu düz beyaz A4 sayfa olarak gelir (assets/defter-sayfa.js); öğrenci bitirince tek düğmeye basar
-      (L.defterSayfa ? panel("defter", "Deftere yaz", T ? "Öğrenciler bu sayfayı defterine geçirir. Tahtaya yansıtabilir ya da yazdırabilirsiniz." : "Bu sayfayı defterine geçir. Bitirince alttaki düğmeye bas.",
+      (only ? "" : L.defterSayfa ? panel("defter", "Deftere yaz", T ? "Öğrenciler bu sayfayı defterine geçirir. Tahtaya yansıtabilir ya da yazdırabilirsiniz." : "Bu sayfayı defterine geçir. Bitirince alttaki düğmeye bas.",
         BD.defterSayfa.html(L.title, L.defterSayfa) +
         (T ? "" : '<div class="nb-foot a4-foot"><span class="progress" id="a4Prog" role="status"></span><button type="button" class="btn primary" id="a4Done"></button></div>')) :
       panel("defter", "Deftere yaz", T ? "Öğrenciler yalnızca bu maddeleri defterine geçirir. Kısa tutulduğu için derste yazmaya zaman kalır." : "Sadece bu maddeleri defterine geçir. Yazdıkça yanındaki kutuyu işaretle.",
@@ -698,6 +701,7 @@
     var go = function (i) {
       var n = Math.max(0, Math.min(slides.length - 1, i));
       if (n !== cur) { slides[n].classList.remove("in-l", "in-r"); slides[n].classList.add(n > cur ? "in-r" : "in-l"); } // ileri sağdan, geri soldan
+      if (n !== cur) $$("video", stage).forEach(function (v) { v.pause(); }); // slayt değişince video susar
       cur = n;
       slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); });
       dots.forEach(function (d, k) { d.classList.toggle("on", k === cur); });
@@ -723,7 +727,7 @@
     stage.addEventListener("click", function (e) {
       var rv = e.target.closest(".reveal");
       if (rv) { rv.nextSibling.hidden = false; rv.nextSibling.focus(); rv.hidden = true; return; } // "Tahmin et" slaytı: tıklama slaytı geçirmez
-      if (e.target.closest(".isim, .eslestir, .soru")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
+      if (e.target.closest(".isim, .eslestir, .soru, video")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
       deck.classList.toggle("fs", on); $("#fs").textContent = on ? "✕ Slayttan çık" : "Tam ekran";
@@ -734,7 +738,7 @@
     $("#fs").onclick = function () { setFs(!deck.classList.contains("fs")); };
     document.onfullscreenchange = function () { if (!document.fullscreenElement && deck.classList.contains("fs")) setFs(false); };
     deck.addEventListener("keydown", function (e) {
-      if (e.key === " " && e.target.tagName === "BUTTON") return; // Boşluk düğmenin kendisine bassın; oklar ve Esc çalışmaya devam etsin
+      if ((e.key === " " && e.target.tagName === "BUTTON") || (e.target.tagName === "VIDEO" && e.key !== "Escape")) return; // videoda Boşluk ve oklar videoyu yönetir // Boşluk düğmenin kendisine bassın; oklar ve Esc çalışmaya devam etsin
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(cur + 1); }
       if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
       if (e.key === "Escape" && deck.classList.contains("fs")) setFs(false);
@@ -757,7 +761,7 @@
       if (key === "slayt") fit(); // gizliyken genişliği sıfırdı
       var bc = $("#bandCta"); if (bc) bc.hidden = key !== "hub"; // bölümün içinde kendi Sonraki bölüm düğmesi var
       // Öğrenci bölümün içindeyken ders bandı görünmez (başlığı ekran okuyucuya kalır); tek şerit bölüm şeridi, tek geri yolu "Bölümler"
-      if (isStudent()) $(".lesson-band").classList.toggle("in-sec", key !== "hub");
+      if (isStudent() && !L.sadeceSunum) $(".lesson-band").classList.toggle("in-sec", key !== "hub");
       var bar = $(".top"), top = $(isStudent() ? (key === "hub" ? ".lesson-band" : "#b-" + key) : "#tabs").getBoundingClientRect().top - (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) - 12;
       if (top < 0 || (key === "slayt" && !isStudent())) window.scrollBy(0, top);
     };

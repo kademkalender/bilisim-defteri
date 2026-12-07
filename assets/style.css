@@ -569,6 +569,9 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .slide-img-wrap{flex:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .slide-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .slide.slide-img .num,.slide.slide-img .bil{background:rgba(18,48,107,.7);padding:.15em .5em;border-radius:var(--radius-sm)}
+/* Video slaytı: video slaytı doldurur, kendi denetimleri altta; numara üste çıkar ki tam ekran düğmesini örtmesin */
+.slide-img-wrap video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.slide.slide-video .num,.slide.slide-video .bil{bottom:auto;top:3%}
 .slide.on.slide-split{display:grid;grid-template-columns:3fr 2fr;gap:1.2em;align-items:center}
 .slide.slide-split > * + *{margin-top:0}
 .slide-text{display:flex;flex-direction:column;min-width:0}

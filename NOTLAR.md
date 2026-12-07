@@ -16,6 +16,17 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-07 (Claude Code): 12. hafta: yalnızca sunum, video sunumun içinde
+
+- Kullanıcı: 12. hafta (BTY.6.4.1, BTY.6.4.2) siteye yalnızca sunumla girsin; haftaya tıklayınca Bölümler, Deftere yaz, Etkinlik, Mini test görünmesin, doğrudan sunum açılsın; siber zorbalık videosu sunumun içinde olsun.
+- content/lessons/6-4-1-bilisim-etigi-telif.js: Claude Slaytlar destesinin 27 slaytı 1600×900 görsel (content/img/6-4-1-bilisim-etigi-telif/). "Kim ne yapmalıydı?" önce boş, sonra cevaplı iki slayt; tam ekran video slaytı (17. slayt) gerçek video: siber-zorbalik-dort-hamle.mp4 (60 sn, 2,5 MB, sesli ve altyazılı), kapak karesi video-kapak.jpg. Toplam 28 slayt. Yeni alan sadeceSunum: true. plan.js 12. hafta bu derse bağlandı, index.html'e eklendi.
+- app.js: sadeceSunum derste tek sekme Sunum (iki rolde), sekme şeridi gizli, Bölümler/Deftere yaz yok, öğrencide ders bandı açık kalır. Öğretmenin hafta listesinde satır açılmaz, doğrudan dersi açan bağlantıdır (→). Yeni slayt türü { video, poster, alt }: videoya tıklamak ve videodayken Boşluk/oklar slaytı geçirmez, slayt değişince video durur.
+- style.css: .slide-video (video slaytı doldurur, numara üst köşede). Katalog: Slayt bileşenine "Video" türü ve kuralı, Hafta listesine "Yalnızca sunum" çeşidi.
+- dogrula.js: sadeceSunum derste defter maddesi ve slayt sayısı kontrolü yok; video ve kapak dosyası var mı bakılır, video boyut uyarısına girmez. Sonuç 0 hata, 1 uyarı (11. haftanın slayt sayısı). Testler 57/57.
+- Tarayıcıda (localhost) öğretmen ve öğrenci rolünde bakıldı: hafta satırı ve "Bu hafta" kartı doğrudan sunumu açıyor, video oynuyor, tam ekranda slaytı dolduruyor, konsol temiz.
+**Yarım kalan işler**
+- [ ] Video H.264/MP4. Pardus'taki Firefox'ta oynadığı laboratuvarda denenmeli (sistemde H.264 kod çözücü gerekir).
+
 ## 2026-11-30 (Claude Code): 11. hafta: öğretmene Ders planı
 
 - Kullanıcı: Öğretmen kısmında Ders planı yok. Ders dosyasına flow (80 dk: 1. ders dikkat çekme, iletişim süreci, araçlar; 2. ders yazılımlar, değerlendirme, Etkinlik, Deftere yaz), assessment (kontrol listesi ve öz değerlendirme, (a)(b)(c) ve BTY.6.3.3 b) ve teacherNotes eklendi. Akış slayt numaralarıyla ve sunumdaki içerikle yazıldı.

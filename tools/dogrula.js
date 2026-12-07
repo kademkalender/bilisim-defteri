@@ -114,7 +114,7 @@ function checkLesson(f, L) {
 
   var covers = L.covers || [];
   // yakinda: true -> yalnızca Sunum ve Deftere yaz hazır; etkinlik, test, bulmaca ve akış kontrolleri ders tamamlanınca açılır
-  var soon = !!L.yakinda;
+  var soon = !!L.yakinda, only = !!L.sadeceSunum; // sadeceSunum: yalnızca Sunum, defter ve slayt sayısı kontrolleri yok
   if (soon && !L.testYok) warn(f, "yakinda: true, ders yarım (" + (L.activities ? "Mini test" : "Etkinlik ve Mini test") + " yok). Tamamlanınca bu alanı silin");
 
   // HATA: covers'taki her bileşen için en az bir slayt, bir defter maddesi, bir test sorusu
@@ -124,14 +124,15 @@ function checkLesson(f, L) {
   (L.quiz || []).forEach(function (q) { if (q.b) quizB[q.b] = true; });
   covers.forEach(function (k) {
     if (!slideB[k]) err(f, "süreç bileşeni \"" + k + "\" için slayt (b alanı) yok");
-    if (!nbB[k]) err(f, "süreç bileşeni \"" + k + "\" için defter maddesi (b alanı) yok");
+    if (!nbB[k] && !only) err(f, "süreç bileşeni \"" + k + "\" için defter maddesi (b alanı) yok");
     if (!quizB[k] && !soon) err(f, "süreç bileşeni \"" + k + "\" için test sorusu (b alanı) yok");
   });
 
-  // HATA/UYARI: slayt görselleri (img/side) — alt metni zorunlu, dosya var mı, boyut
+  // HATA/UYARI: slayt görselleri ve videosu (img/side/video) — alt metni zorunlu, dosya var mı, boyut
   (L.slides || []).forEach(function (s, i) {
-    var file = s.img || s.side;
+    var file = s.img || s.side || s.video;
     if (!file) return;
+    if (s.poster && !fs.existsSync(path.join(ROOT, "content/img", L.id, s.poster))) err(f, "slayt " + (i + 1) + ": video kapak görseli bulunamadı (" + s.poster + ")");
     if (!s.alt || !String(s.alt).trim()) {
       err(f, "slayt " + (i + 1) + ": img/side kullanılıyor ama alt metni yok");
     }
@@ -140,7 +141,7 @@ function checkLesson(f, L) {
       err(f, "slayt " + (i + 1) + ": görsel dosyası bulunamadı (content/img/" + L.id + "/" + file + ")");
     } else {
       var size = fs.statSync(imgPath).size;
-      if (size > 300 * 1024) {
+      if (size > 300 * 1024 && !s.video) { // video bu sınıra girmez
         warn(f, "slayt " + (i + 1) + ": görsel \"" + file + "\" " + Math.round(size / 1024) + " KB (önerilen ≤300 KB)");
       }
     }
@@ -239,9 +240,9 @@ function checkLesson(f, L) {
 
   // UYARI: ICERIK-REHBERI.md §4 ölçüleri
   var slideCount = (L.slides || []).length;
-  if (slideCount < 7 || slideCount > 11) warn(f, "slayt sayısı " + slideCount + " (önerilen 7-11)");
+  if (!only && (slideCount < 7 || slideCount > 11)) warn(f, "slayt sayısı " + slideCount + " (önerilen 7-11)");
   var nbCount = (L.notebook || []).length;
-  if (nbCount < 3 || nbCount > 5) warn(f, "defter madde sayısı " + nbCount + " (önerilen 3-5)");
+  if (!only && (nbCount < 3 || nbCount > 5)) warn(f, "defter madde sayısı " + nbCount + " (önerilen 3-5)");
   var quizCount = (L.quiz || []).length;
   if (!soon && (quizCount < 3 || quizCount > 5)) warn(f, "test soru sayısı " + quizCount + " (önerilen 3-5)");
   var cwCount = (L.crossword || []).length;

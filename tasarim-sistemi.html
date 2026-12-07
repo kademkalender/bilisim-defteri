@@ -485,10 +485,11 @@ body{background:var(--surface-subtle)}
   add({ id: "hafta-listesi", group: "Gezinme", name: "Hafta listesi", cls: ".unit, .week",
     desc: "Temalara bölünmüş 36 hafta. Özel hafta bir önceki haftanın temasında, açılmayan gri satır olarak durur. Öğretmen dersi hafta numarasıyla bulur.",
     where: "Öğretmen ana sayfası, Çalışma kâğıtları. Öğrencide yalnızca Sınav çalışma soruları: her ders bir details.unit, numara karesinde hafta, sağda soru sayısı, açılınca gri zeminde (.exam-body) dersin soruları; üstünde dönem başlığı (.label-h.exam-term).",
-    rules: ["Tema başlığında temanın renginde numara karesi (<code>.tn-sq</code>, <code>aria-hidden</code>); ekran okuyucu için başlığın başında gizli \"Tema 1: \" yazar.", "Satırda \"7. hafta · Ders adı\", sağda kodlar ve sabit genişlikte durum etiketi.", "Özel hafta (Code Week, dönem sonu) açılmayan gri satır: kod yok, etiketi \"Özel hafta\". Bir önceki haftanın temasında durur, temanın hafta aralığına girmez.", "Öğretmende her satır açılır: kazanım, Derse git ve Çalışma kâğıdı. Çalışma kâğıtları sayfasında satır doğrudan kâğıdı açan bağlantıdır.", "Hafta satırları yalnızca öğretmende; öğrenci bu kutuyu yalnızca Sınav çalışma soruları sayfasında görür."],
-    props: [{ k: "tur", l: "Tür", t: "seg", d: "liste", o: [["liste", "Ana sayfa"], ["kagit", "Çalışma kâğıtları"]] }, { k: "acik", l: "Hazır satır açık", t: "bool", d: true }],
+    rules: ["Tema başlığında temanın renginde numara karesi (<code>.tn-sq</code>, <code>aria-hidden</code>); ekran okuyucu için başlığın başında gizli \"Tema 1: \" yazar.", "Satırda \"7. hafta · Ders adı\", sağda kodlar ve sabit genişlikte durum etiketi.", "Özel hafta (Code Week, dönem sonu) açılmayan gri satır: kod yok, etiketi \"Özel hafta\". Bir önceki haftanın temasında durur, temanın hafta aralığına girmez.", "Öğretmende her satır açılır: kazanım, Derse git ve Çalışma kâğıdı. Çalışma kâğıtları sayfasında satır doğrudan kâğıdı açan bağlantıdır.", "Hafta satırları yalnızca öğretmende; öğrenci bu kutuyu yalnızca Sınav çalışma soruları sayfasında görür.", "Yalnızca sunumu olan derste (<code>sadeceSunum: true</code>) satır açılmaz: Çalışma kâğıtları satırı gibi doğrudan dersi açan bağlantıdır (<code>a.week</code>, sonda →). Ders sayfası Sunum'la açılır."],
+    props: [{ k: "tur", l: "Tür", t: "seg", d: "liste", o: [["liste", "Ana sayfa"], ["kagit", "Çalışma kâğıtları"], ["sunum", "Yalnızca sunum"]] }, { k: "acik", l: "Hazır satır açık", t: "bool", d: true }],
     render: function (p) {
       var t = TH[0], plan = BD.plan["5"].filter(function (x) { return x.w >= 4 && x.w <= 7; });
+      if (p.tur === "sunum") return '<section class="unit"><ul class="weeks"><li data-w="12"><a class="week" href="#ders-6-4-1-bilisim-etigi-telif"><span><b class="wk">12. hafta</b> · Bilişim Suçları ve Telif Hakkı</span><span class="row"><span class="tag code">BTY.6.4.1</span><span class="tag code">BTY.6.4.2</span><span class="tag ready">Hazır</span><span aria-hidden="true">→</span></span></a></li></ul></section>';
       if (p.tur === "kagit") return '<section class="unit"><div class="unit-h"><h2><span class="tn-sq" aria-hidden="true" style="background:var(--action-primary)">5</span>5. sınıf</h2></div><ul class="weeks">' +
         '<li><a class="week" href="#yazdir-5-1-6-dosya-klasor"><span><b class="wk">8. hafta</b> · Dosya ve Klasör Yönetimi</span><span class="row"><span class="tag code">BTY.5.1.6</span><span aria-hidden="true">→</span></span></a></li></ul></section>';
       var rows = plan.map(function (x) {
@@ -500,7 +501,7 @@ body{background:var(--surface-subtle)}
       return '<details class="unit" open><summary><div class="unit-h"><h2><span class="tn-sq" aria-hidden="true" style="background:var(--theme-1)">1</span><span class="sr">Tema 1: </span>' + esc(t.name) + '</h2><small>1–8. hafta · ' + t.hours + ' ders saati<span class="chev" aria-hidden="true"></span></small></div></summary><ul class="weeks">' + rows + '</ul></details>';
     },
     width: "full",
-    variants: [["Satır kapalı", { acik: false }], ["Satır açık", {}], ["Çalışma kâğıtları", { tur: "kagit" }]]
+    variants: [["Satır kapalı", { acik: false }], ["Satır açık", {}], ["Çalışma kâğıtları", { tur: "kagit" }], ["Yalnızca sunum", { tur: "sunum" }]]
   });
 
   add({ id: "ders-bandi", group: "Gezinme", name: "Ders bandı", cls: ".lesson-band",
@@ -550,6 +551,7 @@ body{background:var(--surface-subtle)}
   // Slayt: gerçek ders verisi (5-1-6)
   var slideOf = function (s, i, open) {
     var num = '<span class="num">' + (i + 1) + '</span>';
+    if (s.video) return '<div class="slide slide-img slide-video on"><div class="slide-img-wrap"><video src="content/img/6-4-1-bilisim-etigi-telif/' + s.video + '" poster="content/img/6-4-1-bilisim-etigi-telif/' + s.poster + '" controls preload="metadata" aria-label="' + esc(s.alt) + '"></video></div>' + num + '</div>';
     if (s.type === "title") return '<div class="slide title-slide on"><span class="pill">' + esc(s.pill) + '</span><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p>' + num + '</div>';
     return '<div class="slide on">' + (s.emoji ? '<div class="big-emoji" aria-hidden="true">' + s.emoji + '</div>' : "") + '<h3>' + esc(s.h) + '</h3>' + (s.p ? '<p>' + esc(s.p) + '</p>' : "") +
       (s.list ? '<ul>' + s.list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : "") +
@@ -558,12 +560,12 @@ body{background:var(--surface-subtle)}
   };
   var q0 = L.quiz[0];
   var quizFb = function (q, n) { return n === -1 ? "Süre doldu. " + q.why + " Doğru cevap: " + q.o[q.a] + " ✓" : n < 2 ? "Az kaldı! " + q.hint + " Bir daha dene." : "Bu sefer olmadı. " + q.why + " Doğru cevap: " + q.o[q.a] + " ✓"; };
-  var SLIDES = { baslik: [L.slides[0], 0], metin: [L.slides[2], 2], sutun: [L.slides[4], 4], liste: [L.slides[5], 5], tahmin: [{ h: q0.q, p: q0.o.join(" · "), reveal: q0.o[q0.a] }, 3] };
+  var SLIDES = { baslik: [L.slides[0], 0], metin: [L.slides[2], 2], sutun: [L.slides[4], 4], liste: [L.slides[5], 5], video: [{ video: "siber-zorbalik-dort-hamle.mp4", poster: "video-kapak.jpg", alt: "Video: Dört hamle. Sarper internette satrançta yenilince sınıf grubunda alay konusu olur." }, 6], tahmin: [{ h: q0.q, p: q0.o.join(" · "), reveal: q0.o[q0.a] }, 3] };
   add({ id: "slayt", group: "Ders içeriği", name: "Slayt", cls: ".deck, .slide",
     desc: "Tahtaya yansıtılan ders sunumu. Öğrenci aynı sunumu kendi bilgisayarında açar.",
     where: "Sunum bölümü.",
-    rules: ["16:9, koyu lacivert zemin, başlık sarı (<code>--highlight</code>).", "Slayt kaydırmadan ekrana sığacak kadar büyür; yazılar slayt genişliğine göre ölçeklenir.", "Tahmin et slaytında cevap düğmeyle açılır.", "Altta önceki/sonraki, sayaç, noktalar ve yeşil Tam ekran düğmesi (<code>.fs-go</code>).", "Tam ekranda (<code>.fs-bar</code>) noktalar gizlenir, Sonraki en sağa geçer, Tam ekran düğmesi ortada kırmızı \"✕ Slayttan çık\" olur (<code>.fs-exit</code>). Esc de çıkarır.", "Öğrencide son slaytta \"Sonraki\" düğmesi mavi dolu \"Sonraki bölüm: …\" olur ve sonraki bölümü açar (<code>.go-sec</code>); 1366×768'de alttaki Sonraki bölüm düğmesi ekranın altında kalır. Telefonda bu düğme alt satırda tam genişlik. Öğretmende son slaytta Sonraki pasif kalır."],
-    props: [{ k: "son", l: "Öğrenci, son slayt", t: "bool", d: false }, { k: "fs", l: "Tam ekran", t: "bool", d: false }, { k: "tur", l: "Tür", t: "seg", d: "metin", o: [["baslik", "Başlık"], ["metin", "Metin"], ["liste", "Liste"], ["sutun", "Sütun"], ["tahmin", "Tahmin et"]] }, { k: "cevap", l: "Cevap açık", t: "bool", d: false }],
+    rules: ["16:9, koyu lacivert zemin, başlık sarı (<code>--highlight</code>).", "Slayt kaydırmadan ekrana sığacak kadar büyür; yazılar slayt genişliğine göre ölçeklenir.", "Tahmin et slaytında cevap düğmeyle açılır.", "Altta önceki/sonraki, sayaç, noktalar ve yeşil Tam ekran düğmesi (<code>.fs-go</code>).", "Tam ekranda (<code>.fs-bar</code>) noktalar gizlenir, Sonraki en sağa geçer, Tam ekran düğmesi ortada kırmızı \"✕ Slayttan çık\" olur (<code>.fs-exit</code>). Esc de çıkarır.", "Video slaytı (<code>{ video, poster, alt }</code>, <code>.slide-video</code>): video slaytı doldurur, tarayıcının kendi denetimleri altta. Videoya tıklamak ve videodayken Boşluk ya da oklar slaytı geçirmez; slayt değişince video durur. Numara üst köşeye çıkar, tam ekran düğmesini örtmez. Altyazı videonun içine gömülüdür; alt metin anlatımın özetidir.", "Öğrencide son slaytta \"Sonraki\" düğmesi mavi dolu \"Sonraki bölüm: …\" olur ve sonraki bölümü açar (<code>.go-sec</code>); 1366×768'de alttaki Sonraki bölüm düğmesi ekranın altında kalır. Telefonda bu düğme alt satırda tam genişlik. Öğretmende son slaytta Sonraki pasif kalır."],
+    props: [{ k: "son", l: "Öğrenci, son slayt", t: "bool", d: false }, { k: "fs", l: "Tam ekran", t: "bool", d: false }, { k: "tur", l: "Tür", t: "seg", d: "metin", o: [["baslik", "Başlık"], ["metin", "Metin"], ["liste", "Liste"], ["sutun", "Sütun"], ["tahmin", "Tahmin et"], ["video", "Video"]] }, { k: "cevap", l: "Cevap açık", t: "bool", d: false }],
     render: function (p) {
       var s = SLIDES[p.tur], n = L.slides.length;
       return '<div class="deck"><div class="stage" tabindex="0" role="group" aria-label="Ders slaytları">' + slideOf(s[0], s[1], bool(p.cevap)) + '</div>' +
@@ -572,7 +574,7 @@ body{background:var(--surface-subtle)}
     },
     wrap: function (p, h) { return '<div style="width:760px;max-width:100%">' + h + '</div>'; },
     width: "full",
-    variants: [["Başlık", { tur: "baslik" }], ["Metin", {}], ["Sütunlar", { tur: "sutun" }], ["Tahmin et, cevap açık", { tur: "tahmin", cevap: true }], ["Öğrenci, son slayt", { son: true }], ["Tam ekran", { fs: true }]]
+    variants: [["Başlık", { tur: "baslik" }], ["Metin", {}], ["Sütunlar", { tur: "sutun" }], ["Tahmin et, cevap açık", { tur: "tahmin", cevap: true }], ["Video", { tur: "video" }], ["Öğrenci, son slayt", { son: true }], ["Tam ekran", { fs: true }]]
   });
 
   add({ id: "iletisim", group: "Ders içeriği", name: "İletişim simülasyonu", cls: ".isim",
