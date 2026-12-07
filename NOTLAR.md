@@ -24,8 +24,9 @@ Kayıt şablonu:
 - style.css: .slide-video (video slaytı doldurur, numara üst köşede). Katalog: Slayt bileşenine "Video" türü ve kuralı, Hafta listesine "Yalnızca sunum" çeşidi.
 - dogrula.js: sadeceSunum derste defter maddesi ve slayt sayısı kontrolü yok; video ve kapak dosyası var mı bakılır, video boyut uyarısına girmez. Sonuç 0 hata, 1 uyarı (11. haftanın slayt sayısı). Testler 57/57.
 - Tarayıcıda (localhost) öğretmen ve öğrenci rolünde bakıldı: hafta satırı ve "Bu hafta" kartı doğrudan sunumu açıyor, video oynuyor, tam ekranda slaytı dolduruyor, konsol temiz.
+- Sonradan: Pardus'taki Firefox H.264 için sistem kitaplığı istediğinden videonun WebM (VP9 + Opus, 2,2 MB) kopyası eklendi. Slaytta önce WebM, oynatamayan tarayıcı MP4'e geçer (alan: webm). dogrula.js WebM dosyasına da bakar. Tarayıcıda WebM'in seçilip oynadığı görüldü.
 **Yarım kalan işler**
-- [ ] Video H.264/MP4. Pardus'taki Firefox'ta oynadığı laboratuvarda denenmeli (sistemde H.264 kod çözücü gerekir).
+- [ ] Laboratuvarda Pardus Firefox'ta video bir kez açılıp bakılmalı (WebM ile sorun beklenmiyor).
 
 ## 2026-11-30 (Claude Code): 11. hafta: öğretmene Ders planı
 

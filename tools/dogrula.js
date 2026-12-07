@@ -132,6 +132,7 @@ function checkLesson(f, L) {
   (L.slides || []).forEach(function (s, i) {
     var file = s.img || s.side || s.video;
     if (!file) return;
+    if (s.webm && !fs.existsSync(path.join(ROOT, "content/img", L.id, s.webm))) err(f, "slayt " + (i + 1) + ": WebM videosu bulunamadı (" + s.webm + ")");
     if (s.poster && !fs.existsSync(path.join(ROOT, "content/img", L.id, s.poster))) err(f, "slayt " + (i + 1) + ": video kapak görseli bulunamadı (" + s.poster + ")");
     if (!s.alt || !String(s.alt).trim()) {
       err(f, "slayt " + (i + 1) + ": img/side kullanılıyor ama alt metni yok");
