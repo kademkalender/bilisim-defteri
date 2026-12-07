@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-07 (Claude Code): 12. hafta sunumu: iki slayt düzeltmesi
+
+- Kullanıcı isteğiyle sitedeki 26. slayt ("Kim ne yapmalıydı?" sorusunun boş hâli) kaldırıldı; cevaplı hâli kaldı. Sunum 27 slayt.
+- Son slayttan (Öz değerlendirme) "Yapabiliyorsan başparmağını kaldır!" silindi, görsel yeniden üretildi. Claude Slaytlar destesinin kendisi değişmedi.
+- dogrula.js 0 hata; tarayıcıda 27 slayt ve görseller yükleniyor. Kullanıcı sormadan push istedi.
+
 ## 2026-12-07 (Claude Code): 12. hafta: yalnızca sunum, video sunumun içinde
 
 - Kullanıcı: 12. hafta (BTY.6.4.1, BTY.6.4.2) siteye yalnızca sunumla girsin; haftaya tıklayınca Bölümler, Deftere yaz, Etkinlik, Mini test görünmesin, doğrudan sunum açılsın; siber zorbalık videosu sunumun içinde olsun.

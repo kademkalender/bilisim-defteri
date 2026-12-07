@@ -15,7 +15,7 @@ BD.lesson({
   sadeceSunum: true, // yalnızca Sunum sekmesi; hafta satırı doğrudan sunumu açar
 
   // Slaytlar 12. hafta Claude Slaytlar sunumundan birebir görsel olarak alındı: content/img/6-4-1-bilisim-etigi-telif/
-  // Animasyonlu slaytlar son hâliyle; "Kim ne yapmalıydı?" önce boş, sonra cevaplarla iki slayt. Video slaytı: assets/app.js slideHtml (s.video).
+  // Animasyonlu slaytlar son hâliyle; "Kim ne yapmalıydı?" cevaplarıyla tek slayt. Video slaytı: assets/app.js slideHtml (s.video).
   slides: [
     { img: "01-cover.png", alt: "6. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 12. HAFTA. Bilişim Etiği ve Telif Hakkı. Bilişim etiği ve ilkeleri · Güvenlik riskleri ve önlemler Bilişim suçları ve siber zorbalık · Telif hakkı." },
     { img: "02-mesaj.png", alt: "BİR HİKÂYE DİNLEYELİM. Gezi dönüşündeki fotoğraf. 1. Otobüste. En yakın arkadaşı Kaan uyuyakalınca Mert, ağzı açık uyuduğu anın fotoğrafını çeker. 2. Sınıf grubunda. “Çok komik!” diyerek sormadan sınıf grubuna atar. Alaycı yorumlar gelir, fotoğraf başka sınıflara yayılır. 3. Ertesi sabah. Kaan, Mert’le konuşmaz ve okula gelmek istemez. Mert: “Sadece şaka yaptım. ”. Sen o sınıf grubunda olsaydın, fotoğrafı gördüğünde ne yapardın?" },
@@ -42,9 +42,8 @@ BD.lesson({
     { img: "23-eserler.png", alt: "TELİF HAKKI. Korunan eserler ve semboller. Telif hakkıyla korunan eserler: Kitap ve yazılar. Müzik. Resim ve fotoğraf. Film ve video. Yazılım ve oyunlar. Çizim ve tasarımlar. Semboller: ©. Telif hakkı. ®. Tescilli marka. ™. Marka. ® ve ™ marka içindir. Telif hakkını gösteren işaret ©’dir. © olmasa da eser korunur." },
     { img: "24-icerik.png", alt: "TELİF HAKKI. Her içeriği kullanabilir miyim? Telifli içerik. Sahibinden izin almadan kullanılamaz. Creative Commons. Sahibi, hangi şartlarla kullanılacağını yazmıştır. Çoğunda adını yazmak gerekir. Kamu malı. Koruma süresi dolmuş eserlerdir. Serbestçe kullanılabilir." },
     { img: "25-dur.png", alt: "İKİLİLERLE ETKİNLİK · BİLGİSAYAR. Ödevin için resim bul! Görev: Fen Bilimleri ödevin için bir Van kedisi resmi bul. 1. Ara. Arama kutusuna “Van kedisi” yaz. 2. Görsellere tıkla. Üstteki sekmelerden Görseller’e tıkla. 3. Filtrele. Araçlar › Kullanım hakları › Creative Commons lisansları’nı seç." },
-    { img: "26-mesaj2-soru.png", alt: "MERT İLE KAAN’IN HİKÂYESİNE DÖNELİM. Kim ne yapmalıydı? Mert. Gruptakiler. Kaan. İzinsiz paylaşım gizliliğe saygı ilkesine aykırıdır. Alaycı yorumlarla siber zorbalığa dönüşür. Fotoğraf: CC0 · Wikimedia Commons." },
     { img: "26-mesaj2.png", alt: "MERT İLE KAAN’IN HİKÂYESİNE DÖNELİM. Kim ne yapmalıydı? Mert. Paylaşmadan önce Kaan’a sormalıydı. “Arkadaşım” demek izin yerine geçmez. Fotoğrafı silmeli, Kaan’dan özür dilemeliydi. Gruptakiler. Gülmemeli, alaycı yorum yazmamalıydı. Fotoğrafı başka yere göndermemeliydi. Mert’ten silmesini istemeli, öğretmene söylemeliydi. Kaan. Saklamamalı, ailesine ya da öğretmenine anlatmalıydı. Mesajların ekran görüntüsünü almalıydı. İzinsiz paylaşım gizliliğe saygı ilkesine aykırıdır. Alaycı yorumlarla siber zorbalığa dönüşür. Fotoğraf: CC0 · Wikimedia Commons.", b: "ç" },
-    { img: "27-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Her cümleyi oku. Yapabiliyorsan başparmağını kaldır! Bilişim etiğinin ilkelerini açıklayabilirim. Dijital ortamdaki riskleri ve alabileceğim önlemleri söyleyebilirim. Bilişim suçlarını ayırt edebilir, siber zorbalıkta kimden yardım alacağımı bilirim. Bir içeriği kullanmadan önce telif hakkını sorgulayabilirim.", end: true }
+    { img: "27-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Her cümleyi oku. Bilişim etiğinin ilkelerini açıklayabilirim. Dijital ortamdaki riskleri ve alabileceğim önlemleri söyleyebilirim. Bilişim suçlarını ayırt edebilir, siber zorbalıkta kimden yardım alacağımı bilirim. Bir içeriği kullanmadan önce telif hakkını sorgulayabilirim.", end: true }
   ],
   notebook: []
 });
