@@ -16,6 +16,12 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-10 (Claude Code): 12. hafta yarışması: sade kapak
+
+- Kullanıcı isteği: 20. slayttaki kapakta kurallar ve pist gösterilmesin, üst yazı ve başlık kalsın, "Etkinliğe başla" büyük olsun.
+- Kapak artık yalnızca üst yazı, başlık ve ortada büyük düğme (1366×768'de 242×60 px). Kurallar Etkinlik bölümündeki ad ekranında duruyor.
+- Katalog güncellendi. dogrula.js 0 hata, testler 65/65; tarayıcıda düğme Etkinlik bölümünü açıyor, konsol temiz.
+
 ## 2026-12-10 (Claude Code): 12. hafta yarışması: merdiven yerine yarış pisti
 
 - Kullanıcı merdiveni beğenmedi; dört seçenekten (yarış pisti, cevap kutucukları, maç skoru, merdiveni güzelleştir) yarış pistini seçti.

@@ -91,13 +91,7 @@
 
   function kapakHtml(d) {
     return '<p class="em-ust">' + esc(d.ust || "ETKİNLİK") + '</p><h3>' + esc(d.baslik) + '</h3>' +
-      '<div class="yr-kapak-in"><ul class="yr-kural">' +
-        '<li>İkiliniz adınızı yazar ve yarışma başlar.</li>' +
-        '<li>' + d.sorular.length + ' durum sırayla gelir: biri sende, biri arkadaşında.</li>' +
-        '<li>Her durumda 2 seçenek ve ' + SURE + ' saniye var.</li>' +
-        '<li>Doğru cevap taşını bir kare ileri götürür.</li></ul>' +
-        pist(d, ["", ""], [0, 0], true) + '</div>' +
-      '<button type="button" class="yr-btn yr-ac">Etkinliğe başla →</button>';
+      '<button type="button" class="yr-btn yr-ac">Etkinliğe başla →</button>'; // kurallar Etkinlik bölümündeki ad ekranında
   }
   function girisHtml(d, s) {
     return '<p class="em-ust">' + esc(d.ust || "ETKİNLİK") + '</p><h3>Adınızı yazın</h3>' +

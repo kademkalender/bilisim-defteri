@@ -579,7 +579,7 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .yr-btn:focus-visible,.yr-opt:focus-visible{outline:.12em solid var(--deck-purple);outline-offset:.12em}
 .yr-tekrar{background:var(--deck-paper);color:var(--deck-ink)}
 .yr-tekrar:hover{background:var(--deck-bg)}
-.yr-kapak-in{flex:1;min-height:0;display:flex;align-items:center;margin:.5em 0 .7em}
+.yr-kapak .yr-ac{align-self:center;margin:auto 0;font-size:1.25em;padding:.75em 2.2em;box-shadow:0 .2em .6em rgba(27,36,64,.25)} /* sunumdaki kapak: başlık ve tek büyük düğme */
 .yr-kural{flex:1;list-style:none;margin:0 1.6em 0 0;padding:0}
 .yr-kural li{font-size:.84em;line-height:1.35;background:var(--deck-paper);border-left:.33em solid var(--deck-yellow);border-radius:.5em;padding:.45em .8em}
 .yr-kural li + li{margin-top:.45em}
@@ -629,7 +629,6 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .yr-btns > * + *{margin-left:.6em}
 /* Yarış pisti: iki şerit; ad, kareler (ilki başlangıç), bayrak. Taş doğru sayısı kadar ilerler */
 .yr-pist{flex:none;margin-top:auto;padding-top:.7em;max-width:30em}
-.yr-kapak-in .yr-pist{width:17em;margin-top:0;padding-top:0}
 .yr-son-sol .yr-pist{margin:0 0 1em;padding-top:0}
 .yr-serit{display:flex;align-items:center}
 .yr-serit + .yr-serit{margin-top:.4em}
