@@ -2,10 +2,10 @@
    Akış: kapak ("Etkinliğe başla", sunumun slaytında) → adlar (dersin Etkinlik bölümünde) → sorular sırayla (1. soru 1. oyuncuya, 2. soru 2. oyuncuya...) → sonuç.
    Her soruda iki şık ve 60 saniye. Doğru cevap veren oyuncu merdivende bir basamak çıkar; yanlışta ve süre dolunca çıkmaz,
    doğru şık yeşil olur ve gerekçe görünür. Sonunda kazanan (ya da berabere), "Yeniden oyna" ve "Sunuma dön".
-   Yarışma Etkinlik bölümünde 16:9 bir sahnede oynanır (app.js). Görünüm destenin paletinden (--deck-*, style.css "Yarışma").
+   Yarışma Etkinlik bölümünde, bölümün genişliğine yayılan bir sahnede oynanır (app.js); durum sessionStorage'da tutulur, sayfa yenilenince kaldığı yerden sürer. Görünüm destenin paletinden (--deck-*, style.css "Yarışma").
    Ders slaytında: { yaris: { ust, baslik, sorular: [{ q, opts: ["...", "..."], ok: 0, why: "..." }] }, h: "Başlık" }
    Durum fonksiyonları (start, answer, timeout, next, winner) DOM'a dokunmaz; html(d, s) işaretlemeyi verir (katalog da kullanır).
-   mount(el, d, { giris, onDon }) olayları ve sayacı bağlar; giris: true ise adlarla başlar, "Sunuma dön"den sonra da adlara döner. Sayaç slayt görünmüyorken durur. Test: node --test tools/yaris.test.js */
+   mount(el, d, { giris, onDon, key }) olayları ve sayacı bağlar; giris: true ise adlarla başlar, "Sunuma dön"den sonra da adlara döner. Sayaç slayt görünmüyorken durur. Test: node --test tools/yaris.test.js */
 (function () {
   "use strict";
   var BD = window.BD = window.BD || {};
@@ -23,6 +23,7 @@
     start: function (ad) {
       var n = Y.kapak(); n.ph = "soru";
       n.ad = [0, 1].map(function (i) { var a = String(ad && ad[i] || "").replace(/\s+/g, " ").trim().slice(0, 14); return a || (i + 1) + ". oyuncu"; });
+      if (n.ad[0].toLocaleLowerCase("tr") === n.ad[1].toLocaleLowerCase("tr")) n.ad[1] = n.ad[1].slice(0, 12) + " 2"; // aynı adlar ayırt edilsin
       return n;
     },
     answer: function (s, i, d) {
@@ -49,12 +50,15 @@
     },
 
     mount: function (el, d, opts) {
-      var o = opts || {}, ilk = function () { return o.giris ? Y.giris(Y.kapak()) : Y.kapak(); }, s = ilk();
+      var o = opts || {}, ilk = function () { return o.giris ? Y.giris(Y.kapak()) : Y.kapak(); }, s = load() || ilk();
+      // Sayfa yenilenince oyun kaybolmasın: durum sekmeye özel sessionStorage'da (file:// altında da çalışır)
+      function load() { try { var v = o.key && JSON.parse(sessionStorage.getItem("bd:yaris:" + o.key)); return v && v.ph && v.ad && v.q < d.sorular.length ? v : null; } catch (e) { return null; } }
+      function save() { try { if (o.key) sessionStorage.setItem("bd:yaris:" + o.key, JSON.stringify(s)); } catch (e) {} }
       var draw = function (focusSel) {
         el.innerHTML = Y.html(d, s);
         var f = focusSel && el.querySelector(focusSel); if (f) f.focus({ preventScroll: true });
       };
-      var set = function (n, focusSel) { s = n; draw(focusSel); };
+      var set = function (n, focusSel) { s = n; save(); draw(focusSel); };
       var begin = function () { var ins = el.querySelectorAll(".yr-ad input"); set(Y.start([ins[0].value, ins[1].value], d), ".yr-opt"); };
       el.addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b || b.disabled) return;
@@ -74,14 +78,14 @@
       // Sayaç: yalnızca soru ekranında ve slayt görünürken (offsetParent) işler; süre dolunca cevap ekranı gelir
       setInterval(function () {
         if (s.ph !== "soru" || el.offsetParent === null) return;
-        s = Y.tick(s);
+        s = Y.tick(s); save();
         if (s.ph === "cevap") return draw(".yr-next");
         var t = el.querySelector(".yr-sure"), bar = el.querySelector(".yr-bar span");
         if (t) { t.textContent = s.kalan + " sn"; t.classList.toggle("az", s.kalan <= 10); }
         if (bar) bar.style.width = (100 * s.kalan / SURE) + "%";
       }, 1000);
       draw();
-      return { state: function () { return s; } };
+      return { state: function () { return s; }, oyunda: function () { return s.ph === "soru" || s.ph === "cevap" || s.ph === "son"; } };
     }
   };
 
@@ -98,10 +102,13 @@
   function girisHtml(d, s) {
     return '<p class="em-ust">' + esc(d.ust || "ETKİNLİK") + '</p><h3>Adınızı yazın</h3>' +
       '<div class="yr-adlar">' + [0, 1].map(function (i) {
-        return '<label class="yr-ad yr-p' + i + '"><span>' + (i + 1) + '. oyuncu</span><input type="text" maxlength="14" autocomplete="off" spellcheck="false" value="' + esc(s.ad[i]) + '"></label>';
+        return '<label class="yr-ad yr-p' + i + '"><span>' + (i + 1) + '. oyuncu' + (i === 0 ? ' <small>· ilk durum onun</small>' : '') + '</span><input type="text" maxlength="14" autocomplete="off" spellcheck="false" value="' + esc(s.ad[i]) + '"></label>';
       }).join("") + '</div>' +
-      '<p class="yr-not">İlk durumu 1. oyuncu cevaplar.</p>' +
-      '<button type="button" class="yr-btn yr-basla">Yarışmayı başlat</button>';
+      '<button type="button" class="yr-btn yr-basla">Yarışmayı başlat</button>' +
+      '<ul class="yr-kural yr-kural-alt">' +
+        '<li>' + d.sorular.length + ' durum sırayla gelir: biri sende, biri arkadaşında.</li>' +
+        '<li>Her durumda 2 seçenek ve ' + SURE + ' saniye var.</li>' +
+        '<li>Doğru cevap seni bir basamak yukarı çıkarır.</li></ul>';
   }
   function oyunHtml(d, s) {
     var Q = d.sorular[s.q], t = sira(s), cevap = s.ph === "cevap", dogru = cevap && s.sec === Q.ok, son = s.q + 1 >= d.sorular.length;
@@ -116,7 +123,7 @@
         var cls = !cevap ? "" : i === Q.ok ? " ok" : i === s.sec ? " no" : " dim";
         return '<button type="button" class="yr-opt' + cls + '" data-i="' + i + '"' + (cevap ? " disabled" : "") + '><span class="yr-let" aria-hidden="true">' + L.charAt(i) + '</span><span class="yr-txt"><span class="sr-sr">' + L.charAt(i) + ' seçeneği: </span>' + esc(o) + '</span></button>';
       }).join("") + '</div>' +
-      '<div class="yr-alt"><p class="yr-why" aria-live="polite">' + bilgi + '</p>' +
+      '<div class="yr-alt' + (!cevap ? "" : dogru ? " ok" : " no") + '"><p class="yr-why" aria-live="polite">' + bilgi + '</p>' +
         (cevap ? '<button type="button" class="yr-btn yr-next">' + (son ? "Sonucu gör" : "Sonraki durum") + ' →</button>' : "") + '</div>' +
     '</div>' + merdiven(s.ad, s.puan, false, t) + '</div>';
   }
@@ -132,13 +139,20 @@
   // İki merdiven yan yana: 4 basamak, oyuncunun adı çıktığı basamakta durur. on: vurgulanan oyuncu (sırası gelen ya da kazanan)
   function merdiven(ad, puan, bos, on) {
     return '<div class="yr-merdiven">' + [0, 1].map(function (p) {
-      var name = ad[p] || (p + 1) + ". oyuncu";
+      var name = ad[p] || (p + 1) + ". oyuncu", kisa = kisaAd(ad, p);
       var steps = "";
-      for (var k = BASAMAK; k >= 1; k--) steps += '<li class="yr-b' + (k <= puan[p] ? " cik" : "") + '" style="width:' + (34 + k * 16) + '%">' + (k === puan[p] && !bos ? '<span class="yr-kim">' + esc(name) + '</span>' : "") + '</li>';
+      for (var k = BASAMAK; k >= 1; k--) steps += '<li class="yr-b' + (k <= puan[p] ? " cik" : "") + '" style="width:' + (34 + k * 16) + '%">' + (k === puan[p] && !bos ? '<span class="yr-kim">' + esc(kisa) + '</span>' : "") + '</li>';
       return '<div class="yr-kol yr-p' + p + (on === p ? " on" : "") + '" role="img" aria-label="' + esc(name) + ': ' + puan[p] + ' basamak">' +
-        '<ol class="yr-basamaklar" aria-hidden="true">' + steps + '<li class="yr-b yr-zemin">' + (puan[p] === 0 && !bos ? '<span class="yr-kim">' + esc(name) + '</span>' : "") + '</li></ol></div>';
+        '<ol class="yr-basamaklar" aria-hidden="true">' + steps + '<li class="yr-b yr-zemin">' + (puan[p] === 0 && !bos ? '<span class="yr-kim">' + esc(kisa) + '</span>' : "") + '</li></ol></div>';
     }).join("") + '</div>';
   }
+
+  // Merdivendeki çipte ilk ad ("Gülşen Şükriye" → "Gülşen"); iki kısa ad aynıysa ya da "1. oyuncu" ise tamamı
+  function kisaAd(ad, p) {
+    var tam = function (i) { return ad[i] || (i + 1) + ". oyuncu"; }, ilk = function (i) { return /^\d\. oyuncu$/.test(tam(i)) ? tam(i) : tam(i).split(" ")[0]; };
+    return ilk(0).toLocaleLowerCase("tr") === ilk(1).toLocaleLowerCase("tr") ? tam(p) : ilk(p);
+  }
+  Y.kisaAd = kisaAd;
 
   BD.yaris = Y;
 })();

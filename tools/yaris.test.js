@@ -92,3 +92,19 @@ test("ders yarışmaları: her durumda iki seçenek, doğru şık iki yerde de v
   });
   assert.ok(n > 0, "en az bir ders yarışması bulunmalı");
 });
+
+test("aynı iki ada \" 2\" eklenir; merdivende ilk ad, çakışırsa tam ad", function () {
+  var s = Y.start(["Ayşe", "ayşe"]);
+  assert.deepStrictEqual(Array.from(s.ad), ["Ayşe", "ayşe 2"]);
+  assert.strictEqual(Y.kisaAd(["Gülşen Şükriye", "Mert"], 0), "Gülşen");
+  assert.strictEqual(Y.kisaAd(["Ali Can", "Ali Veli"], 1), "Ali Veli");
+  assert.strictEqual(Y.kisaAd(["1. oyuncu", "2. oyuncu"], 0), "1. oyuncu");
+  assert.strictEqual(Y.kisaAd(Array.from(s.ad), 1), "ayşe 2");
+});
+
+test("cevaptan sonra gerekçe kutusu doğruda ok, yanlışta no sınıfıyla", function () {
+  var s = Y.start(["A", "B"]);
+  assert.ok(Y.html(d, Y.answer(s, 0, d)).indexOf('class="yr-alt ok"') > -1);
+  assert.ok(Y.html(d, Y.answer(s, 1, d)).indexOf('class="yr-alt no"') > -1);
+  assert.ok(Y.html(d, s).indexOf('class="yr-alt"') > -1);
+});

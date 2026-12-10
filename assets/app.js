@@ -725,8 +725,9 @@
     go(0);
     // Yarışma Etkinlik bölümünde; "Sunuma dön" yarışma slaytından sonraki slaytı açar
     var yrEl = $("#b-etkinlik .yaris-yer"), yrSt = yrEl && yrEl.closest(".stage");
-    var fitY = function () { if (yrSt) yrSt.style.fontSize = Math.max(9, yrSt.clientWidth / 46) + "px"; };
-    if (yrEl) { var yk = L.slides.map(function (x) { return !!x.yaris; }).indexOf(true); BD.yaris.mount(yrEl, L.slides[yk].yaris, { giris: true, onDon: function () { showTab("slayt", false); go(yk + 1); stage.focus({ preventScroll: true }); } }); }
+    var fitY = function () { if (yrSt) yrSt.style.fontSize = Math.max(9, Math.min(21, yrSt.clientWidth / 46)) + "px"; };
+    var yrM = null;
+    if (yrEl) { var yk = L.slides.map(function (x) { return !!x.yaris; }).indexOf(true); yrM = BD.yaris.mount(yrEl, L.slides[yk].yaris, { giris: true, key: id, onDon: function () { showTab("slayt", false); go(yk + 1); stage.focus({ preventScroll: true }); } }); }
     $("#prev").onclick = function () { go(cur - 1); };
     $("#next").onclick = function () {
       var k = this.getAttribute("data-sec-next"); // data-tab değil: son slayta geçiren tıklama #app'e varınca bölümü de açmasın
@@ -738,7 +739,7 @@
     stage.addEventListener("click", function (e) {
       var rv = e.target.closest(".reveal");
       if (rv) { rv.nextSibling.hidden = false; rv.nextSibling.focus(); rv.hidden = true; return; } // "Tahmin et" slaytı: tıklama slaytı geçirmez
-      if (e.target.closest(".yr-ac")) { if (deck.classList.contains("fs")) setFs(false); showTab("etkinlik", true); var inp = $("#b-etkinlik .yr-ad input"); if (inp) inp.focus({ preventScroll: true }); return; } // 20. slayt: yarışma Etkinlik bölümünde
+      if (e.target.closest(".yr-ac")) { if (deck.classList.contains("fs")) setFs(false); showTab("etkinlik", true); var inp = $("#b-etkinlik .yr-ad input, #b-etkinlik .yr-opt:not(:disabled), #b-etkinlik .yr-next, #b-etkinlik .yr-tekrar"); if (inp) inp.focus({ preventScroll: true }); return; } // yarıda kaldıysa odak sıradaki düğmede // 20. slayt: yarışma Etkinlik bölümünde
       if (e.target.closest(".isim, .eslestir, .soru, .yaris, video")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
@@ -781,6 +782,7 @@
     lessonTab[id] = $('#tabs .tab[aria-selected="true"]').getAttribute("data-tab");
     setHistory("replaceState", lessonTab[id]);
     tabBack = { id: id, show: function (key) { showTab(key, false, true); } };
+    if (yrM && yrM.oyunda()) showTab("etkinlik", false, true); // sayfa yenilendi, yarışma yarıdaydı: kaldığı yerden
     $("#app").onclick = function (e) {
       var b = e.target.closest("[data-tab]");
       if (b) showTab(b.getAttribute("data-tab"), b.classList.contains("tab-next") || !b.classList.contains("tab"));

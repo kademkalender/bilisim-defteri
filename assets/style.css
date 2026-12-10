@@ -39,7 +39,7 @@
   --slide-bg-light:#1E4FA3;
   /* Claude Slaytlar destesinin paleti: yalnızca destenin görünümündeki slaytlar (eşleştirme, soru) */
   --deck-ink:#1B2440;--deck-soft:#46506B;--deck-bg:#F1F6F9;--deck-paper:#FBFCFD;--deck-line:#D5DEE8;
-  --deck-coral:#D94A2B;--deck-petrol:#0E7C7C;--deck-yellow:#FFC23D;--deck-purple:#6448D1;--deck-green:#2F7F45;
+  --deck-coral:#D94A2B;--deck-coral-d:#B03A1E;--deck-petrol:#0E7C7C;--deck-yellow:#FFC23D;--deck-purple:#6448D1;--deck-green:#2F7F45;
   --deck-coral-l:#FBE3DD;--deck-petrol-l:#D7EFEE;--deck-yellow-l:#FFF1CC;--deck-purple-l:#E7E2FA;--deck-green-l:#DDEFE0;
   /* Öğrenci görünümü: tema ve ders bölümü renkleri. Hepsi beyaz yazıyla en az 5,2:1, defter sarısı koyu yazıyla 10,7:1 */
   --theme-1:#0B7169;--theme-2:#6B3FA0;--theme-3:#1D5FA8;--theme-4:#B0263A;--theme-5:#2E6B30;--theme-6:#A8460F;
@@ -509,7 +509,7 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
    Renkler destenin paletinden (--deck-*). Ölçüler em: sahne 46em genişlik, destedeki 1920 px'te 1em yaklaşık 42 px */
 .slide.slide-em{justify-content:flex-start;padding:3.4% 6.6% 2.6%;background:var(--deck-bg);color:var(--deck-ink)}
 .slide.slide-em > * + *{margin-top:0}
-.slide-em .em-ust{font-size:.72em;font-weight:900;letter-spacing:.07em;color:var(--deck-coral);margin:0 0 .3em}
+.slide-em .em-ust{font-size:.72em;font-weight:900;letter-spacing:.07em;color:var(--deck-coral-d);margin:0 0 .3em}
 .slide.slide-em h3{font-size:1.6em;font-weight:900;color:var(--deck-ink);line-height:1.1}
 .slide-em .num{color:var(--deck-ink);opacity:.45}
 .slide-em .bil{color:var(--deck-ink)}
@@ -568,6 +568,10 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
    1. oyuncu mercan, 2. oyuncu petrol. Sağda iki merdiven, oyuncunun adı çıktığı basamakta */
 .slide.slide-yaris{padding:3.4% 5.5% 3%}
 .slide.slide-yaris .num{display:none} /* sağ alt köşe merdivenin; sayaç zaten deck-bar'da */
+/* Etkinlik bölümünde sahne 16:9'a sıkışmaz: bölümün genişliğine yayılır, yüksekliği içeriğe göre (yazı app.js fitY ile en çok 21 px) */
+.deck.yr-deck,html.role-ogrenci .deck.yr-deck{max-width:none}
+.yr-deck .stage{padding-top:0}
+.yr-deck .slide.slide-yaris{position:relative;min-height:21em;padding:1.2em 1.6em}
 .yaris-yer{flex:1;min-height:0;display:flex;flex-direction:column}
 .yaris{flex:1;min-height:0;display:flex;flex-direction:column}
 .yr-btn{align-self:flex-start;flex:none;font:inherit;font-size:.8em;font-weight:900;padding:.6em 1.3em;border-radius:var(--radius-pill);border:.12em solid var(--deck-ink);background:var(--deck-ink);color:#fff;cursor:pointer}
@@ -582,21 +586,22 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .yr-adlar{display:flex;margin-top:1em}
 .yr-ad{flex:1;display:flex;flex-direction:column;font-size:.76em;font-weight:900}
 .yr-ad + .yr-ad{margin-left:1.4em}
-.yr-ad.yr-p0 span{color:var(--deck-coral)}.yr-ad.yr-p1 span{color:var(--deck-petrol)}
+.yr-ad.yr-p0 span{color:var(--deck-coral-d)}.yr-ad small{font-size:.85em;font-weight:700;color:var(--deck-soft)}.yr-ad.yr-p1 span{color:var(--deck-petrol)}
 .yr-ad input{font:inherit;font-size:1.25em;font-weight:700;margin-top:.3em;padding:.4em .6em;border:.12em solid var(--deck-line);border-radius:.45em;background:var(--deck-paper);color:var(--deck-ink);min-width:0}
 .yr-ad.yr-p0 input:focus{outline:none;border-color:var(--deck-coral);box-shadow:0 0 0 .15em var(--deck-coral-l)}
 .yr-ad.yr-p1 input:focus{outline:none;border-color:var(--deck-petrol);box-shadow:0 0 0 .15em var(--deck-petrol-l)}
-.slide .yr-not{font-size:.7em;color:var(--deck-soft);margin:.7em 0 .9em}
+.yr-basla{margin-top:1em}
+.yr-kural.yr-kural-alt{flex:none;margin:1.4em 0 0;max-width:30em}
 .yr-oyun,.yr-son-in{flex:1;min-height:0;display:flex}
 .yr-sol,.yr-son-sol{flex:1;min-width:0;display:flex;flex-direction:column;margin-right:1.4em}
 .yr-son-sol{justify-content:center}
-.yr-ust{display:flex;align-items:center;font-size:.7em;font-weight:900}
+.yr-ust{display:flex;align-items:center;font-size:.85em;font-weight:900}
 .yr-ust > * + *{margin-left:.8em}
 .yr-sira{padding:.25em .85em;border-radius:var(--radius-pill);color:#fff}
-.yr-sira.yr-p0{background:var(--deck-coral)}.yr-sira.yr-p1{background:var(--deck-petrol)}
+.yr-sira.yr-p0{background:var(--deck-coral-d)}.yr-sira.yr-p1{background:var(--deck-petrol)}
 .yr-say{color:var(--deck-soft)}
-.yr-ust .yr-sure{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--deck-ink)}
-.yr-ust .yr-sure.az{color:var(--deck-coral)}
+.yr-ust .yr-sure{margin-left:auto;font-size:1.15em;font-variant-numeric:tabular-nums;color:var(--deck-ink);background:var(--deck-paper);border:.1em solid var(--deck-line);border-radius:var(--radius-pill);padding:.1em .7em}
+.yr-ust .yr-sure.az{color:#fff;background:var(--deck-coral-d);border-color:var(--deck-coral-d)} /* son 10 saniye */
 .yr-bar{height:.28em;background:var(--deck-line);border-radius:var(--radius-pill);margin-top:.45em;overflow:hidden}
 .yr-bar span{display:block;height:100%;background:var(--deck-yellow);transition:width 1s linear}
 .slide .yr-soru{font-size:1.05em;font-weight:800;line-height:1.3;margin:.7em 0 .6em;color:var(--deck-ink)}
@@ -606,15 +611,18 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .yr-opt:hover:not(:disabled){border-color:var(--deck-ink)}
 .yr-opt:disabled{cursor:default}
 .yr-let{flex:none;width:1.6em;height:1.6em;margin-right:.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--deck-paper);background:var(--deck-purple)}
-.yr-opt[data-i="1"] .yr-let{background:#B07A00}
+.yr-opt[data-i="1"] .yr-let{background:#8A5F00}
 .yr-txt{flex:1;font-size:.82em;line-height:1.3}
 .yr-opt.ok{border:.14em solid var(--deck-green);background:var(--deck-green-l)}
 .yr-opt.ok:after{content:"\2713";flex:none;margin-left:.5em;color:var(--deck-green);font-weight:900}
 .yr-opt.no{border-color:var(--deck-coral);background:var(--deck-coral-l)}
 .yr-opt.dim{opacity:.45}
-.yr-alt{display:flex;align-items:flex-end;margin-top:auto;padding-top:.5em}
-.slide .yr-why{flex:1;font-size:.7em;line-height:1.35;margin:0 .9em 0 0;color:var(--deck-soft)}
-.yr-ok{color:var(--deck-green)}.yr-no{color:var(--deck-coral)}
+.yr-alt{display:flex;align-items:center;margin-top:.8em}
+.slide .yr-why{flex:1;font-size:.82em;line-height:1.4;margin:0 .9em 0 0;color:var(--deck-ink)}
+.yr-alt.ok .yr-why,.yr-alt.no .yr-why{border-radius:.5em;padding:.55em .85em;border-left:.33em solid}
+.yr-alt.ok .yr-why{background:var(--deck-green-l);border-color:var(--deck-green)}
+.yr-alt.no .yr-why{background:var(--deck-coral-l);border-color:var(--deck-coral-d)}
+.yr-ok{color:#24663A}.yr-no{color:var(--deck-coral-d)}
 .yr-kupa{font-size:2.3em;line-height:1}
 .slide .yr-skor{font-size:.8em;color:var(--deck-soft);margin:.3em 0 .9em}
 .yr-btns{display:flex}

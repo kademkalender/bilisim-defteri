@@ -16,6 +16,19 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-10 (Claude Code): 12. hafta yarışması: dış göz incelemesi düzeltmeleri
+
+- Kullanıcı yarışma için outsider-design-review istedi (6. sınıf öğrencisi gözüyle, 1366×768). Kullanıcı "Hepsini düzelt" dedi.
+- Etkinlik bölümünde sahne artık 16:9'a sıkışmıyor, bölüm genişliğine yayılıyor (yazı tabanı en çok 21 px). Seçenek metni 12,7 px'ten 17 px'e, gerekçe 10,4 px'ten 17 px'e çıktı.
+- Cevaptan sonraki gerekçe seçeneklerin hemen altında renkli kutuda (doğruda yeşil, yanlışta mercan).
+- Sıra ve süre büyüdü; süre son 10 saniyede mercan zemine dönüyor.
+- Kontrast: yeni `--deck-coral-d` (#B03A1E) üst etikette (bütün düzenli slaytlarda), "Bu sefer olmadı", sıra rozeti ve 1. oyuncu etiketinde; B rozeti #8A5F00. Ölçümde 4,5:1 altında yazı kalmadı.
+- Ad ekranı: alttaki küçük not kaldırıldı ("ilk durum onun" 1. oyuncu etiketinde), kurallar ad kutularının altında tekrar yazıyor.
+- Merdivendeki çipte ilk ad görünüyor; aynı iki ad yazılırsa ikincisine " 2" ekleniyor.
+- Yarışma durumu sessionStorage'da (`bd:yaris:<ders id>`): sayfa yenilenince Etkinlik bölümü kaldığı yerden açılıyor. Yarıda kalmış oyuna dönünce odak sıradaki düğmede.
+- Katalog kuralları güncellendi, testler 8'e çıktı. dogrula.js 0 hata, testler 65/65. Tarayıcıda öğrenci rolünde oynandı, yenileme ve "Sunuma dön" denendi, konsol temiz.
+- Açık sorular (kullanıcıya): 60 saniye yeterli mi, sonuçta ortak puan da gösterilsin mi.
+
 ## 2026-12-10 (Claude Code): 12. hafta: 20. slaytta ikili yarışma
 
 - Kullanıcı: 19. slayttan sonra, Telif Hakkı'na geçmeden, işlenen konularla ilgili iki seçenekli bir etkinlik olsun; 20. slayttaki düğme açsın. Kararlar birlikte verildi: bilgisayarda ikili oynar, iki ad girilir, 8 durum sırayla (biri bir oyuncuya, biri öbürüne), her durumda 60 sn, doğru cevap merdivende bir basamak çıkarır, sonunda kazanan. Seçenekler "yerim / yemem" gibi değil, ikisi de akla yatkın; dil 6. sınıfa göre sade; doğru seçenek A B B A B A A B sırasıyla değişir. 8 durumun metni kullanıcı onayından sonra yazıldı (etik 2, riskler ve önlemler 2, suçlar 2, siber zorbalık 2).
