@@ -1,11 +1,11 @@
 /* Yarışma slaytı: iki kişilik "Yapmalı mıyım, yapmamalı mıyım?" yarışması. Bilgisayar başındaki ikili oynar.
-   Akış: kapak ("Etkinliğe başla") → adlar → sorular sırayla (1. soru 1. oyuncuya, 2. soru 2. oyuncuya...) → sonuç.
+   Akış: kapak ("Etkinliğe başla", sunumun slaytında) → adlar (dersin Etkinlik bölümünde) → sorular sırayla (1. soru 1. oyuncuya, 2. soru 2. oyuncuya...) → sonuç.
    Her soruda iki şık ve 60 saniye. Doğru cevap veren oyuncu merdivende bir basamak çıkar; yanlışta ve süre dolunca çıkmaz,
    doğru şık yeşil olur ve gerekçe görünür. Sonunda kazanan (ya da berabere), "Yeniden oyna" ve "Sunuma dön".
-   Ekran slaytın tamamını kaplar, sunum tam ekrandayken de çalışır. Görünüm destenin paletinden (--deck-*, style.css "Yarışma").
+   Yarışma Etkinlik bölümünde 16:9 bir sahnede oynanır (app.js). Görünüm destenin paletinden (--deck-*, style.css "Yarışma").
    Ders slaytında: { yaris: { ust, baslik, sorular: [{ q, opts: ["...", "..."], ok: 0, why: "..." }] }, h: "Başlık" }
    Durum fonksiyonları (start, answer, timeout, next, winner) DOM'a dokunmaz; html(d, s) işaretlemeyi verir (katalog da kullanır).
-   mount(el, d, { onDon }) olayları ve sayacı bağlar. Sayaç slayt görünmüyorken durur. Test: node --test tools/yaris.test.js */
+   mount(el, d, { giris, onDon }) olayları ve sayacı bağlar; giris: true ise adlarla başlar, "Sunuma dön"den sonra da adlara döner. Sayaç slayt görünmüyorken durur. Test: node --test tools/yaris.test.js */
 (function () {
   "use strict";
   var BD = window.BD = window.BD || {};
@@ -49,7 +49,7 @@
     },
 
     mount: function (el, d, opts) {
-      var s = Y.kapak(), o = opts || {};
+      var o = opts || {}, ilk = function () { return o.giris ? Y.giris(Y.kapak()) : Y.kapak(); }, s = ilk();
       var draw = function (focusSel) {
         el.innerHTML = Y.html(d, s);
         var f = focusSel && el.querySelector(focusSel); if (f) f.focus({ preventScroll: true });
@@ -63,7 +63,7 @@
         else if (b.classList.contains("yr-opt")) set(Y.answer(s, +b.getAttribute("data-i"), d), ".yr-next");
         else if (b.classList.contains("yr-next")) set(Y.next(s, d), s.q + 1 >= d.sorular.length ? ".yr-tekrar" : ".yr-opt");
         else if (b.classList.contains("yr-tekrar")) set(Y.giris(Y.kapak()), ".yr-ad input");
-        else if (b.classList.contains("yr-don")) { set(Y.kapak()); if (o.onDon) o.onDon(); }
+        else if (b.classList.contains("yr-don")) { set(ilk()); if (o.onDon) o.onDon(); }
       });
       el.addEventListener("keydown", function (e) {
         if (e.key !== "Enter" || !e.target.closest(".yr-ad")) return;

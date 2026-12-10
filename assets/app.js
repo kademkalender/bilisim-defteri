@@ -455,12 +455,16 @@
 
     // yakinda: true olan derste yalnızca Sunum ve Deftere yaz hazır; Etkinlik ve Mini test öğrencide "Yakında" kartı, öğretmende Ders planı yok
     var soon = !!L.yakinda, only = !!L.sadeceSunum; // only: yalnızca Sunum, sekme şeridi ve Bölümler yok
-    var tabs = only ? [["slayt", "Sunum"]] : soon ? (T ? (L.flow ? [["akis", "Ders planı"]] : []) : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
+    var YR = only ? L.slides.filter(function (x) { return x.yaris; })[0] : null; // yalnızca sunumlu derste etkinlik: 20. slayttaki düğme açar
+    var tabs = only ? [["slayt", "Sunum"]].concat(YR ? [["etkinlik", "Etkinlik"]] : []) : soon ? (T ? (L.flow ? [["akis", "Ders planı"]] : []) : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
       : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
     var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : tabs[0][0];
     var panel = function (key, title, text, body) {
-      var i = tabs.map(function (t) { return t[0]; }).indexOf(key), nx = key === "hub" ? null : tabs[i + 1];
+      var i = tabs.map(function (t) { return t[0]; }).indexOf(key), nx = key === "hub" || only ? null : tabs[i + 1];
       var head = key === "hub" ? '<h2 class="label-h hub-h">' + title + '</h2>'
+        // Yalnızca sunumlu derste Etkinlik: iki rolde de bölüm şeridi, tek geri yolu "Sunuma dön"
+        : only && key !== "slayt" ? '<div class="block-h"><span class="sq sec-' + key + '">' + icon(key) + '</span><div><small class="bh-ctx">' + L.grade + '. sınıf · ' + L.week + '. hafta · ' + esc(L.title) + '</small><h2>' + title + '</h2><p>' + text + '</p></div>' +
+          '<button type="button" class="btn sec-back" data-tab="slayt">' + icon("back") + ' Sunuma dön</button></div>'
         : T || only ? '<h2 class="sr">' + title + '</h2>' + (text ? '<p class="hint block-hint">' + text + '</p>' : "")
         // Öğrenci: ders bandı bölüm açıkken gizlenir, ders bilgisi ve ilerleme bu tek şeritte
         : '<div class="block-h"><span class="sq sec-' + key + '">' + icon(key) + '</span><div><small class="bh-ctx">' + L.grade + '. sınıf · ' + L.week + '. hafta · ' + esc(L.title) + '</small><h2>' + title + '</h2><p>' + text + '</p></div>' +
@@ -522,7 +526,9 @@
         L.notebook.map(function (n, i) { var d = nbDone.indexOf(i) >= 0; return '<li class="' + (d ? "done" : "") + '"><input type="checkbox" id="nb-' + i + '" data-i="' + i + '"' + (d ? " checked" : "") + '><label for="nb-' + i + '">' + n.t + '</label></li>'; }).join("") +
         '</ul><div class="nb-foot"><span class="progress" id="nbProg" role="status"></span></div></div>'))) +
 
-      (soon && !L.activities ? "" : panel("etkinlik", "Etkinlik", L.gmail && envNow() !== "kagit" ? (T ? "Öğrenciler öğretmene ilk e-postayı simülasyonda gönderir. Rehber ekranı karartıp sıradaki adımı aydınlatır. Yazılanlar hiçbir yere gönderilmez." : "Öğretmenine ilk e-postanı gönder. Aydınlanan yere bak, balondakini yap.") : T ? (L.sim && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
+      (YR ? panel("etkinlik", "Etkinlik", T ? "Öğrenciler ikili oynar: adlarını yazar, durumları sırayla cevaplar. Her durumda 60 saniye var." : "Arkadaşınla adlarınızı yazın, durumları sırayla cevaplayın.",
+        '<div class="deck yr-deck"><div class="stage"><div class="slide slide-em slide-yaris on"><div class="yaris-yer"></div></div></div></div>') : "") +
+      (only || (soon && !L.activities) ? "" : panel("etkinlik", "Etkinlik", L.gmail && envNow() !== "kagit" ? (T ? "Öğrenciler öğretmene ilk e-postayı simülasyonda gönderir. Rehber ekranı karartıp sıradaki adımı aydınlatır. Yazılanlar hiçbir yere gönderilmez." : "Öğretmenine ilk e-postanı gönder. Aydınlanan yere bak, balondakini yap.") : T ? (L.sim && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
         (T ? '<div class="env-switch"><span class="lbl">Sınıf ortamı:</span>' + envBtns + '<span class="hint">Seçime göre etkinlik değişir.</span></div>' +
           (S.env === "kagit" ? '<div class="hook"><b>Bilgisayarsız sınıf</b>Bu dersin tamamını çalışma kâğıdıyla yapabilirsiniz. <a href="#yazdir-' + id + '">Çalışma kâğıdını aç</a></div>' : "") : "") +
         (L.infoCards ? '<h3 style="font-size:var(--fs-lg)">Bilgi kartları <span class="hint" style="font-weight:400">internet olmadan araştırma için</span></h3><div class="info-cards">' + L.infoCards.map(function (c) { return '<div class="info-card"><h3>' + esc(c.h) + '</h3><p>' + esc(c.p) + '</p></div>'; }).join("") + '</div>' : "") +
@@ -695,7 +701,7 @@
     bindSlideImages(deck);
     // Küçük ekranda sahne kareye yakındır (style.css), yazı da oranla büyür.
     var fit = function () { var w = stage.clientWidth; stage.style.fontSize = (window.innerWidth <= 560 ? Math.max(11, w / 30) : Math.max(9, w / 46)) + "px"; };
-    fit(); window.onresize = fit;
+    fit(); window.onresize = function () { fit(); fitY(); };
     $$(".isim", stage).forEach(function (el) { BD.iletisim.mount(el); });
     $$(".slide-soru", stage).forEach(function (sl) { BD.soru.mount($(".soru", sl), L.slides[+sl.getAttribute("data-i")].soru); });
     $$(".slide-em:not(.slide-soru):not(.slide-yaris)", stage).forEach(function (sl) { var k = +sl.getAttribute("data-i"); BD.eslestir.mount($(".eslestir", sl), L.slides[k].eslestir, id + ":" + k, "content/img/" + id + "/"); });
@@ -717,7 +723,10 @@
       if (last) setTabDone("slayt", true);
     };
     go(0);
-    $$(".slide-yaris", stage).forEach(function (sl) { var k = +sl.getAttribute("data-i"); BD.yaris.mount($(".yaris-yer", sl), L.slides[k].yaris, { onDon: function () { go(k + 1); stage.focus({ preventScroll: true }); } }); }); // "Sunuma dön" sonraki slayta geçer
+    // Yarışma Etkinlik bölümünde; "Sunuma dön" yarışma slaytından sonraki slaytı açar
+    var yrEl = $("#b-etkinlik .yaris-yer"), yrSt = yrEl && yrEl.closest(".stage");
+    var fitY = function () { if (yrSt) yrSt.style.fontSize = Math.max(9, yrSt.clientWidth / 46) + "px"; };
+    if (yrEl) { var yk = L.slides.map(function (x) { return !!x.yaris; }).indexOf(true); BD.yaris.mount(yrEl, L.slides[yk].yaris, { giris: true, onDon: function () { showTab("slayt", false); go(yk + 1); stage.focus({ preventScroll: true }); } }); }
     $("#prev").onclick = function () { go(cur - 1); };
     $("#next").onclick = function () {
       var k = this.getAttribute("data-sec-next"); // data-tab değil: son slayta geçiren tıklama #app'e varınca bölümü de açmasın
@@ -729,6 +738,7 @@
     stage.addEventListener("click", function (e) {
       var rv = e.target.closest(".reveal");
       if (rv) { rv.nextSibling.hidden = false; rv.nextSibling.focus(); rv.hidden = true; return; } // "Tahmin et" slaytı: tıklama slaytı geçirmez
+      if (e.target.closest(".yr-ac")) { if (deck.classList.contains("fs")) setFs(false); showTab("etkinlik", true); var inp = $("#b-etkinlik .yr-ad input"); if (inp) inp.focus({ preventScroll: true }); return; } // 20. slayt: yarışma Etkinlik bölümünde
       if (e.target.closest(".isim, .eslestir, .soru, .yaris, video")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
@@ -761,10 +771,11 @@
       });
       if (focus && isStudent()) { var hd = $("#b-" + key + " h2"); hd.tabIndex = -1; hd.focus({ preventScroll: true }); }
       if (key === "slayt") fit(); // gizliyken genişliği sıfırdı
+      if (key === "etkinlik") fitY();
       var bc = $("#bandCta"); if (bc) bc.hidden = key !== "hub"; // bölümün içinde kendi Sonraki bölüm düğmesi var
       // Öğrenci bölümün içindeyken ders bandı görünmez (başlığı ekran okuyucuya kalır); tek şerit bölüm şeridi, tek geri yolu "Bölümler"
-      if (isStudent() && !L.sadeceSunum) $(".lesson-band").classList.toggle("in-sec", key !== "hub");
-      var bar = $(".top"), top = $(isStudent() ? (key === "hub" ? ".lesson-band" : "#b-" + key) : "#tabs").getBoundingClientRect().top - (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) - 12;
+      if (isStudent()) $(".lesson-band").classList.toggle("in-sec", L.sadeceSunum ? key === "etkinlik" : key !== "hub"); // yalnızca sunumlu derste bant sunumda görünür, Etkinlik'te gizlenir
+      var bar = $(".top"), top = $(isStudent() || L.sadeceSunum ? (key === "hub" ? ".lesson-band" : "#b-" + key) : "#tabs").getBoundingClientRect().top - (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) - 12;
       if (top < 0 || (key === "slayt" && !isStudent())) window.scrollBy(0, top);
     };
     lessonTab[id] = $('#tabs .tab[aria-selected="true"]').getAttribute("data-tab");
