@@ -304,6 +304,7 @@
     if (s.type === "title") return '<div class="slide title-slide' + (i === 0 ? " on" : "") + '"><span class="pill">' + esc(s.pill) + '</span><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p>' + num + '</div>';
     if (s.iletisim) return '<div class="slide slide-sim' + (i === 0 ? " on" : "") + '"><h3>' + esc(s.h) + '</h3>' + BD.iletisim.html() + num + '</div>'; // assets/iletisim.js
     if (s.soru) return '<div class="slide slide-em slide-soru' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + (s.soru.ust ? '<p class="em-ust">' + esc(s.soru.ust) + '</p>' : "") + '<h3>' + esc(s.h) + '</h3>' + BD.soru.html(s.soru) + num + '</div>'; // assets/soru.js
+    if (s.yaris) return '<div class="slide slide-em slide-yaris' + (i === 0 ? " on" : "") + '" data-i="' + i + '"><div class="yaris-yer">' + BD.yaris.html(s.yaris) + '</div>' + num + '</div>'; // assets/yaris.js: iki kişilik yarışma, slaytın tamamında
     if (s.eslestir) return '<div class="slide slide-em' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + (s.eslestir.ust ? '<p class="em-ust">' + esc(s.eslestir.ust) + '</p>' : "") + '<h3>' + esc(s.h) + '</h3>' + BD.eslestir.html(s.eslestir, id + ":" + i, null, "content/img/" + id + "/") + num + '</div>'; // assets/eslestir.js
     if (s.video) return '<div class="slide slide-img slide-video' + (i === 0 ? " on" : "") + '"><div class="slide-img-wrap"><video' + (s.poster ? ' poster="' + imgSrc(id, s.poster) + '"' : "") + ' controls preload="metadata" aria-label="' + esc(s.alt) + '">' + (s.webm ? '<source src="' + imgSrc(id, s.webm) + '" type="video/webm">' : "") + '<source src="' + imgSrc(id, s.video) + '" type="video/mp4"></video></div>' + num + '</div>'; // videonun kendi denetimleri var, tıklama slaytı geçirmez. Önce WebM: Pardus'ta Firefox H.264 için sistem kitaplığı ister, WebM'i kendisi oynatır
     if (s.img) return '<div class="slide slide-img' + (i === 0 ? " on" : "") + '"><div class="slide-img-wrap">' + imgBlock(id, s.img, s.alt) + '</div>' + num + '</div>';
@@ -697,7 +698,7 @@
     fit(); window.onresize = fit;
     $$(".isim", stage).forEach(function (el) { BD.iletisim.mount(el); });
     $$(".slide-soru", stage).forEach(function (sl) { BD.soru.mount($(".soru", sl), L.slides[+sl.getAttribute("data-i")].soru); });
-    $$(".slide-em:not(.slide-soru)", stage).forEach(function (sl) { var k = +sl.getAttribute("data-i"); BD.eslestir.mount($(".eslestir", sl), L.slides[k].eslestir, id + ":" + k, "content/img/" + id + "/"); });
+    $$(".slide-em:not(.slide-soru):not(.slide-yaris)", stage).forEach(function (sl) { var k = +sl.getAttribute("data-i"); BD.eslestir.mount($(".eslestir", sl), L.slides[k].eslestir, id + ":" + k, "content/img/" + id + "/"); });
     var go = function (i) {
       var n = Math.max(0, Math.min(slides.length - 1, i));
       if (n !== cur) { slides[n].classList.remove("in-l", "in-r"); slides[n].classList.add(n > cur ? "in-r" : "in-l"); } // ileri sağdan, geri soldan
@@ -716,6 +717,7 @@
       if (last) setTabDone("slayt", true);
     };
     go(0);
+    $$(".slide-yaris", stage).forEach(function (sl) { var k = +sl.getAttribute("data-i"); BD.yaris.mount($(".yaris-yer", sl), L.slides[k].yaris, { onDon: function () { go(k + 1); stage.focus({ preventScroll: true }); } }); }); // "Sunuma dön" sonraki slayta geçer
     $("#prev").onclick = function () { go(cur - 1); };
     $("#next").onclick = function () {
       var k = this.getAttribute("data-sec-next"); // data-tab değil: son slayta geçiren tıklama #app'e varınca bölümü de açmasın
@@ -727,7 +729,7 @@
     stage.addEventListener("click", function (e) {
       var rv = e.target.closest(".reveal");
       if (rv) { rv.nextSibling.hidden = false; rv.nextSibling.focus(); rv.hidden = true; return; } // "Tahmin et" slaytı: tıklama slaytı geçirmez
-      if (e.target.closest(".isim, .eslestir, .soru, video")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
+      if (e.target.closest(".isim, .eslestir, .soru, .yaris, video")) return; // İletişim simülasyonu, eşleştirme ve soru: kendi düğmeleri var
       var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1); });
     var setFs = function (on) {
       deck.classList.toggle("fs", on); $("#fs").textContent = on ? "✕ Slayttan çık" : "Tam ekran";
@@ -738,7 +740,7 @@
     $("#fs").onclick = function () { setFs(!deck.classList.contains("fs")); };
     document.onfullscreenchange = function () { if (!document.fullscreenElement && deck.classList.contains("fs")) setFs(false); };
     deck.addEventListener("keydown", function (e) {
-      if ((e.key === " " && e.target.tagName === "BUTTON") || (e.target.tagName === "VIDEO" && e.key !== "Escape")) return; // videoda Boşluk ve oklar videoyu yönetir // Boşluk düğmenin kendisine bassın; oklar ve Esc çalışmaya devam etsin
+      if ((e.key === " " && e.target.tagName === "BUTTON") || ((e.target.tagName === "VIDEO" || e.target.closest(".yaris")) && e.key !== "Escape")) return; // videoda ve yarışmada (ad kutusu) tuşlar kendi işini yapar // videoda Boşluk ve oklar videoyu yönetir // Boşluk düğmenin kendisine bassın; oklar ve Esc çalışmaya devam etsin
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); go(cur + 1); }
       if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
       if (e.key === "Escape" && deck.classList.contains("fs")) setFs(false);

@@ -564,6 +564,72 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .slide .soru .sr-why:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.sr-opt.no{animation:none}}
 
+/* Yarışma slaytı (assets/yaris.js): iki kişilik "Yapmalı mıyım?" yarışması. Destenin paleti (--deck-*), ölçüler em: slaytla büyür.
+   1. oyuncu mercan, 2. oyuncu petrol. Sağda iki merdiven, oyuncunun adı çıktığı basamakta */
+.slide.slide-yaris{padding:3.4% 5.5% 3%}
+.slide.slide-yaris .num{display:none} /* sağ alt köşe merdivenin; sayaç zaten deck-bar'da */
+.yaris-yer{flex:1;min-height:0;display:flex;flex-direction:column}
+.yaris{flex:1;min-height:0;display:flex;flex-direction:column}
+.yr-btn{align-self:flex-start;flex:none;font:inherit;font-size:.8em;font-weight:900;padding:.6em 1.3em;border-radius:var(--radius-pill);border:.12em solid var(--deck-ink);background:var(--deck-ink);color:#fff;cursor:pointer}
+.yr-btn:hover{background:#2B3760}
+.yr-btn:focus-visible,.yr-opt:focus-visible{outline:.12em solid var(--deck-purple);outline-offset:.12em}
+.yr-tekrar{background:var(--deck-paper);color:var(--deck-ink)}
+.yr-tekrar:hover{background:var(--deck-bg)}
+.yr-kapak-in{flex:1;min-height:0;display:flex;align-items:center;margin:.5em 0 .7em}
+.yr-kural{flex:1;list-style:none;margin:0 1.6em 0 0;padding:0}
+.yr-kural li{font-size:.84em;line-height:1.35;background:var(--deck-paper);border-left:.33em solid var(--deck-yellow);border-radius:.5em;padding:.45em .8em}
+.yr-kural li + li{margin-top:.45em}
+.yr-adlar{display:flex;margin-top:1em}
+.yr-ad{flex:1;display:flex;flex-direction:column;font-size:.76em;font-weight:900}
+.yr-ad + .yr-ad{margin-left:1.4em}
+.yr-ad.yr-p0 span{color:var(--deck-coral)}.yr-ad.yr-p1 span{color:var(--deck-petrol)}
+.yr-ad input{font:inherit;font-size:1.25em;font-weight:700;margin-top:.3em;padding:.4em .6em;border:.12em solid var(--deck-line);border-radius:.45em;background:var(--deck-paper);color:var(--deck-ink);min-width:0}
+.yr-ad.yr-p0 input:focus{outline:none;border-color:var(--deck-coral);box-shadow:0 0 0 .15em var(--deck-coral-l)}
+.yr-ad.yr-p1 input:focus{outline:none;border-color:var(--deck-petrol);box-shadow:0 0 0 .15em var(--deck-petrol-l)}
+.slide .yr-not{font-size:.7em;color:var(--deck-soft);margin:.7em 0 .9em}
+.yr-oyun,.yr-son-in{flex:1;min-height:0;display:flex}
+.yr-sol,.yr-son-sol{flex:1;min-width:0;display:flex;flex-direction:column;margin-right:1.4em}
+.yr-son-sol{justify-content:center}
+.yr-ust{display:flex;align-items:center;font-size:.7em;font-weight:900}
+.yr-ust > * + *{margin-left:.8em}
+.yr-sira{padding:.25em .85em;border-radius:var(--radius-pill);color:#fff}
+.yr-sira.yr-p0{background:var(--deck-coral)}.yr-sira.yr-p1{background:var(--deck-petrol)}
+.yr-say{color:var(--deck-soft)}
+.yr-ust .yr-sure{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--deck-ink)}
+.yr-ust .yr-sure.az{color:var(--deck-coral)}
+.yr-bar{height:.28em;background:var(--deck-line);border-radius:var(--radius-pill);margin-top:.45em;overflow:hidden}
+.yr-bar span{display:block;height:100%;background:var(--deck-yellow);transition:width 1s linear}
+.slide .yr-soru{font-size:1.05em;font-weight:800;line-height:1.3;margin:.7em 0 .6em;color:var(--deck-ink)}
+.yr-opts{display:flex;flex-direction:column}
+.yr-opt{display:flex;align-items:center;font:inherit;text-align:left;color:var(--deck-ink);background:var(--deck-paper);border:.1em solid var(--deck-line);border-radius:.6em;padding:.5em .7em;cursor:pointer;transition:border-color .2s,background-color .2s,opacity .3s}
+.yr-opt + .yr-opt{margin-top:.5em}
+.yr-opt:hover:not(:disabled){border-color:var(--deck-ink)}
+.yr-opt:disabled{cursor:default}
+.yr-let{flex:none;width:1.6em;height:1.6em;margin-right:.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--deck-paper);background:var(--deck-purple)}
+.yr-opt[data-i="1"] .yr-let{background:#B07A00}
+.yr-txt{flex:1;font-size:.82em;line-height:1.3}
+.yr-opt.ok{border:.14em solid var(--deck-green);background:var(--deck-green-l)}
+.yr-opt.ok:after{content:"\2713";flex:none;margin-left:.5em;color:var(--deck-green);font-weight:900}
+.yr-opt.no{border-color:var(--deck-coral);background:var(--deck-coral-l)}
+.yr-opt.dim{opacity:.45}
+.yr-alt{display:flex;align-items:flex-end;margin-top:auto;padding-top:.5em}
+.slide .yr-why{flex:1;font-size:.7em;line-height:1.35;margin:0 .9em 0 0;color:var(--deck-soft)}
+.yr-ok{color:var(--deck-green)}.yr-no{color:var(--deck-coral)}
+.yr-kupa{font-size:2.3em;line-height:1}
+.slide .yr-skor{font-size:.8em;color:var(--deck-soft);margin:.3em 0 .9em}
+.yr-btns{display:flex}
+.yr-btns > * + *{margin-left:.6em}
+.yr-merdiven{flex:none;width:10em;display:flex;align-self:stretch}
+.yr-kol{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.yr-kol + .yr-kol{margin-left:.7em}
+.yr-basamaklar{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
+.yr-b{position:relative;height:1.55em;margin-top:.22em;border-radius:.3em;background:var(--deck-line)}
+.yr-p0 .yr-b.cik{background:var(--deck-coral)}.yr-p1 .yr-b.cik{background:var(--deck-petrol)}
+.yr-b.yr-zemin{width:100%;background:transparent;border:.1em dashed #B9C6D3}
+.yr-kim{position:absolute;z-index:1;left:.4em;top:50%;transform:translateY(-50%);font-size:.62em;font-weight:900;padding:.1em .6em;border-radius:var(--radius-pill);background:var(--deck-paper);color:var(--deck-ink);border:.12em solid var(--deck-line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:6.6em} /* basamaktan taşabilir, sütunu aşmaz */
+.yr-kol.on .yr-kim{box-shadow:0 0 0 .18em var(--deck-yellow)}
+@media (prefers-reduced-motion:reduce){.yr-bar span{transition:none}}
+
 /* Slayt görselleri: tam görsel ve metin + yan görsel */
 .slide.slide-img{padding:0;align-items:center}
 .slide-img-wrap{flex:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}

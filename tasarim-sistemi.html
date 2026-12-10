@@ -147,12 +147,14 @@ body{background:var(--surface-subtle)}
 <script src="content/lessons/5-1-3-dijital-vatandaslik.js"></script>
 <script src="content/lessons/5-1-4-yapay-zeka.js"></script>
 <script src="content/lessons/6-3-2-iletisim-eposta.js"></script>
+<script src="content/lessons/6-4-1-bilisim-etigi-telif.js"></script>
 <script src="assets/ikonlar.js"></script>
 <script src="assets/shuffle.js"></script>
 <script src="assets/oyun-core.js"></script>
 <script src="assets/iletisim.js"></script>
 <script src="assets/eslestir.js"></script>
 <script src="assets/soru.js"></script>
+<script src="assets/yaris.js"></script>
 <script src="assets/defter-sayfa.js"></script>
 <script src="assets/gmail.js"></script>
 <script>
@@ -603,6 +605,25 @@ body{background:var(--surface-subtle)}
     wrap: function (p, h) { return '<div style="width:760px;font-size:16.5px">' + h + '</div>'; },
     width: "full",
     variants: [["Başta", {}], ["Yanlış şık", { durum: "yanlis" }], ["Doğru cevap", { durum: "dogru" }]]
+  });
+  // Yarışma: 12. hafta dersinin gerçek verisi
+  var YR = BD.lessons["6-4-1-bilisim-etigi-telif"].slides.filter(function (x) { return x.yaris; })[0].yaris;
+  add({ id: "yaris", group: "Ders içeriği", name: "Yarışma slaytı", cls: ".yaris",
+    desc: "Bilgisayar başındaki ikili için \"Yapmalı mıyım, yapmamalı mıyım?\" yarışması. Slaytta \"Etkinliğe başla\" düğmesi; yarışma slaytın tamamını kaplar, bitince \"Sunuma dön\" sonraki slayta geçer.",
+    where: "Ders slaytı: { yaris: { ust, baslik, sorular: [{ q, opts: [2 seçenek], ok: 0-1, why }] }, h }. Mantık ve işaretleme assets/yaris.js içinde. 12. hafta, 20. slayt.",
+    rules: ["Akış: kapak (kurallar, boş merdivenler, \"Etkinliğe başla →\") → iki ad kutusu (\"Yarışmayı başlat\"; boş ad \"1. oyuncu\" olur) → durumlar → sonuç.", "Durumlar sırayla oyunculara gelir: tek numaralar 1. oyuncuya (mercan), çiftler 2. oyuncuya (petrol). Üstte \"Sıra: Ad\", durum sayacı ve 60 saniye; son 10 saniyede süre mercan olur. Sarı çubuk süreyle kısalır.", "İki seçenek; ikisi de akla yatkın, biri doğru. Doğru seçeneğin yeri durumdan duruma değişir, karıştırılmaz (onaylı sıra).", "Cevaptan sonra doğru seçenek yeşil ve ✓, seçilen yanlış mercan, öteki soluk; altta \"Doğru! Ad bir basamak çıktı.\" ya da \"Bu sefer olmadı.\" / \"Süre doldu.\" ve bir cümlelik neden. \"Sonraki durum →\" ile devam; son durumda \"Sonucu gör →\".", "Sağda iki merdiven, 4 basamak: çıkılan basamaklar oyuncunun renginde, ad çıktığı basamakta. Sırası gelenin (sonuçta kazananın) adı sarı halkalı.", "Sonuç: 🏆 \"Kazanan: Ad!\" ya da 🤝 \"Berabere!\", iki skor, \"Yeniden oyna\" ve \"Sunuma dön →\".", "Yarışmaya tıklamak ve ad yazarken tuşlar slaytı geçirmez. Sayaç slayt görünmüyorken durur. Ölçüler em: tam ekranda büyür. Renkler destenin paletinden (<code>--deck-*</code>)."],
+    props: [{ k: "ekran", l: "Ekran", t: "seg", d: "kapak", o: [["kapak", "Kapak"], ["giris", "Adlar"], ["soru", "Durum"], ["cevap", "Cevap"], ["son", "Sonuç"]] }, { k: "dogru", l: "Cevap doğru", t: "bool", d: false }],
+    render: function (p) {
+      var Y = BD.yaris, s = Y.kapak();
+      if (p.ekran === "giris") s = Y.giris(s);
+      if (p.ekran === "soru" || p.ekran === "cevap") { s = Y.next(Y.answer(Y.next(Y.answer(Y.start(["Ayşe", "Mert"]), 0, YR), YR), 0, YR), YR); s.kalan = 42; }
+      if (p.ekran === "cevap") s = Y.answer(s, bool(p.dogru) ? YR.sorular[2].ok : 1 - YR.sorular[2].ok, YR);
+      if (p.ekran === "son") { s = Y.start(["Ayşe", "Mert"]); s.ph = "son"; s.puan = [3, 2]; }
+      return '<div class="deck"><div class="stage"><div class="slide slide-em slide-yaris on"><div class="yaris-yer">' + Y.html(YR, s) + '</div></div></div></div>';
+    },
+    wrap: function (p, h) { return '<div style="width:760px;font-size:16.5px">' + h + '</div>'; },
+    width: "full",
+    variants: [["Kapak", {}], ["Adlar", { ekran: "giris" }], ["Durum, süre işliyor", { ekran: "soru" }], ["Doğru cevap", { ekran: "cevap", dogru: true }], ["Yanlış cevap", { ekran: "cevap" }], ["Sonuç", { ekran: "son" }]]
   });
   add({ id: "eslestir", group: "Ders içeriği", name: "Eşleştirme slaytı", cls: ".eslestir",
     desc: "Slayt içinde sürükle-bırak eşleştirme: kısa durum metni, renkli etiketli kutular ve altta karışık cevap kartları. Görünümü Claude Slaytlar destesiyle aynı, komşu görsel slaytlarla uyumlu.",
