@@ -16,6 +16,26 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-10 · Kullanıcı + Claude Code (gün özeti)
+**Ne yapıldı** (ayrıntılar aşağıdaki 2026-12-10 kayıtlarında)
+- 4c8576c 12. haftanın 20. slaytına iki kişilik "Yapmalı mıyım, yapmamalı mıyım?" yarışması eklendi: 8 durum, 60 sn, sırayla iki oyuncu (assets/yaris.js, tools/yaris.test.js, katalogda "Yarışma slaytı").
+- 43a2cd1 Yarışma slaytın içinden çıkarıldı, dersin Etkinlik bölümüne taşındı; 20. slayttaki düğme bölümü açar, "Sunuma dön" 21. slayta getirir.
+- 9c75a3b Dış göz incelemesi (outsider-design-review, 6. sınıf gözüyle) bulgularının hepsi düzeltildi: yazılar büyüdü, gerekçe kutusu, büyük sıra ve süre, kontrast (--deck-coral-d), sayfa yenilenince kaldığı yerden devam.
+- 64044bf Merdiven yerine yarış pisti.
+- 8f10ebb Kapakta yalnızca üst yazı, başlık ve büyük "Etkinliğe başla" düğmesi.
+- Her adımdan sonra dogrula.js 0 hata (1 uyarı: 11. haftanın slayt sayısı), testler 65/65, tarayıcıda denendi. Hepsi push edildi.
+
+**Kararlar**
+- Yarışma bilgisayarda ikili oynanır; durumlar ikilem gibi, iki seçenek de akla yatkın, dil 6. sınıfa göre sade; doğru seçeneğin yeri A B B A B A A B sırasıyla değişir. Durum metinleri kullanıcı onayıyla yazıldı.
+- Yarışma her haftadaki gibi Etkinlik bölümünde oynanır; sunumdaki 20. slayt yalnızca giriş kapağıdır.
+- Skor görünümü: yarış pisti (kullanıcı dört seçenek arasından seçti).
+- Kapakta kurallar yok; kurallar Etkinlik bölümündeki ad ekranında.
+
+**Yarım kalan işler**
+- [ ] İncelemeden kalan iki soru kullanıcıda: 60 saniye yavaş okuyan öğrenciye yetiyor mu; sonuç ekranında ikilinin ortak puanı da gösterilsin mi.
+- [ ] Yarışma laboratuvarda (Pardus Firefox) gerçek ikililerle bir kez denenmeli.
+- [ ] Laboratuvarda Pardus Firefox'ta video bir kez açılıp bakılmalı (2026-12-07'den kalan).
+
 ## 2026-12-10 (Claude Code): 12. hafta yarışması: sade kapak
 
 - Kullanıcı isteği: 20. slayttaki kapakta kurallar ve pist gösterilmesin, üst yazı ve başlık kalsın, "Etkinliğe başla" büyük olsun.
