@@ -16,6 +16,15 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-10 (Claude Code): 12. hafta yarışması: merdiven yerine yarış pisti
+
+- Kullanıcı merdiveni beğenmedi; dört seçenekten (yarış pisti, cevap kutucukları, maç skoru, merdiveni güzelleştir) yarış pistini seçti.
+- Pist: iki şerit, solda ad, kesikli başlangıç karesi + oyuncu başına durum sayısı kadar kare (8 durumda 4), sonda 🏁. Taş oyuncunun renginde, üstünde doğru sayısı; doğru cevapta bir kare ilerler (kısa büyüme animasyonu). Sırası gelenin (sonuçta kazananın) taşı sarı halkalı.
+- Yerleşim: kapakta kuralların yanında; durum ve sonuç ekranlarında yarışmanın altında, tam genişlikte. Sağdaki merdiven sütunu kalktı, soru metni daha geniş.
+- Kural ve geri bildirim metni: "bir basamak yukarı çıkarır" → "taşını bir kare ileri götürür", "bir basamak çıktı" → "bir kare ilerledi".
+- 1366×768'de sahne ekrana sığsın diye yazı tavanı 21 → 20 px.
+- Katalog, CLAUDE.md ve testler güncellendi. dogrula.js 0 hata, testler 65/65; tarayıcıda kapak, durum, cevap, sonuç ve katalog çeşitleri denendi, konsol temiz.
+
 ## 2026-12-10 (Claude Code): 12. hafta yarışması: dış göz incelemesi düzeltmeleri
 
 - Kullanıcı yarışma için outsider-design-review istedi (6. sınıf öğrencisi gözüyle, 1366×768). Kullanıcı "Hepsini düzelt" dedi.

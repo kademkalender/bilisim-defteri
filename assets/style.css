@@ -568,7 +568,7 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
    1. oyuncu mercan, 2. oyuncu petrol. Sağda iki merdiven, oyuncunun adı çıktığı basamakta */
 .slide.slide-yaris{padding:3.4% 5.5% 3%}
 .slide.slide-yaris .num{display:none} /* sağ alt köşe merdivenin; sayaç zaten deck-bar'da */
-/* Etkinlik bölümünde sahne 16:9'a sıkışmaz: bölümün genişliğine yayılır, yüksekliği içeriğe göre (yazı app.js fitY ile en çok 21 px) */
+/* Etkinlik bölümünde sahne 16:9'a sıkışmaz: bölümün genişliğine yayılır, yüksekliği içeriğe göre (yazı app.js fitY ile en çok 20 px) */
 .deck.yr-deck,html.role-ogrenci .deck.yr-deck{max-width:none}
 .yr-deck .stage{padding-top:0}
 .yr-deck .slide.slide-yaris{position:relative;min-height:21em;padding:1.2em 1.6em}
@@ -593,7 +593,7 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .yr-basla{margin-top:1em}
 .yr-kural.yr-kural-alt{flex:none;margin:1.4em 0 0;max-width:30em}
 .yr-oyun,.yr-son-in{flex:1;min-height:0;display:flex}
-.yr-sol,.yr-son-sol{flex:1;min-width:0;display:flex;flex-direction:column;margin-right:1.4em}
+.yr-sol,.yr-son-sol{flex:1;min-width:0;display:flex;flex-direction:column}
 .yr-son-sol{justify-content:center}
 .yr-ust{display:flex;align-items:center;font-size:.85em;font-weight:900}
 .yr-ust > * + *{margin-left:.8em}
@@ -627,15 +627,26 @@ section.block > .block-hint + *{margin-top:var(--space-3)}
 .slide .yr-skor{font-size:.8em;color:var(--deck-soft);margin:.3em 0 .9em}
 .yr-btns{display:flex}
 .yr-btns > * + *{margin-left:.6em}
-.yr-merdiven{flex:none;width:10em;display:flex;align-self:stretch}
-.yr-kol{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
-.yr-kol + .yr-kol{margin-left:.7em}
-.yr-basamaklar{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
-.yr-b{position:relative;height:1.55em;margin-top:.22em;border-radius:.3em;background:var(--deck-line)}
-.yr-p0 .yr-b.cik{background:var(--deck-coral)}.yr-p1 .yr-b.cik{background:var(--deck-petrol)}
-.yr-b.yr-zemin{width:100%;background:transparent;border:.1em dashed #B9C6D3}
-.yr-kim{position:absolute;z-index:1;left:.4em;top:50%;transform:translateY(-50%);font-size:.62em;font-weight:900;padding:.1em .6em;border-radius:var(--radius-pill);background:var(--deck-paper);color:var(--deck-ink);border:.12em solid var(--deck-line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:6.6em} /* basamaktan taşabilir, sütunu aşmaz */
-.yr-kol.on .yr-kim{box-shadow:0 0 0 .18em var(--deck-yellow)}
+/* Yarış pisti: iki şerit; ad, kareler (ilki başlangıç), bayrak. Taş doğru sayısı kadar ilerler */
+.yr-pist{flex:none;margin-top:auto;padding-top:.7em;max-width:30em}
+.yr-kapak-in .yr-pist{width:17em;margin-top:0;padding-top:0}
+.yr-son-sol .yr-pist{margin:0 0 1em;padding-top:0}
+.yr-serit{display:flex;align-items:center}
+.yr-serit + .yr-serit{margin-top:.4em}
+.yr-pad{flex:none;width:5em;margin-right:.5em;font-size:.8em;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yr-p0 .yr-pad{color:var(--deck-coral-d)}.yr-p1 .yr-pad{color:var(--deck-petrol)}
+.yr-kareler{flex:1;display:flex;list-style:none;margin:0;padding:0}
+.yr-k{flex:1;height:1.9em;display:flex;align-items:center;justify-content:center;border-radius:.4em;background:var(--deck-line)}
+.yr-k + .yr-k{margin-left:.25em}
+.yr-k.bas{background:transparent;border:.1em dashed #B9C6D3}
+.yr-p0 .yr-k.gecti{background:var(--deck-coral-l)}.yr-p1 .yr-k.gecti{background:var(--deck-petrol-l)}
+.yr-tas{width:1.55em;height:1.55em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85em;font-weight:900;color:#fff;box-shadow:0 .1em .2em rgba(27,36,64,.25)}
+.yr-p0 .yr-tas{background:var(--deck-coral-d)}.yr-p1 .yr-tas{background:var(--deck-petrol)}
+.yr-serit.on .yr-tas{box-shadow:0 0 0 .18em var(--deck-yellow)}
+.yr-tas.yeni{animation:yr-pop .5s ease-out}
+@keyframes yr-pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.yr-bayrak{flex:none;margin-left:.35em;font-size:1.1em;line-height:1}
+@media (prefers-reduced-motion:reduce){.yr-tas.yeni{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-bar span{transition:none}}
 
 /* Slayt görselleri: tam görsel ve metin + yan görsel */

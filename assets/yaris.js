@@ -1,6 +1,6 @@
 /* Yarışma slaytı: iki kişilik "Yapmalı mıyım, yapmamalı mıyım?" yarışması. Bilgisayar başındaki ikili oynar.
    Akış: kapak ("Etkinliğe başla", sunumun slaytında) → adlar (dersin Etkinlik bölümünde) → sorular sırayla (1. soru 1. oyuncuya, 2. soru 2. oyuncuya...) → sonuç.
-   Her soruda iki şık ve 60 saniye. Doğru cevap veren oyuncu merdivende bir basamak çıkar; yanlışta ve süre dolunca çıkmaz,
+   Her soruda iki şık ve 60 saniye. Doğru cevap veren oyuncunun taşı yarış pistinde bir kare ilerler; yanlışta ve süre dolunca ilerlemez,
    doğru şık yeşil olur ve gerekçe görünür. Sonunda kazanan (ya da berabere), "Yeniden oyna" ve "Sunuma dön".
    Yarışma Etkinlik bölümünde, bölümün genişliğine yayılan bir sahnede oynanır (app.js); durum sessionStorage'da tutulur, sayfa yenilenince kaldığı yerden sürer. Görünüm destenin paletinden (--deck-*, style.css "Yarışma").
    Ders slaytında: { yaris: { ust, baslik, sorular: [{ q, opts: ["...", "..."], ok: 0, why: "..." }] }, h: "Başlık" }
@@ -10,7 +10,7 @@
   "use strict";
   var BD = window.BD = window.BD || {};
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var L = "AB", SURE = 60, BASAMAK = 4;
+  var L = "AB", SURE = 60;
   var clone = function (s) { return { ph: s.ph, ad: s.ad.slice(), q: s.q, puan: s.puan.slice(), sec: s.sec, kalan: s.kalan }; };
   var adOf = function (s, i) { return s.ad[i] || (i + 1) + ". oyuncu"; };
   var sira = function (s) { return s.q % 2; };
@@ -95,8 +95,8 @@
         '<li>İkiliniz adınızı yazar ve yarışma başlar.</li>' +
         '<li>' + d.sorular.length + ' durum sırayla gelir: biri sende, biri arkadaşında.</li>' +
         '<li>Her durumda 2 seçenek ve ' + SURE + ' saniye var.</li>' +
-        '<li>Doğru cevap seni bir basamak yukarı çıkarır.</li></ul>' +
-        merdiven(["", ""], [0, 0], true) + '</div>' +
+        '<li>Doğru cevap taşını bir kare ileri götürür.</li></ul>' +
+        pist(d, ["", ""], [0, 0], true) + '</div>' +
       '<button type="button" class="yr-btn yr-ac">Etkinliğe başla →</button>';
   }
   function girisHtml(d, s) {
@@ -108,11 +108,11 @@
       '<ul class="yr-kural yr-kural-alt">' +
         '<li>' + d.sorular.length + ' durum sırayla gelir: biri sende, biri arkadaşında.</li>' +
         '<li>Her durumda 2 seçenek ve ' + SURE + ' saniye var.</li>' +
-        '<li>Doğru cevap seni bir basamak yukarı çıkarır.</li></ul>';
+        '<li>Doğru cevap taşını bir kare ileri götürür.</li></ul>';
   }
   function oyunHtml(d, s) {
     var Q = d.sorular[s.q], t = sira(s), cevap = s.ph === "cevap", dogru = cevap && s.sec === Q.ok, son = s.q + 1 >= d.sorular.length;
-    var bilgi = !cevap ? "" : (dogru ? '<b class="yr-ok">Doğru! ' + esc(adOf(s, t)) + ' bir basamak çıktı.</b> ' : s.sec === -1 ? '<b class="yr-no">Süre doldu.</b> ' : '<b class="yr-no">Bu sefer olmadı.</b> ') +
+    var bilgi = !cevap ? "" : (dogru ? '<b class="yr-ok">Doğru! ' + esc(adOf(s, t)) + ' bir kare ilerledi.</b> ' : s.sec === -1 ? '<b class="yr-no">Süre doldu.</b> ' : '<b class="yr-no">Bu sefer olmadı.</b> ') +
       'Doğru cevap ' + L.charAt(Q.ok) + '. ' + esc(Q.why || "");
     return '<div class="yr-oyun"><div class="yr-sol">' +
       '<div class="yr-ust"><span class="yr-sira yr-p' + t + '">Sıra: ' + esc(adOf(s, t)) + '</span><span class="yr-say">Durum ' + (s.q + 1) + ' / ' + d.sorular.length + '</span>' +
@@ -125,7 +125,7 @@
       }).join("") + '</div>' +
       '<div class="yr-alt' + (!cevap ? "" : dogru ? " ok" : " no") + '"><p class="yr-why" aria-live="polite">' + bilgi + '</p>' +
         (cevap ? '<button type="button" class="yr-btn yr-next">' + (son ? "Sonucu gör" : "Sonraki durum") + ' →</button>' : "") + '</div>' +
-    '</div>' + merdiven(s.ad, s.puan, false, t) + '</div>';
+    pist(d, s.ad, s.puan, false, t, dogru ? t : -1) + '</div></div>';
   }
   function sonHtml(d, s) {
     var w = Y.winner(s);
@@ -133,21 +133,22 @@
       '<div class="yr-kupa" aria-hidden="true">' + (w === -1 ? "🤝" : "🏆") + '</div>' +
       '<h3>' + (w === -1 ? "Berabere!" : "Kazanan: " + esc(adOf(s, w)) + "!") + '</h3>' +
       '<p class="yr-skor">' + esc(adOf(s, 0)) + ': ' + s.puan[0] + ' doğru · ' + esc(adOf(s, 1)) + ': ' + s.puan[1] + ' doğru</p>' +
-      '<div class="yr-btns"><button type="button" class="yr-btn yr-tekrar">Yeniden oyna</button><button type="button" class="yr-btn yr-don">Sunuma dön →</button></div></div>' +
-      merdiven(s.ad, s.puan, false, w) + '</div>';
+      pist(d, s.ad, s.puan, false, w) +
+      '<div class="yr-btns"><button type="button" class="yr-btn yr-tekrar">Yeniden oyna</button><button type="button" class="yr-btn yr-don">Sunuma dön →</button></div></div></div>';
   }
-  // İki merdiven yan yana: 4 basamak, oyuncunun adı çıktığı basamakta durur. on: vurgulanan oyuncu (sırası gelen ya da kazanan)
-  function merdiven(ad, puan, bos, on) {
-    return '<div class="yr-merdiven">' + [0, 1].map(function (p) {
-      var name = ad[p] || (p + 1) + ". oyuncu", kisa = kisaAd(ad, p);
-      var steps = "";
-      for (var k = BASAMAK; k >= 1; k--) steps += '<li class="yr-b' + (k <= puan[p] ? " cik" : "") + '" style="width:' + (34 + k * 16) + '%">' + (k === puan[p] && !bos ? '<span class="yr-kim">' + esc(kisa) + '</span>' : "") + '</li>';
-      return '<div class="yr-kol yr-p' + p + (on === p ? " on" : "") + '" role="img" aria-label="' + esc(name) + ': ' + puan[p] + ' basamak">' +
-        '<ol class="yr-basamaklar" aria-hidden="true">' + steps + '<li class="yr-b yr-zemin">' + (puan[p] === 0 && !bos ? '<span class="yr-kim">' + esc(kisa) + '</span>' : "") + '</li></ol></div>';
+  // Yarış pisti: iki şerit, başlangıç + her oyuncunun durum sayısı kadar kare, sonda bayrak. Taş oyuncunun doğru sayısı kadar ilerler,
+  // üstünde doğru sayısı yazar; geçilen kareler oyuncunun açık renginde. on: sırası gelen (sonuçta kazanan) sarı halkalı; yeni: az önce ilerleyen
+  function pist(d, ad, puan, bos, on, yeni) {
+    var n = Math.ceil(d.sorular.length / 2);
+    return '<div class="yr-pist">' + [0, 1].map(function (p) {
+      var name = ad[p] || (p + 1) + ". oyuncu", kare = "";
+      for (var k = 0; k <= n; k++) kare += '<li class="yr-k' + (k === 0 ? " bas" : "") + (k > 0 && k <= puan[p] ? " gecti" : "") + '">' +
+        (k === puan[p] ? '<span class="yr-tas' + (yeni === p ? " yeni" : "") + '">' + (bos ? "" : puan[p]) + '</span>' : "") + '</li>';
+      return '<div class="yr-serit yr-p' + p + (on === p ? " on" : "") + '" role="img" aria-label="' + esc(name) + ': ' + puan[p] + ' doğru, bitişe ' + (n - puan[p]) + ' kare">' +
+        '<span class="yr-pad" aria-hidden="true">' + esc(kisaAd(ad, p)) + '</span><ol class="yr-kareler" aria-hidden="true">' + kare + '</ol><span class="yr-bayrak" aria-hidden="true">🏁</span></div>';
     }).join("") + '</div>';
   }
-
-  // Merdivendeki çipte ilk ad ("Gülşen Şükriye" → "Gülşen"); iki kısa ad aynıysa ya da "1. oyuncu" ise tamamı
+  // Pistteki adda ilk ad ("Gülşen Şükriye" → "Gülşen"); iki kısa ad aynıysa ya da "1. oyuncu" ise tamamı
   function kisaAd(ad, p) {
     var tam = function (i) { return ad[i] || (i + 1) + ". oyuncu"; }, ilk = function (i) { return /^\d\. oyuncu$/.test(tam(i)) ? tam(i) : tam(i).split(" ")[0]; };
     return ilk(0).toLocaleLowerCase("tr") === ilk(1).toLocaleLowerCase("tr") ? tam(p) : ilk(p);

@@ -725,7 +725,7 @@
     go(0);
     // Yarışma Etkinlik bölümünde; "Sunuma dön" yarışma slaytından sonraki slaytı açar
     var yrEl = $("#b-etkinlik .yaris-yer"), yrSt = yrEl && yrEl.closest(".stage");
-    var fitY = function () { if (yrSt) yrSt.style.fontSize = Math.max(9, Math.min(21, yrSt.clientWidth / 46)) + "px"; };
+    var fitY = function () { if (yrSt) yrSt.style.fontSize = Math.max(9, Math.min(20, yrSt.clientWidth / 46)) + "px"; };
     var yrM = null;
     if (yrEl) { var yk = L.slides.map(function (x) { return !!x.yaris; }).indexOf(true); yrM = BD.yaris.mount(yrEl, L.slides[yk].yaris, { giris: true, key: id, onDon: function () { showTab("slayt", false); go(yk + 1); stage.focus({ preventScroll: true }); } }); }
     $("#prev").onclick = function () { go(cur - 1); };

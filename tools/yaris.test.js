@@ -55,7 +55,7 @@ test("son soru: sonuç ekranı, kazanan ve berabere", function () {
   assert.ok(Y.html(d, s).indexOf("Kazanan: A!") > 0);
 });
 
-test("işaretleme: ad kaçırılır, doğru şık yeşil, seçilen yanlış kırmızı, merdivende ad doğru basamakta", function () {
+test("işaretleme: ad kaçırılır, doğru şık yeşil, seçilen yanlış kırmızı, pistte taş doğru karede", function () {
   var s = Y.start(["<b>x</b>", "B"]);
   assert.ok(Y.html(d, s).indexOf("&lt;b&gt;x&lt;/b&gt;") > 0);
   assert.ok(!/<b>x<\/b>/.test(Y.html(d, s)));
@@ -63,8 +63,9 @@ test("işaretleme: ad kaçırılır, doğru şık yeşil, seçilen yanlış kır
   var h = Y.html(d, s);
   assert.ok(/yr-opt ok" data-i="1"/.test(h));
   assert.ok(/yr-opt no" data-i="0"/.test(h));
-  assert.strictEqual((h.match(/yr-b cik/g) || []).length, 1); // A bir basamak çıktı
-  assert.strictEqual((h.match(/class="yr-kim"/g) || []).length, 2);
+  assert.strictEqual((h.match(/yr-k gecti/g) || []).length, 1); // A bir kare ilerledi
+  assert.strictEqual((h.match(/class="yr-tas/g) || []).length, 2);
+  assert.strictEqual((h.match(/class="yr-k[ "]/g) || []).length, 2 * 3); // 3 durum: oyuncu başına 2 kare + başlangıç
 });
 
 test("ders yarışmaları: her durumda iki seçenek, doğru şık iki yerde de var, gerekçe dolu", function () {
@@ -93,7 +94,7 @@ test("ders yarışmaları: her durumda iki seçenek, doğru şık iki yerde de v
   assert.ok(n > 0, "en az bir ders yarışması bulunmalı");
 });
 
-test("aynı iki ada \" 2\" eklenir; merdivende ilk ad, çakışırsa tam ad", function () {
+test("aynı iki ada \" 2\" eklenir; pistte ilk ad, çakışırsa tam ad", function () {
   var s = Y.start(["Ayşe", "ayşe"]);
   assert.deepStrictEqual(Array.from(s.ad), ["Ayşe", "ayşe 2"]);
   assert.strictEqual(Y.kisaAd(["Gülşen Şükriye", "Mert"], 0), "Gülşen");
