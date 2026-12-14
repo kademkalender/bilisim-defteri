@@ -23,7 +23,7 @@ BD.plan = {
     { w: 8, theme: 1, outcome: "BTY.5.1.6", title: "Dosya ve Klasör Yönetimi", lesson: "5-1-6-dosya-klasor" },
     { w: 9, theme: 2, outcome: "BTY.5.2.1", title: "Görsel Düzenleme Programları", lesson: null },
     { w: 10, theme: 2, outcome: "BTY.5.2.2", title: "Görsel İçin Hikâye Kurgulayalım", lesson: null },
-    { w: 11, theme: 2, outcome: "BTY.5.2.3", title: "Görselimizi Oluşturalım", lesson: null },
+    { w: 11, theme: 2, outcome: "BTY.5.2.6", title: "Sunum Programlarına Giriş", lesson: "5-2-6-sunum-programlarina-giris" },
     { w: 12, theme: 2, outcome: "BTY.5.2.4", also: ["BTY.5.2.5"], title: "Kelime İşlemci ile Belge Hazırlayalım", lesson: null },
     { w: 13, theme: 2, outcome: "BTY.5.2.6", title: "Sunum Programları", lesson: null },
     { w: 14, theme: 2, outcome: "BTY.5.2.7", title: "Sunumumuzu Hazırlayalım", lesson: null },
