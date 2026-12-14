@@ -16,6 +16,21 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-14 · Kullanıcı + Claude Code (Opus 5.5)
+**Ne yapıldı**
+- 6. sınıf 13. hafta (BTY.6.4.3, BTY.6.4.4) siteye 12. haftadaki gibi yalnızca sunumla girdi: `content/lessons/6-4-3-siber-guvenlik-lisans.js`, `sadeceSunum: true`, 36 slayt (1600×900 PNG, `content/img/6-4-3-siber-guvenlik-lisans/`, toplam 3,3 MB). plan.js 13. hafta ve index.html bağlandı.
+- Kaynak: öğretmenin elindeki 45 slaytlık "Güvenli Siber Ortam ve Lisans Türleri" PDF'i. İçerik yeniden yazıldı, 12. haftanın tasarımıyla (lacivert kapak, renkli bölüm kapakları, açık zeminde renkli kartlar, Fredoka/Nunito) yeni bir deste olarak çizildi. Hazır görseller ve karakter çizimleri alınmadı.
+- Öğretmenin sınıftaki akışına göre: eski 18-19 ve 23 (bilgi güvenliğinin bileşenleri: gizlilik, bütünlük, erişilebilirlik) ile 34, 35, 37, 40, 44, 45 çıkarıldı. Eski 21 bileşen adları kullanılmadan "Zararlı yazılımlar bize nasıl zarar verir?" oldu. 3. bölümün adı "Zararlı Yazılımlar". Eski 33 (deneme ve tanıtım sürümü farkı) 30. slaytta "Mutlaka bil!" olarak en vurgulu slayt; lisans türleri (2) slaytına ücretsiz yazılım ile açık kaynak farkı notu eklendi.
+- Kazanım etiketleri: covers a, b, ç (c sunumda yok). Doğrulama: dogrula.js 0 hata (2 uyarı önceden vardı), testler 65/65. Başsız Chrome'da `file://` ile öğretmen rolünde hafta satırı ve ders açıldı, 36 görsel yüklendi, konsol temiz.
+
+**Kararlar**
+- Slayt dosya adları kısa tutuldu: çok derin bir klasörde Windows'un 260 karakter yol sınırını aşan görseli Chrome açamıyor.
+- Destenin kaynağı (deste.html ve görselleri çeken cek.sh) repoya konmadı, 11. ve 12. haftadaki gibi site dışında.
+
+**Yarım kalan işler**
+- [ ] Öğretmen deneme/tanıtım farkını kendi çalışma sorusuna ekledi; sitenin sınav çalışma sorularına (notebook) eklenip eklenmeyeceği kullanıcıya soruldu.
+- [ ] Öğrenci rolünde ve tam ekranda gözle bakılmadı.
+
 ## 2026-12-10 · Kullanıcı + Claude Code (gün özeti)
 **Ne yapıldı** (ayrıntılar aşağıdaki 2026-12-10 kayıtlarında)
 - 4c8576c 12. haftanın 20. slaytına iki kişilik "Yapmalı mıyım, yapmamalı mıyım?" yarışması eklendi: 8 durum, 60 sn, sırayla iki oyuncu (assets/yaris.js, tools/yaris.test.js, katalogda "Yarışma slaytı").
