@@ -11,7 +11,7 @@ BD.lesson({
 
   slides: [
     { type: "title", pill: "5. sınıf · 8. hafta", h: "Dosya ve Klasör Yönetimi", p: "Bilgisayarımızı nasıl düzenli tutarız?" },
-    { img: "ornek-01.png", alt: "Masaüstünde karışık duran, türlerine göre gruplanmamış, üst üste dağılmış dosyalar (geçici örnek görsel)." },
+    { img: "ornek-01.png", alt: "Masaüstünde karışık duran, türlerine göre gruplanmamış, üst üste dağılmış dosyalar." },
     { emoji: "📄", h: "Dosya nedir?", p: "Bilgisayarda kaydettiğimiz her bilgi bir dosyadır: bir resim, bir şarkı, bir yazı.", b: "a" },
     { emoji: "📁", h: "Klasör nedir?", p: "Klasör, dosyaları düzenli saklamak için kullandığımız bir raftır. Bir klasörün içinde başka klasörler de olabilir.", b: "a" },
     { h: "Dosya uzantıları", p: "Dosya adında noktadan sonra gelen kısma uzantı denir. Uzantı dosyanın türünü gösterir.", cols: [
@@ -21,7 +21,7 @@ BD.lesson({
       { h: "Sıkıştırılmış", p: ".zip" }
     ], b: "a" },
     { h: "Temel işlemler", list: ["Oluştur: yeni klasör aç", "Yeniden adlandır: adını değiştir (F2)", "Kopyala: aynısından bir tane daha yap", "Taşı: yerini değiştir", "Sil: Çöp Kutusu'na gönder", "Ara: adını yazarak bul"], b: "a" },
-    { h: "Düzenli bir klasör örneği", p: "İpucu: Kısa ve anlaşılır isim ver. Boşluk yerine _ kullanabilirsin.", side: "ornek-02.png", alt: "Düzenli bir klasör ağacı: üstte 5A_Ayse ana klasörü, altında Resimler, Yazilar ve Sesler adında üç alt klasör (geçici örnek görsel).", b: "b" },
+    { h: "Düzenli bir klasör örneği", p: "İpucu: Kısa ve anlaşılır isim ver. Boşluk yerine _ kullanabilirsin.", side: "ornek-02.png", alt: "Düzenli bir klasör ağacı: üstte bir ana klasör, altında ona bağlı üç alt klasör.", b: "b" },
     { emoji: "🎒", h: "Sıkıştırma nedir?", p: "Kıyafetleri çantaya katlayarak koyarsak daha az yer kaplar. Sıkıştırma da dosyaların kapladığı alanı küçültür. Birçok dosyayı tek bir .zip dosyasında toplar.", b: "c" },
     { h: "Ne zaman sıkıştırmalıyız?", cols: [
       { h: "Sıkıştır 👍", p: "Birçok dosyayı birlikte göndereceğin zaman. Bilgisayarda yer azaldığında. Eski dosyaları saklarken." },
@@ -145,7 +145,7 @@ BD.lesson({
         { t: "Bir resim programında basit bir çizim yap ve Resimler klasörüne kaydet.", pardus: "LibreOffice Draw kullan, PNG olarak dışa aktar.", windows: "Paint kullan, PNG olarak kaydet." },
         "Resminin adını kendi adınla değiştir. Örnek: 5A_Ayse_Resim1. Kısayol: dosyayı seç ve F2'ye bas.",
         "Yazı dosyanın bir kopyasını oluştur: Dosyayı seç, Ctrl + C, sonra Ctrl + V. Kaç dosya oldu?",
-        "Kopyayı Sesler klasörüne taşı. Sonra kopyayı Çöp Kutusu'na gönder.",
+        "Kopyayı masaüstüne taşı. Sonra kopyayı Çöp Kutusu'na gönder.",
         { t: "Ana klasörünü sıkıştır. Sonra iki dosyanın boyutunu karşılaştır: hangisi daha küçük?", pardus: "Klasöre sağ tıkla → Sıkıştır (ya da Arşiv Oluştur) → .zip seç. Boyut için: sağ tık → Özellikler", windows: "Klasöre sağ tıkla → Gönder → Sıkıştırılmış (zip) klasör (Windows 11: ZIP dosyasına sıkıştır). Boyut için: sağ tık → Özellikler" },
         "Öğretmenine klasörünü göster."
       ]

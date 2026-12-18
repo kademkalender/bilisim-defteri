@@ -3,7 +3,7 @@
    yanındaki balon ne yapılacağını söyler; öğrenci o adımı yapınca sonrakine geçilir. Öteki yerler o sırada tıklanmaz.
    Sıra: Oluştur → Kime → Cc → Cc adresi → Konu → ileti → ataş → dosya → Gönder → öğretmenin cevabı → cevabı aç.
    Rehber bitince Gmail serbestçe denenir. Yazılanlar yalnızca bellekte durur, hiçbir yere gönderilmez.
-   Ders dosyasında: gmail: { ben: "...@gmail.com", ogretmen: "...@gmail.com", arkadas: "...@gmail.com", dosyalar: ["odev.pdf", ...] }
+   Ders dosyasında: gmail: { ben: "...@gmail.com", ogretmen: "...@ornekposta.com", arkadas: "...@ornekposta.com", dosyalar: ["odev.pdf", ...] }
    BD.gmail.yeni(o), olustur(), adresEkle(), gonder(), teslim(), ac(), ilerle(), devam(): durum işlemleri, DOM'a dokunmaz.
    BD.gmail.html(st, o): işaretleme, yerlestir(el, st, o): spotu ve balonu hedefe taşır (katalog ikisini de kullanır). BD.gmail.mount(el, o): olaylar, spot ışığı ve balonun yeri.
    Test: node --test tools/gmail.test.js */

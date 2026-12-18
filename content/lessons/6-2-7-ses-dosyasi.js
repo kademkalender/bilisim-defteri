@@ -22,9 +22,9 @@ BD.lesson({
         "Önce 3 saniyelik bir deneme kaydı yap ve dinle. Ses çok kısık ya da bozuksa mikrofonu bir karış uzağa ayarla.",
         "Senaryonuzdaki konuşmayı kaydedin. Yanlış söylenen yerleri seçip Delete ile silin.",
         { t: "Müzik ve efekt dosyalarını ekle.", pardus: "Dosya → İçe aktar → Ses menüsünden öğretmenin paylaştığı dosyayı seç. Dosya yeni bir ize gelir.", windows: "Dosya → İçe aktar → Ses menüsünden öğretmenin paylaştığı dosyayı seç. Dosya yeni bir ize gelir." },
-        "Zaman Kaydırma aracıyla (ya da klibin üst çubuğundan tutarak) sesleri senaryodaki zamana taşıyın.",
+        "Sesleri klibin üst çubuğundan tutup sürükleyerek senaryodaki zamana taşıyın (eski sürümlerde Zaman Kaydırma aracı).",
         "Müzik izinin ses seviyesini kısın; müziğin başına yavaşça açma, sonuna yavaşça kapatma efektini uygulayın.",
-        { t: "Dosyayı dışa aktar.", pardus: "Dosya → Dışa aktar → MP3 olarak dışa aktar (ya da OGG). Belgeler klasörüne Sınıf_Adınız_Ses adıyla kaydedin.", windows: "Dosya → Dışa aktar → MP3 olarak dışa aktar. Belgeler klasörüne Sınıf_Adınız_Ses adıyla kaydedin." },
+        { t: "Dosyayı dışa aktar.", pardus: "Dosya → Dışa aktar → MP3 olarak dışa aktar (ya da OGG). Yeni sürümlerde: Dosya → Sesi Dışa Aktar, biçim MP3. Belgeler klasörüne Sınıf_Adınız_Ses adıyla kaydedin.", windows: "Dosya → Sesi Dışa Aktar, biçim olarak MP3 seç (eski sürümlerde: Dışa aktar → MP3 olarak dışa aktar). Belgeler klasörüne Sınıf_Adınız_Ses adıyla kaydedin." },
         "Yan sıradaki ikiliyle dosyalarınızı değiştirip dinleyin. Ölçüt tablosunu doldurun: bir güzel yan, bir öneri söyleyin."
       ]
     },
@@ -101,7 +101,7 @@ BD.lesson({
     {eslestir: {ust: "ADIMLARI EŞLEŞTİRELİM",text: "Her sorunu **ses programındaki çözümüyle** eşleştir.",pairs: [["Müzik konuşmayı bastırıyor","Müziğin seviyesini kıs"],["Kayıtta bir yanlış cümle var","O bölümü seçip sil"],["Alkış duyurudan önce çalıyor","Alkışı sona taşı"],["Dosya telefonda çalınacak","MP3 olarak dışa aktar"]]},h: "Sorunu çözelim",b: "a"},
     { img: "11-b2.png", alt: "2. Ölçütlerle Değerlendirme. Ses dosyamız amacına ulaştı mı?" },
     { img: "12-olcutler.png", alt: "ÖLÇÜTLER. Ses dosyasını hangi ölçütlerle değerlendiririz? Senaryoya uygun. Sesler senaryodaki sırada mı? Anlaşılır. Konuşma net duyuluyor mu? Dengeli. Müzik konuşmayı bastırıyor mu? Süre. 30 saniyeyi geçiyor mu? Telif. Müziği kullanma iznimiz var mı? Amaç. Dinleyen ne yapacağını anladı mı?", b: "b" },
-    { img: "13-puanlama.png", alt: "AKRAN DEĞERLENDİRMESİ. Arkadaşımızın ses dosyasını dinleyelim. Önce güzel olan bir şeyi söyleyelim, sonra bir öneri verelim: ”Müzik güzel, biraz daha kısabilirsin.”.", b: "b" },
+    { img: "13-puanlama.png", alt: "AKRAN DEĞERLENDİRMESİ. Arkadaşımızın ses dosyasını dinleyelim. Önce güzel olan bir şeyi söyleyelim, sonra bir öneri verelim: “Müzik güzel, biraz daha kısabilirsin.”", b: "b" },
     { img: "14-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
     {soru: {ust: "SORU 1 / 4",opts: ["Kalabalık koridorda","Mikrofona yapışarak","Sessiz bir odada, bir karış uzaktan","Müzik çalarken"],ok: 2,why: "Sessiz ortam ve mikrofona bir karış uzaklık net bir kayıt sağlar."},h: "İyi bir konuşma kaydı nasıl yapılır?",b: "a"},
     {soru: {ust: "SORU 2 / 4",opts: ["Müziği kısmak","Konuşmayı silmek","Müziği %100 yapmak","Dosyayı WAV yapmak"],ok: 0,why: "Müziğin seviyesini kısarsak konuşma net duyulur."},h: "Fon müziği konuşmayı bastırıyorsa ne yaparız?",b: "a"},

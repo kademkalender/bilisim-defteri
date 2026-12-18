@@ -21,8 +21,8 @@ if (!CHROME) { console.error("Chrome bulunamadı (BD_CHROME ile yol verin)"); pr
 var dir = path.join(ROOT, "content/img", id);
 fs.mkdirSync(dir, { recursive: true });
 var iki = function (n) { return (n < 10 ? "0" : "") + n; };
-var duz = function (s) { return String(s == null ? "" : s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); };
-var cumle = function (s) { s = duz(s); return !s ? "" : /[.!?:]$/.test(s) ? s : s + "."; };
+var duz = function (s) { return String(s == null ? "" : s).replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); };
+var cumle = function (s) { s = duz(s); return !s ? "" : /[.!?:…]["”]?$/.test(s) ? s : s + "."; };
 var ustBuyuk = function (s) { return duz(s).toLocaleUpperCase("tr"); };
 
 function altMetin(s) {
@@ -40,7 +40,8 @@ function altMetin(s) {
     if (s.altEk) a.push(cumle(s.altEk));
     if (s.not) a.push(cumle(s.not));
   }
-  return a.filter(Boolean).join(" ").replace(/"/g, "”");
+  // Düz tırnak çiftleri “…” olur (açılış tırnağı ters kalmasın)
+  return a.filter(Boolean).join(" ").replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
 }
 
 var satirlar = [], url = "file:///" + path.join(__dirname, "deste.html").replace(/\\/g, "/");
