@@ -27,7 +27,7 @@ var ustBuyuk = function (s) { return duz(s).toLocaleUpperCase("tr"); };
 
 function altMetin(s) {
   var a = [];
-  if (s.tip === "kapak") a.push("6. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · " + D.hafta + ". HAFTA.", cumle(s.baslik), cumle(s.alt));
+  if (s.tip === "kapak") a.push((D.sinif || 6) + ". SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · " + D.hafta + ". HAFTA.", cumle(s.baslik), cumle(s.alt));
   else if (s.tip === "bolum") a.push(s.no ? s.no + "." : cumle(ustBuyuk(s.ust)), cumle(s.baslik), cumle(s.alt));
   else {
     if (s.ust) a.push(cumle(ustBuyuk(s.ust)));
