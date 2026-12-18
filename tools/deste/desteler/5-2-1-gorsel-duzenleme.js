@@ -117,7 +117,21 @@
       { ill: "kilit", b: "Güvenli mi?", p: "Hesap, kişisel bilgi istiyor mu?", renk: "purple" },
       { ill: "tamam", b: "Kolay mı?", p: "Hemen kullanabilir miyim?", renk: "green" }
     ] },
-    { tip: "bolum", ad: "b3", no: 3, renk: "blue", baslik: "Paint Arayüzü", alt: "İlk görsel çalışmamızı yapalım", ill: "firca" },
+    { tip: "karsi", ad: "degerlendir", ust: "Değerlendirme", baslik: "Paint ne zaman yeter, ne zaman başka program gerekir?", b: "ç",
+      sol: { renk: "green", ill: "tamam", b: "Paint yeter", maddeler: ["Basit çizim ve boyama", "Kırpma, döndürme", "Hızlıca küçük bir resim"] },
+      sag: { renk: "blue", ill: "buyutec", b: "Başka program", maddeler: ["Fotoğrafı ayrıntılı düzeltme: GIMP", "Şema ve afiş: LibreOffice Draw", "Saydam arka planlı logo"] },
+      not: "Verimlilik: İşe uygun program seçersek aynı işi daha kısa sürede ve daha güzel bitiririz." },
+    { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
+    { site: { soru: { ust: "SORU 1 / 4", opts: ["Dosya", "Piksel", "Klasör", "Uzantı"], ok: 1, why: "Dijital resimler piksel denen küçük renkli karelerden oluşur." }, h: "Dijital resimleri oluşturan küçük karelere ne denir?", b: "a" } },
+    { site: { soru: { ust: "SORU 2 / 4", opts: ["Ücretli ve hesap isteyen bir program", "Yalnızca internette çalışan bir site", "Okulun bilgisayarında olan, ücretsiz bir program", "Profesyonel bir tasarım programı"], ok: 2, why: "Okulda internet olmayabilir; bilgisayarda kurulu, ücretsiz ve kolay bir program en uygunudur." }, h: "Okulda internet yok. Basit bir çizim için hangisi uygundur?", b: "b" } },
+    { site: { soru: { ust: "SORU 3 / 4", opts: [".jpg", ".png", ".gif", ".txt"], ok: 1, why: ".png dosyaları net görünür ve arka planı saydam olabilir; logolar için uygundur." }, h: "Arka planı saydam bir logoyu hangi uzantıyla kaydederiz?", b: "a" } },
+    { site: { soru: { ust: "SORU 4 / 4", opts: ["Paint, çünkü en kolayı", "Hiçbir program bunu yapamaz", "Not Defteri", "GIMP gibi daha çok aracı olan bir program"], ok: 3, why: "Fotoğrafı ayrıntılı düzeltmek için GIMP gibi daha çok aracı olan bir program daha verimlidir." }, h: "Eski bir aile fotoğrafını ayrıntılı onarmak istiyorsun. Hangisi daha verimli olur?", b: "ç" } },
+    { tip: "oz", ad: "oz", maddeler: ["Pikseli ve görsellerin temel özelliklerini açıklayabilirim.", "İşime uygun görsel düzenleme programını seçebilirim.", "Paint ile Canva'yı internet ve ücret açısından karşılaştırabilirim.", "Kullandığım programın işime yarayıp yaramadığını değerlendirebilirim."] },
+    { tip: "karsi", ad: "paint-canva", ust: "Karşılaştıralım", baslik: "Paint ve Canva", b: "b",
+      sol: { renk: "blue", ill: "palet", b: "Paint", maddeler: ["İnternetsiz çalışır", "Ücretsiz, Windows'ta hazır gelir", "Boş sayfaya kendin çizersin", "Dosya bilgisayarda kalır"] },
+      sag: { renk: "teal", ill: "dunya", b: "Canva", maddeler: ["İnternet gerekir", "Ücretsiz sürümü var, hesap ister", "Hazır şablonlarla afiş yapılır", "Dosya internette saklanır"] },
+      not: "Pardus'ta Paint yerine Pinta kullanılır; o da internetsiz ve ücretsizdir." },
+    { tip: "bolum", ad: "b3", no: 3, renk: "blue", baslik: "Uygulama: Paint", alt: "Arayüzü tanıyalım, ilk görselimizi yapalım", ill: "firca" },
     { tip: "serbest", ad: "arayuz", ust: "Arayüz", baslik: "Paint programının ekranı", b: "c", html: arayuz, not: "Pardus'ta Pinta programının ekranı da buna benzer: araçlar solda, renkler altta.", altEk: "Ekranda İlk Görsel Çalışmam.png dosyası açık; çizim alanında güneş, çimen, kırmızı bir ev ve Okulum yazısı var. Etiketler: 1 Menü: Dosya, Kaydet, Aç, Yeni. 2 Araçlar: kalem, yazı, doldurma, silgi. 3 Şekiller: daire, kare, üçgen, çizgi. 4 Renkler: önce rengi seç, sonra çiz. 5 Çizim alanı: resmin yapıldığı beyaz alan" },
     { tip: "akis", ad: "adimlar", ust: "Uygulama", baslik: "İlk görsel çalışmamız: Okulum", b: "c", adimlar: [
       { ill: "ekran", b: "Aç", p: "Paint ya da Pinta", renk: "blue" },
@@ -126,15 +140,5 @@
       { ill: "yazi", b: "Yazı ekle", p: "Başlık yaz", renk: "purple" },
       { ill: "resim", b: "Kaydet", p: "Masaüstü, .png", renk: "green" }
     ], not: "Dosyanın adı: İlk Görsel Çalışmam. Dosya → Farklı Kaydet ile Masaüstüne kaydet." },
-    { tip: "karsi", ad: "degerlendir", ust: "Değerlendirme", baslik: "Paint ne zaman yeter, ne zaman başka program gerekir?", b: "ç",
-      sol: { renk: "green", ill: "tamam", b: "Paint yeter", maddeler: ["Basit çizim ve boyama", "Kırpma, döndürme", "Hızlıca küçük bir resim"] },
-      sag: { renk: "blue", ill: "buyutec", b: "Başka program", maddeler: ["Fotoğrafı ayrıntılı düzeltme: GIMP", "Şema ve afiş: LibreOffice Draw", "Saydam arka planlı logo"] },
-      not: "Verimlilik: İşe uygun program seçersek aynı işi daha kısa sürede ve daha güzel bitiririz." },
-    { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
-    { site: { soru: { ust: "SORU 1 / 4", opts: ["Dosya", "Piksel", "Klasör", "Uzantı"], ok: 1, why: "Dijital resimler piksel denen küçük renkli karelerden oluşur." }, h: "Dijital resimleri oluşturan küçük karelere ne denir?", b: "a" } },
-    { site: { soru: { ust: "SORU 2 / 4", opts: ["Ücretli ve hesap isteyen bir program", "Yalnızca internette çalışan bir site", "Okulun bilgisayarında olan, ücretsiz bir program", "Profesyonel bir tasarım programı"], ok: 2, why: "Okulda internet olmayabilir; bilgisayarda kurulu, ücretsiz ve kolay bir program en uygunudur." }, h: "Okulda internet yok. Basit bir çizim için hangisi uygundur?", b: "b" } },
-    { site: { soru: { ust: "SORU 3 / 4", opts: ["Doldurma aracı", "Silgi", "Kırpma", "Kaydet"], ok: 0, why: "Doldurma aracı, seçilen rengi bir şeklin içine döker." }, h: "Paint'te bir şeklin içini boyamak için hangi aracı kullanırız?", b: "c" } },
-    { site: { soru: { ust: "SORU 4 / 4", opts: ["Paint, çünkü en kolayı", "Hiçbir program bunu yapamaz", "Not Defteri", "GIMP gibi daha çok aracı olan bir program"], ok: 3, why: "Fotoğrafı ayrıntılı düzeltmek için GIMP gibi daha çok aracı olan bir program daha verimlidir." }, h: "Eski bir aile fotoğrafını ayrıntılı onarmak istiyorsun. Hangisi daha verimli olur?", b: "ç" } },
-    { tip: "oz", ad: "oz", maddeler: ["Pikseli ve görsellerin temel özelliklerini açıklayabilirim.", "İşime uygun görsel düzenleme programını seçebilirim.", "Paint ile şekil çizip boyayabilir ve kaydedebilirim.", "Kullandığım programın işime yarayıp yaramadığını değerlendirebilirim."] }
   ] };
 })();

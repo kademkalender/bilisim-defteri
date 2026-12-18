@@ -80,7 +80,17 @@
     { tip: "karsi", ad: "hikaye-degerlendir", ust: "Hikâyeyi değerlendirme", baslik: "Hikâyemiz hazır mı?", b: "ç",
       sol: { renk: "green", ill: "tamam", b: "Bütünlük", maddeler: ["Dört unsur da var", "Olaylar mantıklı sırada", "Mesaj tek ve açık"] },
       sag: { renk: "blue", ill: "buyutec", b: "Kullanışlılık", maddeler: ["Tek bir görselle anlatılabilir", "Okuyan hemen anlar", "Sorunun çözümüne yardım eder"] } },
-    { tip: "bolum", ad: "b3", no: 3, renk: "teal", baslik: "Hikâyeden Görsele", alt: "Afişimizi tasarlayalım", ill: "afis" },
+    { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
+    { site: { soru: { ust: "SORU 1 / 4", opts: ["En sevdiğim çizgi film", "Okul bahçesine çöp atılması", "Yarın hava güneşli olacak", "Bilgisayarın rengi"], ok: 1, why: "Gerçek hayat problemi, çözülmesi ya da fark edilmesi gereken bir durumdur; bahçeye çöp atılması böyle bir sorundur." }, h: "Hangisi afiş hazırlanabilecek bir gerçek hayat problemidir?", b: "a" } },
+    { site: { soru: { ust: "SORU 2 / 4", opts: ["Kahramanlar", "Mekân", "Dosya uzantısı", "Mesaj"], ok: 2, why: "Hikâye unsurları kahramanlar, mekân, olay ve mesajdır; dosya uzantısı hikâyenin parçası değildir." }, h: "Hangisi bir hikâyenin unsurlarından biri değildir?", b: "b" } },
+    { site: { soru: { ust: "SORU 3 / 4", opts: ["Mesajı tek ve açık olması", "Çok fazla yazı olması", "Her rengin kullanılması", "Başlığın olmaması"], ok: 0, why: "İyi bir hikâye ve afişte mesaj tek ve açıktır; okuyan hemen anlar." }, h: "Bir hikâyenin ve afişin bütünlüğü için hangisi gerekir?", b: "ç" } },
+    { site: { soru: { ust: "SORU 4 / 4", opts: ["Kahramanlar", "Olay", "Mekân", "Mesaj"], ok: 2, why: "Hikâyenin nerede geçtiği mekândır: okul bahçesi, teneffüs." }, h: "\"Okul bahçesi, teneffüs\" hikâyenin hangi unsurudur?", b: "c" } },
+    { tip: "oz", ad: "oz", maddeler: ["Görsel için bir gerçek hayat problemi seçebilirim.", "Hikâyenin unsurlarını sayabilirim.", "Bu unsurlarla kısa bir hikâye yazabilirim.", "Hikâyemi bütünlük ve kullanışlılık açısından değerlendirebilirim."] },
+    { tip: "karsi", ad: "paint-canva", ust: "Karşılaştıralım", baslik: "Afişimi hangisiyle yaparım: Paint mi, Canva mı?",
+      sol: { renk: "blue", ill: "palet", b: "Paint", maddeler: ["İnternetsiz çalışır", "Ücretsiz, Windows'ta hazır gelir", "Her şeyi kendin çizersin", "Dosya bilgisayarda kalır"] },
+      sag: { renk: "teal", ill: "dunya", b: "Canva", maddeler: ["İnternet gerekir", "Ücretsiz sürümü var, hesap ister", "Hazır afiş şablonları ve görseller", "Bazı görseller ücretlidir"] },
+      not: "Canva 13 yaşından küçükler için yalnızca öğretmen hesabıyla kullanılır. Pardus'ta Paint yerine Pinta ya da LibreOffice Draw kullanılır." },
+    { tip: "bolum", ad: "b3", no: 3, renk: "teal", baslik: "Uygulama: Afişimi Tasarlıyorum", alt: "Hikâyeden görsele", ill: "afis" },
     { tip: "akis", ad: "kurgu", ust: "Kurgu oluşturma", baslik: "Hikâyeni görsele dönüştür", adimlar: [
       { ill: "yazi", b: "Başlık", p: "Kısa ve dikkat çekici", renk: "coral" },
       { ill: "hedef", b: "Ana mesaj", p: "Tek bir cümle", renk: "purple" },
@@ -103,11 +113,5 @@
       { ill: "tamam", b: "Adı okuyan ne olduğunu anlar", p: "Boşluk yerine alt çizgi ( _ ) kullan, sonunda uzantı olsun.", renk: "green" }
     ] },
     { tip: "serbest", ad: "kontrol", ust: "Görseli değerlendirme", baslik: "Kontrol listesi", html: kontrol, not: "Görev: Seçtiğin problem için bir afiş tasarla ve kontrol listesiyle kendin değerlendir." },
-    { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
-    { site: { soru: { ust: "SORU 1 / 4", opts: ["En sevdiğim çizgi film", "Okul bahçesine çöp atılması", "Yarın hava güneşli olacak", "Bilgisayarın rengi"], ok: 1, why: "Gerçek hayat problemi, çözülmesi ya da fark edilmesi gereken bir durumdur; bahçeye çöp atılması böyle bir sorundur." }, h: "Hangisi afiş hazırlanabilecek bir gerçek hayat problemidir?", b: "a" } },
-    { site: { soru: { ust: "SORU 2 / 4", opts: ["Kahramanlar", "Mekân", "Dosya uzantısı", "Mesaj"], ok: 2, why: "Hikâye unsurları kahramanlar, mekân, olay ve mesajdır; dosya uzantısı hikâyenin parçası değildir." }, h: "Hangisi bir hikâyenin unsurlarından biri değildir?", b: "b" } },
-    { site: { soru: { ust: "SORU 3 / 4", opts: ["Mesajı tek ve açık olması", "Çok fazla yazı olması", "Her rengin kullanılması", "Başlığın olmaması"], ok: 0, why: "İyi bir hikâye ve afişte mesaj tek ve açıktır; okuyan hemen anlar." }, h: "Bir hikâyenin ve afişin bütünlüğü için hangisi gerekir?", b: "ç" } },
-    { site: { soru: { ust: "SORU 4 / 4", opts: ["resim1.png", "yeni dosya.jpg", "afiş", "ece_yilmaz_cevre.png"], ok: 3, why: "İyi bir dosya adı kimin olduğunu ve konusunu söyler, boşluk yerine alt çizgi ve uzantı içerir." }, h: "Afişin dosya adı hangisi olursa daha iyi olur?" } },
-    { tip: "oz", ad: "oz", maddeler: ["Görsel için bir gerçek hayat problemi seçebilirim.", "Hikâyenin unsurlarını sayabilirim.", "Bu unsurlarla kısa bir hikâye yazabilirim.", "Hikâyemi ve afişimi kontrol listesiyle değerlendirebilirim."] }
   ] };
 })();
