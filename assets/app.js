@@ -18,6 +18,9 @@
     set: function (k, v) { try { localStorage.setItem("bd:" + k, JSON.stringify(v)); } catch (e) {} }
   };
   var S = Object.assign({}, BD.defaults, store.get("settings", {}));
+  // Öğretmen rolü siteden kapatıldı: rol seçimi ve Öğretmen düğmesi yok, site hep öğrenci olarak açılır.
+  // Öğretmen sayfaları (ders planı, kazanım haritası, kâğıtlar, sınıf ayarları) kodda duruyor; geri açmak için bu satırı kaldırın.
+  S.role = "ogrenci";
   var saveSettings = function () { store.set("settings", S); };
   var isStudent = function () { return S.role === "ogrenci"; };
   // Öğrenci kendi bilgisayarındadır: ortam hep laboratuvar, işletim sistemi bilgisayarın kendisinden.
@@ -1332,28 +1335,12 @@
     $$("[data-po]").forEach(function (c) { c.onchange = function () { printOpts[c.getAttribute("data-po")] = c.checked; store.set("printOpts", printOpts); render(true); }; });
   }
 
-  /* ---------- Rol seçimi ---------- */
-  function viewRole() {
-    return '<div class="hello"><h1>Bu bilgisayarı kim kullanıyor?</h1><p>Seçim bu bilgisayarda hatırlanır. Sonradan üstteki düğmeyle değiştirilebilir.</p></div>' +
-      '<div class="role-pick" id="rolePick">' +
-        '<button type="button" class="role-card" data-role="ogrenci"><span class="sq" style="background:var(--action-primary)">' + icon("ogrenci") + '</span><b>Öğrenciyim</b><small>Sunum, defter, etkinlik, test ve bulmaca</small></button>' +
-        '<button type="button" class="role-card" data-role="ogretmen"><span class="sq" style="background:var(--theme-1)">' + icon("ogretmen") + '</span><b>Öğretmenim</b><small>Ders planı, sunum, notlar ve yazdırma</small></button>' +
-      '</div>';
-  }
-  function bindRole() {
-    $("#rolePick").onclick = function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      S.role = b.getAttribute("data-role"); saveSettings(); applyRole(); render(false);
-    };
-  }
+  /* ---------- Rol ---------- */
   function applyRole() {
     var c = document.documentElement.classList;
-    c.toggle("role-yok", !S.role); c.toggle("role-ogrenci", isStudent());
+    c.toggle("role-ogrenci", isStudent());
     c.toggle("big", !isStudent() && store.get("big", false)); // A+ tahta için: öğrenci kendi bilgisayarında, düğmesi de yok
-    var name = isStudent() ? "Öğrenci" : "Öğretmen";
     $("#q").placeholder = isStudent() ? "Ders ya da hafta ara" : "Ders, hafta, kod";
-    $("#roleBtn").innerHTML = isStudent() ? icon("lock") + "Öğretmen" : "Rol: " + name;
-    $("#roleBtn").setAttribute("aria-label", isStudent() ? "Öğretmen girişi" : "Rol: " + name + ". Değiştirmek için tıklayın.");
   }
 
   function viewNotFound() { return '<div class="empty">' + mascot() + '<h2>Bu sayfa bulunamadı</h2><p>' + (isStudent() ? "Ana sayfaya dönüp sınıfını seçebilirsin." : "Ana sayfadan sınıf ve hafta seçebilirsiniz.") + '</p><a class="btn" href="#home">Ana sayfaya dön</a></div>'; }
@@ -1402,8 +1389,7 @@
     var showW = 0;
     if ((m = h.match(/^sinif-(5|6)(?:-(\d+))?$/))) { S.grade = m[1]; S.gradeSet = true; showW = +m[2] || 0; saveSettings(); h = "home"; try { history.replaceState(null, "", "#home"); } catch (e) {} }
     if (showW) { shownWeek[S.grade] = showW; if (isStudent()) showW = 0; }
-    if (!S.role) { app.innerHTML = viewRole(); bindRole(); }
-    else if (h === "home" || h === "") { app.innerHTML = viewHome(); bindHome(); }
+    if (h === "home" || h === "") { app.innerHTML = viewHome(); bindHome(); }
     else if ((m = h.match(/^ders-(.+)$/))) { app.innerHTML = viewLesson(m[1]); if (lessonById(m[1])) bindLesson(m[1]); }
     else if ((m = h.match(/^yazdir-(.+)$/))) { app.innerHTML = viewPrint(m[1]); if (lessonById(m[1]) && !lessonById(m[1]).yakinda) bindPrint(m[1]); }
     else if (h === "kazanimlar") app.innerHTML = viewMap();
@@ -1418,7 +1404,7 @@
     document.title = head && h !== "home" && h !== "" ? head.textContent + " · Bilişim Defteri" : "Bilişim Defteri";
     // Sayfa değişince odak başlığa geçer, ekran okuyucu yeni sayfayı okur. İlk açılışta ve yerinde yenilemede odak değişmez.
     if (!keepScroll && rendered) focusHead();
-    if (showW && S.role) showWeek(showW);
+    if (showW) showWeek(showW);
     rendered = true;
   }
   var rendered = false;
@@ -1441,7 +1427,6 @@
   applyMotion();
   applyRole();
   $("#skip").onclick = function (e) { e.preventDefault(); focusHead(); };
-  $("#roleBtn").onclick = function () { S.role = null; saveSettings(); applyRole(); render(false); };
   initSearch();
   render(false);
 })();

@@ -92,7 +92,7 @@ button{font:inherit;cursor:pointer}
 .skip:focus{left:var(--space-4);top:var(--space-2)}
 #app h1:focus,#app h2:focus{outline:none}
 /* Renk geçişleri hareket sayılmaz, Azaltılmış ayarda da kalır */
-.btn,.chip-btn,.card,.role-card,.opts button,.opt-group button,.deck-bar button,.act-steps button,.tab,a.week,.cw-clues li{transition:background-color .15s,border-color .15s,color .15s}
+.btn,.chip-btn,.card,.opts button,.opt-group button,.deck-bar button,.act-steps button,.tab,a.week,.cw-clues li{transition:background-color .15s,border-color .15s,color .15s}
 
 /* ---------- Başlık ---------- */
 .top{position:sticky;top:0;z-index:20;background:var(--surface-default);color:var(--text-primary);border-bottom:1px solid var(--border-default);box-shadow:var(--shadow-sm)}
@@ -156,14 +156,6 @@ main > .block{margin-top:var(--space-4)}
 
 /* ---------- Rol ---------- */
 html.role-ogrenci .t-only{display:none}
-html:not(.role-ogrenci) .s-only{display:none}
-.role-yok .top nav,.role-yok .search{display:none}
-.role-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4)}
-.role-card{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);padding:var(--space-8) var(--space-5);background:var(--surface-default);border:1.5px solid var(--border-default);border-radius:var(--radius-xl);color:var(--text-primary);font:inherit;text-align:center}
-.role-card:hover{border-color:var(--action-primary);background:var(--action-primary-subtle)}
-.role-card .sq{width:72px;height:72px;border-radius:var(--radius-xl);display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--action-on-primary)}
-.role-card b{font-size:var(--fs-lg);font-weight:700}
-.role-card small{color:var(--text-secondary);font-size:var(--fs-sm)}
 
 /* ---------- Ana sayfa ---------- */
 .hello h1{font-size:var(--fs-xl)} /* hafta kartındaki ders adından (1.9rem) küçük */

@@ -324,20 +324,6 @@ body{background:var(--surface-subtle)}
     variants: [["Varsayılan", {}]]
   });
 
-  add({ id: "rol-karti", group: "Kartlar", name: "Rol kartı", cls: ".role-card",
-    desc: "Siteyi ilk açışta kimin kullandığını seçer.",
-    where: "Rol seçimi sayfası.",
-    rules: ["Ortalı, 72 px renkli ikon karesi.", "Öğrenci lacivert, öğretmen tema 1 rengi.", "Seçim bu bilgisayarda hatırlanır."],
-    props: [{ k: "rol", l: "Rol", t: "seg", d: "ogrenci", o: [["ogrenci", "Öğrenci"], ["ogretmen", "Öğretmen"]] }],
-    render: function (p) {
-      return p.rol === "ogrenci"
-        ? '<button type="button" class="role-card" data-role="ogrenci"><span class="sq" style="background:var(--action-primary)">' + ico("ogrenci") + '</span><b>Öğrenciyim</b><small>Sunum, defter, etkinlik, test ve bulmaca</small></button>'
-        : '<button type="button" class="role-card" data-role="ogretmen"><span class="sq" style="background:var(--theme-1)">' + ico("ogretmen") + '</span><b>Öğretmenim</b><small>Ders planı, sunum, notlar ve yazdırma</small></button>';
-    },
-    wrap: function (p, h) { return '<div style="width:320px">' + h + '</div>'; },
-    variants: [["Öğrenci", {}], ["Öğretmen", { rol: "ogretmen" }]]
-  });
-
   add({ id: "sinif-karti", group: "Kartlar", name: "Sınıf kartı", cls: ".grade-card",
     desc: "5. ya da 6. sınıfı seçer.",
     where: "Ana sayfa (iki rol).",
@@ -456,7 +442,7 @@ body{background:var(--surface-subtle)}
   add({ id: "ust-bant", group: "Gezinme", name: "Üst bant", cls: ".top",
     desc: "Her sayfanın üstünde: logo, arama, sayfalar ve ayarlar.",
     where: "Her sayfa.",
-    rules: ["Beyaz zemin (<code>--surface-default</code>), altta ince çizgi ve hafif gölge (<code>--shadow-sm</code>); sayfa kayınca üstte kalır. Gri sayfa zemininden ayrı durur.", "Öğrencide logo, \"Sınav çalışma soruları\" bağlantısı (<code>.s-only</code>) ve kilitli \"Öğretmen\" düğmesi. Öğretmen menüsüne yeni bağlantı eklenmez, 1024 px'te ikinci satıra taşar.", "1180 px altında düğme iç boşluğu 8 px, arama en az 160 px: 1024 px'te tek satır.", "Görünüm düğmesiyle öğrenci hâline geçin."],
+    rules: ["Beyaz zemin (<code>--surface-default</code>), altta ince çizgi ve hafif gölge (<code>--shadow-sm</code>); sayfa kayınca üstte kalır. Gri sayfa zemininden ayrı durur.", "Öğrencide yalnızca logo; menü bağlantısı ve Öğretmen düğmesi yok (öğretmen rolü siteden kapalı, site hep öğrenci olarak açılır). Öğretmen menüsüne yeni bağlantı eklenmez, 1024 px'te ikinci satıra taşar.", "1180 px altında düğme iç boşluğu 8 px, arama en az 160 px: 1024 px'te tek satır.", "Görünüm düğmesiyle öğrenci hâline geçin."],
     props: [
       { k: "aktif", l: "Açık sayfa", t: "seg", d: "", o: [["", "Ana sayfa"], ["kazanimlar", "Kazanım"], ["kagitlar", "Kâğıtlar"], ["ogretmen", "Masa"]] },
       { k: "buyuk", l: "A+ açık", t: "bool", d: false }
@@ -465,9 +451,8 @@ body{background:var(--surface-subtle)}
       var link = function (h, t) { return '<a class="chip-btn t-only" href="#' + h + '"' + (p.aktif === h ? ' aria-current="page"' : "") + '>' + t + '</a>'; };
       return '<header class="top"><div class="top-in"><a class="logo" href="#home"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defteri</a>' +
         '<div class="search" role="search"><label for="ds-q2" class="sr">Ders ara</label><input id="ds-q2" type="search" placeholder="Ders, hafta, kod" autocomplete="off"></div>' +
-        '<nav aria-label="Ana menü"><a class="chip-btn s-only" href="#sinav">Sınav çalışma soruları</a>' + link("kazanimlar", "Kazanım haritası") + link("kagitlar", "Çalışma kâğıtları") + link("ogretmen", "Sınıf ayarları") +
-        '<span class="top-set"><button type="button" class="chip-btn">' + (T() ? "Rol: Öğretmen" : ico("lock") + "Öğretmen") + '</button>' +
-        '<button type="button" class="chip-btn t-only" aria-label="Yazıyı büyüt" aria-pressed="' + bool(p.buyuk) + '">A+</button></span></nav></div></header>';
+        '<nav aria-label="Ana menü">' + link("kazanimlar", "Kazanım haritası") + link("kagitlar", "Çalışma kâğıtları") + link("ogretmen", "Sınıf ayarları") +
+        '<span class="top-set"><button type="button" class="chip-btn t-only" aria-label="Yazıyı büyüt" aria-pressed="' + bool(p.buyuk) + '">A+</button></span></nav></div></header>';
     },
     // Bandın sıkı düzeni ekran genişliğine (1180 px) bağlı; önizleme geniş ekrandaki gibi çizilir, sahne yatay kayar
     wrap: function (p, h) { return '<div style="min-width:1200px">' + h + '</div>'; },
