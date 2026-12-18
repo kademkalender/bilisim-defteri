@@ -1,5 +1,5 @@
 /* =====================================================================
-   Bilişim Defteri — uygulama
+   Bilişim Defterim — uygulama
    - İnternetsiz çalışır: tüm içerik content/ klasöründeki .js dosyalarından gelir (fetch yok).
    - Sayfalar adres çubuğundaki # ile seçilir: #home, #sinif-5, #ders-<id>, #hakkimizda, #sinav, #kazanimlar, #kagitlar, #ogretmen, #yazdir-<id>
    - Ayarlar (rol, sınıf, sınıf ortamı, işletim sistemi, internet) tarayıcıda saklanır.
@@ -1340,7 +1340,7 @@
       h += '<h2>Gözlem tablosu (öğretmen için): gerçek bilgisayarda</h2><div class="keep"><table class="obs"><tr><th>Ad Soyad</th>' + LS.map(function (x, i) { return '<th>' + (i + 1) + '</th>'; }).join("") + '</tr>' + rows + '</table>' +
         '<ol style="font-size:.85rem;margin-top:6px">' + LS.map(function (st) { return '<li>' + esc(typeof st === "string" ? st : st.t) + '</li>'; }).join("") + '</ol></div>';
     }
-    h += '<div class="foot">Bilişim Defteri · MEB Türkiye Yüzyılı Maarif Modeli BTY programına göre hazırlanmıştır.</div></div>';
+    h += '<div class="foot">Bilişim Defterim · MEB Türkiye Yüzyılı Maarif Modeli BTY programına göre hazırlanmıştır.</div></div>';
     return h;
   }
   function bindPrint(id) {
@@ -1361,7 +1361,7 @@
   function viewAbout() {
     return '<nav class="crumbs"><a href="#home">Ana sayfa</a> › Hakkımızda</nav>' +
       '<div class="hello about"><h1>Hakkımızda</h1>' +
-      '<p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersinin sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre hazırlanır.</p>' +
+      '<p>Bilişim Defterim, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersinin sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre hazırlanır.</p>' +
       '<p>Siteyi Yıldız Teknik Üniversitesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencileri <b>Efe Erman</b>, <b>Cem Gedikoğlu</b> ve <b>Kadem Kalender</b> hazırladı. Öğretmenlik uygulamasında sınıfta kullanılıyor.</p></div>' +
       '<div class="row"><a class="btn" href="#home">← Ana sayfa</a></div>';
   }
@@ -1424,7 +1424,7 @@
     $$(".top nav a").forEach(function (a) { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (!keepScroll) window.scrollTo(0, 0);
     var head = $("#app h1, #app h2");
-    document.title = head && h !== "home" && h !== "" ? head.textContent + " · Bilişim Defteri" : "Bilişim Defteri";
+    document.title = head && h !== "home" && h !== "" ? head.textContent + " · Bilişim Defterim" : "Bilişim Defterim";
     // Sayfa değişince odak başlığa geçer, ekran okuyucu yeni sayfayı okur. İlk açılışta ve yerinde yenilemede odak değişmez.
     if (!keepScroll && rendered) focusHead();
     if (showW) showWeek(showW);

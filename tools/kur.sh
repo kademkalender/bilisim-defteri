@@ -1,5 +1,5 @@
 #!/bin/sh
-# Bilişim Defteri — git hook kurulumu (Pardus/Linux/macOS)
+# Bilişim Defterim — git hook kurulumu (Pardus/Linux/macOS)
 # Kullanım: tools/kur.sh
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

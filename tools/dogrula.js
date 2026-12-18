@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =====================================================================
-   Bilişim Defteri — içerik doğrulama betiği
+   Bilişim Defterim — içerik doğrulama betiği
    Sitenin parçası değildir, npm paketi kullanmaz. Node'un yerleşik
    vm modülüyle program.js, plan.js, crossword.js, shuffle.js, oyun-core.js ve content/lessons/
    altındaki ders dosyalarını tarayıcıdaki gibi sırayla yükler ve
@@ -299,7 +299,7 @@ Object.keys(BD.plan || {}).forEach(function (grade) {
 });
 
 /* ---------- Sonuçlar ---------- */
-console.log("Bilişim Defteri doğrulama\n");
+console.log("Bilişim Defterim doğrulama\n");
 if (errors.length) {
   console.log("HATA (" + errors.length + "):");
   errors.forEach(function (e) { console.log("  ✗ " + e.file + ": " + e.msg); });

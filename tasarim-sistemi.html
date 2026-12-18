@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tasarım Sistemi · Bilişim Defteri</title>
-<meta name="description" content="Bilişim Defteri sitesinin renkleri, ölçüleri, ikonları ve bileşenleri. Bileşenler sitenin kendi stil dosyasıyla çizilir.">
+<title>Tasarım Sistemi · Bilişim Defterim</title>
+<meta name="description" content="Bilişim Defterim sitesinin renkleri, ölçüleri, ikonları ve bileşenleri. Bileşenler sitenin kendi stil dosyasıyla çizilir.">
 <!-- Sitenin kendi stilleri: katalogdaki her bileşen sitede nasıl görünüyorsa öyle görünür. -->
 <link rel="icon" href="assets/maskot-64.png">
 <link rel="stylesheet" href="assets/mulish.css">
@@ -121,7 +121,7 @@ body{background:var(--surface-subtle)}
 <body>
 <a class="skip" href="#dsMain">İçeriğe geç</a>
 <header class="ds-top">
-  <a class="logo" href="#renkler"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defteri<small>Tasarım sistemi</small></a>
+  <a class="logo" href="#renkler"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defterim<small>Tasarım sistemi</small></a>
   <div class="ds-role" role="group" aria-label="Görünüm">
     <span>Görünüm:</span>
     <button type="button" class="chip-btn" data-role="ogretmen" aria-pressed="true">Öğretmen</button>
@@ -162,7 +162,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/tablo.js"></script>
 <script src="assets/arama.js"></script>
 <script>
-/* Bilişim Defteri tasarım sistemi kataloğu.
+/* Bilişim Defterim tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
    Sitede yeni bir arayüz parçası gerekirse önce buraya eklenir, sonra sitede aynı işaretleme kullanılır. */
 (function () {
@@ -453,7 +453,7 @@ body{background:var(--surface-subtle)}
     ],
     render: function (p) {
       var link = function (h, t) { return '<a class="chip-btn t-only" href="#' + h + '"' + (p.aktif === h ? ' aria-current="page"' : "") + '>' + t + '</a>'; };
-      return '<header class="top"><div class="top-in"><a class="logo" href="#home"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defteri</a>' +
+      return '<header class="top"><div class="top-in"><a class="logo" href="#home"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defterim</a>' +
         '<div class="search" role="search"><label for="ds-q2" class="sr">Ders ara</label><input id="ds-q2" type="search" placeholder="Ders, hafta, kod" autocomplete="off"></div>' +
         '<nav aria-label="Ana menü">' + link("kazanimlar", "Kazanım haritası") + link("kagitlar", "Çalışma kâğıtları") + link("ogretmen", "Sınıf ayarları") +
         '<a class="chip-btn" href="#hakkimizda"' + (p.aktif === "hakkimizda" ? ' aria-current="page"' : "") + '>Hakkımızda</a>' +

@@ -7,7 +7,7 @@ vibe: "Güzel ders. Peki 32 öğrenci, 18 bilgisayar ve yarısı açılmayan Par
 tools: Read, Grep, Glob, Bash
 ---
 
-## Bu projede (Bilişim Defteri)
+## Bu projede (Bilişim Defterim)
 
 Bu projede CLAUDE.md kuralları önceliklidir. Hedef kitle 10–12 yaş öğrenciler ve BT öğretmenleridir.
 

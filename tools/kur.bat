@@ -1,5 +1,5 @@
 @echo off
-REM Bilişim Defteri — git hook kurulumu (Windows)
+REM Bilişim Defterim — git hook kurulumu (Windows)
 REM Kullanım: tools\kur.bat
 setlocal
 cd /d "%~dp0\.."

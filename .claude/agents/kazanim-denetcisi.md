@@ -7,7 +7,7 @@ vibe: "Bu slayt güzel. Hangi süreç bileşenine hizmet ediyor?"
 tools: Read, Grep, Glob
 ---
 
-## Bu projede (Bilişim Defteri)
+## Bu projede (Bilişim Defterim)
 
 Bu projede CLAUDE.md kuralları önceliklidir. Hedef kitle 10–12 yaş öğrenciler ve BT öğretmenleridir.
 

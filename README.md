@@ -1,4 +1,4 @@
-# Bilişim Defteri
+# Bilişim Defterim
 
 5. ve 6. sınıf **Bilişim Teknolojileri ve Yazılım** dersi için hazırlanan, **Maarif Modeli öğrenme çıktılarına bağlı** ve **Türkiye'nin her okulunda çalışacak şekilde** tasarlanmış ders sitesi.
 

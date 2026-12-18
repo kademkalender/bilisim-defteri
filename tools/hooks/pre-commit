@@ -1,5 +1,5 @@
 #!/bin/sh
-# Bilişim Defteri — commit öncesi içerik doğrulama
+# Bilişim Defterim — commit öncesi içerik doğrulama
 # Elle çalıştırmayın: tools/kur.sh (Pardus/Linux/macOS) ya da tools/kur.bat (Windows) ile kurulur.
 
 ROOT="$(git rev-parse --show-toplevel)" || exit 1

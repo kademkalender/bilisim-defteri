@@ -1,4 +1,4 @@
-# Bilişim Defteri: Claude Code için proje notları
+# Bilişim Defterim: Claude Code için proje notları
 
 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersi için, MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına bağlı ders sitesi. YTÜ BÖTE stajyerleri geliştiriyor. Kullanıcılar 10–12 yaş öğrenciler ve BT öğretmenleri.
 

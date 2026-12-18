@@ -1,6 +1,6 @@
 # Yazım rehberi: ses tonu ve arayüz metni
 
-Bilişim Defteri'nde ekranda görünen her metin bu rehbere göre yazılır: düğme, başlık, yönerge, geri bildirim, boş durum, uyarı, öğretmen notu. Ders içeriğinin kuralları (kazanım, madde sayısı, slayt) `ICERIK-REHBERI.md`'de; renk, ölçü ve bileşenler `TASARIM-SISTEMI.md` ve `tasarim-sistemi.html`'de.
+Bilişim Defterim'de ekranda görünen her metin bu rehbere göre yazılır: düğme, başlık, yönerge, geri bildirim, boş durum, uyarı, öğretmen notu. Ders içeriğinin kuralları (kazanım, madde sayısı, slayt) `ICERIK-REHBERI.md`'de; renk, ölçü ve bileşenler `TASARIM-SISTEMI.md` ve `tasarim-sistemi.html`'de.
 
 Her metnin işi aynı: okuyan ne olduğunu anlar ve sıradaki adımı bilir.
 
@@ -82,7 +82,7 @@ Yapma: öğretmene ders verme ("Unutmayın, iyi bir öğretmen…"), ünlem, emo
 
 ### Başlık ve sayfa adı
 
-- **Cümle düzeni:** yalnız ilk harf büyük. Özel adlar (Bilişim Defteri, Pardus, Windows, MEB) büyük kalır.
+- **Cümle düzeni:** yalnız ilk harf büyük. Özel adlar (Bilişim Defterim, Pardus, Windows, MEB) büyük kalır.
 - **Resmî adlar MEB'deki gibi kalır.** Ders adları (`title`, `content/plan.js`), tema adları ve kazanım metinleri (`content/program.js`) cümle düzenine çevrilmez; MEB programında nasıl yazıyorsa öyle yazılır.
 - Sonunda nokta yok. Ünlem yalnızca öğrenciyi göreve çağıran başlıkta.
 - İşlevi söyler, slogan atmaz.
