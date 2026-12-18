@@ -1,41 +1,77 @@
 /* 5. Sınıf · Tema 1 · BTY.5.1.5 Bilgisayar sistemlerini çözümleyebilme
-   Süreç bileşenleri: a) temel bileşenleri belirler  b) bileşenler arasındaki ilişkileri belirler */
+   Süreç bileşenleri: a) temel bileşenleri belirler  b) bileşenler arasındaki ilişkileri belirler
+   Yıllık plana göre 6. hafta Donanım: bilgisayar sistemi, giriş, çıkış, işlem ve depolama birimleri, Giriş → İşlem → Çıkış, bit ve bayt.
+   Yazılım ve işletim sistemi 7. haftada (5-1-5-isletim-sistemi-sorunlar).
+   Yapı 1. haftadaki gibi: görsel slaytlar, eşleştirme ve tıklanabilir sorular, A4 ders notu, üç ortam için etkinlik.
+   Slayt görselleri: content/img/5-1-5-bilgisayar-sistemleri/ */
 BD.lesson({
   id: "5-1-5-bilgisayar-sistemleri",
   grade: "5", theme: 1, week: 6,
-  title: "Bilgisayar Sistemleri",
+  title: "Bilgisayar Sistemlerinin Kullanımı: Donanım",
   outcome: "BTY.5.1.5",
   covers: ["a", "b"],
   duration: "2 ders saati (40+40 dk)",
   hook: "Bankamatikten para çekerken neler oluyor? Kartı takıyoruz, şifreyi giriyoruz, makine bir şeyler yapıyor, sonra para ve fiş çıkıyor. Bilgisayar da tam olarak böyle çalışır!",
 
+  // Slaytlar 1600×900 görsel; eşleştirme ve 3 değerlendirme sorusu sitenin kendi slaytı.
   slides: [
-    { type: "title", pill: "5. sınıf · 6. hafta", h: "Bilgisayar Sistemleri", p: "Bilgisayar hangi parçalardan oluşur ve bu parçalar nasıl birlikte çalışır?" },
-    { emoji: "❓", h: "Tahmin et: Bankamatikte neler oluyor?", p: "Kartı takıyorsun, şifreni giriyorsun, sonra para ve fiş çıkıyor. Hangileri makineye bilgi veriyor, hangileri bize sonuç veriyor?", reveal: "Kart ve şifre tuşları bilgi verir: giriş. Para ve fiş sonuçtur: çıkış. Arada makinenin içindeki işlemci hesap yapar. Bilgisayar da tam böyle çalışır!", b: "b" },
-    { emoji: "⚙️", h: "Bilgisayar sistemi nedir?", p: "Donanım, yazılım ve kullanıcı birlikte çalışarak bir bilgisayar sistemi oluşturur. Biri eksik olursa sistem çalışmaz.", b: "a" },
-    { h: "Donanım ve yazılım", cols: [
-      { h: "Donanım", p: "Bilgisayarın elle dokunabildiğimiz fiziksel parçaları: klavye, fare, ekran, kasa." },
-      { h: "Yazılım", p: "Bilgisayara ne yapacağını söyleyen programlar. Dokunamayız, sadece ekranda görürüz." }
-    ], b: "a" },
-    { emoji: "🐧", h: "İşletim sistemi", p: "Bilgisayar açılınca ilk çalışan, donanımı ve diğer programları yöneten yazılımdır. Örnekler: Pardus, Windows. Pardus, Türkiye'de geliştirilen işletim sistemidir.", b: "a" },
-    { h: "Giriş birimleri ⌨️", p: "Bilgisayara bilgi göndermemizi sağlar.", list: ["Klavye, fare", "Mikrofon, kamera", "Tarayıcı", "Etkileşimli tahtanın dokunmatik ekranı"], b: "a" },
-    { h: "Çıkış birimleri 🔊", p: "Bilgisayarın işlediği bilgiyi bize gösterir ya da duyurur.", list: ["Ekran (monitör)", "Hoparlör, kulaklık", "Yazıcı", "Projeksiyon cihazı"], b: "a" },
-    { h: "İşlem ve depolama birimleri", cols: [
-      { h: "İşlemci", p: "Bilgisayarın beyni. Gelen bilgileri işler ve hesaplar." },
-      { h: "Depolama", p: "Bilgileri saklar: sabit disk, USB bellek, hafıza kartı. Bilgisayar kapansa da bilgiler kaybolmaz." }
-    ], b: "a" },
-    { h: "Parçalar birlikte nasıl çalışır?", tree: "⌨️  GİRİŞ      Klavyede A tuşuna bastım\n      ↓\n⚙️  İŞLEM      İşlemci bu tuşu tanıdı\n      ↓\n🖥️  ÇIKIŞ      Ekranda A harfi göründü\n      ↓\n💾 DEPOLAMA   Kaydedince dosya saklandı", b: "b" },
-    { h: "Bilgisayarın dili: bit ve bayt", list: ["Bilgisayar her şeyi 0 ve 1 ile saklar. Her birine bit denir.", "8 bit bir araya gelince 1 bayt olur.", "Tahmin et: \"Can\" yazısı kaç bayt yer kaplar?"], reveal: "3 bayt! Her harf yaklaşık 1 bayt tutar. Yani 24 bit: tam 24 tane 0 ve 1.", b: "a" },
-    { emoji: "✏️", h: "Sıra sende!", p: "Deftere Yaz kısmını defterine geçir, sonra etkinliğe başla.", end: true }
+    // DESTE-BASLA
+    { img: "01-kapak.png", alt: "5. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 6. HAFTA. Bilgisayar Sistemlerinin Kullanımı: Donanım. Bilgisayar sistemi · Donanım birimleri · Birlikte nasıl çalışır?" },
+    { img: "02-dusunelim.png", alt: "DÜŞÜNELİM. Bankamatikten para çekerken neler oluyor? Kartı takarsın. Şifreni girersin. Makine bir şey yapar. Para ve fiş çıkar. Hangileri makineye bilgi veriyor, hangileri bize sonuç veriyor? Bilgisayar da tam böyle çalışır!", b: "b" },
+    { img: "03-konular.png", alt: "BU DERSTE. Neler öğreneceğiz? 1. Bilgisayar sistemi. Donanım, yazılım ve kullanıcı. 2. Donanım birimleri. Giriş, çıkış, işlem ve depolama. 3. Birlikte çalışma. Giriş → İşlem → Çıkış, bit ve bayt." },
+    { img: "04-b1.png", alt: "1. Bilgisayar sistemi. Donanım · Yazılım · Kullanıcı." },
+    { img: "05-sistem.png", alt: "BİLGİSAYAR SİSTEMİ. Bilgisayar sistemi nedir? Üç parça birlikte çalışınca bir bilgisayar sistemi oluşur. Biri eksik olursa sistem çalışmaz. Donanım. Dokunabildiğimiz parçalar. +. Yazılım. Ne yapacağını söyleyen programlar. +. Kullanıcı. Bilgisayarı kullanan kişi.", b: "a" },
+    { img: "06-donanim-yazilim.png", alt: "BİLGİSAYAR SİSTEMİ. Donanım ve yazılım. Donanım. Bilgisayarın elle dokunabildiğimiz fiziksel parçaları. Klavye, fare. Ekran, kasa. Yazıcı, hoparlör. Yazılım. Bilgisayara ne yapacağını söyleyen programlar. Dokunamayız, ekranda görürüz. İşletim sistemi (Pardus). Yazı programı. Oyun, tarayıcı. Bu hafta donanımı tanıyoruz. Yazılımı ve işletim sistemini gelecek hafta işleyeceğiz.", b: "a" },
+    { img: "07-b2.png", alt: "2. Donanım birimleri. Giriş · Çıkış · İşlem · Depolama." },
+    { img: "08-giris.png", alt: "DONANIM BİRİMLERİ. Giriş birimleri. Bilgisayara bilgi göndermemizi sağlar. Klavye. Fare. Mikrofon. Kamera. Tarayıcı. Dokunmatik ekran. İpucu: Bilgi bizden bilgisayara gidiyorsa giriş birimidir.", b: "a" },
+    { img: "09-cikis.png", alt: "DONANIM BİRİMLERİ. Çıkış birimleri. Bilgisayarın işlediği bilgiyi bize gösterir ya da duyurur. Ekran. Hoparlör. Kulaklık. Yazıcı. Projeksiyon. İpucu: Bilgi bilgisayardan bize geliyorsa çıkış birimidir.", b: "a" },
+    { img: "10-islem-depolama.png", alt: "DONANIM BİRİMLERİ. İşlem ve depolama birimleri. İşlemci. Bilgisayarın beyni. Gelen bilgileri işler ve hesap yapar. Tüm parçaları o yönetir. Depolama. Bilgileri saklar. Bilgisayar kapansa da bilgiler kaybolmaz. Sabit disk. USB bellek. Hafıza kartı.", b: "a" },
+    {eslestir: {ust: "BİRİMLERİ EŞLEŞTİRELİM",text: "Her parçayı **hangi birim** olduğuyla eşleştir.",pairs: [["Klavye","Giriş birimi"],["Hoparlör","Çıkış birimi"],["İşlemci","İşlem birimi"],["USB bellek","Depolama birimi"]]},h: "Parça ve birim",b: "a"},
+    { img: "11-b3.png", alt: "3. Birlikte çalışma. Giriş → İşlem → Çıkış · Bit ve bayt." },
+    { img: "12-akis.png", alt: "BİRLİKTE ÇALIŞMA. Parçalar birlikte nasıl çalışır? Klavyede A tuşuna bastığında neler olur? Giriş. Klavyede A tuşuna bastım. İşlem. İşlemci bu tuşu tanıdı. Çıkış. Ekranda A harfi göründü. Depolama. Kaydedince dosya saklandı.", b: "b" },
+    { img: "13-bankamatik.png", alt: "BİRLİKTE ÇALIŞMA. Bankamatik de bir bilgisayardır! Derse başlarken sorduğumuz sorunun cevabı: Giriş. Kart ve şifre tuşları makineye bilgi verir. İşlem. İçindeki işlemci hesabı kontrol eder, hesap yapar. Çıkış. Para, fiş ve ekrandaki yazı bize sonucu verir. Depolama. Bankanın bilgisayarı yaptığın işlemi saklar.", b: "b" },
+    { img: "14-bit-bayt.png", alt: "BİRLİKTE ÇALIŞMA. Bilgisayarın dili: bit ve bayt. Bilgisayar her şeyi 0 ve 1 ile saklar. Her birine bit denir. 8 bit bir araya gelince 1 bayt olur. Bir harf yaklaşık 1 bayt yer kaplar. Tahmin et: ”Can” yazısı kaç bayt yer kaplar?", b: "a" },
+    { img: "15-cevap.png", alt: "CEVAP. 3 bayt! Her harf yaklaşık 1 bayt tutar. 3 harf, 3 bayt. Yani 24 bit: tam 24 tane 0 ve 1. C. 01000011. 1 bayt = 8 bit. a. 01100001. 1 bayt = 8 bit. n. 01101110. 1 bayt = 8 bit.", b: "a" },
+    { img: "16-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 3 soru: her bölümden bir soru." },
+    {soru: {ust: "SORU 1 / 3",opts: ["Hoparlör","Yazıcı","Mikrofon","Ekran"],ok: 2,why: "Mikrofon sesimizi bilgisayara gönderir, bu yüzden giriş birimidir. Diğerleri çıkış birimidir."},h: "Hangisi bir giriş birimidir?",b: "a"},
+    {soru: {ust: "SORU 2 / 3",opts: ["İşlemci","Fare","Kulaklık","Projeksiyon"],ok: 0,why: "İşlemci bilgisayarın beynidir. Gelen bilgileri işler ve hesap yapar."},h: "Bilgisayarın beyni olan, bilgileri işleyen parça hangisidir?",b: "a"},
+    {soru: {ust: "SORU 3 / 3",opts: ["Çıkış → Giriş → İşlem","İşlem → Çıkış → Giriş","Giriş → İşlem → Çıkış","Giriş → Çıkış → İşlem"],ok: 2,why: "Önce bilgi girilir (klavye), sonra işlenir (işlemci), en son sonuç gösterilir (ekran)."},h: "Klavyede bir tuşa bastın, harf ekranda göründü. Doğru sıra hangisi?",b: "b"},
+    { img: "17-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Bilgisayar sisteminin donanım, yazılım ve kullanıcıdan oluştuğunu söyleyebilirim. Giriş, çıkış, işlem ve depolama birimlerine örnek verebilirim. Giriş → İşlem → Çıkış sırasını bir örnekle anlatabilirim. Bit ve baytın ne olduğunu açıklayabilirim.", end: true }
+    // DESTE-BITIR
   ],
 
   notebook: [
     { t: "<mark>Bilgisayar sistemi</mark>: Donanım, yazılım ve kullanıcının birlikte çalışmasıdır.", b: "a" },
     { t: "<mark>Donanım</mark> bilgisayarın fiziksel parçalarıdır. <mark>Yazılım</mark> bilgisayara ne yapacağını söyleyen programlardır.", b: "a" },
-    { t: "<mark>İşletim sistemi</mark> bilgisayarı yöneten yazılımdır. Örnek: Pardus, Windows.", b: "a" },
+    { t: "<mark>İşlemci</mark> bilgisayarın beynidir, bilgiyi işler. <mark>Depolama birimi</mark> bilgileri saklar: sabit disk, USB bellek.", b: "a" },
     { t: "<mark>Giriş birimi</mark> bilgisayara bilgi verir (klavye, fare, mikrofon). <mark>Çıkış birimi</mark> sonucu gösterir (ekran, hoparlör, yazıcı).", b: "a" },
     { t: "Bilgisayar sırayla çalışır: <mark>Giriş → İşlem → Çıkış</mark>. Bilgiler depolama birimlerinde saklanır.", b: "b" }
   ],
+
+  // Deftere yaz: öğretmenin verdiği ders notu, düz beyaz A4 sayfa (assets/defter-sayfa.js).
+  defterSayfa: [
+    { h: "Bilgisayar sistemi" },
+    { p: "<b>Donanım</b>, <b>yazılım</b> ve <b>kullanıcı</b> birlikte çalışınca bir bilgisayar sistemi oluşur. Biri eksik olursa sistem çalışmaz." },
+    { dl: [
+      ["Donanım", "Bilgisayarın elle dokunabildiğimiz fiziksel parçalarıdır: klavye, fare, ekran, kasa."],
+      ["Yazılım", "Bilgisayara ne yapacağını söyleyen programlardır. Dokunamayız, ekranda görürüz."]
+    ] },
+    { h: "Donanım birimleri" },
+    { tablo: { bas: ["Birim", "Görevi", "Örnekler"], satir: [
+      ["Giriş birimi", "Bilgisayara bilgi gönderir.", "Klavye, fare, mikrofon, kamera, tarayıcı"],
+      ["Çıkış birimi", "Sonucu gösterir ya da duyurur.", "Ekran, hoparlör, kulaklık, yazıcı, projeksiyon"],
+      ["İşlem birimi", "Bilgiyi işler, hesap yapar.", "İşlemci (bilgisayarın beyni)"],
+      ["Depolama birimi", "Bilgileri saklar, kapansa da silinmez.", "Sabit disk, USB bellek, hafıza kartı"]
+    ] } },
+    { p: "Dokunmatik ekran hem giriş hem çıkış birimidir." },
+    { h: "Parçalar birlikte nasıl çalışır?" },
+    { p: "<b>Giriş → İşlem → Çıkış</b>, sonra <b>Depolama</b>. Örnek: Klavyede A tuşuna bastım (giriş), işlemci tanıdı (işlem), ekranda A harfi göründü (çıkış), kaydedince dosya saklandı (depolama)." },
+    { dl: [
+      ["Bit", "Bilgisayar her şeyi 0 ve 1 ile saklar. Her birine bit denir."],
+      ["Bayt", "8 bit bir araya gelince 1 bayt olur. Bir harf yaklaşık 1 bayt yer kaplar."]
+    ] }
+  ],
+
 
   sort: {
     title: "Giriş mi, çıkış mı, depolama mı?",
@@ -106,7 +142,7 @@ BD.lesson({
       steps: [
         "Masandaki bilgisayarın giriş birimlerini say ve defterine yaz.",
         "Çıkış birimlerini say ve defterine yaz. Hoparlör ya da kulaklık var mı?",
-        { t: "Ekranın köşesindeki menü düğmesine ve açılış ekranına bak. Bilgisayarında hangi işletim sistemi var?", pardus: "Pardus logosunu ve menüsünü göreceksin.", windows: "Başlat düğmesinde Windows logosunu göreceksin." },
+        "Kasada ya da dizüstü bilgisayarında USB girişlerini bul. USB bellek hangi birimdir? Defterine yaz.",
         { t: "Bir yazı programı aç.", pardus: "Menü → Ofis → LibreOffice Writer", windows: "Başlat → Not Defteri" },
         "Klavyeden adını yaz. Hangi tuşa bastığını, işlemcinin ne yaptığını ve ekranda ne gördüğünü düşün: Giriş → İşlem → Çıkış.",
         "Altına bir cümle yaz: \"Klavyeye bastım, işlemci işledi, ekranda gördüm.\"",
@@ -175,27 +211,27 @@ BD.lesson({
     items: [
       "Donanım ve yazılıma birer örnek verir. (a)",
       "Giriş, çıkış ve depolama birimlerini doğru gruplandırır. (a)",
-      "İşletim sisteminin görevini kendi cümleleriyle açıklar. (a)",
+      "Bit ve baytın ne olduğunu kendi cümleleriyle açıklar. (a)",
       "Bir işlem için Giriş → İşlem → Çıkış sırasını doğru kurar. (b)"
     ]
   },
 
+  // Ders planı (öğretmende): sıra Sunum → Etkinlik → Deftere yaz. Değerlendirme soruları sunumun sonunda.
   flow: [
     { part: "1. ders" },
-    { m: 5, h: "Giriş", d: "Bankamatik sorusuyla dikkat çekme. Öğrencilerin bildiği bilgisayar parçalarını tahtaya yazma." },
-    { m: 20, h: "Slayt", d: "Donanım, yazılım, işletim sistemi, giriş, çıkış, işlem ve depolama birimleri." },
-    { m: 10, h: "Deftere Yaz", d: "Öğrenciler 5 maddeyi defterlerine geçirir." },
-    { m: 5, h: "Sınıflandırma oyunu", d: "Gönüllülerle tahtada ya da bireysel olarak." },
+    { m: 5, h: "Dikkat çekme", d: "Bankamatik sorusu (2. slayt): hangileri bilgi veriyor, hangileri sonuç veriyor? Cevap sonra 14. slaytta açılır. Dersin konuları (3. slayt)." },
+    { m: 10, h: "Bilgisayar sistemi", d: "Donanım + yazılım + kullanıcı, donanım ve yazılım farkı (4-6. slayt). Yazılım ve işletim sistemi gelecek hafta işlenir." },
+    { m: 25, h: "Donanım birimleri", d: "Giriş, çıkış, işlem ve depolama birimleri (7-10. slayt). Öğrenciler sınıftaki birimleri gösterir. Eşleştirme: bir gönüllü tahtada sürükler (11. slayt)." },
     { part: "2. ders" },
-    { m: 5, h: "Tekrar", d: "Giriş → İşlem → Çıkış zincirini sınıfça bir örnekle hatırlama." },
-    { m: 20, h: "Etkinlik", d: "Sınıf ortamına göre seçilen etkinlik." },
-    { m: 5, h: "Farklılaştırma", d: "Destekleme ve zenginleştirme kartları." },
-    { m: 10, h: "Mini test ve bulmaca", d: "Kapanış ve kontrol listesiyle değerlendirme." }
+    { m: 10, h: "Birlikte çalışma", d: "Giriş → İşlem → Çıkış → Depolama, bankamatiğin cevabı (12-14. slayt). Bit ve bayt, \"Can\" kaç bayt? tahmini (15-16. slayt)." },
+    { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 3 soru: öğrenciler cevabı parmakla (1-2-3-4) gösterir, sonra doğru şık açılır. Öz değerlendirme slaytıyla kapanış." },
+    { m: 17, h: "Etkinlik", d: "Sınıf ortamına göre sanal masaüstü ve bilgisayarımı tanıyorum (laboratuvar), ayağa kalk-otur oyunu (tahta) ya da bilgisayarı çiz (bilgisayarsız sınıf)." },
+    { m: 8, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. Bitiremeyenler evde tamamlar." }
   ],
 
   teacherNotes: [
     "Okulda bilgisayar yoksa Sınıf ayarları'ndan Bilgisayarsız ortamı seçin ve çalışma kâğıdını önceden yazdırın.",
-    "Etkileşimli tahtalarda (ETAP) Pardus yüklüdür. İşletim sistemi örneği olarak tahtanın kendisini gösterebilirsiniz.",
+    "Yazılım ve işletim sistemi 7. haftada işlenir. Bu derste yazılım yalnızca donanımdan farkıyla tanıtılır.",
     "Bit ve bayt konusu bu derste sadece tanıtılır. Piksel ve sıkıştırma örnekleri Dosya ve Klasör Yönetimi dersinde tekrar edilir.",
     "Kasa açılarak iç parçalar gösterilecekse öğretmen gözetiminde ve elektrik bağlantısı kesik olarak yapılmalıdır."
   ]
