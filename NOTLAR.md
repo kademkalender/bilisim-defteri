@@ -16,6 +16,15 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · GitHub'dan güncelleme alındı (2)
+**Gelen commit'ler**
+- 765f981 cemgedikoglu: 5. sınıf haftalık planı okulun 2026-2027 yıllık planına göre düzeltildi
+
+**Değişen dosyalar:** NOTLAR.md, assets/app.js (`WEEKS = 37`), content/lessons/5-2-6-sunum-programlarina-giris.js (13. haftaya taşındı), content/plan.js (5. sınıf satırları)
+
+**Birleştirme:** 88518c4, çakışma yok (yereldeki 6. sınıf 1-3. hafta commit'leriyle).
+**dogrula.js:** 0 hata, 5 uyarı (6. sınıf slayt sayıları, 6-2-1 defter madde sayısı). Testler 74/74 (tarayıcı testi hariç).
+
 ## 2026-12-18 · Kullanıcı + Claude Code (Opus 5.5) · 5. sınıf haftalık plan
 **Ne yapıldı**
 - 5. sınıf haftaları okulun 2026-2027 yıllık planına göre düzeltildi (`content/plan.js`). Başlıklar plandaki "İçerik çerçevesi" adlarıyla yazıldı, öğrenme çıktıları plandaki haftalara taşındı (2, 9 ve 10. haftalara `also` eklendi). Plan 37 hafta: 30. hafta Bilişim Haftası etkinlik haftası olarak eklendi, blok tabanlı yazılım 32–37. haftalar. `app.js` içinde `WEEKS = 37`.
