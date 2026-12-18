@@ -157,6 +157,8 @@ body{background:var(--surface-subtle)}
 <script src="assets/yaris.js"></script>
 <script src="assets/defter-sayfa.js"></script>
 <script src="assets/gmail.js"></script>
+<script src="assets/uyg.js"></script>
+<script src="assets/grupla.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -671,6 +673,37 @@ body{background:var(--surface-subtle)}
     },
     width: "full",
     variants: [["Adım 1: Oluştur", {}], ["Adım 2: Kime", { adim: "1" }], ["Adım 9: Gönder", { adim: "8" }], ["Cevap geldi", { adim: "10" }], ["Tebrikler", { adim: "11" }], ["Serbest", { adim: "serbest" }]]
+  });
+
+  add({ id: "uyg-panel", group: "Ders içeriği", name: "Etkinlik uygulaması ve görev paneli", cls: ".uy, .uy-panel",
+    desc: "Etkinlik bölümünde sitenin içinde çalışan benzetimlerin (gruplama, tablo, arama, ses, video) ortak çerçevesi: solda uygulama, sağda görev paneli. Site her görevi kendisi kontrol eder.",
+    where: "Etkinlik bölümü, dersin uygulama alanı varsa (laboratuvar ve tahta; kâğıtta yok). Çerçeve ve panel: BD.uyg (assets/uyg.js). Altında gerçek bilgisayar adımları kalır.",
+    rules: ["Panelde üstte \"Görev 2 / 5\" ve ilerleme çubuğu, altında o anki görev mavi kutuda kalın yazılır.", "İpucu ilk anda gizli: \"İpucu göster\" düğmesiyle açılır, sarı kutuda çıkar ve odak ona geçer.", "Görev bitince kendiliğinden geçilir; yeşil \"✓\" satırı biten görevi söyler, ekran okuyucuya <code>role=status</code> ile duyurulur.", "Görev listesi: bitenler yeşil ✓, o anki koyu, sıradakiler gri. 900 pikselden dar ekranda panel üste çıkar, liste gizlenir.", "Bütün görevler bitince \"Görev tamam!\" yazar, bölüm bitti sayılır (<code>bd:uyg:&lt;ders&gt;</code>). \"Baştan başla\" her şeyi sıfırlar."],
+    props: [{ k: "durum", l: "Durum", t: "seg", d: "0", o: [["0", "İlk görev"], ["ipucu", "İpucu açık"], ["1", "Bir görev bitti"], ["son", "Bitti"]] }],
+    render: function (p) {
+      var id = "uyk" + Math.random().toString(36).slice(2), g = [{ metin: "Teknolojileri tanı", ipucu: "AR'de gerçek dünyayı görmeye devam edersin.", tamam: function (s) { return s > 0; } }, { metin: "Hayatı kolaylaştırma", ipucu: "Zaman mı, sağlık mı, öğrenme mi?", tamam: function (s) { return s > 1; } }, { metin: "Kullanım alanları", ipucu: "Nerede kullanılıyor?", tamam: function (s) { return s > 2; } }];
+      setTimeout(function () { var el = document.getElementById(id); if (!el) return; var P = BD.uyg.panel(el, g, { onReset: function () {} }); if (p.durum === "ipucu") el.querySelector(".uy-ipb").click(); if (p.durum === "1") P.bak(1); if (p.durum === "son") P.bak(3); }, 0);
+      return '<div style="max-width:300px"><aside class="uy-panel" id="' + id + '" aria-label="Görevler"></aside></div>';
+    },
+    variants: [["İlk görev", {}], ["İpucu açık", { durum: "ipucu" }], ["Bir görev bitti", { durum: "1" }], ["Bitti", { durum: "son" }]]
+  });
+
+  add({ id: "grupla", group: "Ders içeriği", name: "Kart gruplama", cls: ".gr-havuz, .gr-kart, .gr-grup",
+    desc: "Kartları doğru gruba yerleştirme etkinliği; turlar hâlinde ilerler. Sınıflandırma ve gruplandırma kazanımları için (örneğin teknolojileri kullanım alanlarına göre).",
+    where: "Etkinlik bölümü, uygulama: { tur: \"grupla\", turlar } (assets/grupla.js). Görev paneliyle birlikte.",
+    rules: ["Üstte gri havuzda karışık kartlar (sıra ders id'sine göre hep aynı), altta kesik çizgili grup kutuları; en çok 4 grup yan yana.", "Kart sürüklenir ya da önce karta, sonra gruba tıklanır. Seçili kart mavi çerçeve, <code>aria-pressed</code>.", "Doğruysa kart gruba yeşil etiket olarak girer, odak sıradaki karta geçer. Yanlışsa kart yerinde kalır, sallanır ve kartın kendi ipucu \"Az kaldı!\" diye çıkar; kart seçili kalır.", "Tur bitince \"Sıradaki tur\" düğmesi çıkar; panelde görev ilerler.", "Kart metni kısa, tek satır olmalı (en çok 45 karakter)."],
+    props: [{ k: "durum", l: "Durum", t: "seg", d: "bos", o: [["bos", "Başta"], ["sec", "Kart seçili"], ["yanlis", "Yanlış"], ["dogru", "Doğru"]] }],
+    render: function (p) {
+      var cfg = { turlar: [{ baslik: "Kullanım alanları", ipucu: "Nerede kullanılıyor?", gruplar: ["Sağlık", "Eğitim", "Ulaşım"], kartlar: [["Ameliyat robotu", 0, "Ameliyat hastanede yapılır."], ["Sanal müze gezisi", 1, "Müze gezisi öğrenmek için yapılır."], ["Sürücüsüz otobüs", 2, "Otobüs insanları taşır."]] }] };
+      var id = "grk" + Math.random().toString(36).slice(2);
+      setTimeout(function () { var el = document.getElementById(id); if (!el) return; BD.grupla.mount(el, cfg, { id: "katalog", onDone: function () {} });
+        var a = el.querySelector(".uy-alan"), kart = function (t) { return [].filter.call(a.querySelectorAll(".gr-kart"), function (b) { return b.textContent === t; })[0]; };
+        if (p.durum === "sec" || p.durum === "yanlis") { kart("Ameliyat robotu").click(); if (p.durum === "yanlis") a.querySelectorAll(".gr-grup")[1].click(); }
+        if (p.durum === "dogru") { kart("Ameliyat robotu").click(); a.querySelectorAll(".gr-grup")[0].click(); } }, 0);
+      return '<div id="' + id + '"></div>';
+    },
+    width: "full",
+    variants: [["Başta", {}], ["Kart seçili", { durum: "sec" }], ["Yanlış", { durum: "yanlis" }], ["Doğru", { durum: "dogru" }]]
   });
 
   add({ id: "test", group: "Ders içeriği", name: "Test sorusu", cls: ".q, .opts",
