@@ -424,6 +424,9 @@ section.block > .sr + .block-hint{margin-top:0}
 section.block > .block-hint + *{margin-top:var(--space-3)}
 .hook{background:var(--action-primary-subtle);border-radius:var(--radius-xl);padding:var(--space-4) var(--space-5);font-size:var(--fs-md)}
 .hook b{display:block;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin-bottom:2px}
+/* Telefon notu: yalnızca dar ekranda, üst bandın altında */
+.tel-not{display:none}
+@media (max-width:760px){.tel-not{display:block;margin:var(--space-3) var(--space-4) 0;font-size:var(--fs-sm)}}
 #b-hub .hook{font-size:var(--fs-lg);line-height:1.45} /* öğrencinin ders girişindeki Düşün sorusu */
 
 /* Slayt */

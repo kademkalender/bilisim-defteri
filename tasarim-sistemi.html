@@ -282,11 +282,11 @@ body{background:var(--surface-subtle)}
 
   add({ id: "bilgi-kutusu", group: "Geri bildirim", name: "Bilgi kutusu", cls: ".hook",
     desc: "Kısa bir not: öğretmene derste işine yarayacak öneri, öğrenciye derse girerken düşüneceği soru.",
-    where: "Öğretmende sunum altında \"Derse başlarken\" ve bilgisayarsız sınıf uyarısı; öğrencide ders girişinde bölüm kartlarının altında \"Düşün\" (dersin <code>hook</code> sorusu).",
-    rules: ["Açık lacivert zemin, kenarlık yok.", "Başlık küçük ve büyük harfle, metin tek paragraf.", "Uyarı için değil, öneri için."],
+    where: "Öğretmende sunum altında \"Derse başlarken\" ve bilgisayarsız sınıf uyarısı; öğrencide ders girişinde bölüm kartlarının altında \"Düşün\" (dersin <code>hook</code> sorusu). Telefon notu (<code>.hook.tel-not</code>, başlıksız): <code>index.html</code> içinde üst bandın altında, yalnızca 760 px'ten dar ekranda görünür.",
+    rules: ["Açık lacivert zemin, kenarlık yok.", "Başlık küçük ve büyük harfle, metin tek paragraf.", "Uyarı için değil, öneri için.", "Telefon notu siteyi kapatmaz, açılır pencere değildir; sayfa telefonda da kullanılabilir kalır."],
     props: [{ k: "baslik", l: "Başlık", t: "text", d: "Derse başlarken" }, { k: "metin", l: "Metin", t: "text", d: L.hook }],
-    render: function (p) { return '<div class="hook"><b>' + esc(p.baslik) + '</b>' + esc(p.metin) + '</div>'; },
-    variants: [["Derse başlarken", {}], ["Bilgisayarsız sınıf", { baslik: "Bilgisayarsız sınıf", metin: "Bu dersin tamamını çalışma kâğıdıyla yapabilirsiniz." }], ["Düşün (öğrenci)", { baslik: "Düşün" }]]
+    render: function (p) { return '<div class="hook">' + (p.baslik ? '<b>' + esc(p.baslik) + '</b>' : '') + esc(p.metin) + '</div>'; },
+    variants: [["Derse başlarken", {}], ["Bilgisayarsız sınıf", { baslik: "Bilgisayarsız sınıf", metin: "Bu dersin tamamını çalışma kâğıdıyla yapabilirsiniz." }], ["Düşün (öğrenci)", { baslik: "Düşün" }], ["Telefon notu", { baslik: "", metin: "En iyi görünüm için bilgisayar ya da akıllı tahta kullanın." }]]
   });
 
   add({ id: "bos", group: "Geri bildirim", name: "Boş durum", cls: ".empty",
