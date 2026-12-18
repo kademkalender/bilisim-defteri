@@ -16,6 +16,25 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · Belgeler, dönem düğmeleri, Hakkımızda (Claude ile)
+**Ne yapıldı**
+- ea5b3d2 GitHub'dan cemgedikoglu'nun 4f5e506 commit'i (5. sınıf 1, 2, 3, 4 ve 6. haftalar yeniden) alındı. NOTLAR.md'de çakışma çıktı, kullanıcının onayıyla iki kayıt da tutuldu. 6. sınıf 1-10. haftalar push edildi.
+- 205ef7d CLAUDE.md ve README sitenin şu anki hâline göre güncellendi (kapalı bölümler, yeni dosyalar, durum tablosu)
+- 1707865 f933c16 geri alındı: 1. dönem / 2. dönem düğmeleri kaldırıldı, şeridin sonundaki "2. dönem" düğmesi zaten aynı işi yapıyor
+- Hakkımızda sayfası (`#hakkimizda`, üst bantta düğme): ilk sürüm, ardından kullanıcı isteğiyle sadeleştirildi. Son hâli 90c293e: yol, başlık ve iki kısa paragraf (site ne, kimler hazırladı: YTÜ BÖTE öğrencileri Efe Erman, Cem Gedikoğlu, Kadem Kalender)
+- README, ICERIK-REHBERI, YAZIM-REHBERI ve TASARIM-SISTEMI'nde öğretmen modülü, Sınıf ayarları, Kazanım haritası, çalışma kâğıdı, Oyun, Mini test, Bulmaca ve Sınav artık sitede yokmuş gibi düzeltildi; kapalı olduklarını ve kodda durduklarını belirten notlar eklendi
+
+**Kararlar**
+- Hakkımızda sayfası kutusuz, düz metin: kullanıcı kartlı sürümü beğenmedi. Başlık "Hakkımızda" (yazım rehberindeki "biz demez" kuralına bilinçli istisna; metinde "biz" yok). "Site internet olmadan da çalışır" cümlesi yazılmaz.
+- Dönem geçişi için ayrı düğme yok; şeritteki "2. dönem" düğmesi yeterli.
+- `tahta` ve `kagit` etkinlikleri sitede görünmese de yazılmaya devam eder (CLAUDE.md değişmez kuralı).
+
+**Yarım kalan işler**
+- [ ] Kullanıcının 6. sınıf 1-10. haftalara geri bildirimi
+- [ ] ICERIK-REHBERI'ndeki slayt ölçüsü (7-11) çizimli destelerle (18-24) uyuşmuyor; kural değiştirilsin mi, karar verilmedi
+
+---
+
 ## 2026-12-18 · 6. sınıf 1-10. haftalar yeniden (Claude ile)
 **Ne yapıldı**
 - 6. sınıfın 1-10. haftaları 11. hafta düzeninde sıfırdan hazırlandı (5. hafta Code Week). Her derste çizimli sunum (tools/deste ile 1600×900), sitede eşleştirme ve 4 tıklanabilir soru, A4 ders notu, lab/tahta/kâğıt etkinlikleri (Pardus ve Windows ayrı), akış, değerlendirme, öğretmen notları. Hepsi `yakinda: true, testYok: true`.
@@ -34,8 +53,8 @@ Kayıt şablonu:
 
 **Yarım kalan işler**
 - [ ] Kullanıcının 1-10. haftalara geri bildirimi
-- [ ] Push (bu kayıtla birlikte yerelde 9 commit)
-- [ ] CLAUDE.md ve README.md hâlâ kaldırılan Sınav/Öğretmen/Oyun bölümlerinden söz ediyor; güncellenmeli
+- [x] Push
+- [x] CLAUDE.md ve README güncellemesi (bkz. üstteki kayıt)
 
 ---
 ## 2026-12-18 · Kullanıcı + Claude Code (Opus 5.5) · 5. sınıf 1, 2, 3, 4 ve 6. haftalar yeniden

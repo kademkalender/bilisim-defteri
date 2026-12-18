@@ -21,7 +21,7 @@ Dersteki ve arayüzdeki metnin tonu (öğrenciye görev dili, geri bildirim kal�
 - **Pardus önce.** Bilgisayar adımlarında `pardus` ve `windows` yönergelerini ayrı yazın. Pardus'ta LibreOffice (Writer, Impress, Calc, Draw) gibi hazır gelen programları kullanın. Lisans gerektiren programları zorunlu tutmayın.
 - **Öğrenciden cihaz istemeyin.** Telefon, tablet, kişisel hesap ya da e-posta gerektiren adım yazmayın.
 - **Kâğıt etkinliği gerçekten uygulanabilir olsun:** Kâğıt, kalem, zarf, kart gibi her okulda bulunan malzemeler kullanılır. `sheet` alanındaki görevler tek başına anlaşılır olmalı.
-- Çalışma kâğıdı yazdırma önizlemesinde mümkünse **en fazla 3–4 sayfa** olmalı.
+- `tahta` ve `kagit` etkinlikleri şu an sitede gösterilmez (site hep öğrenci görünümünde, laboratuvar ortamında açılır); yine de yazılır, çünkü öğretmen ders planında kullanır ve öğretmen görünümü yeniden açılabilir.
 
 ## 3. Dil ve yaş uyumu (10–12 yaş)
 
@@ -42,12 +42,14 @@ Dersteki ve arayüzdeki metnin tonu (öğrenciye görev dili, geri bildirim kal�
 | Oyun (`sort` ya da `story`) | Konuya göre seçilir. `sort.oyun`: `"bant"` (yerleştirilecek şeyler: dosya, donanım), `"yakala"` (iki karşıt grup, 4'er kart), `"balon"` (3–5 grup, kısa örnekler). Her türde 2–5 grup, 6–12 kart, en az iki grupta 2'şer kart; kart metni en çok 6 kelime (balonda ve düşen kartta 3 satıra sığsın). Gruplar net olmalı: bir kart iki gruba da uyuyorsa yanlış sayılır. Davranış ve karar konularında `story` (hikâyeli macera): 4–6 sahne, her sahnede `yer` (alan), `text`, 2–3 seçenek, tam bir uygun seçim (`ok: true`); her seçeneğin `res` cümlesi sonucunu anlatır, öğrenciyi suçlamaz. Bir derste `sort` ya da `story` olur, ikisi birden olmaz |
 | Test | 3–5 soru, 3 seçenek. Yanıltıcı seçenekler mantıklı olmalı. Her soruda `hint` (ilk yanlışta görünür, cevabı söylemez, nereye bakacağını söyler) ve `why` (ikinci yanlışta doğru cevapla görünür, tek cümle) |
 | Bulmaca | 6–8 kelime, kelimeler derste geçmiş olmalı. Boşluklu kelime yok |
+
+> Oyun, Mini test ve Bulmaca bölümleri sitede kapalı (`assets/app.js`, `EK_BOLUM = false`). Yeni derslerde bu alanlar yazılmaz, ders dosyasına `testYok: true` eklenir; dersin sonundaki ölçme sunumdaki tıklanabilir sorularla (`soru` slaytı) yapılır. Eski derslerdeki `sort`, `story`, `quiz` ve `crossword` alanları silinmez, `dogrula.js` onları kontrol etmeye devam eder.
 | Ders akışı | Toplam 80 dakika (40+40) |
 
 ### Yarım ders (`yakinda: true`)
 
 - Sunum ve defter hazır ama etkinlik ve test henüz yazılmadıysa ders dosyasına `yakinda: true` eklenir. Dosyada yalnızca `slides` ve `notebook` (ve isteğe bağlı `hook`) olur.
-- Öğrenci Sunum ve Deftere yaz bölümlerini açar; Etkinlik ve Mini test gri "Yakında" kartı olarak görünür, tıklanmaz. Öğretmende yalnızca Sunum ve Deftere yaz sekmeleri var; Ders planı, çalışma kâğıdı ve Çalışma kâğıtları listesi bu dersi göstermez.
+- Öğrenci Sunum ve Deftere yaz bölümlerini açar; Etkinlik henüz yoksa gri "Yakında" kartı olarak görünür, tıklanmaz. Etkinliği yazılmış (`activities` dolu) derste `yakinda: true` kalabilir; o zaman Etkinlik açılır, yalnızca mini test istenmez (`testYok: true`).
 - `dogrula.js` etkinlik, test, bulmaca ve akış kontrollerini atlar, bir uyarıyla dersin yarım olduğunu hatırlatır. Ders tamamlanınca `yakinda` satırı silinir; o zaman bütün kurallar geçerlidir.
 
 ### Tahmin et slaytı
@@ -110,8 +112,7 @@ Dosya, klasör ya da program açma gibi bilgisayar becerisi öğreten derslerde 
 - [ ] Üç ortamın etkinliği de dolu ve internetsiz uygulanabilir
 - [ ] Bilgisayar adımlarında Pardus ve Windows yönergesi var
 - [ ] Sanal masaüstü varsa: 5–8 görev, her görevde ipucu var, `solution` var ve `dogrula.js` hatasız
-- [ ] Bulmacada kelime atlanmıyor (sayfada tüm ipuçları görünüyor)
-- [ ] Çalışma kâğıdı yazdırma önizlemesinde düzgün
-- [ ] Kazanım haritası'nda ders doğru yerde görünüyor
+- [ ] Ders sitede açılıyor; Sunum, Deftere yaz ve Etkinlik çalışıyor, konsolda hata yok
+- [ ] Etkinlik uygulaması varsa sonuna kadar oynandı, testi geçiyor
 - [ ] Slayt görseli varsa `alt` metni var, `content/img/<ders-id>/` içinde ve 300 KB altında
 - [ ] Ekipten başka bir kişi dersi okudu ve onayladı
