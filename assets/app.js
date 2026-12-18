@@ -21,6 +21,9 @@
   // Öğretmen rolü siteden kapatıldı: rol seçimi ve Öğretmen düğmesi yok, site hep öğrenci olarak açılır.
   // Öğretmen sayfaları (ders planı, kazanım haritası, kâğıtlar, sınıf ayarları) kodda duruyor; geri açmak için bu satırı kaldırın.
   S.role = "ogrenci";
+  // Oyun, Mini test ve Bulmaca bölümleri derste işlevsiz bulundu, kapalı: derste yalnızca Sunum, Deftere yaz ve Etkinlik.
+  // Kodları ve ders dosyalarındaki içerikleri duruyor; geri açmak için true yapın.
+  var EK_BOLUM = false;
   var saveSettings = function () { store.set("settings", S); };
   var isStudent = function () { return S.role === "ogrenci"; };
   // Öğrenci kendi bilgisayarındadır: ortam hep laboratuvar, işletim sistemi bilgisayarın kendisinden.
@@ -453,14 +456,14 @@
     var oc = outcome(L.outcome), Th = theme(L.grade, L.theme);
     var nbDone = store.get("nb:" + id, []), T = !isStudent();
     var envBtns = Object.keys(BD.envs).map(function (k) { return '<button type="button" class="chip-btn" data-env="' + k + '" aria-pressed="' + (S.env === k) + '">' + icon(BD.envs[k].icon) + ' ' + BD.envs[k].short + '</button>'; }).join("");
-    var hasCw = L.crossword && L.crossword.length;
-    var hasSort = !!window.gameKind(L) && envNow() !== "kagit", GI = hasSort ? gameInfo(L) : null; // oyun etkinlikten sonra kendi bölümünde, altta gözden kaçmasın
+    var hasCw = EK_BOLUM && L.crossword && L.crossword.length;
+    var hasSort = EK_BOLUM && !!window.gameKind(L) && envNow() !== "kagit", GI = hasSort ? gameInfo(L) : null; // oyun etkinlikten sonra kendi bölümünde, altta gözden kaçmasın
 
     // yakinda: true olan derste yalnızca Sunum ve Deftere yaz hazır; Etkinlik ve Mini test öğrencide "Yakında" kartı, öğretmende Ders planı yok
     var soon = !!L.yakinda, only = !!L.sadeceSunum; // only: yalnızca Sunum, sekme şeridi ve Bölümler yok
     var YR = only ? L.slides.filter(function (x) { return x.yaris; })[0] : null; // yalnızca sunumlu derste etkinlik: 20. slayttaki düğme açar
     var tabs = only ? [["slayt", "Sunum"]].concat(YR ? [["etkinlik", "Etkinlik"]] : []) : soon ? (T ? (L.flow ? [["akis", "Ders planı"]] : []) : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"]], L.activities ? [["etkinlik", "Etkinlik"]] : [], [["defter", "Deftere yaz"]]) // yarım derste etkinlik hazırsa açılır, sunumdan hemen sonra gelir
-      : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], [["test", "Mini test"]], hasCw ? [["bulmaca", "Bulmaca"]] : []);
+      : (T ? [["akis", "Ders planı"]] : [["hub", "Bölümler"]]).concat([["slayt", "Sunum"], ["defter", "Deftere yaz"], ["etkinlik", "Etkinlik"]], hasSort ? [["oyun", "Oyun"]] : [], EK_BOLUM ? [["test", "Mini test"]] : [], hasCw ? [["bulmaca", "Bulmaca"]] : []);
     var active = tabs.some(function (t) { return t[0] === lessonTab[id]; }) ? lessonTab[id] : tabs[0][0];
     var panel = function (key, title, text, body) {
       var i = tabs.map(function (t) { return t[0]; }).indexOf(key), nx = key === "hub" || only ? null : tabs[i + 1];
@@ -486,7 +489,7 @@
         panel("hub", "Bölümler", "", '<div class="sec-cards">' + tabs.slice(1).map(function (t, i) {
           var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.defterSayfa ? "1 sayfa" : L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.gmail ? BD.gmail.ADIM.length - 1 : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
           return '<button type="button" class="sec-card sec-' + t[0] + '" data-tab="' + t[0] + '"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true" data-n="' + (i + 1) + '">' + (i + 1) + '</span><b>' + t[1] + '</b><small>' + n + '</small></button>';
-        }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].filter(function (t) { return !(t[0] === "etkinlik" && L.activities) && !(t[0] === "test" && L.testYok); }).map(function (t) {
+        }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].filter(function (t) { return !(t[0] === "etkinlik" && L.activities) && !(t[0] === "test" && (L.testYok || !EK_BOLUM)); }).map(function (t) {
           return '<div class="sec-card soon" role="img" aria-label="' + t[1] + ', yakında"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true">Yakında</span><b>' + t[1] + '</b><small>Hazırlanıyor</small></div>';
         }).join("") : "") + '</div>' + (L.hook ? '<div class="hook"><b>Düşün</b>' + esc(L.hook) + '</div>' : "") + '<div class="sec-cta"><div id="secDone" class="sec-done" hidden>' + mascot() + '<p class="progress full">Bu dersin bütün görevlerini bitirdin! İstediğin bölüme tekrar bakabilirsin.</p></div></div>')) +
 
@@ -539,7 +542,7 @@
 
       (hasSort ? panel("oyun", GI[0], T ? GI[1] : GI[2], gameHtml(L)) : "") +
 
-      (soon ? "" : panel("test", "Mini test", T ? L.quiz.length + " soru, tek tek gelir" + (quizSecs() ? ", her soruda " + quizSecs() + " saniye (Sınıf ayarlarından kapatılabilir)" : "") + ". Yanlış cevapta öğrenci önce ipucu görür, ikinci yanlışta" + (quizSecs() ? " ya da süre dolunca" : "") + " doğru cevabı ve nedenini."
+      (soon || !EK_BOLUM ? "" : panel("test", "Mini test", T ? L.quiz.length + " soru, tek tek gelir" + (quizSecs() ? ", her soruda " + quizSecs() + " saniye (Sınıf ayarlarından kapatılabilir)" : "") + ". Yanlış cevapta öğrenci önce ipucu görür, ikinci yanlışta" + (quizSecs() ? " ya da süre dolunca" : "") + " doğru cevabı ve nedenini."
           : L.quiz.length + " soru" + (quizSecs() ? ", her biri için " + quizSecs() + " saniyen var" : "") + ". Ne kadar öğrendiğini kontrol et.",
         quizHtml(L.quiz, true))) +
 
@@ -813,9 +816,9 @@
 
     if (!L.yakinda || L.activities) bindActivity(L);
 
-    if (!L.yakinda) bindQuiz($("#b-test"), L.quiz, "quiz:" + id, function (all) { setTabDone("test", all); }, { secs: quizSecs() });
+    if (!L.yakinda && EK_BOLUM) bindQuiz($("#b-test"), L.quiz, "quiz:" + id, function (all) { setTabDone("test", all); }, { secs: quizSecs() });
 
-    if (L.crossword && L.crossword.length) bindCrossword(L);
+    if (EK_BOLUM && L.crossword && L.crossword.length) bindCrossword(L);
 
     if ($("#resetLesson")) $("#resetLesson").onclick = function () { $("#resetBox").hidden = false; $("#resetMsg").textContent = ""; $("#resetNo").focus(); };
     if ($("#resetNo")) $("#resetNo").onclick = function () { $("#resetBox").hidden = true; $("#resetLesson").focus(); };
