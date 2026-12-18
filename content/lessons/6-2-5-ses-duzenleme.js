@@ -1,7 +1,7 @@
 /* 6. Sınıf · Tema 2 · BTY.6.2.5 Ses düzenleme programlarından yararlanabilme (haftada ayrıca BTY.6.2.6)
    Süreç bileşenleri: a) temel özellikleri tanır  b) uygun programı belirler  c) arayüz özelliklerini kullanır  ç) kullanım alanları/verimlilik açısından değerlendirir
    BTY.6.2.6: a) gerçek hayat problemini belirler  b) senaryo unsurlarını belirler  c) senaryo oluşturur  ç) bütünlük/kullanışlılık açısından değerlendirir
-   11. hafta düzeninde (yakinda: true): Sunum, Deftere yaz ve Etkinlik (ses düzenleme benzetimi, assets/ses.js).
+   11. hafta düzeninde (yakinda: true): Sunum, Deftere yaz ve Etkinlik. Etkinlikte benzetim yok: önerilen program (Audacity) ve adımlar.
    Slaytlar tools/deste/desteler/6-2-5-ses-duzenleme.js destesinden çekilir: node tools/deste/cek.js 6-2-5-ses-duzenleme */
 BD.lesson({
   id: "6-2-5-ses-duzenleme",
@@ -13,34 +13,12 @@ BD.lesson({
   yakinda: true,
   testYok: true,
 
-  // cozum alanı yalnızca tools/ses.test.js için cevap anahtarıdır, ekranda görünmez.
-  uygulama: { tur: "ses", dosya: "radyo-duyurusu", sure: 14,
-    aciklama: "Okul radyosu duyurusundaki uğultuyu ve öksürüğü temizle, jenerik müziği ekle ve dosyayı dışa aktar. Site her adımı kontrol eder. Sonra gerçek ses programında dene.",
-    kaynaklar: {
-      duyuru: { ad: "Radyo duyurusu", tur: "ses", sure: 10, gurultu: true, isaretler: [{ kb: 4, ks: 5, ad: "öksürük" }] },
-      jenerik: { ad: "Jenerik müziği", tur: "muzik", sure: 12 },
-      zil: { ad: "Okul zili", tur: "efekt", ses: "zil", sure: 2 }
-    },
-    baslangic: [{ kaynak: "duyuru", bas: 0 }],
-    bitis: "Görev tamam! Duyurun okul radyosunda çalınmaya hazır.",
-    gorevler: [
-      { metin: "Oynat'a bas ve duyuruyu dinle. Ne gibi sorunlar var?", ipucu: "Araç çubuğundaki ▶ Oynat düğmesine bas. Arkadaki hışırtıyı ve 4. saniyedeki öksürüğü fark et.", sart: { tip: "oynat" }, cozum: [{ oynat: true }] },
-      { metin: "Konuşma izindeki duyuru klibine tıklayıp seç.", ipucu: "Konuşma satırındaki mavi kutuya tıkla. Seçilince sarı çerçeve alır ve ayarları altta görünür.", sart: { tip: "secili", kaynak: "duyuru" }, cozum: [{ sec: "duyuru" }] },
-      { metin: "Arkadaki uğultuyu azalt.", ipucu: "Alttaki ayarlarda Gürültüyü azalt düğmesine tıkla. Dalganın altındaki tabanın inceldiğini gör.", sart: { tip: "gurultu", kaynak: "duyuru" }, cozum: [{ ayar: ["azalt", true] }] },
-      { metin: "Öksürüğü çıkar: 4 ile 5. saniye arasını seçip sil.", ipucu: "Dalganın üstünde kırmızı \"öksürük\" bölgesini fareyle soldan sağa sürükleyerek seç (ya da alttaki Seçim kutularına 4 ve 5 yaz). Sonra ✂ Seçimi sil.", sart: { tip: "cikarildi", kaynak: "duyuru", kb: 4, ks: 5 }, cozum: [{ sec: "duyuru" }, { secim: [4, 5] }, { sil: true }] },
-      { metin: "Kütüphaneden jenerik müziğini ekle.", ipucu: "Soldaki Kütüphane'de Jenerik müziğinin yanındaki + Ekle düğmesine tıkla. Müzik kendi izine gelir.", sart: { tip: "eklendi", kaynak: "jenerik" }, cozum: [{ ekle: "jenerik" }] },
-      { metin: "Müzik konuşmayı bastırmasın: ses seviyesini %50 ya da altına indir.", ipucu: "Müzik klibi seçiliyken alttaki Ses seviyesi kaydırıcısını sola çek, %50 ya da daha az yap.", sart: { tip: "seviye", kaynak: "jenerik", enCok: 0.5 }, cozum: [{ sec: "jenerik" }, { ayar: ["seviye", 0.5] }] },
-      { metin: "Müziğin sonu birden kesilmesin: yavaşça kapat.", ipucu: "Müzik klibi seçiliyken alttaki Yavaşça kapat kutusunu işaretle.", sart: { tip: "solma", kaynak: "jenerik", yon: "cik" }, cozum: [{ ayar: ["cik", true] }] },
-      { metin: "Dosyayı MP3 olarak dışa aktar.", ipucu: "Araç çubuğunda ↓ Dışa aktar'a tıkla, biçim olarak MP3'ü seç ve Kaydet'e bas.", sart: { tip: "disa", bicim: "mp3" }, cozum: [{ disa: ["radyo-duyurusu", "mp3"] }] }
-    ] },
-
   activities: {
     lab: {
       title: "Ses programını tanıyorum ve senaryomu yazıyorum", b: ["a", "b", "c", "ç"],
-      goal: "Önce sitede radyo duyurusunu düzelt. Sonra gerçek ses programının ekranını keşfet ve sıra arkadaşınla gelecek hafta kaydedeceğiniz ses dosyasının senaryosunu yaz.",
+      goal: "Önerilen program: Audacity. Ücretsizdir, Pardus'ta ve Windows'ta çalışır. Onunla ses kaydedebilir, istemediğin yeri kesebilir, müzik ve efekt ekleyebilir, sesi kısıp yavaşça açıp kapatabilir ve MP3 olarak kaydedebilirsin. Bugün programın ekranını keşfet, sonra sıra arkadaşınla gelecek hafta kaydedeceğiniz ses dosyasının senaryosunu yaz. Telefonda hızlı kayıt için telefonun kendi ses kaydedicisi de olur.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Audacity (ücretsiz ses düzenleme programı)", "Varsa kulaklık"],
       steps: [
-        "Etkinlik bölümündeki görevleri bitir.",
         { t: "Ses düzenleme programını aç.", pardus: "Uygulamalar menüsünden Audacity'yi aç. Yoksa Pardus Yazılım Merkezi'nde Audacity'yi arayıp kurun.", windows: "Başlat menüsünden Audacity'yi aç." },
         "Ekranda araç çubuğunu, zaman çizelgesini ve oynatma çizgisini bul. Sıra arkadaşına göster.",
         "Mikrofon varsa 5 saniyelik bir cümle kaydet. Yoksa Oluştur menüsünden kısa bir ses (ton) oluştur.",
@@ -55,8 +33,8 @@ BD.lesson({
       goal: "Sınıfça radyo duyurusunu düzelt ve bir okul problemi için ses senaryosu yaz.",
       needs: ["Etkileşimli tahta ya da projeksiyon", "Hoparlör"],
       steps: [
-        "Öğretmen Etkinlik bölümündeki benzetimi açar ve duyuruyu çalar. Öğrenciler sorunları söyler.",
-        "Her görevde bir sıra grubu ne yapılacağını söyler, öğretmen tahtada uygular.",
+        "Öğretmen tahtada Audacity'yi açar, kısa bir cümle kaydeder ve dinletir. Öğrenciler araç çubuğunu, zaman çizelgesini ve dalga biçimini gösterir.",
+        "Öğretmen kayıttan bir bölümü seçip siler, sesi kısar ve yavaşça kapatır; her adımda bir sıra grubu hangi aracın kullanılacağını söyler.",
         "Sınıf okul radyosu için bir problem seçer (kütüphane, geri dönüşüm, teneffüs dönüşü).",
         "Sıra grupları senaryo tablosunu defterlerine yazar: zaman, ses, söylenecek cümle.",
         "İki grup senaryosunu okur, sınıf bütünlük ve kullanışlılık açısından değerlendirir."
@@ -82,14 +60,14 @@ BD.lesson({
 
   flow: [
     { part: "1. ders" },
-    { m: 5, h: "Dikkat çekme", d: "Okul radyosu duyurusundaki uğultu ve öksürük sorunu (2. slayt). İsterseniz Etkinlik bölümündeki benzetimde duyuruyu bir kez çalın. Hedefler (3. slayt)." },
+    { m: 5, h: "Dikkat çekme", d: "Okul radyosu duyurusundaki uğultu ve öksürük sorunu (2. slayt). Hedefler (3. slayt)." },
     { m: 10, h: "Temel özellikler ve uygun program", d: "Kayıt, kesme, birleştirme, seviye, efekt, dışa aktarma (5. slayt). Bilgisayar, telefon, çevrim içi programlar ve seçim soruları (6. slayt)." },
     { m: 10, h: "Arayüz", d: "Araç çubuğu, zaman çizelgesi, oynatma çizgisi, izler, dalga biçimi (7. slayt). Kaydı düzeltme adımları (8. slayt)." },
     { m: 5, h: "Kullanım alanları ve eşleştirme", d: "Okul radyosu, podcast, sesli kitap, video sesi (9. slayt). Araç eşleştirme (10. slayt)." },
-    { m: 10, h: "Etkinlik 1", d: "Ses düzenleme benzetimi (8 görev). Tahtalı sınıfta sınıfça." },
+    { m: 10, h: "Etkinlik 1", d: "İkililer Audacity'yi açar; kısa bir ses kaydedip ya da oluşturup bir bölümünü siler ve dinler. Tahtalı sınıfta öğretmen tahtada gösterir." },
     { part: "2. ders" },
     { m: 12, h: "Ses dosyası için kurgu", d: "Gerçek hayat problemi (12. slayt), senaryo unsurları (13. slayt), örnek senaryo (14. slayt), bütünlük ve kullanışlılık (15. slayt)." },
-    { m: 15, h: "Etkinlik 2", d: "İkililer Audacity'nin ekranını keşfeder, sonra seçtikleri okul problemi için senaryo tablosunu defterlerine yazar. Bilgisayarsız sınıfta çalışma kâğıdıyla." },
+    { m: 15, h: "Etkinlik 2", d: "İkililer programın uygunluğunu konuşur, sonra seçtikleri okul problemi için senaryo tablosunu defterlerine yazar. Bilgisayarsız sınıfta çalışma kâğıdıyla." },
     { m: 6, h: "Değerlendirme", d: "Sunum sonundaki 4 soru: öğrenciler cevabı parmakla (1-2-3-4) gösterir, sonra doğru şık açılır. Öz değerlendirme slaytıyla kapanış." },
     { m: 7, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. Senaryo tablosu gelecek haftaya saklanır." }
   ],
@@ -98,7 +76,7 @@ BD.lesson({
     items: [
       "Ses düzenleme programlarının kayıt, kesme, birleştirme, seviye, efekt ve dışa aktarma özelliklerini sayar. (a)",
       "Okul laboratuvarı için ücretsiz ve Pardus'ta çalışan uygun programı gerekçesiyle seçer. (b)",
-      "Benzetimde ve gerçek programda seçme, silme, seviye ayarlama ve dışa aktarma araçlarını kullanır. (c)",
+      "Ses programında seçme, silme, seviye ayarlama ve dışa aktarma araçlarını kullanır. (c)",
       "Ses düzenlemenin kullanım alanlarını ve zaman kazandırmasını açıklar. (ç)",
       "Bir okul problemi için dinleyici, mesaj, sesler ve süreyi belirleyip senaryo tablosu yazar ve değerlendirir. (BTY.6.2.6)"
     ]
@@ -106,7 +84,6 @@ BD.lesson({
   teacherNotes: [
     "Audacity ücretsizdir; Pardus'ta Pardus Yazılım Merkezi'nden, Windows'ta resmî sitesinden kurulur. Dersten önce laboratuvarda kurulu olduğunu kontrol edin.",
     "Laboratuvarda mikrofon yoksa öğrenciler Oluştur menüsünden kısa bir ses oluşturup onunla çalışır. Kayıt işi 7. haftada telefon ya da tek bir mikrofonla da yapılabilir.",
-    "Benzetimdeki sesler tarayıcıda üretilir; hoparlör kapalıysa da görevler yapılabilir, dalga biçimleri ekranda görünür.",
     "Öğrencilerin yazdığı senaryo 7. haftada ses dosyasına dönüşecek. Defterlerinde saklamalarını hatırlatın.",
     "Bu derste Mini test yok. Ölçme sunum sonundaki 4 soru ve öz değerlendirme slaytıyla yapılır."
   ],

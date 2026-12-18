@@ -58,7 +58,7 @@ BD.plan = {
     { w: 4, theme: 2, outcome: "BTY.6.2.3", also: ["BTY.6.2.4"], title: "Veri Toplama ve Tablolarla Analiz", lesson: "6-2-3-veri-analiz" },
     { w: 5, event: true, title: "Code Week", note: "Avrupa Kodlama Haftası. Bu hafta sınıfça kodlama etkinlikleri yapılır.", lesson: null },
     { w: 6, theme: 2, outcome: "BTY.6.2.5", also: ["BTY.6.2.6"], title: "Ses Düzenleme ve Kurgu", lesson: "6-2-5-ses-duzenleme" },
-    { w: 7, theme: 2, outcome: "BTY.6.2.7", title: "Ses Dosyamızı Oluşturalım", lesson: null },
+    { w: 7, theme: 2, outcome: "BTY.6.2.7", title: "Ses Dosyamızı Oluşturalım", lesson: "6-2-7-ses-dosyasi" },
     { w: 8, theme: 2, outcome: "BTY.6.2.8", also: ["BTY.6.2.9"], title: "Video Düzenleme ve Kurgu", lesson: null },
     { w: 9, theme: 2, outcome: "BTY.6.2.10", title: "Video Dosyamızı Oluşturalım", lesson: null },
     { w: 10, theme: 3, outcome: "BTY.6.3.1", title: "İleri Düzey İnternet Araması", lesson: null },

@@ -160,7 +160,6 @@ body{background:var(--surface-subtle)}
 <script src="assets/uyg.js"></script>
 <script src="assets/grupla.js"></script>
 <script src="assets/tablo.js"></script>
-<script src="assets/ses.js"></script>
 <script>
 /* Bilişim Defteri tasarım sistemi kataloğu.
    Bileşenler sitenin kendi sınıflarıyla (assets/style.css) ve gerçek ders verisiyle (5-1-6) çizilir.
@@ -678,7 +677,7 @@ body{background:var(--surface-subtle)}
   });
 
   add({ id: "uyg-panel", group: "Ders içeriği", name: "Etkinlik uygulaması ve görev paneli", cls: ".uy, .uy-panel",
-    desc: "Etkinlik bölümünde sitenin içinde çalışan benzetimlerin (gruplama, tablo, arama, ses, video) ortak çerçevesi: solda uygulama, sağda görev paneli. Site her görevi kendisi kontrol eder.",
+    desc: "Etkinlik bölümünde sitenin içinde çalışan benzetimlerin (gruplama, tablo, arama) ortak çerçevesi: solda uygulama, sağda görev paneli. Site her görevi kendisi kontrol eder.",
     where: "Etkinlik bölümü, dersin uygulama alanı varsa (laboratuvar ve tahta; kâğıtta yok). Çerçeve ve panel: BD.uyg (assets/uyg.js). Altında gerçek bilgisayar adımları kalır.",
     rules: ["Panelde üstte \"Görev 2 / 5\" ve ilerleme çubuğu, altında o anki görev mavi kutuda kalın yazılır.", "İpucu ilk anda gizli: \"İpucu göster\" düğmesiyle açılır, sarı kutuda çıkar ve odak ona geçer.", "Görev bitince kendiliğinden geçilir; yeşil \"✓\" satırı biten görevi söyler, ekran okuyucuya <code>role=status</code> ile duyurulur.", "Görev listesi: bitenler yeşil ✓, o anki koyu, sıradakiler gri. 900 pikselden dar ekranda panel üste çıkar, liste gizlenir.", "Bütün görevler bitince \"Görev tamam!\" yazar, bölüm bitti sayılır (<code>bd:uyg:&lt;ders&gt;</code>). \"Baştan başla\" her şeyi sıfırlar."],
     props: [{ k: "durum", l: "Durum", t: "seg", d: "0", o: [["0", "İlk görev"], ["ipucu", "İpucu açık"], ["1", "Bir görev bitti"], ["son", "Bitti"]] }],
@@ -722,25 +721,6 @@ body{background:var(--surface-subtle)}
     },
     width: "full",
     variants: [["Veri", {}], ["Formül", { durum: "formul" }]]
-  });
-
-  add({ id: "ses", group: "Ders içeriği", name: "Ses düzenleme benzetimi", cls: ".se, .se-iz, .se-klip",
-    desc: "Üç izli (Konuşma, Müzik, Efekt) basit ses düzenleyici: dinleme, seçip silme, bölme, taşıma, ses seviyesi, yavaşça açma ve kapatma, gürültü azaltma, dışa aktarma. Sesler tarayıcıda üretilir, internet gerekmez.",
-    where: "Etkinlik bölümü, uygulama: { tur: \"ses\", kaynaklar, gorevler } (assets/ses.js). Görev paneliyle birlikte.",
-    rules: ["Solda Kütüphane (+ Ekle), sağda cetvel ve üç iz. Klip rengi izin türünü söyler: konuşma mavi, müzik mor, efekt turuncu; yanında tür etiketi de yazar.", "Klibe tıklayınca seçilir (sarı çerçeve, <code>aria-pressed</code>), ayarları altta görünür. Dalganın üstünde sürüklemek bölge seçer (yeşil), klibin başlığından tutmak taşır. Fare, dokunma ve kalemle çalışır.", "Klavye: klip odaktayken Enter seçer, ← → yarım saniye taşır, Delete siler. Seçim ve başlangıç sayı kutularıyla da yazılabilir.", "Oynatma çizgisi kırmızı; cetvele tıklamak onu taşır, oynatma bitince başa döner. Ölçek içeriğe göre büyür.", "Dışa aktarma küçük bir pencerede ad ve biçim (MP3, WAV, OGG) sorar; Esc kapatır. Ölçütler düğmesi dersin ölçütlerini ✓/✗ ile listeler."],
-    props: [{ k: "durum", l: "Durum", t: "seg", d: "bos", o: [["bos", "Başta"], ["sec", "Bölge seçili"], ["coklu", "Üç iz dolu"]] }],
-    render: function (p) {
-      var cfg = { dosya: "radyo-duyurusu", sure: 14, kaynaklar: { duyuru: { ad: "Radyo duyurusu", tur: "ses", sure: 10, gurultu: true, isaretler: [{ kb: 4, ks: 5, ad: "öksürük" }] }, jenerik: { ad: "Jenerik müziği", tur: "muzik", sure: 12 }, zil: { ad: "Okul zili", tur: "efekt", ses: "zil", sure: 2 } },
-        baslangic: [{ kaynak: "duyuru", bas: 0 }], gorevler: [{ metin: "Oynat'a bas.", ipucu: "▶ Oynat", sart: { tip: "oynat" } }] };
-      if (p.durum === "coklu") cfg.baslangic = [{ kaynak: "zil", bas: 0 }, { kaynak: "duyuru", bas: 2 }, { kaynak: "jenerik", bas: 0 }];
-      var id = "sek" + Math.random().toString(36).slice(2);
-      setTimeout(function () { var el = document.getElementById(id); if (!el) return; BD.ses.mount(el, cfg, { id: "katalog", onDone: function () {} });
-        if (p.durum === "sec") { var k = el.querySelector(".se-klip"); k.focus(); k.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-          var a = el.querySelector('[data-s="a"]'), b = el.querySelector('[data-s="b"]'); a.value = 4; b.value = 5; b.dispatchEvent(new Event("change", { bubbles: true })); } }, 0);
-      return '<div id="' + id + '"></div>';
-    },
-    width: "full",
-    variants: [["Başta", {}], ["Bölge seçili", { durum: "sec" }], ["Üç iz dolu", { durum: "coklu" }]]
   });
 
   add({ id: "test", group: "Ders içeriği", name: "Test sorusu", cls: ".q, .opts",
