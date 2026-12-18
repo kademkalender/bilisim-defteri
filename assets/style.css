@@ -241,7 +241,8 @@ html:not(.role-ogrenci) .grade-card[aria-pressed="true"]:after{width:32px;height
 .wk-codes{margin:0 0 var(--space-4)}
 .wk-codes .tag{background:rgba(255,255,255,.2);color:var(--action-on-primary);font-family:var(--font-mono)}
 /* Hafta şeridi: hazır hafta alt çizgisi tema renginde, bu hafta mavi çerçeveli, seçili hafta dolu */
-.wk-term{margin:var(--space-3) 0 var(--space-2);font-size:var(--fs-md);font-weight:900;color:var(--text-primary)}
+.wk-term{margin:var(--space-3) 0 var(--space-2);display:flex;gap:var(--space-2)}
+.wk-term .chip-btn{font-weight:800}
 .wk-term + .wk-strip{margin-top:0}
 .wk-strip{display:flex;gap:var(--space-2);margin-top:var(--space-4)}
 .wk-chip{flex:1 1 0;min-width:0;min-height:calc(68px * var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;border:2px solid var(--border-default);border-bottom:6px solid var(--c,var(--border-default));border-radius:var(--radius-md);background:var(--surface-default);color:var(--text-primary);font:inherit;cursor:pointer}
