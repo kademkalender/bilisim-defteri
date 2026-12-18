@@ -129,7 +129,7 @@
     kalem: function () { return svg(p("M84 10l26 26l-62 62l-30 4l4 -30z", C.yellow) + p("M22 72l26 26l-30 4z", C.skin) + p("M18 94l6 8l-10 2z", C.navy) + p("M84 10l26 26l-10 10l-26 -26z", C.coral)); },
     mektup: function () { return svg(r(10, 26, 100, 70, 8, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + ln("M14 30l46 36l46 -36", C.coral, 5)); },
     davetiye: function () { return svg(r(18, 16, 84, 90, 8, C.purpleL) + r(28, 26, 64, 70, 4, "#fff") + p("M60 40l5 10l11 2l-8 8l2 11l-10 -5l-10 5l2 -11l-8 -8l11 -2z", C.yellow) + ln("M40 84h40", C.purple, 4)); },
-    bicim: function () { return svg(r(10, 30, 100, 60, 10, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + t(32, 74, "K", C.navy, 34, 800) + '<text x="60" y="74" font-family="Georgia,serif" font-style="italic" font-size="34" fill="' + C.navy + '" text-anchor="middle">İ</text>' + t(88, 74, "A", C.navy, 34) + ln("M78 80h20", C.coral, 4)); },
+    bicim: function () { return svg(r(10, 30, 100, 60, 10, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + t(32, 74, "K", C.navy, 34, 800) + '<text x="60" y="74" font-family="Georgia,serif" font-style="italic" font-size="34" fill="' + C.navy + '" text-anchor="middle">T</text>' + t(88, 74, "A", C.navy, 34) + ln("M78 80h20", C.coral, 4)); },
   };
   window.ILL = ILL;
   var ill = function (ad) { if (!ad) return ""; if (!ILL[ad]) throw new Error("Çizim yok: " + ad); return ILL[ad](); };
