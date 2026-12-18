@@ -241,9 +241,10 @@ html:not(.role-ogrenci) .grade-card[aria-pressed="true"]:after{width:32px;height
 .wk-codes{margin:0 0 var(--space-4)}
 .wk-codes .tag{background:rgba(255,255,255,.2);color:var(--action-on-primary);font-family:var(--font-mono)}
 /* Hafta şeridi: hazır hafta alt çizgisi tema renginde, bu hafta mavi çerçeveli, seçili hafta dolu */
-.wk-term{margin:var(--space-3) 0 var(--space-2);font-size:var(--fs-md);font-weight:900;color:var(--text-primary)}
+.wk-term{margin:var(--space-3) 0 var(--space-2);display:flex;gap:var(--space-2)}
+.wk-term .chip-btn{font-weight:800}
 .wk-term + .wk-strip{margin-top:0}
-.wk-strip{display:flex;gap:var(--space-2);margin-top:var(--space-4)}
+.wk-strip{display:flex;gap:var(--space-2);margin-top:var(--space-4);padding-top:calc(36px * var(--k))}
 .wk-chip{flex:1 1 0;min-width:0;min-height:calc(68px * var(--k));display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;border:2px solid var(--border-default);border-bottom:6px solid var(--c,var(--border-default));border-radius:var(--radius-md);background:var(--surface-default);color:var(--text-primary);font:inherit;cursor:pointer}
 .wk-chip b{font-size:var(--fs-xl);font-weight:900}
 .wk-chip small{font-size:var(--fs-xs);font-weight:700;color:var(--text-secondary);white-space:nowrap}
@@ -257,15 +258,16 @@ html:not(.role-ogrenci) .grade-card[aria-pressed="true"]:after{width:32px;height
 .wk-chip[aria-pressed="true"] small{color:var(--action-on-primary)}
 /* Seçili kutunun üstündeki üçgen yukarıdaki hafta kartını gösterir: kutu ile kart birbirine bağlanır */
 .wk-chip{position:relative}
+/* Takvim haftası: maskot kutunun üst kenarının arkasından başını uzatır (alt yarısı kesik) */
+.wk-maskot{position:absolute;left:50%;bottom:calc(100% + 2px);width:calc(60px * var(--k));height:calc(40px * var(--k));margin-left:calc(-30px * var(--k));overflow:hidden;pointer-events:none}
+.wk-maskot img{display:block;width:100%;height:auto}
+.wk-chip.now:before{display:none}
 .wk-chip[aria-pressed="true"]:before{content:"";position:absolute;left:50%;top:-10px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--action-primary)}
 /* ‹ › hafta değil, kontrol: çerçevesiz, zemine gömülü */
 .wk-page{flex:none;width:calc(52px * var(--k));border:2px solid transparent;border-radius:var(--radius-md);background:transparent;color:var(--text-primary);font:inherit;font-size:1.8rem;font-weight:900;cursor:pointer}
 .wk-page:hover{background:var(--surface-default);color:var(--action-primary)}
 .wk-page[disabled]{visibility:hidden}
 .wk-page{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.wk-page small{font-size:.75rem;font-weight:700;white-space:nowrap}
-.wk-page.term{width:auto;padding:0 var(--space-3);background:var(--action-primary);border-color:var(--action-primary);color:var(--action-on-primary)}
-.wk-page.term:hover{background:var(--text-primary);border-color:var(--text-primary)}
 
 .all-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:var(--space-4)}
 .all-cards a{display:flex;align-items:center;min-height:110px;padding:var(--space-4) var(--space-5);border-radius:var(--radius-xl);color:var(--action-on-primary);text-decoration:none;font-weight:700;font-size:var(--fs-lg)}
@@ -1094,6 +1096,10 @@ select{font:inherit;min-height:var(--size-control-sm);padding:0 var(--space-3);b
   .wk-strip{gap:var(--space-2)}
   .wk-page{width:32px}
   .wk-chip small{font-size:var(--fs-xs)}
+  /* Dar kutuda maskot küçülür, "bu hafta" iki satıra iner */
+  .wk-maskot{width:44px;height:30px;margin-left:-22px}
+  .wk-strip{padding-top:28px}
+  .wk-chip.now small{white-space:normal;text-align:center;line-height:1.05}
   .cov-table th,.cov-table td{padding:var(--space-2);font-size:var(--fs-sm);overflow-wrap:anywhere}
   /* Bölüm kartları kısa: altısı ve Başla düğmesi telefonda bir buçuk ekrana sığar */
   .sec-card{min-height:140px;padding:var(--space-4)}
@@ -1410,8 +1416,6 @@ select{font:inherit;min-height:var(--size-control-sm);padding:0 var(--space-3);b
 .ar-sayfa h4{margin:8px 0 6px;font-size:1.15rem}
 .ar-sayfa p{margin:0;line-height:1.55}
 
-/* Hakkında sayfası */
-.about{max-width:62ch;margin-bottom:var(--space-5)}
-.about h2{font-size:var(--fs-lg);margin:0 0 var(--space-2)}
-.about p{margin:var(--space-2) 0;line-height:1.55}
-.about ul{margin:var(--space-2) 0;padding-left:1.3em;font-weight:700;line-height:1.7}
+/* Hakkımızda sayfası: yol, başlık, iki kısa paragraf */
+.hello.about p{color:var(--text-primary);line-height:1.6;margin-top:var(--space-3)}
+.hello.about{margin-bottom:var(--space-5)}

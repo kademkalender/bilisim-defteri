@@ -14,7 +14,7 @@ BD.lesson({
   testYok: true, // bilinçli: Mini test olmayacak, "Yakında" kartı da çıkmaz
   // Etkinlik (BTY.6.3.3 b): Gmail simülasyonu, assets/gmail.js. Rehber adım adım yol gösterir: öğretmene Cc'li ve ekli ilk e-posta.
   // Adresler uydurmadır; simülasyon hiçbir yere bağlanmaz. Mini test yok (testYok).
-  gmail: { ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "sinif-fotografi.jpg", "notlarim.txt"] },
+  gmail: { ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@ornekposta.com", arkadas: "sinif.arkadasim@ornekposta.com", dosyalar: ["iletisim-odevi.pdf", "sinif-fotografi.jpg", "notlarim.txt"] },
   activities: {
     lab: {
       title: "İlk e-postamı gönderiyorum", kod: "BTY.6.3.3", b: ["b"],
@@ -93,9 +93,9 @@ BD.lesson({
     { img: "05-bilesen.png", alt: "İLETİŞİM SÜRECİ. İletişimin 6 bileşeni. Gönderen. Mesajı oluşturan ve ileten kişi. Mesaj. İletilen duygu, düşünce ya da bilgi. Kanal. Mesajın taşındığı yol: ses, kâğıt, internet. Alıcı. Mesajı alan ve anlamlandıran kişi. Geri bildirim: alıcının verdiği cevap (dönüt). Gürültü: iletişimi bozan her şey.", b: "a" },
     { eslestir: {
       ust: "BİLEŞENLERİ BULALIM",
-      text: "Elif, Ankara’daki teyzesine **“Karne hediyem için çok teşekkür ederim!”** diye bir WhatsApp mesajı yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi okuyunca **“Ne demek canım, seni çok seviyorum”** diye cevap verir.",
+      text: "Elif, annesinin telefonundan Ankara’daki teyzesine **“Karne hediyem için çok teşekkür ederim!”** diye bir mesaj yazar. İnternet zayıf olduğu için mesaj geç gider. Teyzesi okuyunca **“Ne demek canım, seni çok seviyorum”** diye cevap verir.",
       img: "elif-mesaj.svg", alt: "Elif telefondan mesaj gönderiyor, teyzesi cevap yazıyor",
-      pairs: [["Gönderen", "Elif"], ["Alıcı", "Teyzesi"], ["Mesaj", "Teşekkür cümlesi"], ["Kanal", "WhatsApp, internet"], ["Geri bildirim", "Teyzenin cevabı"], ["Gürültü", "Zayıf internet"]]
+      pairs: [["Gönderen", "Elif"], ["Alıcı", "Teyzesi"], ["Mesaj", "Teşekkür cümlesi"], ["Kanal", "Telefon mesajı, internet"], ["Geri bildirim", "Teyzenin cevabı"], ["Gürültü", "Zayıf internet"]]
     }, h: "Elif’in mesajı", b: "a" },
     { img: "07-b2.png", alt: "2. İletişim Araçları. Gelişim, türler ve kullanım zamanı." },
     { img: "08-gelisim.jpg", alt: "İLETİŞİM TEKNOLOJİLERİ. İletişim teknolojileri nasıl gelişti?. İletişim teknolojisi; bilgi, duygu ve düşünceleri paylaşmamızı sağlayan araç, yazılım ve sistemlerin tamamıdır. Mağara resimleri. Taş Devri. Posta güvercini. Eski çağlar. Mektup. Yüzyıllardır. Telgraf. 1844. Telefon. 1876. Radyo. 1895. Televizyon. 1926. Bilgisayar ve internet. 1991. Akıllı telefon. 2007. Araçlar geliştikçe mesaj daha hızlı ve daha çok kişiye ulaştı: günlerden saniyelere." },

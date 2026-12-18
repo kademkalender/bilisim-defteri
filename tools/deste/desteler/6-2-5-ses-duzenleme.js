@@ -87,7 +87,7 @@
       }).join("") + "</div>", not: "Senaryo bir tablo gibidir: zaman, ses, ne söylendiği. Kayıt yaparken bu tabloya bakarız." },
     { tip: "karsi", ad: "senaryo-degerlendir", ust: "Senaryoyu değerlendirme", baslik: "Senaryomuz hazır mı?",
       sol: { renk: "green", ill: "tamam", b: "Bütünlük", maddeler: ["Başı, ortası, sonu var", "Tüm unsurlar yer alıyor", "Mesaj tek ve açık"] },
-      sag: { renk: "blue", ill: "buyutec", b: "Kullanışlılık", maddeler: ["Süre kısa: 20-30 saniye", "Dinleyici ne yapacağını anlıyor", "Okul radyosunda çalınabilir"] } },
+      sag: { renk: "blue", ill: "buyutec", b: "Kullanışlılık", maddeler: ["Süre kısa: en fazla 30 saniye", "Dinleyici ne yapacağını anlıyor", "Okul radyosunda çalınabilir"] } },
     { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
     { site: { soru: { ust: "SORU 1 / 4", opts: ["Fotoğrafı kırpmak", "Kayıttaki uğultuyu azaltmak", "Tablo hesaplamak", "Sunum hazırlamak"], ok: 1, why: "Ses düzenleme programları kayıt, kesme, gürültü azaltma ve efekt gibi işleri yapar." }, h: "Hangisi ses düzenleme programıyla yapılır?", b: "a" } },
     { site: { soru: { ust: "SORU 2 / 4", opts: ["Ücretli ve yalnızca bir işletim sisteminde çalışan", "Okulda kurulamayan", "Ücretsiz, Pardus'ta çalışan ve çok izli", "İnternetsiz hiç açılmayan"], ok: 2, why: "Okul laboratuvarı için ücretsiz, Pardus'ta çalışan ve ihtiyacımız olan araçları olan program uygundur." }, h: "Okul laboratuvarı için hangi ses programı uygundur?", b: "b" } },

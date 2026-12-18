@@ -21,7 +21,7 @@ BD.lesson({
     { img: "03-konular.png", alt: "BU DERSTE. Neler öğreneceğiz? 1. Dijital kimlik. İnternette kimiz? Güvenli kullanıcı adı. 2. Dijital ayak izi. Hangi izleri bırakıyoruz, nelere yol açar? 3. Dijital vatandaşlık. Alanlara göre doğru davranışlar." },
     { img: "04-b1.png", alt: "1. Dijital kimlik. İnternette kimiz?" },
     { img: "05-kimlik.png", alt: "DİJİTAL KİMLİK. Dijital kimlik nedir? İnternetteki hesaplarımız ve hakkımızdaki bilgilerin tamamıdır. Gerçek kimliğimiz gibi bizi tanıtır. Kullanıcı adı ve profil resmi. Oyun ve eğitim hesapları. Paylaşımlar ve yorumlar. Şifre ve gizlilik ayarları.", b: "a" },
-    { img: "06-kullanici-adi.png", alt: "DİJİTAL KİMLİK. Güvenli kullanıcı adı seçelim. Kullanıcı adı kim olduğunu, kaç yaşında olduğunu ve nerede okuduğunu söylememeli. Güvenli. KitapKurdu42. YildizKasif. MaviBalina. Güvensiz. AyseYilmaz2015 (adı ve doğum yılı). Ali_5B_okulum (sınıfı ve okulu). Mert_Izmir (yaşadığı şehir). Şifreni kimseyle paylaşma, en yakın arkadaşınla bile. Şifre dijital kimliğinin anahtarıdır.", b: "a" },
+    { img: "06-kullanici-adi.png", alt: "DİJİTAL KİMLİK. Güvenli kullanıcı adı seçelim. Kullanıcı adı kim olduğunu, kaç yaşında olduğunu ve nerede okuduğunu söylememeli. Güvenli. KitapKurdu42. YildizKasif. MerakliBaykus. Güvensiz. AyseYilmaz2015 (adı ve doğum yılı). Ali_5B_okulum (sınıfı ve okulu). Mert_Izmir (yaşadığı şehir). Şifreni kimseyle paylaşma, en yakın arkadaşınla bile. Şifre dijital kimliğinin anahtarıdır.", b: "a" },
     {soru: {ust: "KISA ETKİNLİK",opts: ["AyseYilmaz2015","KelimeAvcisi42","Ece_5A_okulum","Can_Ankara_2015"],ok: 1,why: "KelimeAvcisi42 kim olduğunu, kaç yaşında olduğunu ve nerede yaşadığını söylemez. Diğerlerinde ad, yaş, okul ya da şehir var."},h: "Yeni bir oyuna üye oluyorsun. Hangi kullanıcı adı güvenli?",b: "a"},
     { img: "07-b2.png", alt: "2. Dijital ayak izi. Hangi izleri bırakıyoruz?" },
     { img: "08-ayak-izi.png", alt: "DİJİTAL AYAK İZİ. Dijital ayak izi nedir? İnternette yaptığımız her şeyin arkada bıraktığı izdir. Paylaştığın fotoğraflar. Yazdığın yorumlar. Beğendiğin videolar. Aradığın kelimeler. Oyundaki mesajların. Silsen bile biri kaydetmiş olabilir. Bu izler dalgayla silinmez, yıllarca kalabilir.", b: "b" },
@@ -31,7 +31,7 @@ BD.lesson({
     { img: "12-b3.png", alt: "3. Dijital vatandaşlık. Güvenli · Saygılı · Sorumlu." },
     { img: "13-vatandaslik.png", alt: "DİJİTAL VATANDAŞLIK. Dijital vatandaşlık nedir? Teknolojiyi güvenli, saygılı ve sorumlu kullanmaktır. Gerçek hayattaki gibi internette de kurallara uyarız. Kibar ol. Saygılı bir dille yazarım. Bilgini koru. Adresimi, okulumu, şifremi paylaşmam. Emeğe saygı. İzin almadan kimsenin fotoğrafını paylaşmam. Önce kontrol et. Doğru olduğundan emin olmadan paylaşmam.", b: "c" },
     { img: "14-alanlara-gore.png", alt: "DİJİTAL VATANDAŞLIK. Alanlara göre dijital vatandaşlık. Eğitim. Öğretmenine kibar mesaj yazmak, ödevini kopyalamadan yapmak. Sosyal medya. Yaş sınırına uymak, izinsiz fotoğraf paylaşmamak. Oyun. Kaybedince kaba yazmamak, şifreni kimseyle paylaşmamak. Alışveriş ve bankacılık. Kart bilgisi paylaşmamak, alışverişi ailenle yapmak.", b: "c" },
-    {eslestir: {ust: "KURALLARI EŞLEŞTİRELİM",text: "Her davranışı **hangi alanda** yapıldığıyla eşleştir.",pairs: [["Ödev mesajı","Eğitim"],["İzinli paylaşım","Sosyal medya"],["Şifreyi saklamak","Oyun"],["Ailece alışveriş","Alışveriş ve bankacılık"]]},h: "Davranış ve alan",b: "c"},
+    {eslestir: {ust: "KURALLARI EŞLEŞTİRELİM",text: "Her davranışı **hangi alanda** yapıldığıyla eşleştir.",pairs: [["Ödev mesajı","Eğitim"],["İzinli paylaşım","Sosyal medya"],["Oyun şifresini saklamak","Oyun"],["Ailece alışveriş","Alışveriş ve bankacılık"]]},h: "Davranış ve alan",b: "c"},
     { img: "15-kime-soylerim.png", alt: "DİJİTAL VATANDAŞLIK. Bir sorun olursa ne yaparım? Seni üzen ya da korkutan bir mesaj alırsan: Cevap verme. Kaba mesaja kaba cevap yazma. Kaydet. Ekran görüntüsünü al. Hemen söyle. Ailene, öğretmenine ya da rehberlik servisine.", b: "c" },
     { img: "16-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 3 soru: her bölümden bir soru." },
     {soru: {ust: "SORU 1 / 3",opts: ["Bir oyunun kuralları","İnternetteki hesaplarımız ve hakkımızdaki bilgiler","Bilgisayarın parçaları","Okul kimlik kartımız"],ok: 1,why: "Dijital kimlik internetteki hesaplarımız ve hakkımızdaki bilgilerin tamamıdır. Gerçek kimliğimiz gibi bizi tanıtır."},h: "Dijital kimlik nedir?",b: "a"},
@@ -54,7 +54,7 @@ BD.lesson({
     { h: "Dijital kimlik" },
     { p: "İnternetteki <b>hesaplarımız</b> ve hakkımızdaki <b>bilgilerin tamamıdır.</b> Kullanıcı adı, profil resmi, oyun ve eğitim hesapları, paylaşımlar ve gizlilik ayarları dijital kimliğimizi oluşturur." },
     { cols: [
-      ["<b>Güvenli kullanıcı adı</b>", "KitapKurdu42", "YildizKasif", "MaviBalina"],
+      ["<b>Güvenli kullanıcı adı</b>", "KitapKurdu42", "YildizKasif", "MerakliBaykus"],
       ["<b>Güvensiz kullanıcı adı</b>", "AyseYilmaz2015 (ad, doğum yılı)", "Ali_5B_okulum (sınıf, okul)", "Mert_Izmir (şehir)"]
     ] },
     { p: "Şifremi <b>kimseyle paylaşmam</b>, en yakın arkadaşımla bile." },
@@ -85,7 +85,7 @@ BD.lesson({
       kartlar: [
         ["KitapKurdu42", 0, "Bu ad seni anlatıyor ama kim olduğunu söylemiyor."],
         ["YildizKasif", 0, "Bu adda gerçek bilgin yok."],
-        ["MaviBalina", 0, "Bu ad seni ele vermez."],
+        ["MerakliBaykus", 0, "Bu ad seni ele vermez."],
         ["KelimeAvcisi", 0, "Bu ad sadece sevdiğin bir şeyi anlatıyor."],
         ["AyseYilmaz2015", 1, "Adın, soyadın ve doğum yılın herkese görünür."],
         ["Ali_5B_okulum", 1, "Sınıfın ve okulun nerede olduğunu söyler."],

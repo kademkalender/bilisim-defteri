@@ -367,7 +367,7 @@ body{background:var(--surface-subtle)}
         ? '<p>Avrupa Kodlama Haftası. Bu hafta sınıfça kodlama etkinlikleri yapılır.</p><div class="row"><button type="button" class="btn on-color" data-wk="4">Son hazır ders: 4. hafta</button></div>'
         : bool(p.hazir)
         ? '<div class="row"><a class="btn on-color" href="#ders-5-1-6-dosya-klasor">' + (T() ? "Derse git" : "Başla") + '</a>' + (T() ? '<a class="btn on-color-line" href="#yazdir-5-1-6-dosya-klasor">' + ico("yazdir") + ' Çalışma kâğıdı</a>' : "") + '</div>'
-        : '<p>Bu haftanın dersi henüz hazır değil.</p><div class="row"><button type="button" class="btn on-color" data-wk="' + (p.hafta - 1) + '">Son hazır ders: ' + (p.hafta - 1) + '. hafta</button></div>';
+        : '<p>Bu haftanın sunumu, ders haftasından önce buraya eklenecek.</p><div class="row"><button type="button" class="btn on-color" data-wk="' + (p.hafta - 1) + '">Son hazır ders: ' + (p.hafta - 1) + '. hafta</button></div>';
       return '<div class="wk-panel"><div class="wk-hero" style="background:var(' + (ev ? "--text-primary" : "--theme-" + p.tema) + ')"><div class="wk-no" aria-hidden="true"><b>' + w + '</b><small>hafta</small></div><div>' +
         '<p class="wk-label">' + (ev ? "Seçtiğin hafta" : "Takvime göre bu hafta") + '</p><h2><span class="sr">' + w + '. hafta: </span>' + esc(p.baslik) + '</h2>' + (T() && !ev ? '<p class="wk-codes"><span class="tag">BTY.5.1.6</span></p>' : "") + body + '</div><img class="mascot wk-mascot" src="assets/maskot.webp" alt=""></div><div class="wk-nav"><div class="wk-term">1. dönem</div><p class="hint" style="margin:0">Hafta şeridi burada (bkz. Hafta şeridi).</p></div></div>';
     },
@@ -377,15 +377,15 @@ body{background:var(--surface-subtle)}
   add({ id: "hafta-seridi", group: "Gezinme", name: "Hafta şeridi", cls: ".wk-strip, .wk-chip",
     desc: "Bu hafta kartının altında 11 hafta. Öğretmenin söylediği haftaya tek tıkla gidilir.",
     where: "Ana sayfa (iki rol).",
-    rules: ["Açılışta takvimdeki hafta seçili ve ortada; kutusunda \"takvim\" yazar. Site sınıfın hangi haftada olduğunu bilmez, takvimi söyler.", "Seçili hafta dolu mavi; üstündeki küçük mavi üçgen yukarıdaki hafta kartını gösterir, kutu ile kart birbirine bağlanır.", "Takvim haftasının çerçevesi kesikli mavi; başka bir hafta seçilince de böyle kalır.", "Hazır dersi olan haftanın alt çizgisi tema renginde; hazır olmayan gri ama tıklanabilir. Özel haftanın (5. Code Week ve 18. dönem sonu) alt çizgisi koyu, kutusunda \"özel\" yazar. \"Etkinlik\" kelimesi ders bölümüne ayrıldığı için kullanılmaz.", "‹ › kaydırmaz, 11 haftalık sayfa geçer (560 px ve altında 5 hafta). Çerçevesiz ve zemine gömülüdür, haftalardan biri gibi okunmaz; üzerine gelince beyaz zemin alır. Uçta düğme görünmez ama yeri kalır.", "Sayfa dönem sınırını geçmez: üstte \"1. dönem\" ya da \"2. dönem\" yazar, 1. dönemin son sayfasındaki › mavi dolu ve altında \"2. dönem\" yazar, 2. dönemin ilk sayfasındaki ‹ da \"1. dönem\" der: dönem değiştiği görünür. Dönem adı şeridin üstünde koyu ve büyük. 2. dönemin başlangıcı <code>BD.calendar.term2</code>.", "Hafta şerit dışından seçilirse (Son hazır ders) şerit o haftaya ortalanır."],
+    rules: ["Açılışta takvimdeki hafta seçili ve ortada; kutusunda \"bu hafta\" yazar ve maskot kutunun üst kenarından başını uzatır (<code>.wk-maskot</code>, süs, <code>aria-hidden</code>; okunan ad \"takvime göre bu hafta\"). Site sınıfın hangi haftada olduğunu bilmez, takvimi söyler.", "Seçili hafta dolu mavi; üstündeki küçük mavi üçgen yukarıdaki hafta kartını gösterir, kutu ile kart birbirine bağlanır.", "Takvim haftasının çerçevesi kesikli mavi; başka bir hafta seçilince de böyle kalır.", "Hazır dersi olan haftanın alt çizgisi tema renginde; hazır olmayan gri ama tıklanabilir. Özel haftanın (5. Code Week ve 18. dönem sonu) alt çizgisi koyu, kutusunda \"özel\" yazar. \"Etkinlik\" kelimesi ders bölümüne ayrıldığı için kullanılmaz.", "‹ › kaydırmaz, 11 haftalık sayfa geçer (560 px ve altında 5 hafta). Çerçevesiz ve zemine gömülüdür, haftalardan biri gibi okunmaz; üzerine gelince beyaz zemin alır. Uçta düğme görünmez ama yeri kalır.", "Şeridin üstünde iki Seçim düğmesi (<code>.chip-btn</code>): 1. dönem ve 2. dönem. İçinde bulunulan dönem dolu lacivert (<code>aria-pressed</code>); basınca şerit o dönemin ilk haftasına gider ve odak düğmede kalır. Şeridin iki ucundaki oklar yalnızca ‹ ve › işaretidir, altlarında dönem adı yazmaz; dönemin son sayfasında › öteki döneme geçer, üstteki düğme de değişir. 2. dönemin başlangıcı <code>BD.calendar.term2</code>.", "Hafta şerit dışından seçilirse (Son hazır ders) şerit o haftaya ortalanır."],
     props: [{ k: "secili", l: "Seçili hafta", t: "text", d: "8" }, { k: "sayfa", l: "Sayfa", t: "seg", d: "orta", o: [["bas", "1–11"], ["orta", "3–13"], ["d1", "8–18"], ["d2", "19–29"], ["son", "26–36"]] }],
     render: function (p) {
       var plan = BD.plan["5"], at = { bas: 0, orta: 2, d1: 7, d2: 18, son: plan.length - 11 }[p.sayfa], sel = +p.secili;
-      var page = function (dir, off, cross) { var to = dir < 0 ? "1. dönem" : "2. dönem"; return '<button type="button" class="wk-page' + (cross ? ' term' : '') + '" aria-label="' + (cross ? to + 'e geç' : (dir < 0 ? "Önceki" : "Sonraki") + ' haftalar') + '"' + (off ? " disabled" : "") + '><b>' + (dir < 0 ? "‹" : "›") + '</b>' + (cross ? '<small>' + to + '</small>' : '') + '</button>'; };
+      var page = function (dir, off, cross) { var to = dir < 0 ? "1. dönem" : "2. dönem"; return '<button type="button" class="wk-page" aria-label="' + (cross ? to + 'e geç' : (dir < 0 ? "Önceki" : "Sonraki") + ' haftalar') + '"' + (off ? " disabled" : "") + '><b>' + (dir < 0 ? "‹" : "›") + '</b></button>'; };
       var term = at >= 18 ? "2. dönem" : "1. dönem";
-      return '<div class="wk-term">' + term + '</div><div class="wk-strip" role="group" aria-label="' + term + ' haftaları">' + page(-1, at === 0, at === 18) + plan.slice(at, at + 11).map(function (x) {
+      return '<div class="wk-term" role="group" aria-label="Dönem">' + ["1. dönem", "2. dönem"].map(function (d) { return '<button type="button" class="chip-btn" aria-pressed="' + (d === term) + '">' + d + '</button>'; }).join("") + '</div><div class="wk-strip" role="group" aria-label="' + term + ' haftaları">' + page(-1, at === 0, at === 18) + plan.slice(at, at + 11).map(function (x) {
         var now = x.w === 8;
-        return '<button type="button" class="wk-chip' + (x.lesson ? "" : x.event ? " event" : " soon") + (now ? " now" : "") + '" aria-pressed="' + (x.w === sel) + '"' + (x.lesson ? ' style="--c:var(--theme-' + x.theme + ')"' : "") + '><b>' + x.w + '</b><small>' + (now ? "takvim" : x.event ? "özel" : "hafta") + '</small></button>';
+        return '<button type="button" class="wk-chip' + (x.lesson ? "" : x.event ? " event" : " soon") + (now ? " now" : "") + '" aria-pressed="' + (x.w === sel) + '"' + (x.lesson ? ' style="--c:var(--theme-' + x.theme + ')"' : "") + '>' + (now ? '<span class="wk-maskot" aria-hidden="true"><img src="assets/maskot.webp" alt=""></span>' : "") + '<b>' + x.w + '</b><small>' + (now ? "bu hafta" : x.event ? "özel" : "hafta") + '</small></button>';
       }).join("") + page(1, at + 11 >= plan.length, at + 11 === 18) + '</div>';
     },
     wrap: function (p, h) { return '<div style="width:100%">' + h + '</div>'; },
@@ -448,7 +448,7 @@ body{background:var(--surface-subtle)}
     where: "Her sayfa.",
     rules: ["Beyaz zemin (<code>--surface-default</code>), altta ince çizgi ve hafif gölge (<code>--shadow-sm</code>); sayfa kayınca üstte kalır. Gri sayfa zemininden ayrı durur.", "Öğrencide yalnızca logo; menü bağlantısı ve Öğretmen düğmesi yok (öğretmen rolü siteden kapalı, site hep öğrenci olarak açılır). Öğretmen menüsüne yeni bağlantı eklenmez, 1024 px'te ikinci satıra taşar.", "1180 px altında düğme iç boşluğu 8 px, arama en az 160 px: 1024 px'te tek satır.", "Görünüm düğmesiyle öğrenci hâline geçin."],
     props: [
-      { k: "aktif", l: "Açık sayfa", t: "seg", d: "", o: [["", "Ana sayfa"], ["kazanimlar", "Kazanım"], ["kagitlar", "Kâğıtlar"], ["ogretmen", "Masa"], ["hakkinda", "Hakkında"]] },
+      { k: "aktif", l: "Açık sayfa", t: "seg", d: "", o: [["", "Ana sayfa"], ["kazanimlar", "Kazanım"], ["kagitlar", "Kâğıtlar"], ["ogretmen", "Masa"], ["hakkimizda", "Hakkımızda"]] },
       { k: "buyuk", l: "A+ açık", t: "bool", d: false }
     ],
     render: function (p) {
@@ -456,7 +456,7 @@ body{background:var(--surface-subtle)}
       return '<header class="top"><div class="top-in"><a class="logo" href="#home"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defteri</a>' +
         '<div class="search" role="search"><label for="ds-q2" class="sr">Ders ara</label><input id="ds-q2" type="search" placeholder="Ders, hafta, kod" autocomplete="off"></div>' +
         '<nav aria-label="Ana menü">' + link("kazanimlar", "Kazanım haritası") + link("kagitlar", "Çalışma kâğıtları") + link("ogretmen", "Sınıf ayarları") +
-        '<a class="chip-btn" href="#hakkinda"' + (p.aktif === "hakkinda" ? ' aria-current="page"' : "") + '>Hakkında</a>' +
+        '<a class="chip-btn" href="#hakkimizda"' + (p.aktif === "hakkimizda" ? ' aria-current="page"' : "") + '>Hakkımızda</a>' +
         '<span class="top-set"><button type="button" class="chip-btn t-only" aria-label="Yazıyı büyüt" aria-pressed="' + bool(p.buyuk) + '">A+</button></span></nav></div></header>';
     },
     // Bandın sıkı düzeni ekran genişliğine (1180 px) bağlı; önizleme geniş ekrandaki gibi çizilir, sahne yatay kayar
@@ -467,7 +467,7 @@ body{background:var(--surface-subtle)}
 
   add({ id: "yol", group: "Gezinme", name: "Yol", cls: ".crumbs",
     desc: "Ana sayfadan bu sayfaya giden yol.",
-    where: "Kazanım haritası, Çalışma kâğıtları, Sınıf ayarları.",
+    where: "Kazanım haritası, Çalışma kâğıtları, Sınıf ayarları, Hakkımızda.",
     rules: ["Küçük ve soluk; sayfa başlığının üstünde.", "Son öğe bağlantı değildir."],
     props: [{ k: "sayfa", l: "Sayfa", t: "text", d: "Kazanım haritası" }],
     render: function (p) { return '<nav class="crumbs"><a href="#home">Ana sayfa</a> › ' + esc(p.sayfa) + '</nav>'; },

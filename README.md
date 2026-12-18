@@ -24,26 +24,18 @@ Claude Code ile çalışıyorsanız oturum başı kontrolü otomatiktir. Her otu
 - Resmi öğrenme çıktıları ve süreç bileşenleri `content/program.js` içindedir ve **sadece MEB programından birebir** alınır.
 - Her ders tek bir öğrenme çıktısına (`outcome`) bağlanır ve işlediği süreç bileşenlerini (`covers`) belirtir.
 - Her slayt, deftere yaz maddesi, etkinlik ve test sorusu hangi süreç bileşenine hizmet ettiğini (`b`) gösterir.
-- **Kazanım haritası** sayfası hangi süreç bileşeninin hangi derste işlendiğini, hangilerinin eksik kaldığını otomatik gösterir.
+- Hangi süreç bileşeninin hangi derste işlendiğini `node tools/dogrula.js` kontrol eder. (Sitedeki Kazanım haritası sayfası öğretmen görünümüyle birlikte kapalı.)
 
-### 2. Her okul aynı şartlarda değil
-Öğretmen, **Sınıf ayarları**'ndan okulunun şartlarını bir kez seçer:
-
-| Ayar | Seçenekler | Ne değişir? |
-|---|---|---|
-| Sınıf ortamı | 💻 Bilgisayar laboratuvarı · 🖥️ Sadece etkileşimli tahta · ✏️ Bilgisayarsız sınıf | Her derste o ortama özel etkinlik gösterilir |
-| İşletim sistemi | Pardus · Windows | Etkinlik yönergeleri o sistemin menülerine göre yazılır |
-| İnternet | Var · Yok / çok yavaş | İsteğe bağlı çevrim içi öneriler gizlenir, bilgi kartları kullanılır |
-
-Bu ilkelere göre:
+### 2. Her okulda çalışır
 - **İnternet gerekmez.** Tüm içerik sitenin içindedir. Dış font, dış kütüphane, video bağlantısı yoktur. Araştırma etkinlikleri için dersin içinde **bilgi kartları** vardır.
-- **Bilgisayar gerekmez.** Her dersin `tahta` ve `kagit` etkinlikleri ve bir **yazdırılabilir çalışma kâğıdı** (`#yazdir-<id>`) vardır. Programdaki "teknolojik altyapı yoksa basılı kaynaklar kullanılabilir" notuna dayanır.
+- **İşletim sistemine göre yönerge.** Site açıldığı bilgisayara bakar: Linux ise Pardus, değilse Windows yönergelerini gösterir.
 - **Pardus öncelikli.** MEB okullarındaki bilgisayarlar ve etkileşimli tahtalar (ETAP) çoğunlukla Pardus kullanır. Yönergeler LibreOffice gibi Pardus'ta hazır gelen programlara göre yazılır.
-- **Eski bilgisayarlarda çalışır.** Toplam boyut birkaç yüz KB'dir. Chrome 84+, Firefox 78+ hedeflenir. Yeni CSS özellikleri (color-mix, :has, container query) kullanılmaz.
-- **Etkileşimli tahtaya uygun.** Tam ekran slayt, dokunmayla çalışan eşleştirme ve sorular, büyük yazı (A+) modu vardır.
+- **Eski bilgisayarlarda çalışır.** Chrome 84+, Firefox 78+ hedeflenir. Yeni CSS özellikleri (color-mix, :has, container query) kullanılmaz.
+- **Etkileşimli tahtaya uygun.** Tam ekran slayt, dokunmayla çalışan eşleştirme ve sorular vardır.
+- **Bilgisayarsız sınıf için de yazılır.** Her dersin dosyasında `tahta` (yalnız etkileşimli tahta) ve `kagit` (bilgisayarsız) etkinlikleri de vardır. Bunlar şu an sitede gösterilmez (öğretmen görünümü kapalı, bkz. aşağıda), ama ders hazırlanırken yazılır ve `dogrula.js` kontrol eder.
 
 ### 3. Dersteki akışa uygun
-Öğretmen sunumu tahtada açar, öğrenciler aynı dersi kendi bilgisayarında açar. Site hep öğrenci görünümünde açılır; rol seçimi ve şifre yoktur.
+Öğretmen sunumu tahtada açar, öğrenciler aynı dersi kendi bilgisayarında açar. Sitede tek görünüm vardır, öğrenci görünümü: rol seçimi, öğretmen modülü ve şifre yoktur. Üst bantta logo, ders arama ve **Hakkımızda** sayfası (`#hakkimizda`) bulunur.
 
 Ders sayfası sekmelidir, aynı anda tek bölüm görünür:
 
@@ -53,9 +45,9 @@ Ders sayfası sekmelidir, aynı anda tek bölüm görünür:
 
 Biten bölümün sekmesinde numara yerine ✓ görünür. Tarayıcının geri tuşu önceki sekmeye döner.
 
-**Kapalı bölümler.** Sınıfta işlevsiz bulunduğu için şunlar siteden kaldırıldı ama kodda duruyor: Oyun, Mini test ve Bulmaca sekmeleri (`assets/app.js` başında `EK_BOLUM = false`), Sınav çalışma soruları (`#sinav`), öğretmen görünümü (ders planı sekmesi, Kazanım haritası, Çalışma kâğıtları, Sınıf ayarları; `S.role = "ogrenci"`). Ders dosyalarındaki `quiz`, `crossword` ve `sort` alanları ile bunların `dogrula.js` kontrolleri yerinde kalır; geri açmak için `app.js` başındaki iki satırı değiştirmek yeter.
+**Kaldırılan bölümler.** Sınıfta işlevsiz bulunduğu için şunlar siteden kaldırıldı; hiçbir düğme açmaz ama kodları duruyor: Oyun, Mini test ve Bulmaca sekmeleri (`assets/app.js` başında `EK_BOLUM = false`), Sınav çalışma soruları (`#sinav`), öğretmen modülü (ders planı sekmesi, Kazanım haritası, Çalışma kâğıtları, yazdırılabilir çalışma kâğıdı, Sınıf ayarları, büyük yazı A+; `S.role = "ogrenci"`). Ders dosyalarındaki `quiz`, `crossword` ve `sort` alanları ile bunların `dogrula.js` kontrolleri yerinde kalır; geri açmak için `app.js` başındaki iki satırı değiştirmek yeter.
 
-Ana sayfada sınıf seçilir. Haftalar şeritte dönem dönem görünür; şeridin sonundaki "2. dönem" düğmesiyle öteki döneme geçilir (5. sınıfta 37, 6. sınıfta 36 hafta); hazır haftaya basınca "Başla" düğmesi açılır, henüz hazır olmayan haftada en yakın hazır ders önerilir. Arama kutusu hafta numarasını da anlar (`7`, `7. hafta`); aramadan seçilen hafta açılır ve ekrana gelir.
+Ana sayfada sınıf seçilir. Haftalar şeritte dönem dönem görünür; şeridin üstündeki **1. dönem / 2. dönem** düğmeleriyle dönem değişir, şeridin ucundaki ‹ › okları haftaları kaydırır (5. sınıfta 37, 6. sınıfta 36 hafta); hazır haftaya basınca "Başla" düğmesi açılır, henüz hazır olmayan haftada en yakın hazır ders önerilir. Arama kutusu hafta numarasını da anlar (`7`, `7. hafta`); aramadan seçilen hafta açılır ve ekrana gelir.
 
 ---
 
@@ -113,8 +105,8 @@ bilisim-defteri/
 2. Alanları `ICERIK-REHBERI.md` kurallarına göre doldurun.
 3. `index.html` içindeki "Dersler" bölümüne `<script src="content/lessons/DOSYA.js"></script>` satırını ekleyin.
 4. `content/plan.js` içinde ilgili haftanın `lesson` alanına ders id'sini yazın.
-5. Siteyi açıp üç sınıf ortamını da deneyin ve çalışma kâğıdını yazdırma önizlemesinde kontrol edin.
-6. `node tools/dogrula.js` komutunu çalıştırıp hata çıkmadığından emin olun.
+5. Siteyi açıp dersin Sunum, Deftere yaz ve Etkinlik bölümlerini deneyin; varsa Etkinlik uygulamasını sonuna kadar oynayın, konsolda hata olmadığına bakın.
+6. `node tools/dogrula.js` komutunu çalıştırıp hata çıkmadığından emin olun. Etkinlik uygulaması yazdıysanız testleri de çalıştırın: `node --test tools/*.test.js`.
 
 ---
 
@@ -130,7 +122,7 @@ node tools/dogrula.js
 
 **UYARI (sarı):** `lab` etkinliğinde program/menü açma geçen bir adımda Pardus/Windows yönergesi yok, ders akışı toplamı 80 dk değil, slayt/defter/adım/test/bulmaca sayıları `ICERIK-REHBERI.md` §4'teki önerilen aralığın dışında.
 
-`_SABLON.js` taranmaz.
+Test, bulmaca ve oyun alanları sitede kapalı olsa da ders dosyalarında durduğu için kontrol edilmeye devam eder. `_SABLON.js` taranmaz.
 
 ---
 
@@ -148,7 +140,6 @@ Hafta düzeni okulun 2026-2027 yıllık planına göredir (`content/plan.js`). H
 ## Yol haritası
 
 - [ ] Kalan haftaların dersleri (plan.js'te `lesson: null` olanlar)
-- [ ] Yönetim paneli (Supabase): ders formu, slayt yükleme, bulmaca önizleme. Panel içeriği yine bu `.js` biçiminde dışa aktarabilmeli, böylece internetsiz kullanım bozulmaz.
 - [ ] Kayıtlı "Yaptım" ve defter işaretleri adım sırasına göre tutuluyor. Ders içeriğinde adım ya da madde eklenip silinince işaretler kayabilir. Adımlara sabit kimlik vermek ya da içerik değişince kayıtları sıfırlamak gerekebilir.
 - [ ] Gerçek sınıfta kullanılabilirlik testi (öğrenci gözlemi + öğretmen görüşmesi)
 

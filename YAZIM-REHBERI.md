@@ -31,7 +31,7 @@ Bölümler ve adımlar öğrenciye **görev** olarak anlatılır. Puan, seviye v
 | Ders girişi | Bu derste dosya ve klasör işlemleri öğretilecektir. | Dağınık masaüstünü toparla! |
 | Etkinlik başlığı | Etkinlik yönergeleri | Görev: Kendi klasörünü oluştur ve dosyaları yerleştir. |
 | Bölüm kartı | 8 adım | 8 görev |
-| Bölüm bitti | Etkinlik tamamlandı. | Görev tamam! Sırada Oyun var. |
+| Bölüm bitti | Etkinlik tamamlandı. | Görev tamam! Sırada Etkinlik var. |
 | Doğru cevap | Doğru. | ✓ Doğru! |
 | Test sonucu | Başarı oranınız %80. | 5 sorudan 4'ü doğru. |
 
@@ -39,13 +39,15 @@ Yapma: çocuksulaştırma ("Hadi bakalım minik dostum"), alay ya da baskı ("Bu
 
 ### Öğretmen: yardımcı asistan
 
+> Öğretmen modülü (ders planı, Kazanım haritası, Çalışma kâğıtları, Sınıf ayarları) sitede kapalı; site hep öğrenci görünümünde açılır. Aşağıdaki kurallar ders dosyalarındaki öğretmen alanları (`flow`, `teacherNotes`, `assessment`) ve modül yeniden açılırsa geçerlidir.
+
 Öğretmen siteye ders arasında, kısa sürede bakar. Ne yapacağını önce söyle, gerekiyorsa nedenini ikinci cümlede ver. Süre, slayt numarası, sayfa adı gibi somut bilgiyle destekle.
 
 | Yer | ✗ | ✓ |
 |---|---|---|
 | Sunum ipucu | Sunum. | Sunumu tahtaya yansıtın. Öğrenciler aynı sunumu kendi bilgisayarında açıp sizi takip edebilir. |
 | Ders planı adımı | Giriş yapılır. | Giriş · 5 dk: 2. slayttaki soruyu sorun. Konuya merak uyandırır. |
-| Hazır olmayan ders | Ders bulunamadı. | Bu haftanın dersi henüz hazır değil. 7. haftanın dersini kullanabilirsiniz. |
+| Hazır olmayan ders | Ders bulunamadı. | Bu haftanın sunumu, ders haftasından önce buraya eklenecek. |
 | Silme onayı | Emin misiniz? | Bu bilgisayarda bu dersin öğrenci ilerlemesi silinecek. Bu işlem geri alınamaz. |
 | Ayar açıklaması | ETAP modu | Etkinlik yönergeleri Pardus menülerine göre yazılır. Okul tahtalarının çoğunda Pardus var. |
 
@@ -123,7 +125,7 @@ Kalıp: **Sonuç + neden.** Yanlışta öğrenci bir kez daha dener.
 
 Kalıp: **Ne bitti + sırada ne var.**
 
-✗ Tebrikler!!! 🎉🎉🎉 (emoji yok)  ✓ Görev tamam! Sırada Oyun var.
+✗ Tebrikler!!! 🎉🎉🎉 (emoji yok)  ✓ Görev tamam! Sırada Etkinlik var.
 ✗ Tüm bölümler başarıyla tamamlanmıştır.  ✓ Bu dersin bütün görevlerini bitirdin! Bitirince öğretmenine göster.
 
 ### Boş durum
@@ -173,12 +175,12 @@ Aynı şeye her yerde bu ad verilir.
 | ders | konu, ünite | Bir haftanın içeriği |
 | tema | ünite | MEB programındaki 6 tema |
 | hafta | — | "7. hafta" |
-| bölüm | sekme, kısım | Sunum, Deftere yaz, Etkinlik, Oyun, Mini test, Bulmaca. Öğretmen metninde |
+| bölüm | sekme, kısım | Sunum, Deftere yaz, Etkinlik (Oyun, Mini test, Bulmaca kapalı) |
 | görev | bölüm, adım | Öğrenci metninde bölüm ve etkinlik adımı |
 | Sunum | slaytlar, PowerPoint | Bölüm adı; içindeki tek sayfa "slayt" |
 | Deftere yaz | not al | Bölüm adı |
-| Mini test | quiz, sınav | Bölüm adı |
-| Sınav çalışma soruları | sınav hazırlık, soru bankası | Öğrenci menüsündeki sayfa. "Sınav" yalnızca okul sınavı için, dersteki test hep "Mini test" |
+| Mini test | quiz, sınav | Bölüm adı (bölüm şu an kapalı) |
+| Sınav çalışma soruları | sınav hazırlık, soru bankası | Kaldırılan sayfa (`#sinav`). "Sınav" yalnızca okul sınavı için, dersteki test hep "Mini test" |
 | kazanım | öğrenme çıktısı (arayüzde) | MEB metninde "öğrenme çıktısı" aynen kalır |
 | çalışma kâğıdı | föy, etkinlik kâğıdı | Yazdırılan sayfa |
 | Laboratuvar, Etkileşimli tahta, Bilgisayarsız | lab, akıllı tahta, kâğıt modu | Sınıf ortamları (`BD.envs`) |

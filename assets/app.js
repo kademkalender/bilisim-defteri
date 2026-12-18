@@ -1,7 +1,7 @@
 /* =====================================================================
    Bilişim Defteri — uygulama
    - İnternetsiz çalışır: tüm içerik content/ klasöründeki .js dosyalarından gelir (fetch yok).
-   - Sayfalar adres çubuğundaki # ile seçilir: #home, #sinif-5, #ders-<id>, #hakkinda, #sinav, #kazanimlar, #kagitlar, #ogretmen, #yazdir-<id>
+   - Sayfalar adres çubuğundaki # ile seçilir: #home, #sinif-5, #ders-<id>, #hakkimizda, #sinav, #kazanimlar, #kagitlar, #ogretmen, #yazdir-<id>
    - Ayarlar (rol, sınıf, sınıf ortamı, işletim sistemi, internet) tarayıcıda saklanır.
    - Rol: öğretmen ve öğrenci aynı siteyi farklı görür. Şifre yok, bu bir güvenlik değil düzen ayrımıdır.
    ===================================================================== */
@@ -147,15 +147,20 @@
     if (at == null) at = idx - Math.floor(STRIP / 2);
     at = stripAt[g] = Math.max(t[0], Math.min(at, t[1] - STRIP));
     var term = t[2];
-    // Dönemin ucundaki düğme öbür döneme geçer: mavi dolu, altında dönemin adı
+    // Dönemin ucundaki ok öbür döneme geçer (yalnızca ‹ ›; dönem adı üstteki düğmelerde)
     var page = function (dir) {
       var off = dir < 0 ? at === 0 : at + STRIP >= n, cross = dir < 0 ? at === t[0] && t[0] > 0 : at + STRIP >= t[1] && t[1] < n, to = dir < 0 ? "1. dönem" : "2. dönem";
-      return '<button type="button" class="wk-page' + (cross ? ' term' : '') + '" data-page="' + dir + '" aria-label="' + (cross ? to + 'e geç' : (dir < 0 ? "Önceki" : "Sonraki") + ' haftalar') + '"' + (off ? " disabled" : "") + '><b>' + (dir < 0 ? "‹" : "›") + '</b>' + (cross ? '<small>' + to + '</small>' : '') + '</button>';
+      return '<button type="button" class="wk-page" data-page="' + dir + '" aria-label="' + (cross ? to + 'e geç' : (dir < 0 ? "Önceki" : "Sonraki") + ' haftalar') + '"' + (off ? " disabled" : "") + '><b>' + (dir < 0 ? "‹" : "›") + '</b></button>';
     };
-    return (term ? '<div class="wk-term">' + term + '</div>' : "") + '<div class="wk-strip" role="group" aria-label="' + (term ? term + " haftaları" : "Haftalar") + '">' + page(-1) + plan.slice(at, Math.min(at + STRIP, t[1])).map(function (x) {
+    // Dönem düğmeleri (katalog: Seçim düğmesi): basınca şerit o dönemin ilk haftasına gider
+    var b2 = plan.map(function (x) { return x.w; }).indexOf(term2Week());
+    var terms = term ? '<div class="wk-term" role="group" aria-label="Dönem">' + [["1. dönem", 0], ["2. dönem", b2]].map(function (d) {
+      return '<button type="button" class="chip-btn" data-term="' + d[1] + '" aria-pressed="' + (term === d[0]) + '">' + d[0] + '</button>';
+    }).join("") + '</div>' : "";
+    return terms + '<div class="wk-strip" role="group" aria-label="' + (term ? term + " haftaları" : "Haftalar") + '">' + page(-1) + plan.slice(at, Math.min(at + STRIP, t[1])).map(function (x) {
       var ready = x.lesson && lessonById(x.lesson), now = x.w === nowW;
       return '<button type="button" class="wk-chip' + (ready ? "" : x.event ? " event" : " soon") + (now ? " now" : "") + '" data-wk="' + x.w + '" aria-pressed="' + (x.w === sel) + '"' + (ready ? ' style="--c:var(--theme-' + x.theme + ')"' : "") +
-        ' aria-label="' + x.w + '. hafta: ' + esc(x.title) + (now ? ", takvime göre bu hafta" : "") + (ready ? "" : x.event ? ", özel hafta" : ", henüz hazır değil") + '"><b>' + x.w + '</b><small>' + (now ? "takvim" : x.event ? "özel" : "hafta") + '</small></button>';
+        ' aria-label="' + x.w + '. hafta: ' + esc(x.title) + (now ? ", takvime göre bu hafta" : "") + (ready ? "" : x.event ? ", özel hafta" : ", sunumu ders haftasından önce eklenecek") + '">' + (now ? '<span class="wk-maskot" aria-hidden="true"><img src="assets/maskot.webp" alt=""></span>' : "") + '<b>' + x.w + '</b><small>' + (now ? "bu hafta" : x.event ? "özel" : "hafta") + '</small></button>';
     }).join("") + page(1) + '</div>';
   }
   function nowWeek() { return BD.calendar && window.schoolWeek ? window.schoolWeek(new Date(), BD.calendar) : { w: 1, state: "once" }; }
@@ -182,7 +187,7 @@
         '<p class="wk-label">' + label + '</p>' +
         '<h2><span class="sr">' + p.w + '. hafta: </span>' + esc(p.title) + '</h2>' +
         (T && !p.event ? '<p class="wk-codes">' + planCodes(p).map(function (c) { return '<span class="tag">' + c + '</span>'; }).join(" ") + '</p>' : "") +
-        (L ? '<div class="row"><a class="btn on-color" href="#ders-' + L.id + '">' + (T ? "Derse git" : "Başla") + '</a>' + (T && !L.yakinda ? '<a class="btn on-color-line" href="#yazdir-' + L.id + '">' + icon("yazdir") + ' Çalışma kâğıdı</a>' : "") + '</div>' : '<p>' + (p.event ? esc(p.note) : "Bu haftanın dersi henüz hazır değil.") + '</p>' + (fb ? '<div class="row"><button type="button" class="btn on-color" data-wk="' + fb.w + '">' + (fb.w < p.w ? "Son hazır ders: " : "İlk hazır ders: ") + fb.w + '. hafta</button></div>' : "")) +
+        (L ? '<div class="row"><a class="btn on-color" href="#ders-' + L.id + '">' + (T ? "Derse git" : "Başla") + '</a>' + (T && !L.yakinda ? '<a class="btn on-color-line" href="#yazdir-' + L.id + '">' + icon("yazdir") + ' Çalışma kâğıdı</a>' : "") + '</div>' : '<p>' + (p.event ? esc(p.note) : "Bu haftanın sunumu, ders haftasından önce buraya eklenecek.") + '</p>' + (fb ? '<div class="row"><button type="button" class="btn on-color" data-wk="' + fb.w + '">' + (fb.w < p.w ? "Son hazır ders: " : "İlk hazır ders: ") + fb.w + '. hafta</button></div>' : "")) +
       '</div>' + mascot("wk-mascot") + '</div>' + '<div class="wk-nav">' + weekStrip(g, plan, p.w, nowW) + '</div></div>';
   }
   function weekList(g) {
@@ -235,8 +240,9 @@
     };
     // Hafta şeridi ve "Bu haftaya dön": kart yenilenir, odak şeritte aynı yerdeki düğmede kalır
     $("#wkList").onclick = function (e) {
-      var b = e.target.closest("[data-wk], [data-page]"); if (!b) return;
+      var b = e.target.closest("[data-wk], [data-page], [data-term]"); if (!b) return;
       var nav = $$(".wk-strip button"), k = nav.indexOf(b);
+      if (b.hasAttribute("data-term")) { stripAt[S.grade] = +b.getAttribute("data-term"); this.innerHTML = weekList(S.grade); var tb = $('.wk-term [aria-pressed="true"]', this); if (tb) tb.focus(); return; }
       if (b.hasAttribute("data-page")) stripAt[S.grade] = stripMove((BD.plan[S.grade] || []).slice().sort(function (x, y) { return x.w - y.w; }), stripAt[S.grade], +b.getAttribute("data-page"));
       else { shownWeek[S.grade] = +b.getAttribute("data-wk"); if (k < 0) stripAt[S.grade] = null; }
       this.innerHTML = weekList(S.grade);
@@ -1351,12 +1357,12 @@
     $("#q").placeholder = isStudent() ? "Ders ya da hafta ara" : "Ders, hafta, kod";
   }
 
-  // Hakkında: sitenin ne olduğu ve kimlerin hazırladığı
+  // Hakkımızda: sitenin ne olduğu ve kimlerin hazırladığı
   function viewAbout() {
-    return '<div class="hello"><h1>Hakkında</h1><p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersi için hazırlanmış bir ders sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre yazılır.</p></div>' +
-      '<div class="card about"><h2>Hazırlayanlar</h2><p>Yıldız Teknik Üniversitesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencileri:</p>' +
-      '<ul><li>Efe Erman</li><li>Cem Gedikoğlu</li><li>Kadem Kalender</li></ul>' +
-      '<p>Site, öğretmenlik uygulaması derslerinde sınıfta kullanılıyor.</p></div>' +
+    return '<nav class="crumbs"><a href="#home">Ana sayfa</a> › Hakkımızda</nav>' +
+      '<div class="hello about"><h1>Hakkımızda</h1>' +
+      '<p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersinin sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre hazırlanır.</p>' +
+      '<p>Siteyi Yıldız Teknik Üniversitesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencileri <b>Efe Erman</b>, <b>Cem Gedikoğlu</b> ve <b>Kadem Kalender</b> hazırladı. Öğretmenlik uygulamasında sınıfta kullanılıyor.</p></div>' +
       '<div class="row"><a class="btn" href="#home">← Ana sayfa</a></div>';
   }
   function viewNotFound() { return '<div class="empty">' + mascot() + '<h2>Bu sayfa bulunamadı</h2><p>' + (isStudent() ? "Ana sayfaya dönüp sınıfını seçebilirsin." : "Ana sayfadan sınıf ve hafta seçebilirsiniz.") + '</p><a class="btn" href="#home">Ana sayfaya dön</a></div>'; }
@@ -1411,7 +1417,7 @@
     else if (h === "kazanimlar") app.innerHTML = viewMap();
     else if (h === "kagitlar") app.innerHTML = viewSheets();
     else if (h === "dersler") app.innerHTML = viewAll();
-    else if (h === "hakkinda") app.innerHTML = viewAbout();
+    else if (h === "hakkimizda") app.innerHTML = viewAbout();
     else if (h === "sinav") { app.innerHTML = viewExam(); bindExam(); }
     else if (h === "ogretmen") { app.innerHTML = viewTeacher(); bindTeacher(); }
     else app.innerHTML = viewNotFound();

@@ -19,13 +19,13 @@ BD.lesson({
       needs: ["Her iki öğrenciye bir bilgisayar", "OpenShot ya da Shotcut", "Çekim için okulun tableti ya da öğretmenin paylaştığı kısa video ve fotoğraflar", "Telifsiz müzik dosyası"],
       steps: [
         { t: "Video düzenleme programını aç ve yeni bir proje başlat.", pardus: "Uygulamalar menüsünden OpenShot'u (ya da Shotcut'ı) aç.", windows: "Başlat menüsünden OpenShot'u (ya da Shotcut'ı) aç." },
-        { t: "Görüntüleri ve müziği içe aktar.", pardus: "Dosya → Dosyaları İçe Aktar ile ortak klasördeki çekimleri ve müziği seç.", windows: "Dosya → Dosyaları İçe Aktar ile ortak klasördeki çekimleri ve müziği seç." },
+        { t: "Görüntüleri ve müziği içe aktar.", pardus: "OpenShot: Dosya → Dosyaları İçe Aktar. Shotcut: Dosya → Dosya Aç. Ortak klasördeki çekimleri ve müziği seç.", windows: "OpenShot: Dosya → Dosyaları İçe Aktar. Shotcut: Dosya → Dosya Aç. Ortak klasördeki çekimleri ve müziği seç." },
         "Klipleri hikâye tahtanızdaki sırayla zaman çizelgesine dizin.",
         "Her klibi hikâye tahtasındaki süresine göre kesin: oynatma çizgisini getirip klibi bölün, fazla parçayı silin.",
         "Başa kısa bir başlık, sona bitiş yazısı ekleyin (Başlık ya da Metin menüsü). 3-4 kelimeyi geçmesin.",
         "Klipler arasına tek türde, kısa bir geçiş ekleyin.",
         "Müziği ses izine koyun, sesini kısın; başını yavaşça açın, sonunu yavaşça kapatın.",
-        { t: "Videoyu MP4 olarak dışa aktar.", pardus: "Dosya → Videoyu Dışa Aktar. Biçim MP4, kalite 720p. Belgeler klasörüne Sınıf_Adınız_Video adıyla kaydedin.", windows: "Dosya → Videoyu Dışa Aktar. Biçim MP4, kalite 720p. Belgeler klasörüne Sınıf_Adınız_Video adıyla kaydedin." },
+        { t: "Videoyu MP4 olarak dışa aktar.", pardus: "OpenShot: Dosya → Videoyu Dışa Aktar. Shotcut: Dışa Aktar düğmesi. Biçim MP4, kalite 720p. Belgeler klasörüne Sınıf_Adınız_Video adıyla kaydedin.", windows: "OpenShot: Dosya → Videoyu Dışa Aktar. Shotcut: Dışa Aktar düğmesi. Biçim MP4, kalite 720p. Belgeler klasörüne Sınıf_Adınız_Video adıyla kaydedin." },
         "Yan sıradaki ikiliyle videolarınızı izleyin. Ölçüt tablosunu doldurun: bir güzel yan, bir öneri söyleyin."
       ]
     },
@@ -100,7 +100,7 @@ BD.lesson({
     {eslestir: {ust: "SORUNU ÇÖZELİM",text: "Her sorunu **video programındaki çözümüyle** eşleştir.",pairs: [["Bir sahne çok uzun sürüyor","Klibi kes"],["Sahneler karışık sırada","Zaman çizelgesinde yeniden diz"],["İzleyen okulun adını bilmiyor","Başa yazı ekle"],["Arkadaşım videoyu açamıyor","MP4 olarak dışa aktar"]]},h: "Sorunu çözelim",b: "a"},
     { img: "10-b2.png", alt: "2. Ölçütlerle Değerlendirme. Videomuz amacına ulaştı mı?" },
     { img: "11-olcutler.png", alt: "ÖLÇÜTLER. Videoyu hangi ölçütlerle değerlendiririz? Hikâye tahtasına uygun. Kareler planlanan sırada mı? Görüntü. Net, yatay ve aydınlık mı? Ses. Konuşma ve müzik dengeli mi? Süre. 60 saniyeyi geçiyor mu? İzin ve telif. Görünenlerin izni, müziğin izni var mı? Amaç. İzleyen mesajı anladı mı?", b: "b" },
-    { img: "12-puanlama.png", alt: "AKRAN DEĞERLENDİRMESİ. Arkadaşımızın videosunu izleyelim. Önce güzel olan bir şeyi söyleyelim, sonra bir öneri verelim: ”Geçişler güzel, bahçe sahnesi biraz kısalabilir.”.", b: "b" },
+    { img: "12-puanlama.png", alt: "AKRAN DEĞERLENDİRMESİ. Arkadaşımızın videosunu izleyelim. Önce güzel olan bir şeyi söyleyelim, sonra bir öneri verelim: “Geçişler güzel, bahçe sahnesi biraz kısalabilir.”", b: "b" },
     { img: "13-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
     {soru: {ust: "SORU 1 / 4",opts: ["Telefonu dik tutup pencereye karşı","Telefonu yatay tutup ışığı arkaya alarak","Koşarken","Arkadaşlarımızın yüzünü izinsiz çekerek"],ok: 1,why: "Yatay, sabit ve ışığı arkaya alarak çekilen görüntü net ve aydınlık olur."},h: "İyi bir video çekimi nasıl yapılır?",b: "a"},
     {soru: {ust: "SORU 2 / 4",opts: ["Klibi kesmek","Yeni geçiş eklemek","Müziği açmak","Videoyu silmek"],ok: 0,why: "Uzun süren bir sahneyi kesme aracıyla kısaltırız."},h: "Bir sahne hikâye tahtasındakinden uzun sürüyorsa ne yaparız?",b: "a"},

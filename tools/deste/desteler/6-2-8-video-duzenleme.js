@@ -88,7 +88,7 @@
     { tip: "serbest", ad: "hikaye-tahtasi", ust: "Hikâye tahtası", baslik: "Örnek hikâye tahtası: Okulumuzu tanıyalım", html: hikaye, not: "Hikâye tahtası, videonun kare kare çizilmiş planıdır. Her karede ne görüneceği ve kaç saniye süreceği yazılır." },
     { tip: "karsi", ad: "senaryo-degerlendir", ust: "Senaryoyu değerlendirme", baslik: "Hikâye tahtamız hazır mı?",
       sol: { renk: "green", ill: "tamam", b: "Bütünlük", maddeler: ["Başı, ortası, sonu var", "Sahneler mantıklı sırada", "Mesaj tek ve açık"] },
-      sag: { renk: "blue", ill: "buyutec", b: "Kullanışlılık", maddeler: ["Süre kısa: 30-60 saniye", "Çekimler okulda yapılabilir", "Kişilerin izni alınmış"] } },
+      sag: { renk: "blue", ill: "buyutec", b: "Kullanışlılık", maddeler: ["Süre kısa: en fazla 60 saniye", "Çekimler okulda yapılabilir", "Kişilerin izni alınmış"] } },
     { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
     { site: { soru: { ust: "SORU 1 / 4", opts: ["Tablo hesaplamak", "İki klip arasına geçiş eklemek", "E-posta göndermek", "Klasör oluşturmak"], ok: 1, why: "Video düzenleme programları kesme, sıralama, yazı, geçiş, müzik ve dışa aktarma işlerini yapar." }, h: "Hangisi video düzenleme programıyla yapılır?", b: "a" } },
     { site: { soru: { ust: "SORU 2 / 4", opts: ["Ücretli ve üyelik isteyen", "Yalnızca bir telefonda çalışan", "Okul bilgisayarında açılmayan", "Ücretsiz, üyelik istemeyen, Pardus'ta çalışan"], ok: 3, why: "Okul laboratuvarı için ücretsiz, üyelik istemeyen ve Pardus'ta çalışan program uygundur." }, h: "Okul laboratuvarı için hangi video programı uygundur?", b: "b" } },

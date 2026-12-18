@@ -21,7 +21,7 @@ BD.lesson({
       steps: [
         { t: "Video düzenleme programını aç.", pardus: "Uygulamalar menüsünden OpenShot'u (ya da Shotcut'ı) aç. Yoksa Pardus Yazılım Merkezi'nde arayıp kurun.", windows: "Başlat menüsünden OpenShot'u (ya da Shotcut'ı) aç." },
         "Ekranda medya kutusunu, önizlemeyi ve zaman çizelgesini bul. Sıra arkadaşına göster.",
-        { t: "Öğretmenin paylaştığı iki video ya da fotoğrafı içe aktar.", pardus: "Dosya → Dosyaları İçe Aktar ile ortak klasördeki dosyaları seç. Dosyalar medya kutusuna gelir.", windows: "Dosya → Dosyaları İçe Aktar ile ortak klasördeki dosyaları seç. Dosyalar medya kutusuna gelir." },
+        { t: "Öğretmenin paylaştığı iki video ya da fotoğrafı içe aktar.", pardus: "OpenShot: Dosya → Dosyaları İçe Aktar. Shotcut: Dosya → Dosya Aç. Ortak klasördeki dosyaları seç. Dosyalar medya kutusuna gelir.", windows: "OpenShot: Dosya → Dosyaları İçe Aktar. Shotcut: Dosya → Dosya Aç. Ortak klasördeki dosyaları seç. Dosyalar medya kutusuna gelir." },
         "Dosyaları medya kutusundan zaman çizelgesine sürükle ve yan yana diz. Oynat düğmesiyle izle.",
         "Bir klibin fazlalığını kes: oynatma çizgisini kesilecek yere getir, klibi böl ve fazla parçayı sil.",
         "Programın bu iş için uygun olup olmadığını konuşun: Ücretsiz mi? Üyelik istiyor mu? Okul bilgisayarında hızlı çalışıyor mu?",
@@ -108,7 +108,7 @@ BD.lesson({
     { img: "12-problem.png", alt: "GERÇEK HAYAT PROBLEMİ. Video hangi sorunu çözecek? Yeni öğrenciler okulu tanımıyor. Okul tanıtım videosu. Kantinde çok çöp çıkıyor. Atık azaltma kamu spotu. Şifreler paylaşılıyor. Güvenli şifre uyarı videosu. Önce sorunu, izleyiciyi ve mesajı belirleriz: Kim izleyecek? İzleyince ne yapsın?" },
     { img: "13-unsurlar.png", alt: "SENARYO UNSURLARI. Video senaryosunda neler olur? Sahneler. Hangi görüntüler, hangi sırayla? Yazılar. Başlık, alt yazı, bitiş. Ses. Müzik, seslendirme. Süre. Her sahne kaç saniye?" },
     { img: "14-hikaye-tahtasi.png", alt: "HİKÂYE TAHTASI. Örnek hikâye tahtası: Okulumuzu tanıyalım. Hikâye tahtası, videonun kare kare çizilmiş planıdır. Her karede ne görüneceği ve kaç saniye süreceği yazılır." },
-    { img: "15-senaryo-degerlendir.png", alt: "SENARYOYU DEĞERLENDİRME. Hikâye tahtamız hazır mı? Bütünlük. Başı, ortası, sonu var. Sahneler mantıklı sırada. Mesaj tek ve açık. Kullanışlılık. Süre kısa: 30-60 saniye. Çekimler okulda yapılabilir. Kişilerin izni alınmış." },
+    { img: "15-senaryo-degerlendir.png", alt: "SENARYOYU DEĞERLENDİRME. Hikâye tahtamız hazır mı? Bütünlük. Başı, ortası, sonu var. Sahneler mantıklı sırada. Mesaj tek ve açık. Kullanışlılık. Süre kısa: en fazla 60 saniye. Çekimler okulda yapılabilir. Kişilerin izni alınmış." },
     { img: "16-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
     {soru: {ust: "SORU 1 / 4",opts: ["Tablo hesaplamak","İki klip arasına geçiş eklemek","E-posta göndermek","Klasör oluşturmak"],ok: 1,why: "Video düzenleme programları kesme, sıralama, yazı, geçiş, müzik ve dışa aktarma işlerini yapar."},h: "Hangisi video düzenleme programıyla yapılır?",b: "a"},
     {soru: {ust: "SORU 2 / 4",opts: ["Ücretli ve üyelik isteyen","Yalnızca bir telefonda çalışan","Okul bilgisayarında açılmayan","Ücretsiz, üyelik istemeyen, Pardus'ta çalışan"],ok: 3,why: "Okul laboratuvarı için ücretsiz, üyelik istemeyen ve Pardus'ta çalışan program uygundur."},h: "Okul laboratuvarı için hangi video programı uygundur?",b: "b"},

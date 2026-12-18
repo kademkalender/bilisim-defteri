@@ -7,7 +7,7 @@ box.window = box;
 vm.createContext(box);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/gmail.js"), "utf8"), box, { filename: "assets/gmail.js" });
 var G = box.BD.gmail;
-var O = { ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@gmail.com", arkadas: "sinif.arkadasim@gmail.com", dosyalar: ["iletisim-odevi.pdf", "notlarim.txt"], img: "x/", bugun: new Date(2026, 10, 30, 10, 5) };
+var O = { ben: "bilisim.ogrencisi@gmail.com", ogretmen: "bilisim.ogretmenim@ornekposta.com", arkadas: "sinif.arkadasim@ornekposta.com", dosyalar: ["iletisim-odevi.pdf", "notlarim.txt"], img: "x/", bugun: new Date(2026, 10, 30, 10, 5) };
 var hedef = function (st) { return G.ADIM[st.adim].hedef(st, O); };
 
 test("açılış: Gmail hazır, öğretmenin görevi en üstte, rehber 1. adımda Oluştur'u gösterir", function () {
@@ -67,7 +67,9 @@ test("11. hafta dersinde gmail alanı ve üç ortam", function () {
   b2.window = b2; b2.BD = { lesson: function (x) { L = x; } };
   vm.createContext(b2);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "content/lessons/6-3-2-iletisim-eposta.js"), "utf8"), b2);
-  ["ben", "ogretmen", "arkadas"].forEach(function (k) { assert.ok(/@gmail\.com$/.test(L.gmail[k]), k); });
+  assert.ok(/@gmail\.com$/.test(L.gmail.ben), "ben");
+  // Öğretmen ve arkadaş uydurma alan adında: gerçek birinin Gmail adresi olmasın
+  ["ogretmen", "arkadas"].forEach(function (k) { assert.ok(/@ornekposta\.com$/.test(L.gmail[k]), k); });
   assert.ok(L.gmail.dosyalar.length);
   ["lab", "tahta", "kagit"].forEach(function (e) { assert.ok(L.activities[e].steps.length, e); });
   assert.ok(fs.existsSync(path.join(ROOT, "content/img", L.id, "gm-gmail.png")));
