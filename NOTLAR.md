@@ -38,6 +38,22 @@ Kayıt şablonu:
 - [ ] CLAUDE.md ve README.md hâlâ kaldırılan Sınav/Öğretmen/Oyun bölümlerinden söz ediyor; güncellenmeli
 
 ---
+## 2026-12-18 · Kullanıcı + Claude Code (Opus 5.5) · 5. sınıf 1, 2, 3, 4 ve 6. haftalar yeniden
+**Ne yapıldı**
+- 5. sınıfın 1, 2, 3, 4 ve 6. hafta dersleri 13. hafta ve 6. sınıf 11. hafta düzenine getirildi: 1600×900 çizimli görsel slaytlar (`content/img/<ders-id>/`), her derste bir eşleştirme ve sonda 3-4 tıklanabilir soru, öz değerlendirme slaytı, A4 ders notu (`defterSayfa`), üç ortam için etkinlik ve yeni ders akışı (`flow`).
+- 2, 3 ve 4. haftalarda laboratuvar etkinliğine sitede kart gruplama (`uygulama: { tur: "grupla" }`, 3 tur) eklendi. 6. haftada mevcut sanal masaüstü kaldı.
+- Ders adları yıllık plana göre: "Bilişim Teknolojilerinin Sınıflandırılması", "Dijital Vatandaşlık Uygulamaları", "Yapay Zekâda Temel Kavram ve Özellikler", "Bilgisayar Sistemlerinin Kullanımı: Donanım".
+- 1. hafta yalnızca BTY.5.1.1 a ve b. c (kullanım alanları) 2. haftada: 1. bölüm, eşleştirme, gruplamanın 1. turu ve ders notunun ilk başlığı. BTY.5.1.1'e ait oldukları için b etiketi yok.
+- 6. hafta yalnızca Donanım: işletim sistemi slaytı ve ilgili maddeler 7. haftaya bırakıldı.
+- Doğrulama: dogrula.js 0 hata; yeni uyarılar yalnızca slayt sayısı (21-25, önerilen 7-11; 6-3-2'deki gibi). Testler 74/74. Tarayıcıda 5 ders açıldı: görseller, eşleştirme, sorular, ders notu ve gruplama çalışıyor.
+
+**Kararlar**
+- Slayt çizimleri telifsiz, elle çizilmiş SVG ikonlarla (fotoğraf yok), Mulish yazı tipiyle başsız Chrome'da çekildi. Çizim betikleri repoda değil.
+- Görsel slayt sayısı 7-11 kuralını aşıyor; kurala dokunulmadı.
+
+**Yarım kalan işler**
+- [ ] 5. sınıf 7. hafta (İşletim sistemi) ve 8. hafta (Dosya ve klasör) aynı düzene getirilebilir.
+- [ ] README.md hâlâ "2. dönem (19–36)" yazıyor; 5. sınıf için 37 hafta.
 
 ## 2026-12-18 · GitHub'dan güncelleme alındı (2)
 **Gelen commit'ler**

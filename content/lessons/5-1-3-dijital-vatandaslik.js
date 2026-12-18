@@ -1,41 +1,44 @@
 /* 5. Sınıf · Tema 1 · BTY.5.1.3 Dijital vatandaşlık uygulamalarını sınıflandırabilme
    Süreç bileşenleri: a) dijital kimlik kavramını belirler  b) dijital ayak izinin etkilerini kullanım alanlarıyla ilişkilendirir
    c) dijital vatandaşlık uygulamalarını kullanım alanlarına göre gruplandırır
-   Programdaki uygulamalardan: dijital kimlik kartım, ad-soyad arama örneği, ayak izi çalışma kâğıdı, yardım kaynakları, alanlara göre poster */
+   Programdaki uygulamalardan: dijital kimlik kartım, ad-soyad arama örneği, ayak izi çalışma kâğıdı, yardım kaynakları, alanlara göre poster
+   Yapı 1. haftadaki gibi: görsel slaytlar, eşleştirme ve tıklanabilir sorular, A4 ders notu, üç ortam için etkinlik.
+   Laboratuvarda sitede kart gruplama (assets/grupla.js), altında gerçek bilgisayar adımları. Slayt görselleri: content/img/5-1-3-dijital-vatandaslik/ */
 BD.lesson({
   id: "5-1-3-dijital-vatandaslik",
   grade: "5", theme: 1, week: 3,
-  title: "Dijital Vatandaşlık",
+  title: "Dijital Vatandaşlık Uygulamaları",
   outcome: "BTY.5.1.3",
   covers: ["a", "b", "c"],
   duration: "2 ders saati (40+40 dk)",
   hook: "Kumsalda yürüdüğünde arkanda ayak izlerin kalır. Peki internette gezinirken de iz bırakıyor musun? Bugün internetteki kimliğimizi ve izlerimizi tanıyacağız.",
 
+  // Slaytlar 1600×900 görsel; kullanıcı adı sorusu, eşleştirme ve 3 değerlendirme sorusu sitenin kendi slaytı.
   slides: [
-    { type: "title", pill: "5. sınıf · 3. hafta", h: "Dijital Vatandaşlık", p: "İnternette kimiz, hangi izleri bırakıyoruz ve nasıl iyi bir dijital vatandaş oluruz?" },
-    { emoji: "❓", h: "Tahmin et: İnternette yürürsek?", p: "Kumda yürürsen ayak izin kalır, dalga gelince silinir. İnternette gezinirken de iz bırakır mıyız?", reveal: "Evet! Paylaşımlar, yorumlar, beğeniler ve aramalar iz bırakır. Ama bu izleri dalga silmez, yıllarca kalabilir.", b: "b" },
-    { emoji: "👤", h: "Dijital kimlik nedir?", p: "İnternetteki hesaplarımız ve hakkımızdaki bilgilerin tamamıdır. Gerçek kimliğimiz gibi bizi tanıtır.", list: ["Kullanıcı adı ve profil resmi", "Oyun ve eğitim platformu hesapları", "Paylaşımlarımız ve gizlilik ayarlarımız"], b: "a" },
-    { h: "Güvenli kullanıcı adı seçelim 🔐", cols: [
-      { h: "Güvenli", p: "KitapKurdu42, YildizKasif, MaviBalina. Kim olduğunu, nerede okuduğunu söylemez." },
-      { h: "Güvensiz", p: "AyseYilmaz2015, Ali_5B_okulum. Adını, yaşını ve okulunu herkese söyler." }
-    ], b: "a" },
-    { emoji: "👣", h: "Dijital ayak izi", p: "İnternette yaptığımız her şeyin arkada bıraktığı izdir.", list: ["Paylaştığın fotoğraflar ve yorumlar", "Beğendiğin videolar, aradığın kelimeler", "Oyunlarda yazdığın mesajlar", "Silsen bile biri kaydetmiş olabilir."], b: "b" },
-    { h: "Ayak izi her alanda oluşur", cols: [
-      { h: "Sosyal medya", p: "Bugün paylaşılan bir fotoğraf yıllar sonra da görülebilir." },
-      { h: "Eğitim", p: "Eğitim platformundaki ödevlerin ve mesajların kayıtlıdır." },
-      { h: "Oyun", p: "Oyunda yazılan kaba bir mesaj ekran görüntüsüyle yayılabilir." },
-      { h: "Alışveriş", p: "Aradığın ürünler kaydedilir ve sana reklam olarak geri döner." }
-    ], b: "b" },
-    { emoji: "❓", h: "Tahmin et: Silinen yorum", p: "Bir öğrenci internete kaba bir yorum yazdı, sonra pişman olup sildi. Yorum gerçekten yok oldu mu?", reveal: "Belki de hayır! Biri ekran görüntüsü almış olabilir. Yazmadan önce düşün: Bunu yüz yüze de söyler miydim?", b: "b" },
-    { emoji: "🌍", h: "Dijital vatandaşlık nedir?", p: "Teknolojiyi güvenli, saygılı ve sorumlu kullanmaktır. Gerçek hayattaki gibi internette de kurallara uyarız.", list: ["Kibar ve saygılı iletişim kurmak", "Kişisel bilgilerini korumak", "Başkasının emeğine ve fotoğrafına saygı göstermek", "Doğruluğundan emin olmadan paylaşmamak"], b: "c" },
-    { h: "Alanlara göre dijital vatandaşlık", cols: [
-      { h: "Eğitim", p: "Öğretmenine kibar mesaj yazmak, ödevini kopyalamadan yapmak." },
-      { h: "Sosyal medya", p: "Yaş sınırına uymak, izin almadan kimsenin fotoğrafını paylaşmamak." },
-      { h: "Oyun", p: "Kaybedince kaba yazmamak, şifreni kimseyle paylaşmamak." },
-      { h: "Alışveriş ve bankacılık", p: "Kart bilgisini paylaşmamak, alışverişi ailenle yapmak." }
-    ], b: "c" },
-    { emoji: "🆘", h: "Bir sorun olursa kime söylerim?", p: "Seni üzen ya da korkutan bir mesaj alırsan cevap verme, ekran görüntüsünü al ve hemen söyle.", list: ["Ailem", "Öğretmenim", "Okulumun rehberlik servisi", "Bilgi Teknolojileri ve İletişim Kurumu (BTK)"], b: "c" },
-    { emoji: "✏️", h: "Sıra sende!", p: "Deftere Yaz kısmını defterine geçir, sonra etkinliğe başla.", end: true }
+    // DESTE-BASLA
+    { img: "01-kapak.png", alt: "5. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 3. HAFTA. Dijital Vatandaşlık Uygulamaları. Dijital kimlik · Dijital ayak izi · Dijital vatandaşlık." },
+    { img: "02-dusunelim.png", alt: "DÜŞÜNELİM. Kumsalda yürürsen ayak izin kalır. İnternette de iz bırakır mıyız? Kumsalda. Ayak izin kalır. Dalga gelince silinir. İnternette. Paylaşım, yorum, beğeni, arama... Peki bu izleri kim siler? Bugün internetteki kimliğimizi ve izlerimizi tanıyacak, iyi bir dijital vatandaş olmayı öğreneceğiz." },
+    { img: "03-konular.png", alt: "BU DERSTE. Neler öğreneceğiz? 1. Dijital kimlik. İnternette kimiz? Güvenli kullanıcı adı. 2. Dijital ayak izi. Hangi izleri bırakıyoruz, nelere yol açar? 3. Dijital vatandaşlık. Alanlara göre doğru davranışlar." },
+    { img: "04-b1.png", alt: "1. Dijital kimlik. İnternette kimiz?" },
+    { img: "05-kimlik.png", alt: "DİJİTAL KİMLİK. Dijital kimlik nedir? İnternetteki hesaplarımız ve hakkımızdaki bilgilerin tamamıdır. Gerçek kimliğimiz gibi bizi tanıtır. Kullanıcı adı ve profil resmi. Oyun ve eğitim hesapları. Paylaşımlar ve yorumlar. Şifre ve gizlilik ayarları.", b: "a" },
+    { img: "06-kullanici-adi.png", alt: "DİJİTAL KİMLİK. Güvenli kullanıcı adı seçelim. Kullanıcı adı kim olduğunu, kaç yaşında olduğunu ve nerede okuduğunu söylememeli. Güvenli. KitapKurdu42. YildizKasif. MaviBalina. Güvensiz. AyseYilmaz2015 (adı ve doğum yılı). Ali_5B_okulum (sınıfı ve okulu). Mert_Izmir (yaşadığı şehir). Şifreni kimseyle paylaşma, en yakın arkadaşınla bile. Şifre dijital kimliğinin anahtarıdır.", b: "a" },
+    {soru: {ust: "KISA ETKİNLİK",opts: ["AyseYilmaz2015","KelimeAvcisi42","Ece_5A_okulum","Can_Ankara_2015"],ok: 1,why: "KelimeAvcisi42 kim olduğunu, kaç yaşında olduğunu ve nerede yaşadığını söylemez. Diğerlerinde ad, yaş, okul ya da şehir var."},h: "Yeni bir oyuna üye oluyorsun. Hangi kullanıcı adı güvenli?",b: "a"},
+    { img: "07-b2.png", alt: "2. Dijital ayak izi. Hangi izleri bırakıyoruz?" },
+    { img: "08-ayak-izi.png", alt: "DİJİTAL AYAK İZİ. Dijital ayak izi nedir? İnternette yaptığımız her şeyin arkada bıraktığı izdir. Paylaştığın fotoğraflar. Yazdığın yorumlar. Beğendiğin videolar. Aradığın kelimeler. Oyundaki mesajların. Silsen bile biri kaydetmiş olabilir. Bu izler dalgayla silinmez, yıllarca kalabilir.", b: "b" },
+    { img: "09-alanlar.png", alt: "DİJİTAL AYAK İZİ. Ayak izi her alanda oluşur. Sosyal medya. Bugün paylaşılan bir fotoğraf yıllar sonra da görülebilir. Eğitim. Eğitim platformundaki ödevlerin ve mesajların kayıtlıdır. Oyun. Oyunda yazılan kaba bir mesaj ekran görüntüsüyle yayılabilir. Alışveriş. Aradığın ürünler kaydedilir ve sana reklam olarak geri döner.", b: "b" },
+    { img: "10-tahmin.png", alt: "TAHMİN ET. Silinen yorum yok olur mu? Bir öğrenci internete kaba bir yorum yazdı. Sonra pişman olup sildi. Sence yorum gerçekten yok oldu mu?", b: "b" },
+    { img: "11-cevap.png", alt: "CEVAP. Belki de hayır! Sen silmeden önce yorumu başkaları da gördü. Yazdı. Kaba bir yorum gönderdi. Kaydedildi. Biri ekran görüntüsü aldı. Yayıldı. Görüntü başkalarına gönderildi. Yazmadan önce düşün: Bunu yüz yüze de söyler miydim?", b: "b" },
+    { img: "12-b3.png", alt: "3. Dijital vatandaşlık. Güvenli · Saygılı · Sorumlu." },
+    { img: "13-vatandaslik.png", alt: "DİJİTAL VATANDAŞLIK. Dijital vatandaşlık nedir? Teknolojiyi güvenli, saygılı ve sorumlu kullanmaktır. Gerçek hayattaki gibi internette de kurallara uyarız. Kibar ol. Saygılı bir dille yazarım. Bilgini koru. Adresimi, okulumu, şifremi paylaşmam. Emeğe saygı. İzin almadan kimsenin fotoğrafını paylaşmam. Önce kontrol et. Doğru olduğundan emin olmadan paylaşmam.", b: "c" },
+    { img: "14-alanlara-gore.png", alt: "DİJİTAL VATANDAŞLIK. Alanlara göre dijital vatandaşlık. Eğitim. Öğretmenine kibar mesaj yazmak, ödevini kopyalamadan yapmak. Sosyal medya. Yaş sınırına uymak, izinsiz fotoğraf paylaşmamak. Oyun. Kaybedince kaba yazmamak, şifreni kimseyle paylaşmamak. Alışveriş ve bankacılık. Kart bilgisi paylaşmamak, alışverişi ailenle yapmak.", b: "c" },
+    {eslestir: {ust: "KURALLARI EŞLEŞTİRELİM",text: "Her davranışı **hangi alanda** yapıldığıyla eşleştir.",pairs: [["Ödev mesajı","Eğitim"],["İzinli paylaşım","Sosyal medya"],["Şifreyi saklamak","Oyun"],["Ailece alışveriş","Alışveriş ve bankacılık"]]},h: "Davranış ve alan",b: "c"},
+    { img: "15-kime-soylerim.png", alt: "DİJİTAL VATANDAŞLIK. Bir sorun olursa ne yaparım? Seni üzen ya da korkutan bir mesaj alırsan: Cevap verme. Kaba mesaja kaba cevap yazma. Kaydet. Ekran görüntüsünü al. Hemen söyle. Ailene, öğretmenine ya da rehberlik servisine.", b: "c" },
+    { img: "16-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 3 soru: her bölümden bir soru." },
+    {soru: {ust: "SORU 1 / 3",opts: ["Bir oyunun kuralları","İnternetteki hesaplarımız ve hakkımızdaki bilgiler","Bilgisayarın parçaları","Okul kimlik kartımız"],ok: 1,why: "Dijital kimlik internetteki hesaplarımız ve hakkımızdaki bilgilerin tamamıdır. Gerçek kimliğimiz gibi bizi tanıtır."},h: "Dijital kimlik nedir?",b: "a"},
+    {soru: {ust: "SORU 2 / 3",opts: ["Bilgisayar bozuk olduğu için","Tesadüf olduğu için","Öğretmen istediği için","Dijital ayak izin yüzünden"],ok: 3,why: "Aradığın kelimeler bir iz bırakır. Siteler bu izi kullanıp sana o ürünün reklamını gösterir."},h: "İnternette bir oyuncak aradın. Sonra başka sitelerde hep onun reklamını görüyorsun. Neden?",b: "b"},
+    {soru: {ust: "SORU 3 / 3",opts: ["Arkadaşsa şifremi veririm.","Vermem ve bir yetişkine söylerim.","Şifremin yarısını veririm.","Ben de onun şifresini isterim."],ok: 1,why: "Şifre en yakın arkadaşla bile paylaşılmaz. Şüpheli bir mesajı bir büyüğe göstermek seni korur."},h: "Oyunda biri senden şifreni istiyor. Ne yapmalısın?",b: "c"},
+    { img: "17-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Dijital kimliğin ne olduğunu söyleyebilirim, güvenli bir kullanıcı adı seçebilirim. Dijital ayak izinin hangi alanlarda oluştuğunu ve neye yol açtığını anlatabilirim. Dijital vatandaşlık davranışlarını alanlara göre gruplandırabilirim. Bir sorun olursa kime söyleyeceğimi biliyorum.", end: true }
+    // DESTE-BITIR
   ],
 
   notebook: [
@@ -45,6 +48,76 @@ BD.lesson({
     { t: "<mark>Dijital vatandaşlık</mark>: Teknolojiyi güvenli, saygılı ve sorumlu kullanmaktır.", b: "c" },
     { t: "Sorun yaşarsam cevap vermem, <mark>aileme, öğretmenime ya da rehberlik servisine</mark> söylerim.", b: "c" }
   ],
+
+  // Deftere yaz: öğretmenin verdiği ders notu, düz beyaz A4 sayfa (assets/defter-sayfa.js).
+  defterSayfa: [
+    { h: "Dijital kimlik" },
+    { p: "İnternetteki <b>hesaplarımız</b> ve hakkımızdaki <b>bilgilerin tamamıdır.</b> Kullanıcı adı, profil resmi, oyun ve eğitim hesapları, paylaşımlar ve gizlilik ayarları dijital kimliğimizi oluşturur." },
+    { cols: [
+      ["<b>Güvenli kullanıcı adı</b>", "KitapKurdu42", "YildizKasif", "MaviBalina"],
+      ["<b>Güvensiz kullanıcı adı</b>", "AyseYilmaz2015 (ad, doğum yılı)", "Ali_5B_okulum (sınıf, okul)", "Mert_Izmir (şehir)"]
+    ] },
+    { p: "Şifremi <b>kimseyle paylaşmam</b>, en yakın arkadaşımla bile." },
+    { h: "Dijital ayak izi" },
+    { p: "İnternette yaptığımız her şeyin arkada bıraktığı izdir: paylaştığımız fotoğraflar, yorumlar, beğeniler, aramalar ve oyundaki mesajlar. Silsek bile biri kaydetmiş olabilir." },
+    { tablo: { bas: ["Alan", "Ayak izi örneği ve etkisi"], satir: [
+      ["Sosyal medya", "Bugün paylaşılan bir fotoğraf yıllar sonra da görülebilir."],
+      ["Eğitim", "Eğitim platformundaki ödevler ve mesajlar kayıtlıdır."],
+      ["Oyun", "Kaba bir mesaj ekran görüntüsüyle yayılabilir."],
+      ["Alışveriş", "Aranan ürünler kaydedilir, reklam olarak geri döner."]
+    ] } },
+    { h: "Dijital vatandaşlık" },
+    { p: "Teknolojiyi <b>güvenli, saygılı ve sorumlu</b> kullanmaktır." },
+    { dl: [
+      ["Eğitim", "Öğretmenime kibar mesaj yazarım, ödevimi kopyalamadan yaparım."],
+      ["Sosyal medya", "Yaş sınırına uyarım, izin almadan kimsenin fotoğrafını paylaşmam."],
+      ["Oyun", "Kaybedince kaba yazmam, şifremi kimseyle paylaşmam."],
+      ["Alışveriş ve bankacılık", "Kart bilgisi paylaşmam, alışverişi ailemle yaparım."]
+    ] },
+    { alt: "Bir sorun olursa" },
+    { ul: ["Kaba mesaja cevap vermem.", "Ekran görüntüsünü alırım.", "Hemen aileme, öğretmenime ya da okulumun rehberlik servisine söylerim."] }
+  ],
+
+  // Etkinlik (laboratuvar): sitede kart gruplama, 3 tur. Altında gerçek bilgisayar adımları.
+  uygulama: { tur: "grupla", aciklama: "Kartları doğru gruba yerleştir. Üç tur var, her turda site cevabını kontrol eder.", turlar: [
+    { baslik: "Dijital kimlik: Bu bilgi kullanıcı adında olur mu?", ipucu: "Seni tanımayan biri bu addan kim olduğunu, kaç yaşında olduğunu ya da nerede olduğunu öğrenebilir mi?",
+      gruplar: ["Güvenli", "Güvensiz"],
+      kartlar: [
+        ["KitapKurdu42", 0, "Bu ad seni anlatıyor ama kim olduğunu söylemiyor."],
+        ["YildizKasif", 0, "Bu adda gerçek bilgin yok."],
+        ["MaviBalina", 0, "Bu ad seni ele vermez."],
+        ["KelimeAvcisi", 0, "Bu ad sadece sevdiğin bir şeyi anlatıyor."],
+        ["AyseYilmaz2015", 1, "Adın, soyadın ve doğum yılın herkese görünür."],
+        ["Ali_5B_okulum", 1, "Sınıfın ve okulun nerede olduğunu söyler."],
+        ["Mert_Izmir", 1, "Yaşadığın şehri söyler."],
+        ["Ece_10yas", 1, "Yaşını söyler."]
+      ] },
+    { baslik: "Dijital ayak izi: Bu iz hangi alanda oluştu?", ipucu: "İzin bırakıldığı yeri düşün: paylaşım mı, ödev mi, oyun mu, alışveriş mi?",
+      gruplar: ["Sosyal medya", "Eğitim", "Oyun", "Alışveriş"],
+      kartlar: [
+        ["Paylaşılan tatil fotoğrafı", 0, "Fotoğraflar en çok sosyal medyada paylaşılır."],
+        ["Bir videoya yazılan yorum", 0, "Yorum ve beğeni sosyal medyada iz bırakır."],
+        ["Eğitim platformuna gönderilen ödev", 1, "Ödev eğitimle ilgilidir."],
+        ["Öğretmene yazılan mesaj", 1, "Öğretmenle yazışmak eğitim alanındadır."],
+        ["Oyun sohbetine yazılan mesaj", 2, "Mesaj oyunun içinde yazıldı."],
+        ["Kazanılan oyun rozeti", 2, "Rozet oyunda kazanılır."],
+        ["Aranan oyuncak", 3, "Ürün aramak alışverişle ilgilidir."],
+        ["Sepete eklenen kalem kutusu", 3, "Sepet alışveriş sitesinde olur."]
+      ] },
+    { baslik: "Dijital vatandaşlık: Bu davranış hangi alanda?", ipucu: "Davranışın nerede yapıldığını düşün: okulda mı, paylaşımda mı, oyunda mı, alışverişte mi?",
+      gruplar: ["Eğitim", "Sosyal medya", "Oyun", "Alışveriş ve bankacılık"],
+      kartlar: [
+        ["Ödevimi kopyalamadan yaparım", 0, "Ödev eğitimle ilgilidir."],
+        ["Öğretmenime kibar mesaj yazarım", 0, "Öğretmenle yazışma eğitim alanındadır."],
+        ["İzinsiz fotoğraf paylaşmam", 1, "Fotoğraf paylaşımı sosyal medyada olur."],
+        ["Yaş sınırına uyarım", 1, "Çoğu sosyal medya uygulamasının yaş sınırı vardır."],
+        ["Kaybedince kaba yazmam", 2, "Kaybetmek oyunda olur."],
+        ["Oyun şifremi kimseye vermem", 2, "Oyun hesabının şifresi."],
+        ["Kart bilgisini paylaşmam", 3, "Kart bilgisi alışveriş ve bankacılıkta istenir."],
+        ["İnternetten alışverişi ailemle yaparım", 3, "Alışveriş bu alana girer."]
+      ] }
+  ] },
+
 
   // Oyun: hikâyeli macera. Her sahnede tam bir uygun seçim (ok: true) olur; res seçimin sonucudur.
   story: {
@@ -89,15 +162,15 @@ BD.lesson({
 
   activities: {
     lab: {
-      title: "Dijital kimlik kartım",
-      goal: "Hayali bir hesap için güvenli bir dijital kimlik kartı hazırla. Gerçek hesap açmıyoruz.",
+      title: "Grupla ve dijital kimlik kartım",
+      goal: "Önce sitede kartları gruplara yerleştir. Sonra hayali bir hesap için güvenli bir dijital kimlik kartı hazırla. Gerçek hesap açmıyoruz.",
       needs: ["Her öğrenciye ya da her iki öğrenciye bir bilgisayar"],
       b: ["a", "b", "c"],
       steps: [
+        "Etkinlik bölümündeki üç turu bitir: kullanıcı adları, ayak izleri, dijital vatandaşlık davranışları.",
         { t: "Bir kelime işlemci programı aç.", pardus: "Menü → Ofis → LibreOffice Writer", windows: "Başlat → Word ya da LibreOffice Writer" },
         "Başlığa \"Dijital Kimlik Kartım\" yaz. Altına \"Bu kart hayali bir hesap içindir.\" yaz.",
         "Güvenli bir kullanıcı adı yaz. İçinde gerçek adın, soyadın, okulun ve doğum yılın olmasın.",
-        { t: "Profil resmi yerine bir şekil ekle.", pardus: "Writer: Ekle → Şekil", windows: "Word: Ekle → Şekiller. Writer: Ekle → Şekil" },
         "\"Hakkımda\" bölümüne kişisel bilgi vermeden iki cümle yaz: sevdiğin kitap, hobin.",
         "\"Profilimi kimler görebilir?\" sorusuna cevabını ve nedenini yaz.",
         "En alta \"Bu hesapta uyacağım 3 kural\" başlığıyla üç dijital vatandaşlık kuralı yaz. Kuralların farklı alanlardan olsun.",
@@ -116,7 +189,7 @@ BD.lesson({
         "Her izin hangi alanda oluştuğu (sosyal medya, eğitim, oyun, alışveriş) izin yanına yazılır.",
         "Kırmızı izler için \"Yerine ne yapmalıydı?\" diye sorulur.",
         "Canlandırma: İki gönüllü \"Oyunda biri senden şifreni istiyor\" durumunu canlandırır. Sınıf doğru davranışı söyler.",
-        "Gönüllüler tahtaya gelip \"Bu kural hangi alanda?\" oyununu oynar."
+        "Öğretmen Etkinlik bölümündeki kart gruplamayı tahtada açar. Gönüllüler kartları yerleştirir, sınıf her kararın nedenini söyler."
       ],
       online: "Öğretmen tahtada bir arama motoruna kendi adını ve soyadını yazar, sonuçları sınıfla birlikte inceler: Bu bilgiler ne zamandan beri orada? Kimler görebilir? Öğrencilerin adı aranmaz."
     },
@@ -185,16 +258,17 @@ BD.lesson({
     ]
   },
 
+  // Ders planı (öğretmende): sıra Sunum → Etkinlik → Deftere yaz. Değerlendirme soruları sunumun sonunda.
   flow: [
     { part: "1. ders" },
-    { m: 5, h: "Giriş", d: "Kumsaldaki ayak izi sorusu ve ilk \"Tahmin et\" slaytı." },
-    { m: 20, h: "Slayt", d: "Dijital kimlik, güvenli kullanıcı adı, ayak izi ve alanlara göre etkileri, silinen yorum, dijital vatandaşlık, yardım kaynakları." },
-    { m: 10, h: "Deftere Yaz", d: "Öğrenciler 5 maddeyi defterlerine geçirir." },
-    { m: 5, h: "Bu kural hangi alanda? oyunu", d: "Sınıflandırma oyunu." },
+    { m: 5, h: "Dikkat çekme", d: "Kumsaldaki ayak izi (2. slayt): \"İnternetteki izleri kim siler?\" Birkaç cevap alınır. Dersin konuları (3. slayt)." },
+    { m: 15, h: "Dijital kimlik", d: "Dijital kimlik nedir, güvenli kullanıcı adı (4-6. slayt). Kısa etkinlik: hangi kullanıcı adı güvenli? Öğrenciler parmakla gösterir, sonra şık açılır (7. slayt)." },
+    { m: 20, h: "Dijital ayak izi", d: "Ayak izi nedir, her alanda oluşur (8-10. slayt). Silinen yorum tahmini: cevap slaytını açmadan önce birkaç tahmin alın (11-12. slayt)." },
     { part: "2. ders" },
-    { m: 25, h: "Etkinlik", d: "Sınıf ortamına göre dijital kimlik kartı, ayak izi yolu ya da alan posterleri." },
-    { m: 5, h: "Farklılaştırma", d: "Destekleme ve zenginleştirme kartları." },
-    { m: 10, h: "Mini test ve bulmaca", d: "\"Yüz yüze söylemeyeceğim şeyi internete de yazmam\" cümlesiyle kapanış." }
+    { m: 12, h: "Dijital vatandaşlık", d: "Dört temel davranış, alanlara göre dijital vatandaşlık (13-15. slayt). Eşleştirme: bir gönüllü tahtada kartları sürükler (16. slayt). Bir sorun olursa ne yaparım (17. slayt)." },
+    { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 3 soru: öğrenciler cevabı parmakla (1-2-3-4) gösterir, sonra doğru şık açılır. Öz değerlendirme slaytıyla kapanış." },
+    { m: 15, h: "Etkinlik", d: "Sınıf ortamına göre kart gruplama ve dijital kimlik kartı (laboratuvar), ayak izi yolu (tahta) ya da kimlik kartı ve alan posterleri (bilgisayarsız sınıf)." },
+    { m: 8, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. \"Yüz yüze söylemeyeceğim şeyi internete de yazmam\" cümlesiyle kapanış." }
   ],
 
   teacherNotes: [
