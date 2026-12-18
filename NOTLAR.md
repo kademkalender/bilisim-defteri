@@ -16,6 +16,20 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · Kullanıcı + Claude Code (Opus 5.5) · 5. sınıf haftalık plan
+**Ne yapıldı**
+- 5. sınıf haftaları okulun 2026-2027 yıllık planına göre düzeltildi (`content/plan.js`). Başlıklar plandaki "İçerik çerçevesi" adlarıyla yazıldı, öğrenme çıktıları plandaki haftalara taşındı (2, 9 ve 10. haftalara `also` eklendi). Plan 37 hafta: 30. hafta Bilişim Haftası etkinlik haftası olarak eklendi, blok tabanlı yazılım 32–37. haftalar. `app.js` içinde `WEEKS = 37`.
+- Sunum Programlarına Giriş dersi 11. haftadan 13. haftaya taşındı; 11–12. haftalar kelime işlemci, 14. hafta Sunum Dosyası Oluşturma.
+- Doğrulama: dogrula.js 0 hata, 1 eski uyarı (6. sınıf slayt sayısı; "BTY.5.2.3 hiçbir haftada yok" uyarısı kalktı), testler 65/65. Takvimle 18 Aralık 13. hafta, 8 Şubat 19. hafta, 22 Haziran 37. hafta çıkıyor.
+
+**Kararlar**
+- Kaynak, öğretmenin verdiği yıllık plan PDF'i (5_Sinif_Yillik_Plan). Aynı adın tekrarlandığı haftalar "1, 2, 3" diye numaralandı; 6–7. haftalar plandaki gibi Donanım / Yazılım.
+- Daha önce sunum dersinin 11. haftada kalması istenmişti; yıllık plan 13. haftayı gösterdiği için 13. haftaya alındı.
+- Hazır derslerin içindeki başlıklar (ilk slayttaki ad, "x. hafta" etiketleri) değiştirilmedi.
+
+**Yarım kalan işler**
+- [ ] README.md hâlâ "2. dönem (19–36)" yazıyor; 5. sınıf için 37 hafta.
+
 ## 2026-12-18 · Kullanıcı + Claude Code (Opus 5.5)
 **Ne yapıldı**
 - 92154bc GitHub'dan cemgedikoglu'nun 6. sınıf 13. hafta commit'leri çekildi, kayıt eklendi (aşağıda).
@@ -30,7 +44,7 @@ Kayıt şablonu:
 
 **Yarım kalan işler**
 - [ ] CLAUDE.md ve README.md hâlâ öğretmen rolünü, Sınav çalışma sorularını, Oyun/Mini test/Bulmaca bölümlerini anlatıyor; güncellenmeli.
-- [ ] 5. sınıf: BTY.5.2.3 hiçbir haftada yok, 13. hafta da BTY.5.2.6 gösteriyor (takvime göre bu hafta 13.).
+- [x] 5. sınıf: BTY.5.2.3 hiçbir haftada yok, 13. hafta da BTY.5.2.6 gösteriyor (takvime göre bu hafta 13.). Yıllık planla düzeltildi.
 
 ## 2026-12-18 · GitHub'dan güncelleme alındı
 **Gelen commit'ler**

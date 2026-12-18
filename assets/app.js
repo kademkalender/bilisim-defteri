@@ -83,7 +83,7 @@
   var osLabel = function () { return osNow() === "pardus" ? "Pardus" : "Windows"; };
 
   /* ---------- Ana sayfa: sınıf seçimi ve temalara bölünmüş hafta listesi ---------- */
-  var WEEKS = 36; // plandaki hafta sayısı: programın 34 haftası ve 2 etkinlik haftası
+  var WEEKS = 37; // plandaki en büyük hafta numarası: 5. sınıfta programın 34 haftası ve 3 etkinlik haftası (6. sınıf 36)
   function lastLesson() { var id = store.get("last", null); return id ? lessonById(id) : null; }
   function planCodes(p) { return p.outcome ? [p.outcome].concat(p.also || []) : []; } // etkinlik haftasında kod yok
   // Satır açılınca: öğrenci derse giriş düğmesini, öğretmen kazanım, düğmeler ve ders akışını görür

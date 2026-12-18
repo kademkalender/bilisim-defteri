@@ -1,8 +1,8 @@
 /* 5. Sınıf · Tema 2 · BTY.5.2.6 Sunum programlarından yararlanabilme
    Süreç bileşenleri: a) sunum programlarının temel özelliklerini tanır  b) uygun sunum programını belirler
    c) belirlenen sunum programının arayüz özelliklerini kullanır  ç) kullanılan sunum programını kullanım alanları/verimliliği açısından değerlendirir
-   SADECE SUNUM (sadeceSunum: true): 11. haftaya tıklayan doğrudan sunumu görür.
-   Slaytlar öğretmenin "Sunum_Programlarina_Giris_5_Sinif_gorselli.pdf" sunumundan (kapakta 13. hafta yazıyor, öğretmen 11. haftada kalmasını istedi) birebir görsel olarak alındı: content/img/5-2-6-sunum-programlarina-giris/ */
+   SADECE SUNUM (sadeceSunum: true): 13. haftaya tıklayan doğrudan sunumu görür.
+   Slaytlar öğretmenin "Sunum_Programlarina_Giris_5_Sinif_gorselli.pdf" sunumundan (kapakta 13. hafta yazıyor; 2026-2027 yıllık planına göre 13. haftada) birebir görsel olarak alındı: content/img/5-2-6-sunum-programlarina-giris/ */
 BD.lesson({
   id: "5-2-6-sunum-programlarina-giris",
   grade: "5", theme: 2, week: 11,
