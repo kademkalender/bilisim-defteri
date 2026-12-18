@@ -122,6 +122,7 @@
     yer: function () { return svg(p("M60 108s-34 -36 -34 -62a34 34 0 0 1 68 0c0 26 -34 62 -34 62z", C.coral) + c(60, 46, 13, "#fff")); },
     hedef: function () { return svg(c(60, 60, 46, C.coral) + c(60, 60, 32, "#fff") + c(60, 60, 18, C.coral) + c(60, 60, 6, "#fff") + ln("M60 60l40 -40", C.navy, 6) + p("M92 14l14 0l0 14l-10 -4z", C.navy)); },
     olay: function () { return svg(p("M66 8l-40 58h28l-8 46l46 -64h-30z", C.yellow)); },
+    flas: function () { return svg(r(36, 40, 48, 70, 10, C.blue) + r(44, 10, 32, 32, 4, C.grayD) + r(50, 18, 7, 7, 1, C.navy) + r(63, 18, 7, 7, 1, C.navy) + r(46, 60, 28, 6, 3, "#fff")); },
     // 11. hafta: kelime işlemci
     belge: function () { return svg(p("M24 8h50l22 22v82h-72z", "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + p("M74 8v22h22", C.gray) + r(34, 28, 30, 8, 3, C.blue) + ln("M34 50h52M34 62h52M34 74h40M34 86h48", C.grayD, 4)); },
     daktilo: function () { return svg(r(34, 8, 52, 34, 3, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + ln("M42 20h36M42 30h28", C.grayD, 3) + r(14, 40, 92, 18, 6, C.navy) + p("M10 58h100l-6 44h-88z", C.teal) + [0, 1, 2].map(function (i) { return [0, 1, 2, 3, 4, 5].map(function (j) { return c(26 + j * 14, 70 + i * 11, 4, "#fff"); }).join(""); }).join("")); },
