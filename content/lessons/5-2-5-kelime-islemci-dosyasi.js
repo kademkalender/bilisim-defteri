@@ -1,6 +1,6 @@
 /* 5. Sınıf · Tema 2 · BTY.5.2.5 Kelime işlemci dosyası geliştirebilme
    Süreç bileşenleri: a) kelime işlemci dosyası oluşturur  b) oluşturulan dosyayı belirlenen ölçütler açısından değerlendirir
-   11. haftanın devamı: uygulama Microsoft Word ile (Pardus'ta Word yoksa LibreOffice Writer).
+   Öğretmenin isteğiyle uygulama Microsoft PowerPoint ile (Pardus'ta PowerPoint yoksa LibreOffice Impress); 11. haftadaki Word becerilerinin devamı.
    Slaytlar tools/deste/desteler/5-2-5-kelime-islemci-dosyasi.js destesinden çizildi. Kaynak sunum yok; içerik kazanımdan ve yıllık plandan
    (akran değerlendirmesi, destekleme: İstiklal Marşı'nın ilk iki kıtası, zenginleştirme: engellilerle ilgili dergi) yazıldı. */
 BD.lesson({
@@ -10,184 +10,185 @@ BD.lesson({
   outcome: "BTY.5.2.5",
   covers: ["a", "b"],
   duration: "2 ders saati (40+40 dk)",
-  hook: "Geçen hafta Word'de bir davetiye yazdın. Bu hafta daha büyük bir iş var: Sınıf panosuna asılacak bir bülten! Başlığı, resmi, tablosu olan düzenli bir belgeyi nasıl hazırlarız ve hazır olduğunu nasıl anlarız?",
+  hook: "Geçen hafta Word'de bir davetiye yazdın. Bu hafta daha büyük bir iş var: Sınıfa tasarrufu anlatan dört slaytlık bir dosya! Başlığı, resmi, tablosu olan düzenli bir dosyayı nasıl hazırlarız ve hazır olduğunu nasıl anlarız?",
 
   // Slaytlar 1600×900 görsel; eşleştirme ve 4 soru sitenin kendi slaytı.
   slides: [
     // DESTE-BASLA
-    { img: "01-kapak.png", alt: "5. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 12. HAFTA. Kelime İşlemci Dosyası Geliştirme. Belgeyi planlama · Biçimlendirme · Resim ve tablo · Değerlendirme." },
-    { img: "02-dusunelim.png", alt: "DÜŞÜNELİM. Sınıf bültenimiz panoya asılacak. İyi bir belge nasıl olur? Planla. Ne anlatacağım, hangi bölümler olacak? Geliştir. Yaz, biçimlendir, resim ve tablo ekle. Değerlendir. Ölçütlere bak, arkadaşına göster. Geçen hafta Word'de ilk belgemizi yaptık. Bugün tek sayfalık, düzenli ve okunaklı bir belge geliştireceğiz." },
-    { img: "03-hedef.png", alt: "BU DERSTE. Neler öğreneceğiz? Planlama. Belgenin bölümleri. Biçimlendirme. Başlık, paragraf, hizalama. Ekleme. Resim, tablo, sayfa numarası. Değerlendirme. Ölçütler ve akran." },
-    { img: "04-b1.png", alt: "1. Belgemi Planlıyorum. Yazmadan önce düşünelim." },
-    { img: "05-planla.png", alt: "PLANLAMA. Yazmaya başlamadan önce kendine sor. Amaç. Belge ne için? Bülten, ödev, davetiye? Okuyucu. Kim okuyacak? Arkadaşlar, aileler? Bölümler. Başlık, alt başlıklar, resim, tablo. Bilgi ve kaynak. Bilgi doğru mu, nereden aldım?", b: "a" },
-    { img: "06-bolumler.png", alt: "ÖRNEK BELGE. Bir belgenin bölümleri. Örnek belge: 5-A sınıfının Damla Damla Tasarruf bülteni. En üstte mavi, ortalanmış başlık; Neden tasarruf? alt başlığı ve yanında su damlası resmi olan bir paragraf; Sınıfımızın sözleri alt başlığı altında Nerede? ve Ne yaparım? sütunlu bir tablo: Lavabo, musluğu kapatırım; Sınıf, çıkarken ışığı söndürürüm. En altta Görsel: kendi çizimimiz ve Sayfa 1. Etiketler: 1 Başlık: büyük, renkli, ortada. 2 Alt başlık: bölümleri ayırır. 3 Resim: konuyla ilgili, kaynağı yazılı. 4 Tablo: bilgiyi düzenli gösterir. 5 Kaynak ve sayfa numarası: belgenin sonunda.", b: "a" },
-    { img: "07-b2.png", alt: "2. Belgemi Geliştiriyorum. Word'de biçimlendirme ve ekleme." },
-    { img: "08-bicimlendir.png", alt: "BİÇİMLENDİRME. Metni okunaklı yapalım. Yazı tipi ve boyut. Sade bir yazı tipi; başlık büyük, metin 12-14. Renk. Az ve uyumlu renk; açık zemine koyu yazı. Hizalama. Başlık ortada, paragraf iki yana ya da sola. Madde işareti. Sıralı bilgiyi madde madde yaz. Satır aralığı. Satırlar sıkışık durmasın. Alt başlık. Her bölüme kısa bir başlık.", b: "a" },
-    { img: "09-ekle.png", alt: "EKLEME. Belgeye resim, tablo ve sayfa numarası ekleyelim. Resim. Ekle → Resimler → Bu Cihaz. Sonra Metni Kaydır ile yerleştir. Tablo. Ekle → Tablo. Satır ve sütun sayısını seç. Sayfa numarası. Ekle → Sayfa Numarası → Sayfanın Altı. Resim olarak 9. ve 10. haftada kendi çizdiğin resmi ya da afişi kullanabilirsin. Başkasının resmini kullanırsan kaynağını yaz.", b: "a" },
-    { img: "10-duzen.png", alt: "SAYFA DÜZENİ VE YAZIM. Sayfayı düzenleyelim, hataları bulalım. Kenar boşlukları. Düzen → Kenar Boşlukları → Normal. Sayfa yönü. Düzen → Yönlendirme: dikey ya da yatay. Yazım denetimi. Gözden Geçir → Yazım (F7). Kırmızı dalgalı çizgiye bak.", b: "a" },
-    { img: "11-sekmeler.png", alt: "WORD EKRANI. Hangi iş hangi sekmede? Word'de 5A_Ayse_Bulten.docx açık. Sekmeler: Dosya, Giriş, Ekle, Tasarım, Düzen, Gözden Geçir. Sayfada Damla Damla Tasarruf başlığı, bir paragraf ve altında resim ile tablo var; paragraftaki dikatli kelimesinin altında kırmızı dalgalı çizgi var. Etiketler: 1 Giriş: yazı tipi, boyut, renk, hizalama, madde işareti. 2 Ekle: resim, tablo, sayfa numarası. 3 Düzen: kenar boşlukları, sayfa yönü. 4 Gözden Geçir: yazım denetimi (F7). 5 Kırmızı dalgalı çizgi: yazım hatası olabilir. Pardus'taki LibreOffice Writer'da aynı işler menülerdedir: Biçim, Ekle, Tablo, Araçlar → Yazım Denetimi (F7).", b: "a" },
-    {eslestir: {ust: "SEKMEYİ BULALIM",text: "Her işi **Word'de yapıldığı sekmeyle** eşleştir.",pairs: [["Başlığı ortalamak","Giriş"],["Belgeye tablo koymak","Ekle"],["Sayfayı yatay çevirmek","Düzen"],["Yazım hatalarını bulmak","Gözden Geçir"]]},h: "Sekmeyi bulalım",b: "a"},
-    { img: "13-kaydet.png", alt: "KAYDETME. Belgemi iki biçimde kaydederim. .docx. Düzenlemeye devam edebilirim. Dosya → Farklı Kaydet. Ctrl + S ile sık sık kaydederim. .pdf. Değiştirilemez, her yerde aynı görünür. Farklı Kaydet → Kayıt türü: PDF. Paylaşmak ve yazdırmak için. Dosya adı örneği: 5A_Ayse_Bulten.docx. Boşluk yerine alt çizgi kullan.", b: "a" },
-    { img: "14-b3.png", alt: "3. Belgemi Değerlendiriyorum. Ölçütler ve akran değerlendirmesi." },
-    { img: "15-olcutler.png", alt: "DEĞERLENDİRME ÖLÇÜTLERİ. Belgem hazır mı? Altı ölçüt: İçerik: konuya uygun, bilgiler doğru. Düzen: başlık, alt başlık ve paragraflar belirgin. Okunurluk: yazı tipi sade, boyut yeterli, renkler okunuyor. Ekler: resim ve tablo konuyla ilgili, kaynağı yazılı. Yazım: yazım hatası yok, noktalama doğru. Dosya: anlaşılır adla kaydedildi, PDF'si var.", b: "b" },
-    { img: "16-akran.png", alt: "AKRAN DEĞERLENDİRMESİ. Arkadaşımın belgesine bakıyorum: 2 yıldız, 1 dilek. Oku. Arkadaşının belgesini ölçütlerle oku. 2 yıldız. Beğendiğin iki şeyi yaz. 1 dilek. Geliştirebileceği bir şey öner. Düzelt. Önerilere göre belgeni geliştir. Öneriyi nazikçe söyleriz: “Başlığın daha büyük olursa uzaktan okunur.”", b: "b" },
+    { img: "01-kapak.png", alt: "5. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 12. HAFTA. Kelime İşlemci Dosyası Geliştirme. Dosyayı planlama · PowerPoint'te geliştirme · Değerlendirme." },
+    { img: "02-dusunelim.png", alt: "DÜŞÜNELİM. Sınıfça bir konuyu anlatacağız. İyi bir dosya nasıl hazırlanır? Planla. Ne anlatacağım, kaç slayt olacak? Geliştir. Yaz, biçimlendir, resim ve tablo ekle. Değerlendir. Ölçütlere bak, arkadaşına göster. Geçen hafta Word'de ilk belgemizi yaptık. Bugün aynı becerilerle PowerPoint'te düzenli ve okunaklı bir dosya geliştireceğiz." },
+    { img: "03-hedef.png", alt: "BU DERSTE. Neler öğreneceğiz? Planlama. Dosyanın bölümleri. Biçimlendirme. Başlık, yazı, tema. Ekleme. Resim, tablo, slayt numarası. Değerlendirme. Ölçütler ve akran." },
+    { img: "04-b1.png", alt: "1. Dosyamı Planlıyorum. Başlamadan önce düşünelim." },
+    { img: "05-planla.png", alt: "PLANLAMA. Başlamadan önce kendine sor. Amaç. Dosya ne için? Anlatım, duyuru, ödev? İzleyici. Kim görecek? Arkadaşlar, aileler? Bölümler. Kaç slayt, her slaytta ne var? Bilgi ve kaynak. Bilgi doğru mu, nereden aldım?", b: "a" },
+    { img: "06-bolumler.png", alt: "ÖRNEK DOSYA. Dört slaytlık bir dosyanın bölümleri. Damla Damla Tasarruf adlı dört slaytlık örnek dosya. 1 Kapak slaytı: başlık, sınıf, ad; ortada Damla Damla Tasarruf, altında 5-A sınıfı, Aralık. 2 İçerik slaytı: Neden tasarruf? başlığı, kısa maddeler ve su damlası resmi. 3 Tablolu slayt: Sınıfımızın sözleri başlığı ve bir tablo. 4 Kaynak slaytı: Görseller: kendi çizimimiz; Bilgi: Fen bilimleri ders kitabı.", b: "a" },
+    { img: "07-b2.png", alt: "2. Dosyamı Geliştiriyorum. PowerPoint'te biçimlendirme ve ekleme." },
+    { img: "08-bicimlendir.png", alt: "BİÇİMLENDİRME. Slaytları okunaklı yapalım. Yeni slayt. Giriş → Yeni Slayt. Her konuya bir slayt. Yazı tipi ve boyut. Sade yazı tipi; başlık büyük, metin en az 24. Tema ve renk. Tasarım → Temalar. Açık zemine koyu yazı. Az yazı. Bir slaytta en fazla 4 kısa madde. Başlık. Her slaytın kısa bir başlığı olsun. Düzen. Yazı ve resim birbirinin üstüne binmesin.", b: "a" },
+    { img: "09-ekle.png", alt: "EKLEME. Slayta resim, tablo ve slayt numarası ekleyelim. Resim. Ekle → Resimler → Bu Cihaz. Köşesinden tutup boyutlandır. Tablo. Ekle → Tablo. Satır ve sütun sayısını seç. Slayt numarası. Ekle → Slayt Numarası → Tümüne Uygula. Resim olarak 9. ve 10. haftada kendi çizdiğin resmi ya da afişi kullanabilirsin. Başkasının resmini kullanırsan kaynağını yaz.", b: "a" },
+    { img: "10-duzen.png", alt: "DÜZEN VE YAZIM. Sırayı düzenleyelim, hataları bulalım. Slayt sırası. Soldaki bölmede slaytı sürükleyerek taşı. Yazım denetimi. Gözden Geçir → Yazım Denetimi (F7). Slayt gösterisi. F5 ile baştan izle, eksikleri bul.", b: "a" },
+    { img: "11-sekmeler.png", alt: "POWERPOİNT EKRANI. Hangi iş hangi sekmede? PowerPoint'te 5A_Ayse_Tasarruf.pptx açık. Sekmeler: Dosya, Giriş, Ekle, Tasarım, Geçişler, Gözden Geçir. Solda slayt bölmesinde üç küçük slayt var, ikincisi seçili. Ortadaki slaytta Neden tasarruf? başlığı, üç madde ve su damlası resmi var; söndürrüm kelimesinin altında kırmızı dalgalı çizgi var. Etiketler: 1 Giriş: yeni slayt, yazı tipi, boyut, renk. 2 Ekle: resim, tablo, slayt numarası. 3 Tasarım: tema, arka plan. 4 Gözden Geçir: yazım denetimi (F7). 5 Kırmızı dalgalı çizgi: yazım hatası olabilir. 6 Slayt bölmesi: slaytları sırala. Pardus'taki LibreOffice Impress'te aynı işler menülerdedir: Slayt → Yeni Slayt, Ekle → Görüntü, Araçlar → Yazım Denetimi (F7).", b: "a" },
+    {eslestir: {ust: "SEKMEYİ BULALIM",text: "Her işi **PowerPoint'te yapıldığı sekmeyle** eşleştir.",pairs: [["Yeni slayt açmak","Giriş"],["Slayta tablo koymak","Ekle"],["Tema seçmek","Tasarım"],["Yazım hatalarını bulmak","Gözden Geçir"]]},h: "Sekmeyi bulalım",b: "a"},
+    { img: "13-kaydet.png", alt: "KAYDETME. Dosyamı iki biçimde kaydederim. .pptx. Düzenlemeye devam edebilirim. Dosya → Farklı Kaydet. Ctrl + S ile sık sık kaydederim. .pdf. Değiştirilemez, her yerde aynı görünür. Farklı Kaydet → Dosya türü: PDF. Paylaşmak ve yazdırmak için. Dosya adı örneği: 5A_Ayse_Tasarruf.pptx. Boşluk yerine alt çizgi kullan.", b: "a" },
+    { img: "14-b3.png", alt: "3. Dosyamı Değerlendiriyorum. Ölçütler ve akran değerlendirmesi." },
+    { img: "15-olcutler.png", alt: "DEĞERLENDİRME ÖLÇÜTLERİ. Dosyam hazır mı? Altı ölçüt: İçerik: konuya uygun, bilgiler doğru. Düzen: her slaytın başlığı var, sıra mantıklı. Okunurluk: az yazı, büyük harf, renkler okunuyor. Ekler: resim ve tablo konuyla ilgili, kaynak slaytı var. Yazım: yazım hatası yok, noktalama doğru. Dosya: anlaşılır adla kaydedildi, PDF'si var.", b: "b" },
+    { img: "16-akran.png", alt: "AKRAN DEĞERLENDİRMESİ. Arkadaşımın dosyasına bakıyorum: 2 yıldız, 1 dilek. İzle. Arkadaşının dosyasını F5 ile izle. 2 yıldız. Beğendiğin iki şeyi yaz. 1 dilek. Geliştirebileceği bir şey öner. Düzelt. Önerilere göre dosyanı geliştir. Öneriyi nazikçe söyleriz: “Başlığın daha büyük olursa arkadan da okunur.”", b: "b" },
     { img: "17-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
-    {soru: {ust: "SORU 1 / 4",opts: ["Hemen yazmaya başlamak","Belgenin amacını ve okuyucusunu düşünmek","Önce renkleri seçmek","Dosyayı PDF yapmak"],ok: 1,why: "Yazmadan önce belgenin ne için olduğunu ve kimin okuyacağını düşünürüz; bölümleri buna göre planlarız."},h: "Bir belge hazırlarken ilk ne yaparız?",b: "a"},
-    {soru: {ust: "SORU 2 / 4",opts: ["Giriş","Düzen","Ekle","Gözden Geçir"],ok: 2,why: "Resim, tablo ve sayfa numarası Ekle sekmesinden eklenir."},h: "Word'de belgeye tablo eklemek için hangi sekmeyi açarız?",b: "a"},
-    {soru: {ust: "SORU 3 / 4",opts: ["Resmi büyütürüm","Yazı rengini değiştiririm","Belgeyi kapatırım","Kelimeyi kontrol eder, yanlışsa düzeltirim"],ok: 3,why: "Kırmızı dalgalı çizgi yazım hatası olabileceğini gösterir; kelimeyi kontrol eder, F7 ile yazım denetimi yaparız."},h: "Bir kelimenin altında kırmızı dalgalı çizgi var. Ne yaparsın?",b: "b"},
-    {soru: {ust: "SORU 4 / 4",opts: ["Belgen çok kötü olmuş.","Başlığın daha büyük olursa uzaktan okunur.","Hiçbir şey söylemem.","Benimki daha güzel."],ok: 1,why: "Akran değerlendirmesinde öneriyi nazikçe ve ölçüte bakarak söyleriz."},h: "Arkadaşının belgesine bir dilek yazacaksın. Hangisi uygun?",b: "b"},
-    { img: "22-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Bir belgeyi amacına ve okuyucusuna göre planlayabilirim. Word'de metni biçimlendirip resim, tablo ve sayfa numarası ekleyebilirim. Belgemi .docx ve PDF olarak kaydedebilirim. Belgemi ölçütlerle değerlendirip arkadaşıma nazikçe öneri verebilirim." },
-    { img: "23-word-writer.png", alt: "KARŞILAŞTIRALIM. Microsoft Word ve LibreOffice Writer. Microsoft Word. İnternetsiz çalışır. Ücretli: lisans gerekir. Windows ve Mac. Kaydeder: .docx. LibreOffice Writer. İnternetsiz çalışır. Ücretsiz, açık kaynak. Pardus'ta hazır, Windows'a da kurulur. Kaydeder: .odt, .docx da açar. İki programda da aynı işleri yaparız; yalnızca düğme ve menü yerleri biraz farklıdır.", b: "b" },
-    { img: "24-b4.png", alt: "4. Uygulama: Sınıf Bültenim. Word'de tek sayfalık bir belge geliştirelim." },
-    { img: "25-adimlar.png", alt: "UYGULAMA. Sınıf bültenim: Damla Damla Tasarruf. Planla. Konu, okuyucu, bölümler. Yaz. Başlık, 2 alt başlık, paragraflar. Biçimlendir. Boyut, renk, hizalama. Ekle. Resim, tablo, sayfa no. Denetle, kaydet. F7, sonra .docx ve PDF. Bitirince ölçütlerle kendine bak, sonra arkadaşınla 2 yıldız 1 dilek yapın ve belgeni geliştir.", b: "a", end: true }
+    {soru: {ust: "SORU 1 / 4",opts: ["Hemen yazmaya başlamak","Dosyanın amacını ve izleyicisini düşünmek","Önce temayı seçmek","Dosyayı PDF yapmak"],ok: 1,why: "Başlamadan önce dosyanın ne için olduğunu ve kimin göreceğini düşünürüz; slaytları buna göre planlarız."},h: "Bir dosya hazırlarken ilk ne yaparız?",b: "a"},
+    {soru: {ust: "SORU 2 / 4",opts: ["Giriş","Tasarım","Ekle","Gözden Geçir"],ok: 2,why: "Resim, tablo ve slayt numarası Ekle sekmesinden eklenir."},h: "PowerPoint'te slayta tablo eklemek için hangi sekmeyi açarız?",b: "a"},
+    {soru: {ust: "SORU 3 / 4",opts: ["Resmi büyütürüm","Temayı değiştiririm","Dosyayı kapatırım","Kelimeyi kontrol eder, yanlışsa düzeltirim"],ok: 3,why: "Kırmızı dalgalı çizgi yazım hatası olabileceğini gösterir; kelimeyi kontrol eder, F7 ile yazım denetimi yaparız."},h: "Bir kelimenin altında kırmızı dalgalı çizgi var. Ne yaparsın?",b: "b"},
+    {soru: {ust: "SORU 4 / 4",opts: ["Dosyan çok kötü olmuş.","Başlığın daha büyük olursa arkadan da okunur.","Hiçbir şey söylemem.","Benimki daha güzel."],ok: 1,why: "Akran değerlendirmesinde öneriyi nazikçe ve ölçüte bakarak söyleriz."},h: "Arkadaşının dosyasına bir dilek yazacaksın. Hangisi uygun?",b: "b"},
+    { img: "22-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Bir dosyayı amacına ve izleyicisine göre planlayabilirim. PowerPoint'te slayt ekleyip biçimlendirebilir, resim ve tablo koyabilirim. Dosyamı .pptx ve PDF olarak kaydedebilirim. Dosyamı ölçütlerle değerlendirip arkadaşıma nazikçe öneri verebilirim." },
+    { img: "23-powerpoint-impress.png", alt: "KARŞILAŞTIRALIM. Microsoft PowerPoint ve LibreOffice Impress. Microsoft PowerPoint. İnternetsiz çalışır. Ücretli: lisans gerekir. Windows ve Mac. Kaydeder: .pptx. LibreOffice Impress. İnternetsiz çalışır. Ücretsiz, açık kaynak. Pardus'ta hazır, Windows'a da kurulur. Kaydeder: .odp, .pptx da açar. İki programda da aynı işleri yaparız; yalnızca düğme ve menü yerleri biraz farklıdır.", b: "b" },
+    { img: "24-b4.png", alt: "4. Uygulama: Damla Damla Tasarruf. PowerPoint'te dört slaytlık bir dosya geliştirelim." },
+    { img: "25-adimlar.png", alt: "UYGULAMA. Dosyam: Damla Damla Tasarruf. Planla. Konu, izleyici, 4 slayt. Slaytlar. Kapak, içerik, tablo, kaynak. Biçimlendir. Tema, boyut, renk. Ekle. Resim, tablo, slayt no. Denetle, kaydet. F7, sonra .pptx ve PDF. Bitirince F5 ile baştan izle, ölçütlerle kendine bak, sonra arkadaşınla 2 yıldız 1 dilek yapın.", b: "a", end: true }
     // DESTE-BITIR
   ],
 
   // Etkinlik (laboratuvar): sitede kart gruplama, 3 tur. Altında gerçek bilgisayar adımları.
   uygulama: { tur: "grupla", aciklama: "Kartları doğru gruba yerleştir. Üç tur var, her turda site cevabını kontrol eder.", turlar: [
-    { baslik: "Sekmeler: Bu işi Word'de hangi sekmede yaparız?", ipucu: "Yazının görünüşü Giriş'te, belgeye konan şeyler Ekle'de, sayfanın kendisi Düzen'de, hata bulma Gözden Geçir'de.",
-      gruplar: ["Giriş", "Ekle", "Düzen", "Gözden Geçir"],
+    { baslik: "Sekmeler: Bu işi PowerPoint'te hangi sekmede yaparız?", ipucu: "Yeni slayt ve yazının görünüşü Giriş'te, slayta konan şeyler Ekle'de, tema Tasarım'da, hata bulma Gözden Geçir'de.",
+      gruplar: ["Giriş", "Ekle", "Tasarım", "Gözden Geçir"],
       kartlar: [
+        ["Yeni slayt açmak", 0, "Yeni Slayt düğmesi Giriş sekmesindedir."],
         ["Başlığı ortalamak", 0, "Hizalama düğmeleri Giriş sekmesindedir."],
-        ["Madde işareti koymak", 0, "Madde işareti Giriş sekmesindedir."],
         ["Resim koymak", 1, "Resimler Ekle sekmesinden eklenir."],
         ["Tablo eklemek", 1, "Tablo Ekle sekmesindedir."],
-        ["Kenar boşluğunu değiştirmek", 2, "Kenar boşlukları Düzen sekmesindedir."],
-        ["Sayfayı yatay çevirmek", 2, "Yönlendirme Düzen sekmesindedir."],
+        ["Tema seçmek", 2, "Temalar Tasarım sekmesindedir."],
+        ["Arka planı değiştirmek", 2, "Arka planı biçimlendir Tasarım sekmesindedir."],
         ["Yazım hatalarını bulmak", 3, "Yazım denetimi Gözden Geçir sekmesindedir (F7)."],
-        ["Kelime sayısına bakmak", 3, "Sözcük Sayısı Gözden Geçir sekmesindedir."]
+        ["Yorum eklemek", 3, "Yorumlar Gözden Geçir sekmesindedir."]
       ] },
-    { baslik: "Ölçütler: Bu belge ölçüte uyuyor mu?", ipucu: "Kontrol listesini hatırla: içerik, düzen, okunurluk, ekler, yazım, dosya.",
+    { baslik: "Ölçütler: Bu dosya ölçüte uyuyor mu?", ipucu: "Kontrol listesini hatırla: içerik, düzen, okunurluk, ekler, yazım, dosya.",
       gruplar: ["Ölçüte uygun", "Geliştirilmeli"],
       kartlar: [
-        ["Başlık büyük ve ortada", 0, "Başlık belirgin olunca belge düzenli görünür."],
-        ["Her bölümün kısa bir alt başlığı var", 0, "Alt başlıklar bölümleri ayırır."],
-        ["Resmin altında kaynağı yazıyor", 0, "Kaynak yazmak başkasının emeğine saygıdır."],
-        ["Dosya adı 5A_Ayse_Bulten.docx", 0, "Ad, kimin ve ne olduğunu söylüyor."],
+        ["Her slaytın kısa bir başlığı var", 0, "Başlık slaytın ne anlattığını söyler."],
+        ["Son slaytta kaynaklar yazıyor", 0, "Kaynak yazmak başkasının emeğine saygıdır."],
+        ["Bir slaytta 3-4 kısa madde", 0, "Az yazı arkadan da okunur."],
+        ["Dosya adı 5A_Ayse_Tasarruf.pptx", 0, "Ad, kimin ve ne olduğunu söylüyor."],
         ["Sarı zemine beyaz yazı", 1, "Açık zemine koyu yazı daha kolay okunur."],
         ["Altı kırmızı çizili kelimeler duruyor", 1, "Yazım hataları düzeltilmeli."],
-        ["Konuyla ilgisi olmayan resim", 1, "Resim belgenin konusunu anlatmalı."],
-        ["Dosya adı yeni_belge1.docx", 1, "Bu adla dosyanın ne olduğu anlaşılmaz."]
+        ["Slaytı dolduran uzun paragraf", 1, "Uzun yazı slaytta okunmaz."],
+        ["Dosya adı Sunu1.pptx", 1, "Bu adla dosyanın ne olduğu anlaşılmaz."]
       ] },
-    { baslik: "Kaydetme: .docx mi, .pdf mi?", ipucu: "Belgeyi değiştirmeye devam edecek misin, yoksa değişmeden paylaşılacak mı?",
-      gruplar: [".docx", ".pdf"],
+    { baslik: "Kaydetme: .pptx mi, .pdf mi?", ipucu: "Dosyayı değiştirmeye devam edecek misin, yoksa değişmeden paylaşılacak mı?",
+      gruplar: [".pptx", ".pdf"],
       kartlar: [
-        ["Yarın yazmaya devam edeceğim", 0, "Düzenlemeye devam etmek için .docx kaydederiz."],
-        ["Arkadaşımın önerisiyle düzelteceğim", 0, "Değiştireceğimiz belge .docx kalır."],
-        ["Başlığın rengini sonra değiştireceğim", 0, ".docx dosyası düzenlenebilir."],
-        ["Panoya asılmak üzere yazdırılacak", 1, "PDF her yerde aynı görünür."],
+        ["Yarın yazmaya devam edeceğim", 0, "Düzenlemeye devam etmek için .pptx kaydederiz."],
+        ["Arkadaşımın önerisiyle düzelteceğim", 0, "Değiştireceğimiz dosya .pptx kalır."],
+        ["Bir slayt daha ekleyeceğim", 0, ".pptx dosyası düzenlenebilir."],
+        ["Panoya asılmak için yazdırılacak", 1, "PDF her yerde aynı görünür."],
         ["Öğretmene değişmeden gönderilecek", 1, "PDF değiştirilemez."],
         ["Her bilgisayarda aynı görünmeli", 1, "PDF her bilgisayarda aynı açılır."]
       ] }
   ] },
 
   notebook: [
-    { t: "Belge hazırlamadan önce <mark>planlarım</mark>: Amaç ne, kim okuyacak, hangi bölümler olacak?", b: "a" },
-    { t: "Word'de <mark>Giriş</mark> sekmesinden biçimlendirir, <mark>Ekle</mark> sekmesinden resim, tablo ve sayfa numarası eklerim.", b: "a" },
-    { t: "<mark>Düzen</mark> sekmesinden kenar boşluğu ve sayfa yönünü ayarlarım. <mark>F7</mark> ile yazım hatalarını bulurum.", b: "a" },
-    { t: "Belgemi <mark>.docx</mark> (düzenlemek için) ve <mark>.pdf</mark> (paylaşmak için) olarak kaydederim.", b: "a" },
-    { t: "Belgemi <mark>ölçütlerle</mark> değerlendiririm: içerik, düzen, okunurluk, ekler, yazım, dosya. Arkadaşıma <mark>2 yıldız 1 dilek</mark> yazarım.", b: "b" }
+    { t: "Dosya hazırlamadan önce <mark>planlarım</mark>: Amaç ne, kim izleyecek, kaç slayt ve hangi slaytlar olacak?", b: "a" },
+    { t: "PowerPoint'te <mark>Giriş</mark> sekmesinden yeni slayt açar ve yazıyı biçimlendiririm. <mark>Ekle</mark> sekmesinden resim, tablo ve slayt numarası eklerim.", b: "a" },
+    { t: "<mark>Tasarım</mark> sekmesinden tema seçerim. <mark>F7</mark> ile yazım hatalarını bulurum, <mark>F5</mark> ile dosyamı baştan izlerim.", b: "a" },
+    { t: "Dosyamı <mark>.pptx</mark> (düzenlemek için) ve <mark>.pdf</mark> (paylaşmak için) olarak kaydederim.", b: "a" },
+    { t: "Dosyamı <mark>ölçütlerle</mark> değerlendiririm: içerik, düzen, okunurluk, ekler, yazım, dosya. Arkadaşıma <mark>2 yıldız 1 dilek</mark> yazarım.", b: "b" }
   ],
 
   // Deftere yaz: öğretmenin verdiği ders notu, düz beyaz A4 sayfa (assets/defter-sayfa.js).
   defterSayfa: [
-    { h: "Belgemi planlıyorum" },
+    { h: "Dosyamı planlıyorum" },
     { dl: [
-      ["Amaç", "Belge ne için? Bülten, ödev, davetiye, mektup."],
-      ["Okuyucu", "Kim okuyacak? Arkadaşlar, aileler, öğretmenler."],
-      ["Bölümler", "Başlık, alt başlıklar, paragraflar, resim, tablo."],
+      ["Amaç", "Dosya ne için? Bir konuyu anlatmak, tanıtmak, duyurmak."],
+      ["İzleyici", "Kim izleyecek? Arkadaşlar, aileler, öğretmenler."],
+      ["Slaytlar", "Kapak, içerik, tablolu slayt, kaynak slaytı."],
       ["Bilgi ve kaynak", "Bilgi doğru mu? Nereden aldım?"]
     ] },
-    { h: "Belgemi geliştiriyorum" },
-    { tablo: { bas: ["İş", "Word'de nerede?"], satir: [
-      ["Yazı tipi, boyut, renk, hizalama, madde işareti", "Giriş sekmesi"],
-      ["Resim", "Ekle → Resimler → Bu Cihaz, sonra Metni Kaydır"],
+    { h: "Dosyamı geliştiriyorum" },
+    { tablo: { bas: ["İş", "PowerPoint'te nerede?"], satir: [
+      ["Yeni slayt, yazı tipi, boyut, renk, hizalama", "Giriş sekmesi"],
+      ["Resim", "Ekle → Resimler → Bu Cihaz"],
       ["Tablo", "Ekle → Tablo"],
-      ["Sayfa numarası", "Ekle → Sayfa Numarası"],
-      ["Kenar boşlukları, sayfa yönü", "Düzen sekmesi"],
-      ["Yazım denetimi", "Gözden Geçir → Yazım (F7)"]
+      ["Slayt numarası", "Ekle → Slayt Numarası → Tümüne Uygula"],
+      ["Tema, arka plan", "Tasarım sekmesi"],
+      ["Yazım denetimi", "Gözden Geçir → Yazım Denetimi (F7)"],
+      ["Slayt gösterisi", "F5 (baştan başlatır)"]
     ] } },
-    { ul: ["Başlık büyük ve ortada, metin 12-14 boyutunda olur.", "Az ve uyumlu renk kullanırım: açık zemine koyu yazı.", "Her bölüme kısa bir alt başlık yazarım.", "Kırmızı dalgalı çizgi yazım hatası olabilir, kontrol ederim."] },
+    { ul: ["Her slaytın kısa bir başlığı olur.", "Bir slayta 3-4 kısa madde yazarım, uzun paragraf yazmam.", "Az ve uyumlu renk kullanırım: açık zemine koyu yazı.", "Kırmızı dalgalı çizgi yazım hatası olabilir, kontrol ederim."] },
     { cols: [
-      ["<b>.docx</b>", "Düzenlemeye devam ederim.", "Dosya → Farklı Kaydet", "Ctrl + S ile sık sık kaydederim."],
+      ["<b>.pptx</b>", "Düzenlemeye devam ederim.", "Dosya → Farklı Kaydet", "Ctrl + S ile sık sık kaydederim."],
       ["<b>.pdf</b>", "Değiştirilemez, her yerde aynı görünür.", "Farklı Kaydet → Kayıt türü: PDF", "Paylaşmak ve yazdırmak için."]
     ] },
-    { p: "Dosya adı örneği: <b>5A_Ayse_Bulten.docx</b>. Pardus'ta LibreOffice Writer'da aynı işler <b>Biçim, Ekle, Tablo</b> menülerinde, yazım denetimi <b>Araçlar</b> menüsündedir (F7). Writer belgeyi <b>.odt</b> olarak kaydeder." },
-    { h: "Belgemi değerlendiriyorum" },
+    { p: "Dosya adı örneği: <b>5A_Ayse_Tasarruf.pptx</b>. Pardus'ta LibreOffice Impress'te yeni slayt <b>Slayt</b> menüsünde, resim ve tablo <b>Ekle</b> menüsünde, yazım denetimi <b>Araçlar</b> menüsündedir (F7). Impress dosyayı <b>.odp</b> olarak kaydeder." },
+    { h: "Dosyamı değerlendiriyorum" },
     { tablo: { bas: ["Ölçüt", "Kendime sorarım"], satir: [
       ["İçerik", "Konuya uygun mu, bilgiler doğru mu?"],
-      ["Düzen", "Başlık, alt başlık ve paragraflar belirgin mi?"],
-      ["Okunurluk", "Yazı tipi sade, boyut yeterli, renkler okunuyor mu?"],
-      ["Ekler", "Resim ve tablo konuyla ilgili mi, kaynağı yazılı mı?"],
+      ["Düzen", "Her slaytın başlığı var mı, sıra mantıklı mı?"],
+      ["Okunurluk", "Yazı az ve büyük mü, renkler okunuyor mu?"],
+      ["Ekler", "Resim ve tablo konuyla ilgili mi, kaynak slaytı var mı?"],
       ["Yazım", "Yazım hatası yok mu, noktalama doğru mu?"],
       ["Dosya", "Anlaşılır adla kaydettim mi, PDF'si var mı?"]
     ] } },
-    { p: "<b>Akran değerlendirmesi: 2 yıldız, 1 dilek.</b> Arkadaşımın belgesinde beğendiğim iki şeyi ve geliştirebileceği bir şeyi nazikçe yazarım. Örnek: \"Başlığın daha büyük olursa uzaktan okunur.\"" }
+    { p: "<b>Akran değerlendirmesi: 2 yıldız, 1 dilek.</b> Arkadaşımın dosyasında beğendiğim iki şeyi ve geliştirebileceği bir şeyi nazikçe yazarım. Örnek: \"Başlığın daha büyük olursa arkadan da okunur.\"" }
   ],
 
   // Oyun bölümü şu an kapalı (app.js EK_BOLUM); açılırsa balon oyunu çıkar.
   sort: {
     title: "Hangi sekmede?",
-    intro: "Her işi Word'deki doğru sekmeye yerleştir.",
+    intro: "Her işi PowerPoint'teki doğru sekmeye yerleştir.",
     oyun: "balon",
     b: "a",
-    cats: ["Giriş", "Ekle", "Düzen", "Gözden Geçir"],
+    cats: ["Giriş", "Ekle", "Tasarım", "Gözden Geçir"],
     items: [
-      { t: "Başlığı ortala", c: 0 }, { t: "Yazıyı kalın yap", c: 0 },
+      { t: "Yeni slayt aç", c: 0 }, { t: "Başlığı ortala", c: 0 },
       { t: "Resim koy", c: 1 }, { t: "Tablo ekle", c: 1 },
-      { t: "Kenar boşluğu", c: 2 }, { t: "Sayfayı yatay çevir", c: 2 },
-      { t: "Yazım denetimi", c: 3 }, { t: "Kelime sayısı", c: 3 }
+      { t: "Tema seç", c: 2 }, { t: "Arka planı değiştir", c: 2 },
+      { t: "Yazım denetimi", c: 3 }, { t: "Yorum ekle", c: 3 }
     ]
   },
 
   activities: {
     lab: {
-      title: "Sınıf bültenim",
-      goal: "Önce sitede kartları gruplara yerleştir. Sonra Word'de tek sayfalık bir bülten hazırla, ölçütlerle değerlendir ve arkadaşının önerisiyle geliştir.",
+      title: "Damla Damla Tasarruf dosyam",
+      goal: "Önce sitede kartları gruplara yerleştir. Sonra PowerPoint'te dört slaytlık bir dosya geliştir, ölçütlerle değerlendir ve arkadaşının önerisiyle düzelt.",
       needs: ["Her öğrenciye ya da her iki öğrenciye bir bilgisayar", "9. ya da 10. haftada kaydedilen resim (yoksa Paint'te yeni bir çizim)"],
       b: ["a", "b"],
       steps: [
-        "Etkinlik bölümündeki üç turu bitir: sekmeler, ölçütler, .docx mi .pdf mi.",
-        { t: "Microsoft Word'ü aç ve boş bir belge başlat.", windows: "Başlat menüsüne Word yaz, Microsoft Word'ü aç, Boş belge'ye tıkla.", pardus: "Pardus'ta Word yoksa Uygulamalar → Ofis → LibreOffice Writer'ı aç. Adımlar aynıdır." },
-        "Bülteninin başlığını yaz (örnek: Damla Damla Tasarruf). Altına iki alt başlık ve her birinin altına 2-3 cümle yaz.",
-        { t: "Başlığı büyüt, renklendir ve ortala. Alt başlıkları kalın yap.", windows: "Giriş sekmesinde boyut kutusuna 28 yaz, renk düğmesinden bir renk seç, Ortala düğmesine bas (Ctrl + E). Kalın için Ctrl + B.", pardus: "Biçimlendirme çubuğunda boyut kutusuna 28 yaz, yazı rengi düğmesinden bir renk seç, Ortala düğmesine bas (Ctrl + E). Kalın için Ctrl + B." },
-        { t: "Kendi resmini ekle ve metnin yanına yerleştir. Altına \"Görsel: kendi çizimim\" yaz.", windows: "Ekle → Resimler → Bu Cihaz'a bas, resmini seç. Resmi seçince çıkan Metni Kaydır düğmesinden Kare'yi seç.", pardus: "Ekle → Görüntü'ye bas, resmini seç. Resme sağ tıkla → Kaydır → Sayfa Kaydırma'yı seç." },
-        { t: "İki sütunlu, üç satırlı bir tablo ekle: Nerede? ve Ne yaparım? Sonra sayfanın altına sayfa numarası koy.", windows: "Ekle → Tablo'ya bas, 2 x 3 kareyi seç. Sayfa numarası için Ekle → Sayfa Numarası → Sayfanın Altı.", pardus: "Tablo → Tablo Ekle'ye bas, 2 sütun 3 satır yaz. Sayfa numarası için Ekle → Sayfa Numarası." },
-        { t: "Yazım denetimi yap, sonra belgeni 5A_Adin_Bulten adıyla kaydet ve PDF'sini de al.", windows: "F7'ye bas ve önerilere bak. Dosya → Farklı Kaydet ile Belgeler'e kaydet. PDF için Kayıt türü listesinden PDF'yi seç.", pardus: "F7'ye bas ve önerilere bak. Dosya → Farklı Kaydet ile Belgeler'e kaydet. PDF için Dosya → PDF Olarak Dışa Aktar." },
-        "Ölçütlerle kendine bak. Sonra yanındaki arkadaşınla bilgisayar değiştirin, birbirinize 2 yıldız 1 dilek söyleyin.",
-        "Arkadaşının dileğine göre belgende bir şeyi düzelt ve Ctrl + S ile yeniden kaydet."
+        "Etkinlik bölümündeki üç turu bitir: sekmeler, ölçütler, .pptx mi .pdf mi.",
+        { t: "PowerPoint'i aç ve boş bir sunu başlat.", windows: "Başlat'a PowerPoint yaz, Microsoft PowerPoint'i aç, Boş Sunu'ya tıkla.", pardus: "Pardus'ta PowerPoint yoksa Uygulamalar → Ofis → LibreOffice Impress'i aç. Adımlar aynıdır." },
+        { t: "Dört slaytı planla: kapak, içerik, tablolu slayt, kaynak slaytı. Kapak slaytına Damla Damla Tasarruf başlığını ve adını yaz. Üç yeni slayt aç ve her birine kısa bir başlık yaz.", windows: "Giriş → Yeni Slayt'a üç kez bas. Başlık kutusuna tıklayıp yaz.", pardus: "Slayt → Yeni Slayt'a üç kez bas. Başlık kutusuna tıklayıp yaz." },
+        { t: "Bir tema seç. İçerik slaytına 3-4 kısa madde yaz, başlığı büyüt ve renklendir.", windows: "Tasarım sekmesinden bir tema seç. Giriş sekmesinde boyut kutusuna 40 yaz, renk düğmesinden bir renk seç.", pardus: "Sağdaki Ana Sayfalar panelinden bir tasarım seç. Biçimlendirme çubuğunda boyut kutusuna 40 yaz, yazı rengini seç." },
+        { t: "İçerik slaytına kendi resmini ekle. Altına \"Görsel: kendi çizimim\" yaz.", windows: "Ekle → Resimler → Bu Cihaz'a bas, resmini seç, köşesinden tutup boyutunu ayarla.", pardus: "Ekle → Görüntü'ye bas, resmini seç, köşesinden tutup boyutunu ayarla." },
+        { t: "Üçüncü slayta iki sütunlu, üç satırlı bir tablo ekle: Nerede? ve Ne yaparım? Sonra tüm slaytlara slayt numarası koy.", windows: "Ekle → Tablo'ya bas, 2 x 3 kareyi seç. Slayt numarası için Ekle → Slayt Numarası, kutuyu işaretle, Tümüne Uygula.", pardus: "Ekle → Tablo'ya bas, 2 sütun 3 satır yaz. Slayt numarası için Ekle → Slayt Numarası, kutuyu işaretle, Tümüne Uygula." },
+        { t: "Son slayta kaynaklarını yaz. Yazım denetimi yap, sonra dosyanı 5A_Adin_Tasarruf adıyla kaydet ve PDF'sini de al.", windows: "F7'ye bas ve önerilere bak. Dosya → Farklı Kaydet ile Belgeler'e kaydet. PDF için Kayıt türü listesinden PDF'yi seç.", pardus: "F7'ye bas ve önerilere bak. Dosya → Farklı Kaydet ile Belgeler'e kaydet. PDF için Dosya → PDF Olarak Dışa Aktar." },
+        "F5 ile dosyanı baştan izle ve ölçütlerle kendine bak. Sonra yanındaki arkadaşınla bilgisayar değiştirin, birbirinize 2 yıldız 1 dilek söyleyin.",
+        "Arkadaşının dileğine göre dosyanda bir şeyi düzelt ve Ctrl + S ile yeniden kaydet."
       ]
     },
     tahta: {
-      title: "Sınıfça bülten, sınıfça değerlendirme",
-      goal: "Kart gruplamayı tahtada yap, sonra Word'de sınıfça bir bülten geliştir ve ölçütlerle değerlendir.",
-      needs: ["Etkileşimli tahta ya da projeksiyon", "Tahtadaki bilgisayarda Word ya da LibreOffice Writer"],
+      title: "Sınıfça dosya, sınıfça değerlendirme",
+      goal: "Kart gruplamayı tahtada yap, sonra PowerPoint'te sınıfça dört slaytlık bir dosya geliştir ve ölçütlerle değerlendir.",
+      needs: ["Etkileşimli tahta ya da projeksiyon", "Tahtadaki bilgisayarda PowerPoint ya da LibreOffice Impress"],
       b: ["a", "b"],
       steps: [
         "Öğretmen Etkinlik bölümündeki kart gruplamayı tahtada açar. Sıra grupları her kart için 20 saniye konuşur, bir gönüllü yerleştirir.",
-        "Sınıf bültenin konusunu, okuyucusunu ve bölümlerini söyler. Öğretmen tahtanın kenarına plan olarak yazar.",
-        "Gönüllüler sırayla gelir: Biri başlığı yazıp ortalar, biri alt başlık ekler, biri bir paragraf yazar.",
-        "Bir gönüllü Ekle sekmesinden tablo ekler, sınıf tabloya ne yazılacağını söyler. Başka bir gönüllü sayfa numarası koyar.",
-        "Bir gönüllü F7 ile yazım denetimi yapar. Sınıf kırmızı çizili kelimeleri birlikte düzeltir.",
+        "Sınıf dosyanın konusunu, izleyicisini ve dört slaytını söyler. Öğretmen tahtanın kenarına plan olarak yazar.",
+        "Gönüllüler sırayla gelir: Biri kapak slaytını yazar, biri yeni slayt açıp başlık yazar, biri tema seçer.",
+        "Bir gönüllü Ekle sekmesinden tablo ekler, sınıf tabloya ne yazılacağını söyler. Başka bir gönüllü slayt numarası koyar.",
+        "Bir gönüllü F7 ile yazım denetimi yapar. Sınıf kırmızı çizili kelimeleri birlikte düzeltir, sonra F5 ile dosya baştan izlenir.",
         "Sınıf altı ölçütü tek tek okur. Her ölçüt için parmakla 1 (geliştirilmeli) ya da 2 (uygun) gösterilir, 1 çıkan ölçüt birlikte düzeltilir."
       ]
     },
     kagit: {
-      title: "Bülten taslağı ve akran değerlendirmesi",
-      goal: "Kâğıtta bir bülten planla ve taslağını çiz, arkadaşının taslağını ölçütlerle değerlendir.",
+      title: "Slayt taslağı ve akran değerlendirmesi",
+      goal: "Kâğıtta dört slaytlık bir dosya planla ve slaytlarını çiz, arkadaşının taslağını ölçütlerle değerlendir.",
       needs: ["Yazdırılmış çalışma kâğıdı", "Boya kalemleri"],
       b: ["a", "b"],
       steps: [
-        "Çalışma kâğıdının 1. görevinde bülteninin amacını, okuyucusunu ve bölümlerini yaz.",
-        "2. görevdeki kutuya bülteninin taslağını çiz: başlık, iki alt başlık, resim yeri, tablo ve sayfa numarası.",
-        "Taslağının yanına oklarla not düş: Bu işi Word'de hangi sekmeyle yaparsın?",
+        "Çalışma kâğıdının 1. görevinde dosyanın amacını, izleyicisini ve dört slaytını yaz.",
+        "2. görevdeki kutuyu dörde böl ve slaytlarını çiz: kapak, içerik, tablolu slayt, kaynak slaytı. Her slayta başlık ve slayt numarası koy.",
+        "Taslağının yanına oklarla not düş: Bu işi PowerPoint'te hangi sekmeyle yaparsın?",
         "Sıra arkadaşınla kâğıtları değiştirin. 3. görevdeki ölçütlerle arkadaşının taslağına bak.",
         "4. görevde arkadaşına 2 yıldız 1 dilek yaz. Kâğıdını geri al ve dileğe göre taslağında bir şeyi düzelt."
       ],
       sheet: [
-        { h: "1. Bültenimin planı: Amacı ne, kim okuyacak, hangi bölümler olacak?", type: "lines", n: 3 },
-        { h: "2. Bülten taslağım", type: "box", height: 200 },
-        { h: "3. Arkadaşımın taslağı ölçüte uyuyor mu? Evet ya da Hayır yaz.", type: "table", head: ["Ölçüt", "Evet / Hayır"], rows: [["Başlık büyük ve ortada mı?", ""], ["Bölümlerin alt başlığı var mı?", ""], ["Resim konuyla ilgili mi?", ""], ["Tablo bilgiyi düzenli gösteriyor mu?", ""]] },
+        { h: "1. Dosyamın planı: Amacı ne, kim izleyecek, hangi slaytlar olacak?", type: "lines", n: 3 },
+        { h: "2. Slayt taslağım (kutuyu dörde böl: kapak, içerik, tablo, kaynak)", type: "box", height: 220 },
+        { h: "3. Arkadaşımın taslağı ölçüte uyuyor mu? Evet ya da Hayır yaz.", type: "table", head: ["Ölçüt", "Evet / Hayır"], rows: [["Her slaytın başlığı var mı?", ""], ["Slaytlarda yazı az ve kısa mı?", ""], ["Resim konuyla ilgili mi?", ""], ["Kaynak slaytı var mı?", ""]] },
         { h: "4. Arkadaşıma 2 yıldız 1 dilek", type: "lines", n: 3 }
       ]
     }
@@ -195,44 +196,44 @@ BD.lesson({
 
   diff: {
     destek: { who: "Etkinlikte zorlanan öğrenciler için", items: [
-      "İstiklal Marşı'nın ilk iki kıtasını Word'de yaz. Başlığı büyüt ve ortala, kıtaların arasına boş satır bırak.",
-      "Bültenin yalnızca başlık, bir paragraf ve bir resimden oluşsun.",
+      "İstiklal Marşı'nın ilk iki kıtasını PowerPoint'te iki slayta yaz: her slayta bir kıta. Başlığı büyüt ve ortala.",
+      "Dosyan yalnızca kapak, bir içerik slaytı ve bir resimden oluşsun.",
       "Ölçütlerden yalnızca üçüne bak: başlık, okunurluk, yazım."
     ] },
     zengin: { who: "Etkinliği erken bitiren öğrenciler için", items: [
-      "3 Aralık Dünya Engelliler Günü için 3 sayfalık bir dergi hazırla: kapak, bir yazı ve bir tablo. Her sayfaya sayfa numarası koy.",
-      "Bültenine madde işaretli bir \"Tasarruf ipuçları\" listesi ekle.",
-      "Sayfanın yönünü yatay yap ve bülteni iki sütuna böl (Düzen → Sütunlar). Hangisi daha okunaklı oldu?"
+      "3 Aralık Dünya Engelliler Günü için 3 sayfalık (3 slaytlık) bir dergi hazırla: kapak, bir yazı ve bir tablo. Her slayta slayt numarası koy.",
+      "Dosyana madde işaretli bir \"Tasarruf ipuçları\" slaytı ekle.",
+      "Slaytlar arasına geçiş ekle (Geçişler sekmesi). Hepsine aynı geçişi uygula; çok fazla hareket dikkati dağıtır mı?"
     ] }
   },
 
   quiz: [
-    { q: "Bir belge hazırlarken ilk ne yaparız?", o: ["Renkleri seçeriz", "Amacını ve okuyucusunu düşünürüz", "PDF olarak kaydederiz"], a: 1, b: "a", hint: "Yazmaya başlamadan önce neyi bilmemiz gerekir?", why: "Belgenin ne için olduğunu ve kimin okuyacağını bilirsek bölümleri doğru planlarız." },
-    { q: "Word'de belgeye tablo eklemek için hangi sekmeyi açarız?", o: ["Ekle", "Düzen", "Giriş"], a: 0, b: "a", hint: "Belgeye yeni bir şey konuyor.", why: "Resim, tablo ve sayfa numarası Ekle sekmesinden eklenir." },
-    { q: "Belgeyi kimse değiştiremesin ve her yerde aynı görünsün istiyorsun. Hangi biçimde kaydedersin?", o: [".docx", ".txt", ".pdf"], a: 2, b: "a", hint: "Paylaşmak ve yazdırmak için hangi biçimi kullanıyorduk?", why: "PDF değiştirilemez ve her bilgisayarda aynı görünür." },
-    { q: "Bir kelimenin altında kırmızı dalgalı çizgi var. Ne yaparsın?", o: ["Kelimeyi kontrol eder, yanlışsa düzeltirim", "Yazı rengini değiştiririm", "Belgeyi kapatırım"], a: 0, b: "b", hint: "Bu çizgi neyi haber verir?", why: "Kırmızı dalgalı çizgi yazım hatası olabileceğini gösterir." },
-    { q: "Arkadaşının belgesine bir dilek yazacaksın. Hangisi uygun?", o: ["Belgen çok kötü olmuş.", "Başlığın daha büyük olursa uzaktan okunur.", "Benimki daha güzel."], a: 1, b: "b", hint: "Dilek, nazik ve işe yarar bir öneridir.", why: "Öneriyi nazikçe ve bir ölçüte bakarak söyleriz." }
+    { q: "Bir dosya hazırlarken ilk ne yaparız?", o: ["Temayı seçeriz", "Amacını ve izleyicisini düşünürüz", "PDF olarak kaydederiz"], a: 1, b: "a", hint: "Yazmaya başlamadan önce neyi bilmemiz gerekir?", why: "Dosyanın ne için olduğunu ve kimin izleyeceğini bilirsek slaytları doğru planlarız." },
+    { q: "PowerPoint'te slayta tablo eklemek için hangi sekmeyi açarız?", o: ["Ekle", "Tasarım", "Giriş"], a: 0, b: "a", hint: "Slayta yeni bir şey konuyor.", why: "Resim, tablo ve slayt numarası Ekle sekmesinden eklenir." },
+    { q: "Dosyayı kimse değiştiremesin ve her yerde aynı görünsün istiyorsun. Hangi biçimde kaydedersin?", o: [".pptx", ".txt", ".pdf"], a: 2, b: "a", hint: "Paylaşmak ve yazdırmak için hangi biçimi kullanıyorduk?", why: "PDF değiştirilemez ve her bilgisayarda aynı görünür." },
+    { q: "Bir kelimenin altında kırmızı dalgalı çizgi var. Ne yaparsın?", o: ["Kelimeyi kontrol eder, yanlışsa düzeltirim", "Temayı değiştiririm", "Dosyayı kapatırım"], a: 0, b: "b", hint: "Bu çizgi neyi haber verir?", why: "Kırmızı dalgalı çizgi yazım hatası olabileceğini gösterir." },
+    { q: "Arkadaşının dosyasına bir dilek yazacaksın. Hangisi uygun?", o: ["Dosyan çok kötü olmuş.", "Başlığın daha büyük olursa arkadan da okunur.", "Benimki daha güzel."], a: 1, b: "b", hint: "Dilek, nazik ve işe yarar bir öneridir.", why: "Öneriyi nazikçe ve bir ölçüte bakarak söyleriz." }
   ],
 
   crossword: [
-    { a: "Bülten", c: "Sınıf panosuna astığımız tek sayfalık belge" },
+    { a: "Slayt", c: "Sunudaki her bir sayfa" },
     { a: "Tablo", c: "Ekle sekmesinden eklenen satır ve sütunlar" },
-    { a: "Ekle", c: "Resim ve sayfa numarası bu sekmede" },
-    { a: "Düzen", c: "Kenar boşlukları bu sekmede" },
-    { a: "Ölçüt", c: "Belgeyi değerlendirirken baktığımız kural" },
+    { a: "Ekle", c: "Resim ve slayt numarası bu sekmede" },
+    { a: "Tema", c: "Tasarım sekmesinden seçilen hazır renk ve yazı uyumu" },
+    { a: "Ölçüt", c: "Dosyayı değerlendirirken baktığımız kural" },
     { a: "Dilek", c: "2 yıldız 1 ...: akran değerlendirmesi" },
-    { a: "Başlık", c: "Belgenin en üstündeki büyük, ortalanmış yazı" },
-    { a: "Tasarruf", c: "Bültenimizin konusu: damla damla ..." }
+    { a: "Başlık", c: "Her slaytın en üstündeki kısa yazı" },
+    { a: "Tasarruf", c: "Dosyamızın konusu: damla damla ..." }
   ],
 
   assessment: {
     tool: "Dijital değerlendirme ölçeği (6 ölçüt) ve akran değerlendirmesi (2 yıldız 1 dilek)",
     items: [
-      "Belgenin amacını, okuyucusunu ve bölümlerini planlar. (a)",
-      "Word'de metni biçimlendirir: başlık, alt başlık, hizalama, renk. (a)",
-      "Belgeye resim, tablo ve sayfa numarası ekler; .docx ve PDF olarak kaydeder. (a)",
-      "Belgesini içerik, düzen, okunurluk, ekler, yazım ve dosya ölçütleriyle değerlendirir. (b)",
-      "Arkadaşının belgesine nazik ve ölçüte dayalı bir öneri yazar, aldığı öneriyle belgesini geliştirir. (b)",
+      "Dosyanın amacını, izleyicisini ve slaytlarını planlar. (a)",
+      "PowerPoint'te slayt ekler ve metni biçimlendirir: başlık, tema, boyut, renk. (a)",
+      "Dosyaya resim, tablo ve slayt numarası ekler; .pptx ve PDF olarak kaydeder. (a)",
+      "Dosyasını içerik, düzen, okunurluk, ekler, yazım ve dosya ölçütleriyle değerlendirir. (b)",
+      "Arkadaşının dosyasına nazik ve ölçüte dayalı bir öneri yazar, aldığı öneriyle dosyasını geliştirir. (b)",
       "Her ölçüt 3 düzeyde puanlanır: 3 tam, 2 kısmen, 1 geliştirilmeli."
     ]
   },
@@ -240,21 +241,21 @@ BD.lesson({
   // Ders planı (öğretmende): sıra Sunum → Etkinlik → Deftere yaz. Değerlendirme soruları sunumun sonunda.
   flow: [
     { part: "1. ders" },
-    { m: 5, h: "Dikkat çekme", d: "Sınıf bülteni panoya asılacak (2. slayt): iyi bir belge nasıl olur? Dersin konuları (3. slayt)." },
-    { m: 8, h: "Belgemi planlıyorum", d: "Amaç, okuyucu, bölümler, bilgi ve kaynak; örnek bültenin bölümleri (4-6. slayt)." },
-    { m: 17, h: "Belgemi geliştiriyorum", d: "Biçimlendirme, ekleme, sayfa düzeni ve yazım denetimi, Word sekmeleri (7-11. slayt). Eşleştirme: bir gönüllü tahtada kartları sürükler (12. slayt). .docx ve PDF (13. slayt)." },
-    { m: 10, h: "Belgemi değerlendiriyorum", d: "Altı ölçüt ve 2 yıldız 1 dilek (14-16. slayt). Sunum sonundaki 4 soru ve öz değerlendirme (17-22. slayt)." },
+    { m: 5, h: "Dikkat çekme", d: "Sınıfça bir konu anlatılacak (2. slayt): iyi bir dosya nasıl hazırlanır? Dersin konuları (3. slayt)." },
+    { m: 8, h: "Dosyamı planlıyorum", d: "Amaç, izleyici, slaytlar, bilgi ve kaynak; örnek dosyanın dört slaytı (4-6. slayt)." },
+    { m: 17, h: "Dosyamı geliştiriyorum", d: "Biçimlendirme, ekleme, slayt düzeni, yazım denetimi ve PowerPoint sekmeleri (7-11. slayt). Eşleştirme: bir gönüllü tahtada kartları sürükler (12. slayt). .pptx ve PDF (13. slayt)." },
+    { m: 10, h: "Dosyamı değerlendiriyorum", d: "Altı ölçüt ve 2 yıldız 1 dilek (14-16. slayt). Sunum sonundaki 4 soru ve öz değerlendirme (17-22. slayt)." },
     { part: "2. ders" },
-    { m: 3, h: "Karşılaştırma", d: "Word ve LibreOffice Writer (23. slayt), uygulama adımları (24-25. slayt)." },
-    { m: 29, h: "Etkinlik", d: "Sınıf ortamına göre kart gruplama ve sınıf bülteni (laboratuvar), sınıfça bülten (tahta) ya da bülten taslağı (bilgisayarsız sınıf). Son 8 dakika akran değerlendirmesi ve düzeltme." },
+    { m: 3, h: "Karşılaştırma", d: "PowerPoint ve LibreOffice Impress (23. slayt), uygulama adımları (24-25. slayt)." },
+    { m: 29, h: "Etkinlik", d: "Sınıf ortamına göre kart gruplama ve Damla Damla Tasarruf dosyası (laboratuvar), sınıfça dosya (tahta) ya da slayt taslağı (bilgisayarsız sınıf). Son 8 dakika akran değerlendirmesi ve düzeltme." },
     { m: 8, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. Bitiremeyenler evde tamamlar." }
   ],
 
   teacherNotes: [
-    "Bu hafta 11. haftanın devamıdır; uygulama Microsoft Word ile yapılır. Pardus laboratuvarında Word yoksa aynı adımlar LibreOffice Writer'da yapılır, yönergeler Pardus satırlarında yazılıdır.",
+    "Bu hafta 11. haftanın devamıdır. Öğretmenin isteğiyle uygulama Microsoft PowerPoint ile yapılır; kazanım (BTY.5.2.5) aynıdır: öğrenci bir dosya oluşturur ve ölçütlerle değerlendirir. Pardus laboratuvarında PowerPoint yoksa aynı adımlar LibreOffice Impress'te yapılır, yönergeler Pardus satırlarında yazılıdır.",
     "Öğrenciler resim olarak 9. haftada kaydettikleri İlk Görsel Çalışmam.png ya da 10. haftadaki afişlerini kullanabilir. İnternetten resim indirilmez.",
     "Yıllık plandaki destekleme etkinliği (İstiklal Marşı'nın ilk iki kıtası) ve zenginleştirme etkinliği (3 Aralık Dünya Engelliler Günü dergisi) farklılaştırma kartlarına konmuştur.",
-    "Akran değerlendirmesinde öğrencilere önce nazik öneri örnekleri verin. Öneriler belgeye yöneliktir, kişiye değil.",
-    "Bültenlerin PDF'leri sınıf panosu için yazdırılabilir. Okul bilgisayarlarında Derin Dondurucu varsa dosyaları ders bitmeden toplayın."
+    "Akran değerlendirmesinde öğrencilere önce nazik öneri örnekleri verin. Öneriler dosyaya yöneliktir, kişiye değil.",
+    "Dosyaların PDF'leri sınıf panosu için yazdırılabilir. Okul bilgisayarlarında Derin Dondurucu varsa dosyaları ders bitmeden toplayın."
   ]
 });
