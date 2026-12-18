@@ -16,6 +16,24 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · 5. sınıf 7-11. hafta sunumları (Kadem, Claude ile)
+**Ne yapıldı**
+- Kadem'in eski sunumlarının içeriğiyle tools/deste düzeninde yeni desteler: 7. hafta Yazılım (5-1-5-isletim-sistemi-sorunlar), 8. hafta Dosya ve Klasör Yönetimi (5-1-6-dosya-klasor), 9. hafta Görsel Düzenleme (5-2-1-gorsel-duzenleme), 10. hafta Görsel Kurgu (5-2-2-gorsel-kurgu), 11. hafta Kelime İşlemci (5-2-4-kelime-islemci). Commit'ler: a3905b3, 14aa0d7, 13867c3, 88da552, c92f2c2, e738c49.
+- 06b039e Kadem'in verdiği Word, Paint ve Google Dokümanlar logoları (tools/deste/logolar/, `ill: "logo:ad"`); CLAUDE.md'deki logo kuralı buna göre değişti.
+- Kadem onayından sonra siteye eklendi: 9-11 yeni sadeceSunum dersleri ve plan.js bağlantıları; 7 ve 8'de yalnızca slides DESTE-BASLA/BITIR ile değişti, etkinlik ve defter aynı kaldı.
+- dogrula.js 0 hata; birim testleri 79/79. tools/sim-tarayici.test.js 7/8 başarısız ("Menüde yok: Sil"), bu değişiklikten önce de aynı şekilde başarısız.
+
+**Kararlar**
+- Kadem'in kaynak PDF numaraları siteden 2 eksik (PDF 7 = site 9).
+- Uygulama bölümü sunumun en sonunda, hemen öncesinde internetli/internetsiz, ücretli/ücretsiz program karşılaştırması. Kelime işlemci uygulaması Word ile.
+- Yalnızca Kadem'in verdiği logolar kullanılır.
+
+**Yarım kalan işler**
+- [ ] 12. hafta (Kelime İşlemci Dosyası Geliştirme) ve 14. hafta için kaynak bekleniyor.
+- [ ] sim-tarayici testindeki menü hatası incelenmeli.
+
+---
+
 ## 2026-12-18 · 6. sınıf 1-10. haftalar yeniden (Claude ile)
 **Ne yapıldı**
 - 6. sınıfın 1-10. haftaları 11. hafta düzeninde sıfırdan hazırlandı (5. hafta Code Week). Her derste çizimli sunum (tools/deste ile 1600×900), sitede eşleştirme ve 4 tıklanabilir soru, A4 ders notu, lab/tahta/kâğıt etkinlikleri (Pardus ve Windows ayrı), akış, değerlendirme, öğretmen notları. Hepsi `yakinda: true, testYok: true`.

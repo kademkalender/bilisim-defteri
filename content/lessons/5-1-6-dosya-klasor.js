@@ -10,24 +10,36 @@ BD.lesson({
   hook: "Bir kütüphanede bütün kitaplar yere karışık atılmış olsaydı aradığın kitabı nasıl bulurdun? Raflar ve etiketler olmasaydı ne olurdu? Bilgisayarda da dosyaları düzenli tutmazsak aynı şey olur.",
 
   slides: [
-    { type: "title", pill: "5. sınıf · 8. hafta", h: "Dosya ve Klasör Yönetimi", p: "Bilgisayarımızı nasıl düzenli tutarız?" },
-    { img: "ornek-01.png", alt: "Masaüstünde karışık duran, türlerine göre gruplanmamış, üst üste dağılmış dosyalar (geçici örnek görsel)." },
-    { emoji: "📄", h: "Dosya nedir?", p: "Bilgisayarda kaydettiğimiz her bilgi bir dosyadır: bir resim, bir şarkı, bir yazı.", b: "a" },
-    { emoji: "📁", h: "Klasör nedir?", p: "Klasör, dosyaları düzenli saklamak için kullandığımız bir raftır. Bir klasörün içinde başka klasörler de olabilir.", b: "a" },
-    { h: "Dosya uzantıları", p: "Dosya adında noktadan sonra gelen kısma uzantı denir. Uzantı dosyanın türünü gösterir.", cols: [
-      { h: "Yazı", p: ".odt  .docx  .txt" },
-      { h: "Resim", p: ".png  .jpg" },
-      { h: "Ses", p: ".mp3  .ogg" },
-      { h: "Sıkıştırılmış", p: ".zip" }
-    ], b: "a" },
-    { h: "Temel işlemler", list: ["Oluştur: yeni klasör aç", "Yeniden adlandır: adını değiştir (F2)", "Kopyala: aynısından bir tane daha yap", "Taşı: yerini değiştir", "Sil: Çöp Kutusu'na gönder", "Ara: adını yazarak bul"], b: "a" },
-    { h: "Düzenli bir klasör örneği", p: "İpucu: Kısa ve anlaşılır isim ver. Boşluk yerine _ kullanabilirsin.", side: "ornek-02.png", alt: "Düzenli bir klasör ağacı: üstte 5A_Ayse ana klasörü, altında Resimler, Yazilar ve Sesler adında üç alt klasör (geçici örnek görsel).", b: "b" },
-    { emoji: "🎒", h: "Sıkıştırma nedir?", p: "Kıyafetleri çantaya katlayarak koyarsak daha az yer kaplar. Sıkıştırma da dosyaların kapladığı alanı küçültür. Birçok dosyayı tek bir .zip dosyasında toplar.", b: "c" },
-    { h: "Ne zaman sıkıştırmalıyız?", cols: [
-      { h: "Sıkıştır 👍", p: "Birçok dosyayı birlikte göndereceğin zaman. Bilgisayarda yer azaldığında. Eski dosyaları saklarken." },
-      { h: "Sıkıştırma 👎", p: "Her gün kullandığın bir dosyayı. Her seferinde açmak zaman kaybettirir." }
-    ], b: "c" },
-    { emoji: "✏️", h: "Sıra sende!", p: "Deftere Yaz kısmını defterine geçir, sonra etkinliğe başla.", end: true }
+    // DESTE-BASLA
+    { img: "01-kapak.png", alt: "5. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 8. HAFTA. Dosya ve Klasör Yönetimi. Dosya · Klasör · Temel işlemler · Sıkıştırma." },
+    { img: "02-dusunelim.png", alt: "DÜŞÜNELİM. Masaüstü dosyalarla doldu. Aradığın belgeyi nasıl bulursun? Karışık masaüstü. Yüzlerce dosya üst üste. Klasörlere ayır. Resimler, yazılar, sesler. Hemen bul. Aradığın yerde durur. Kütüphanede raflar olmasaydı aradığın kitabı bulamazdın. Bilgisayarda raflarımız klasörlerdir." },
+    { img: "03-hedef.png", alt: "BU DERSTE. Neler öğreneceğiz? Dosya. Dosya adı ve uzantısı. Klasör. Ana klasör, alt klasör. Temel işlemler. Oluştur, taşı, kopyala, sil, ara. Sıkıştırma. Daha az yer, hızlı gönderme." },
+    { img: "04-b1.png", alt: "1. Dosya ve Klasör. Bilgilerimizi nasıl saklarız?" },
+    { img: "05-dosya.png", alt: "DOSYA. Dosya nedir? Dosya: Bilgisayara kaydettiğimiz her bilgidir. Bir dosyanın içinde yazı, resim, ses ya da video olabilir. Her dosyanın bir adı ve bir uzantısı vardır.", b: "a" },
+    { img: "06-yapi.png", alt: "DOSYA YAPISI. Bir dosya adının parçaları. Örnek dosya adı: tatil_resmi.jpg. 1 dosya adı: tatil_resmi. 2 nokta. 3 uzantı: jpg. Dosya ve klasör adlarında şu işaretler kullanılamaz: ? * / \ | ” :", b: "a" },
+    { img: "07-uzantilar.png", alt: "DOSYA UZANTILARI. Uzantı dosyanın türünü söyler. Ses. .mp3 .wav. Resim. .jpg .png .gif. Video. .mp4 .avi .mov. Yazı ve belge. .docx .odt .pdf .txt. Sunum ve tablo. .pptx .xlsx. Diğer. .zip, .rar (sıkıştırılmış) .exe (program).", b: "a" },
+    { img: "08-klasor.png", alt: "KLASÖR. Klasör nedir? Örnek klasör ağacı: 5A_Ayse ana klasörünün içinde Resimler ve Yazilar alt klasörleri var. Resimler'de tatil.jpg, Yazilar'da odev.docx ve siir.txt dosyaları duruyor.", b: "a" },
+    {eslestir: {ust: "UZANTIYI TANI",text: "Her uzantıyı **dosya türüyle** eşleştir.",pairs: [[".mp3","Ses dosyası"],[".jpg","Resim dosyası"],[".mp4","Video dosyası"],[".docx","Word belgesi"],[".zip","Sıkıştırılmış dosya"]]},h: "Uzantıyı tanı",b: "a"},
+    { img: "10-b2.png", alt: "2. Temel İşlemler. Oluştur, taşı, kopyala, sil, ara." },
+    { img: "11-islemler.png", alt: "TEMEL İŞLEMLER. Dosya ve klasörlerle neler yaparız? Oluştur. Sağ tık → Yeni → Klasör. Yeniden adlandır. Seç ve F2'ye bas. Kopyala. Ctrl + C. Kes (taşı). Ctrl + X. Yapıştır. Ctrl + V. Sil. Seç ve Delete'e bas.", b: "a" },
+    { img: "12-tasi-kopyala.png", alt: "TAŞIMA VE KOPYALAMA. Taşımak mı, kopyalamak mı? Taşıma. Kes → Yapıştır (Ctrl + X → Ctrl + V). Dosya eski yerinden gider. Yeni yerinde tek bir tane olur. Kopyalama. Kopyala → Yapıştır (Ctrl + C → Ctrl + V). Aslı yerinde kalır. Yeni yerde bir eşi daha olur.", b: "b" },
+    { img: "13-silme.png", alt: "SİLME. Bir dosyayı silmenin üç yolu. Sürükle. Geri Dönüşüm Kutusu'nun üstüne bırak. Sağ tık. Açılan menüden Sil'i seç. Delete. Dosyayı seç, Delete tuşuna bas. Yanlışlıkla mı sildin? Hemen Ctrl + Z ile geri al ya da Geri Dönüşüm Kutusu'ndan geri yükle.", b: "b" },
+    { img: "14-duzen.png", alt: "DÜZENLİ OLMAK. Dosyalarımızı nasıl düzenli tutarız? Gruplandır. Benzer dosyalar aynı klasöre. İyi adlandır. Adında konu ya da tarih olsun. Sırala. Ada, türe ya da tarihe göre.", b: "b" },
+    { img: "15-arama.png", alt: "ARAMA. Kaybolan dosyayı arayarak bul. Arama kutusu klasör penceresinin üstünde, büyüteç simgesinin yanındadır. * birçok harfin, ? tek bir harfin yerini tutar.", b: "b" },
+    { img: "16-b3.png", alt: "3. Sıkıştırma. Daha az yer, daha hızlı gönderme." },
+    { img: "17-cop.png", alt: "DÜŞÜNELİM. Çöp poşetine daha çok kâğıt nasıl sığdırırız? Kâğıtlar. Dosyalar gibi. Bastır, küçült. Sıkıştırma gibi. Daha çok sığar. Depolama alanı gibi. Diskler, flaş bellekler ve bulut gibi depolama alanlarının da bir sınırı vardır. Sıkıştırma dosyaları küçültür.", b: "c" },
+    { img: "18-sikistirma.png", alt: "SIKIŞTIRMA. Dosyaları neden sıkıştırırız? Yer kazanırız. Dosyalar daha az yer kaplar. Hızlı göndeririz. Tek paket, daha küçük boyut. Çok dosya saklarız. Eski dosyaları arşivleriz. Sıkıştırılmış dosyaların uzantısı .zip ya da .rar olur. Açmak için: sağ tık → Buraya Çıkart (Windows'ta: Tümünü ayıkla).", b: "c" },
+    { img: "19-ne-zaman.png", alt: "VERİMLİLİK. Ne zaman sıkıştırmalıyız? Sıkıştır. Çok dosyayı birlikte göndereceksen. Bilgisayarda yer azaldıysa. Eski dosyaları saklayacaksan. Gerek yok. Her gün kullandığın dosyada. .jpg, .mp4 gibi zaten sıkışık dosyalarda. Tek, küçük bir dosyada. Yazı dosyaları (.txt) çok küçülür; fotoğraf ve videolar pek küçülmez.", b: "c" },
+    { img: "20-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
+    {soru: {ust: "SORU 1 / 4",opts: ["odev","Nokta","docx","Klasör"],ok: 2,why: "Noktadan sonra gelen kısım uzantıdır; dosyanın türünü gösterir."},h: "odev.docx dosyasında uzantı hangisidir?",b: "a"},
+    {soru: {ust: "SORU 2 / 4",opts: ["Ctrl + C, sonra Ctrl + V","Ctrl + X, sonra Ctrl + V","Delete","F2"],ok: 1,why: "Taşımak için önce keseriz (Ctrl + X), sonra yeni yere yapıştırırız (Ctrl + V)."},h: "Bir dosyayı başka bir klasöre taşımak için hangisini kullanırız?",b: "b"},
+    {soru: {ust: "SORU 3 / 4",opts: ["Geri Dönüşüm Kutusu'ndan geri yüklerim","Bilgisayarı kapatırım","Yeni bir klasör açarım","Hiçbir şey yapamam"],ok: 0,why: "Silinen dosyalar önce Geri Dönüşüm Kutusu'na gider; oradan geri yüklenebilir."},h: "Yanlışlıkla bir dosya sildin. Ne yaparsın?",b: "b"},
+    {soru: {ust: "SORU 4 / 4",opts: ["Her gün açtığın tek bir dosyayı","Öğretmenine göndereceğin 20 fotoğraflık klasörü","Masaüstündeki bir kısayolu","Hiçbir dosyayı"],ok: 1,why: "Çok sayıda dosyayı tek pakette ve daha küçük göndermek için sıkıştırmak verimlidir."},h: "Hangisini sıkıştırmak daha verimli olur?",b: "c"},
+    { img: "25-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Dosya adı ile uzantıyı ayırt edebilirim. Klasör oluşturup dosyaları taşıyabilir, kopyalayabilirim. Sildiğim dosyayı geri getirebilirim. Ne zaman sıkıştırmanın işe yarayacağını açıklayabilirim." },
+    { img: "26-windows-pardus.png", alt: "KARŞILAŞTIRALIM. Windows ve Pardus'ta aynı işler. İki işletim sisteminde de işler aynıdır; yalnızca menülerin adları biraz farklıdır." },
+    { img: "27-b4.png", alt: "4. Uygulama: Bilgisayarımı Düzenliyorum. Etkinlik bölümündeki sanal masaüstünde dene." },
+    { img: "28-uygulama.png", alt: "UYGULAMA. Görevlerin. Klasörünü aç. Adı: 5A_Adın. Alt klasörler. Resimler, Yazilar. Taşı. Dosyaları yerine koy. Adlandır. F2 ile düzelt. Sıkıştır. .zip yap. Önce sitedeki sanal masaüstünde dene, sonra aynı adımları gerçek bilgisayarda yap.", end: true }
+    // DESTE-BITIR
   ],
 
   notebook: [

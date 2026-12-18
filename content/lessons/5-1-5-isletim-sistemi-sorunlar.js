@@ -12,25 +12,33 @@ BD.lesson({
   hook: "Okulumuzda müdür, zil ve ders programı olmasaydı ne olurdu? Herkes nereye gideceğini şaşırırdı! Bilgisayarın da bir yöneticisi var. Bugün onu tanıyacak ve bilgisayar bozulduğunda bir uzman gibi düşünmeyi öğreneceğiz.",
 
   slides: [
-    { type: "title", pill: "5. sınıf · 7. hafta", h: "İşletim Sistemi ve Bilgisayar Sorunları", p: "Bilgisayarın yöneticisi kim? Bir sorun çıkınca ne yaparız?" },
-    { emoji: "❓", h: "Tahmin et: Okulun müdürü olmasaydı?", p: "Zil çalmasa, ders programı olmasa, kimse hangi sınıfa gireceğini bilmese ne olurdu?", reveal: "Her şey karışırdı! Bilgisayarda bu düzeni işletim sistemi sağlar. O, bilgisayarın müdürüdür.", b: "b" },
-    { emoji: "💻", h: "İşletim sistemi nedir?", p: "Bilgisayar açılınca ilk çalışan, donanımı ve diğer programları yöneten yazılımdır.", list: ["Örnekler: Pardus, Windows. Telefonların da işletim sistemi vardır.", "Pardus, Türkiye'de geliştirilen işletim sistemidir.", "Kullanıcı arayüzü: Ekranda gördüğümüz masaüstü, simgeler ve menüler."], b: "a" },
-    { h: "İşletim sisteminin görevleri ⚙️", cols: [
-      { h: "Çekirdek", p: "İşletim sisteminin kalbi. Donanımla programlar arasında köprü kurar." },
-      { h: "Dosya yönetimi", p: "Dosyaları klasörlerde düzenler, saklar ve bulur." },
-      { h: "Bellek yönetimi", p: "Açık programlara bellekte yer ayırır." },
-      { h: "İşlem yönetimi", p: "Aynı anda çalışan programlar arasında sırayı belirler." }
-    ], b: "a" },
-    { h: "İşletim sistemi bir köprüdür", tree: "👤 KULLANICI    Şarkıya çift tıkladım\n      ↓\n🖥️  ARAYÜZ      Tıklamayı iletti\n      ↓\n⚙️  İŞLETİM S.  Programı açtı, belleğe aldı\n      ↓\n🔊 DONANIM     Hoparlörden müzik çaldı", b: "b" },
-    { emoji: "❓", h: "Tahmin et: Neden tek işletim sistemi yok?", p: "Okullarda Pardus da Windows da var. Neden herkes aynı işletim sistemini kullanmıyor?", reveal: "Farklı ülkeler ve şirketler farklı ihtiyaçlar için geliştirir. Bazıları ücretsizdir, bazıları ücretli. Telefon, bilgisayar ve tahta için de ayrı işletim sistemleri vardır.", b: "a" },
-    { h: "Donanım sorunu mu, yazılım sorunu mu? 🔧", cols: [
-      { h: "Donanım sorunu", p: "Parçada ya da kabloda sorun var: Kablo çıkmış, yazıcıda kâğıt bitmiş, farenin pili bitmiş." },
-      { h: "Yazılım sorunu", p: "Programda ya da ayarda sorun var: Ses kısılmış, program donmuş, yanlış yazıcı seçilmiş." }
-    ], b: "b" },
-    { h: "Sorun çözme adımları", tree: "1. Tanımla        Ne çalışmıyor?\n      ↓\n2. Kontrol et     Kablo takılı mı? Cihaz açık mı?\n      ↓\n3. Ayara bak      Ses açık mı? Doğru cihaz seçili mi?\n      ↓\n4. Yeniden başlat Programı kapatıp aç.\n      ↓\n5. Yardım iste    Öğretmenine haber ver.", b: "b" },
-    { emoji: "❓", h: "Tahmin et: Hoparlörden ses yok!", p: "Ali şarkıyı açtı ama hiç ses gelmiyor. Önce neye bakmalı?", reveal: "Önce kolay olanlara: Ses simgesi kısık mı? Hoparlörün kablosu takılı mı, açık mı? Çoğu sorun bu basit adımlarla çözülür. Pes etme!", b: "b" },
-    { emoji: "🛑", h: "Sorun çözerken güvenlik", list: ["Kasayı asla kendin açma.", "Fişe dokunurken ellerin kuru olsun.", "Bilmediğin bir ayarı değiştirmeden önce sor.", "Çözemezsen öğretmenine söyle. Bu da bir çözüm adımıdır!"], b: "b" },
-    { emoji: "✏️", h: "Sıra sende!", p: "Deftere Yaz kısmını defterine geçir, sonra etkinliğe başla.", end: true }
+    // DESTE-BASLA
+    { img: "01-kapak.png", alt: "5. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 7. HAFTA. Bilgisayar Sistemlerinin Kullanımı: Yazılım. Yazılım türleri · İşletim sistemleri · Depolama · Sorunlar ve çözümler." },
+    { img: "02-dusunelim.png", alt: "DÜŞÜNELİM. Okulda müdür, zil ve ders programı olmasaydı ne olurdu? Öğrenciler. Hangi derse gireceğini bilmez. Ders programı yok. Herkes aynı sınıfa gider. Karışıklık. Hiçbir iş yolunda gitmez. Bilgisayarda bu düzeni bir yazılım sağlar: işletim sistemi. Bugün onu ve diğer yazılımları tanıyacağız." },
+    { img: "03-hedef.png", alt: "BU DERSTE. Neler öğreneceğiz? Yazılım. İşletim sistemi ve uygulamalar. İşletim sistemleri. Pardus, Windows, Android…. Depolama. Kapasite birimleri, depolama yerleri. Sorunlar. Sorun çıkınca ne yaparım?" },
+    { img: "04-b1.png", alt: "1. Yazılım. İşletim sistemi ve uygulama yazılımları." },
+    { img: "05-yazilim.png", alt: "YAZILIM. Yazılım nedir? Yazılım: Bilgisayarın parçalarını yöneten ve işlerimizi yapmamızı sağlayan komutların bütünüdür. Günlük hayatta program ya da uygulama da deriz. İki gruba ayrılır: işletim sistemi ve uygulama yazılımları.", b: "a" },
+    { img: "06-turler.png", alt: "YAZILIM TÜRLERİ. İşletim sistemi ve uygulama yazılımları. İşletim sistemi. En temel yazılımdır. Donanımı ve programları yönetir. O olmadan bilgisayar çalışmaz. Uygulama yazılımı. İşletim sisteminden sonra kurulur. Belli bir işi yapar: yazı, resim, oyun. İşletim sistemi olmadan çalışmaz. Telefon ve tabletlerin de işletim sistemi ve uygulamaları vardır.", b: "a" },
+    { img: "07-kopru.png", alt: "BİRLİKTE ÇALIŞMA. İşletim sistemi bir köprüdür. Kullanıcı. Şarkıya çift tıklar. Uygulama. Müzik çalar şarkıyı açar. İşletim sistemi. İsteği donanıma iletir. Donanım. Hoparlörden ses gelir.", b: "b" },
+    { img: "08-gorevler.png", alt: "İŞLETİM SİSTEMİNİN GÖREVLERİ. İşletim sistemi neleri yönetir? Dosyalar. Dosyaları klasörlerde saklar ve bulur. Bellek. Açık programlara yer ayırır. İşlemler. Programları sıraya koyar. Donanım. Ekranı, yazıcıyı, sesi çalıştırır.", b: "b" },
+    {eslestir: {ust: "GÖREVİ BULALIM",text: "Her yazılımı ya da görevi **ne yaptığıyla** eşleştir.",pairs: [["Dosya yönetimi","Dosyaları düzenler"],["Bellek yönetimi","Programlara yer ayırır"],["İşlem yönetimi","Programları sıralar"],["Uygulama yazılımı","Belli bir işi yapar"]]},h: "Görevi bulalım",b: "b"},
+    { img: "10-b2.png", alt: "2. İşletim Sistemleri. Bilgisayarda ve telefonda." },
+    { img: "11-isletim.png", alt: "İŞLETİM SİSTEMLERİ. Hangi işletim sistemleri var? Pardus. TÜBİTAK'ın yaptığı yerli ve millî işletim sistemi. Windows. Bilgisayarlarda en çok kullanılan. macOS. Apple bilgisayarlarda. Linux. Açık kaynaklı; Pardus Linux tabanlıdır. Android. Telefon ve tabletlerde en yaygın. iOS. Apple telefonlarda.", b: "a" },
+    { img: "12-acik-kaynak.png", alt: "AÇIK KAYNAK. Açık kaynak kodlu yazılım nedir? Açık kaynak. Kodunu herkes görebilir ve geliştirebilir. Genellikle ücretsizdir. Pardus, Linux, Android. Kapalı kaynak. Kodunu yalnızca yapan şirket görür. Çoğu lisans ücreti ister. Windows, macOS, iOS." },
+    { img: "13-b3.png", alt: "3. Veri ve Depolama. Kapasite birimleri ve depolama yerleri." },
+    { img: "14-kapasite.png", alt: "KAPASİTE BİRİMLERİ. Veriler ne kadar yer kaplar? Soldan sağa büyüyen basamaklar: bit, 0 ya da 1. Bayt, 1 harf, 8 bit. Kilobayt KB, kısa bir yazı. Megabayt MB, bir şarkı, bir fotoğraf. Gigabayt GB, bir film. Terabayt TB, binlerce film. En küçük birim bit'tir. 8 bit 1 bayt eder; sonraki her birim bir öncekinin yaklaşık 1000 katıdır (tam olarak 1024).", b: "a" },
+    { img: "15-depolama.png", alt: "DEPOLAMA BİRİMLERİ. Verilerimizi nerede saklarız? Dahili depolama. Kasanın içindeki disk. İşletim sistemi ve programlar burada. Harici depolama. Flaş bellek, taşınabilir disk. Yedekleme ve taşıma için. Bulut depolama. İnternetteki sunucular. İnternet gerekir; ücretli ya da ücretsiz.", b: "a" },
+    { img: "16-b4.png", alt: "4. Sorunlar ve Çözümler. Bilgisayar bozulunca bir uzman gibi düşünelim." },
+    { img: "17-sorunlar.png", alt: "TEMEL SORUNLAR. Sık karşılaşılan sorunlar ve çözümleri.", b: "b" },
+    { img: "18-donanim-yazilim.png", alt: "SORUNUN KAYNAĞI. Donanım sorunu mu, yazılım sorunu mu? Donanım sorunu. Parçada ya da kabloda sorun var. Kablo çıkmış. Farenin pili bitmiş. Yazıcıda kâğıt yok. Yazılım sorunu. Programda ya da ayarda sorun var. Ses kısılmış. Program donmuş. Yanlış yazıcı seçilmiş.", b: "b" },
+    { img: "19-adimlar.png", alt: "SORUN ÇÖZME. Sorun çıkınca adım adım. Tanımla. Ne çalışmıyor? Kontrol et. Kablo takılı mı, açık mı? Yeniden başlat. Programı ya da bilgisayarı. Yardım iste. Öğretmenine söyle. Güvenlik: Kasayı asla kendin açma, fişe ıslak elle dokunma. Bilmediğin dosyayı açma, korsan oyun ve program indirme.", b: "b" },
+    { img: "20-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
+    {soru: {ust: "SORU 1 / 4",opts: ["Hesap makinesi","Resim programı","Pardus","Oyun"],ok: 2,why: "Pardus bir işletim sistemidir; diğerleri işletim sisteminin üzerine kurulan uygulama yazılımlarıdır."},h: "Hangisi bir işletim sistemidir?",b: "a"},
+    {soru: {ust: "SORU 2 / 4",opts: ["Uygulama yazılımları","İşletim sistemi","Hoparlör","Bulut depolama"],ok: 1,why: "İşletim sistemi kullanıcıyla donanım arasında köprü kurar; uygulamalar onun üzerinde çalışır."},h: "Kullanıcı ile donanım arasında köprü kuran yazılım hangisidir?",b: "b"},
+    {soru: {ust: "SORU 3 / 4",opts: ["Kilobayt","Bit","Gigabayt","Megabayt"],ok: 2,why: "Bir film genellikle gigabayt (GB) büyüklüğündedir."},h: "Bir filmin boyutu genellikle hangi birimle ölçülür?",b: "a"},
+    {soru: {ust: "SORU 4 / 4",opts: ["Kasayı açıp kabloları değiştiririm","Ses ayarına ve hoparlörün kablosuna bakarım","Hemen yeni bilgisayar isterim","Bilgisayarı fişten çekerim"],ok: 1,why: "Önce en kolay olanları kontrol ederiz: ses ayarı ve kablo."},h: "Bilgisayardan ses gelmiyor. Önce ne yaparsın?",b: "b"},
+    { img: "25-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? İşletim sistemi ile uygulama yazılımını ayırt edebilirim. Farklı işletim sistemlerine örnek verebilirim. Kapasite birimlerini ve depolama yerlerini sayabilirim. Bir sorun çıkınca adım adım çözüm arayabilirim.", end: true }
+    // DESTE-BITIR
   ],
 
   notebook: [
