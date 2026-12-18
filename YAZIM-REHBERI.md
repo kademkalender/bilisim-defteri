@@ -47,7 +47,7 @@ Yapma: çocuksulaştırma ("Hadi bakalım minik dostum"), alay ya da baskı ("Bu
 |---|---|---|
 | Sunum ipucu | Sunum. | Sunumu tahtaya yansıtın. Öğrenciler aynı sunumu kendi bilgisayarında açıp sizi takip edebilir. |
 | Ders planı adımı | Giriş yapılır. | Giriş · 5 dk: 2. slayttaki soruyu sorun. Konuya merak uyandırır. |
-| Hazır olmayan ders | Ders bulunamadı. | Bu haftanın dersi henüz hazır değil. 7. haftanın dersini kullanabilirsiniz. |
+| Hazır olmayan ders | Ders bulunamadı. | Bu haftanın sunumu, ders haftasından önce buraya eklenecek. |
 | Silme onayı | Emin misiniz? | Bu bilgisayarda bu dersin öğrenci ilerlemesi silinecek. Bu işlem geri alınamaz. |
 | Ayar açıklaması | ETAP modu | Etkinlik yönergeleri Pardus menülerine göre yazılır. Okul tahtalarının çoğunda Pardus var. |
 

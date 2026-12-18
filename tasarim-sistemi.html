@@ -367,7 +367,7 @@ body{background:var(--surface-subtle)}
         ? '<p>Avrupa Kodlama Haftası. Bu hafta sınıfça kodlama etkinlikleri yapılır.</p><div class="row"><button type="button" class="btn on-color" data-wk="4">Son hazır ders: 4. hafta</button></div>'
         : bool(p.hazir)
         ? '<div class="row"><a class="btn on-color" href="#ders-5-1-6-dosya-klasor">' + (T() ? "Derse git" : "Başla") + '</a>' + (T() ? '<a class="btn on-color-line" href="#yazdir-5-1-6-dosya-klasor">' + ico("yazdir") + ' Çalışma kâğıdı</a>' : "") + '</div>'
-        : '<p>Bu haftanın dersi henüz hazır değil.</p><div class="row"><button type="button" class="btn on-color" data-wk="' + (p.hafta - 1) + '">Son hazır ders: ' + (p.hafta - 1) + '. hafta</button></div>';
+        : '<p>Bu haftanın sunumu, ders haftasından önce buraya eklenecek.</p><div class="row"><button type="button" class="btn on-color" data-wk="' + (p.hafta - 1) + '">Son hazır ders: ' + (p.hafta - 1) + '. hafta</button></div>';
       return '<div class="wk-panel"><div class="wk-hero" style="background:var(' + (ev ? "--text-primary" : "--theme-" + p.tema) + ')"><div class="wk-no" aria-hidden="true"><b>' + w + '</b><small>hafta</small></div><div>' +
         '<p class="wk-label">' + (ev ? "Seçtiğin hafta" : "Takvime göre bu hafta") + '</p><h2><span class="sr">' + w + '. hafta: </span>' + esc(p.baslik) + '</h2>' + (T() && !ev ? '<p class="wk-codes"><span class="tag">BTY.5.1.6</span></p>' : "") + body + '</div><img class="mascot wk-mascot" src="assets/maskot.webp" alt=""></div><div class="wk-nav"><div class="wk-term">1. dönem</div><p class="hint" style="margin:0">Hafta şeridi burada (bkz. Hafta şeridi).</p></div></div>';
     },
