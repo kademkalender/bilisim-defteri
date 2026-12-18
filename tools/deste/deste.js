@@ -107,7 +107,28 @@
     filtre: function () { return svg(p("M14 18h92l-34 40v36l-24 14v-50z", C.purple)); },
     kitaplik: function () { return svg(r(10, 12, 100, 96, 6, "#B8865B") + r(16, 18, 88, 40, 2, "#7A5232") + r(16, 62, 88, 40, 2, "#7A5232") + [C.coral, C.teal, C.yellow, C.purple, C.blue, C.green].map(function (f, i) { return r(20 + i * 14, 24, 11, 34, 2, f); }).join("") + [C.green, C.coral, C.blue, C.yellow, C.teal].map(function (f, i) { return r(22 + i * 16, 68, 12, 34, 2, f); }).join("")); },
     guvenilir: function () { return svg(p("M60 10l40 14v30q0 34 -40 56q-40 -22 -40 -56v-30z", C.green) + ln("M40 60l14 14l28 -30", "#fff", 9)); },
-    hizli: function () { return svg(c(60, 66, 42, "#fff", ' stroke="' + C.navy + '" stroke-width="6"') + ln("M60 66l20 -22", C.coral, 7) + c(60, 66, 7, C.navy) + r(50, 12, 20, 10, 3, C.navy) + ln("M24 40l-8 -6M96 40l8 -6", C.navy, 5)); }
+    hizli: function () { return svg(c(60, 66, 42, "#fff", ' stroke="' + C.navy + '" stroke-width="6"') + ln("M60 66l20 -22", C.coral, 7) + c(60, 66, 7, C.navy) + r(50, 12, 20, 10, 3, C.navy) + ln("M24 40l-8 -6M96 40l8 -6", C.navy, 5)); },
+    // 5. sınıf 9-10. hafta: görsel düzenleme ve kurgu
+    resim: function () { return svg(r(10, 20, 100, 80, 8, "#fff", ' stroke="' + C.navy + '" stroke-width="5"') + r(18, 28, 84, 64, 4, C.sky) + c(80, 44, 9, C.yellow) + p("M18 92l26 -34l18 20l12 -12l28 26z", C.green)); },
+    palet: function () { return svg(p("M60 12c-30 0 -50 22 -50 46c0 26 20 46 44 46c8 0 10 -6 8 -12c-3 -8 2 -14 10 -14h12c14 0 26 -8 26 -26c0 -22 -22 -40 -50 -40z", "#F3D9B1") + c(36, 46, 9, C.coral) + c(58, 32, 9, C.yellow) + c(82, 40, 9, C.blue) + c(34, 72, 9, C.green) + c(76, 82, 8, "#fff")); },
+    piksel: function () { var g = "", m = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"]; m.forEach(function (row, i) { row.split("").forEach(function (v, j) { g += r(14 + j * 13, 24 + i * 13, 12, 12, 1, v === "1" ? C.coral : "#E9EEF5"); }); }); return svg(r(8, 18, 104, 90, 6, "#fff") + g + c(96, 30, 12, "none", ' stroke="' + C.navy + '" stroke-width="4"') + ln("M104 38l8 8", C.navy, 5)); },
+    tablet: function () { return svg(r(10, 26, 100, 70, 10, C.navy) + r(18, 34, 84, 54, 4, "#E9EEF5") + ln("M28 74q14 -30 28 -10q12 16 30 -18", C.purple, 4) + p("M86 14l12 6l-30 54l-8 4l-2 -9z", C.coral) + p("M60 78l-2 -9l8 4z", C.navy)); },
+    firca: function () { return svg(r(54, 8, 12, 56, 5, C.yellowD) + r(50, 62, 20, 12, 2, C.grayD) + p("M50 74h20q4 18 -10 34q-14 -16 -10 -34z", C.purple)); },
+    kirp: function () { return svg(r(22, 22, 76, 76, 2, C.sky) + ln("M34 10v76h76", C.navy, 7) + ln("M10 34h76v76", C.coral, 7)); },
+    dondur: function () { return svg(r(34, 34, 52, 52, 6, C.teal) + p("M60 12a48 48 0 1 1 -44 30", "none", ' stroke="' + C.coral + '" stroke-width="7" stroke-linecap="round"') + p("M6 40l12 -12l8 16z", C.coral)); },
+    boyut: function () { return svg(r(14, 46, 40, 40, 4, C.sky) + r(46, 14, 60, 60, 4, "none", ' stroke="' + C.purple + '" stroke-width="5" stroke-dasharray="8 6"') + ln("M40 60l50 -36M90 24h-16M90 24v16", C.purple, 6)); },
+    afis: function () { return svg(r(22, 8, 76, 104, 6, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + r(30, 16, 60, 14, 3, C.coral) + c(60, 56, 18, C.green) + p("M60 42c-10 6 -10 20 0 28c10 -8 10 -22 0 -28z", "#7BC48A") + ln("M34 86h52M40 98h40", C.navy, 5)); },
+    hikaye: function () { return svg(p("M10 24q24 -10 50 4v84q-26 -14 -50 -4z", C.coral) + p("M110 24q-24 -10 -50 4v84q26 -14 50 -4z", C.purple) + ln("M20 44q16 -4 30 2M20 60q16 -4 30 2M70 46q16 -6 30 -2M70 62q16 -6 30 -2", "#fff", 4)); },
+    yer: function () { return svg(p("M60 108s-34 -36 -34 -62a34 34 0 0 1 68 0c0 26 -34 62 -34 62z", C.coral) + c(60, 46, 13, "#fff")); },
+    hedef: function () { return svg(c(60, 60, 46, C.coral) + c(60, 60, 32, "#fff") + c(60, 60, 18, C.coral) + c(60, 60, 6, "#fff") + ln("M60 60l40 -40", C.navy, 6) + p("M92 14l14 0l0 14l-10 -4z", C.navy)); },
+    olay: function () { return svg(p("M66 8l-40 58h28l-8 46l46 -64h-30z", C.yellow)); },
+    // 11. hafta: kelime işlemci
+    belge: function () { return svg(p("M24 8h50l22 22v82h-72z", "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + p("M74 8v22h22", C.gray) + r(34, 28, 30, 8, 3, C.blue) + ln("M34 50h52M34 62h52M34 74h40M34 86h48", C.grayD, 4)); },
+    daktilo: function () { return svg(r(34, 8, 52, 34, 3, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + ln("M42 20h36M42 30h28", C.grayD, 3) + r(14, 40, 92, 18, 6, C.navy) + p("M10 58h100l-6 44h-88z", C.teal) + [0, 1, 2].map(function (i) { return [0, 1, 2, 3, 4, 5].map(function (j) { return c(26 + j * 14, 70 + i * 11, 4, "#fff"); }).join(""); }).join("")); },
+    kalem: function () { return svg(p("M84 10l26 26l-62 62l-30 4l4 -30z", C.yellow) + p("M22 72l26 26l-30 4z", C.skin) + p("M18 94l6 8l-10 2z", C.navy) + p("M84 10l26 26l-10 10l-26 -26z", C.coral)); },
+    mektup: function () { return svg(r(10, 26, 100, 70, 8, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + ln("M14 30l46 36l46 -36", C.coral, 5)); },
+    davetiye: function () { return svg(r(18, 16, 84, 90, 8, C.purpleL) + r(28, 26, 64, 70, 4, "#fff") + p("M60 40l5 10l11 2l-8 8l2 11l-10 -5l-10 5l2 -11l-8 -8l11 -2z", C.yellow) + ln("M40 84h40", C.purple, 4)); },
+    bicim: function () { return svg(r(10, 30, 100, 60, 10, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + t(32, 74, "K", C.navy, 34, 800) + '<text x="60" y="74" font-family="Georgia,serif" font-style="italic" font-size="34" fill="' + C.navy + '" text-anchor="middle">İ</text>' + t(88, 74, "A", C.navy, 34) + ln("M78 80h20", C.coral, 4)); },
   };
   window.ILL = ILL;
   var ill = function (ad) { if (!ad) return ""; if (!ILL[ad]) throw new Error("Çizim yok: " + ad); return ILL[ad](); };
@@ -123,7 +144,7 @@
 
   var TIP = {
     kapak: function (s, D) {
-      return '<div class="sol"><div class="ust">6. sınıf · Bilişim Teknolojileri ve Yazılım · ' + D.hafta + '. hafta</div><h1>' + esc(s.baslik) + '</h1><p>' + esc(s.alt) + '</p></div><div class="daire">' + ill(s.ill) + '</div>';
+      return '<div class="sol"><div class="ust">' + (D.sinif || 6) + '. sınıf · Bilişim Teknolojileri ve Yazılım · ' + D.hafta + '. hafta</div><h1>' + esc(s.baslik) + '</h1><p>' + esc(s.alt) + '</p></div><div class="daire">' + ill(s.ill) + '</div>';
     },
     bolum: function (s) {
       return '<div class="sol">' + (s.no ? '<div class="num">' + s.no + '</div>' : '<div class="ust">' + esc(s.ust || "") + '</div>') + '<h1>' + esc(s.baslik) + '</h1><p>' + esc(s.alt || "") + '</p></div><div class="daire">' + ill(s.ill) + '</div>';
