@@ -1353,10 +1353,14 @@
 
   // Hakkımızda: sitenin ne olduğu ve kimlerin hazırladığı
   function viewAbout() {
-    return '<div class="hello"><h1>Hakkımızda</h1><p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersi için hazırlanmış bir ders sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre yazılır.</p></div>' +
-      '<div class="card about"><h2>Hazırlayanlar</h2><p>Yıldız Teknik Üniversitesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencileri:</p>' +
-      '<ul><li>Efe Erman</li><li>Cem Gedikoğlu</li><li>Kadem Kalender</li></ul>' +
-      '<p>Site, öğretmenlik uygulaması derslerinde sınıfta kullanılıyor.</p></div>' +
+    var kart = function (x) { return '<div class="info-card"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; };
+    var bolum = "Yıldız Teknik Üniversitesi, Bilgisayar ve Öğretim Teknolojileri Öğretmenliği";
+    return '<nav class="crumbs"><a href="#home">Ana sayfa</a> › Hakkımızda</nav>' +
+      '<div class="hello"><h1>Hakkımızda</h1><p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersinin sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre hazırlanır ve öğretmenlik uygulamasında sınıfta kullanılır.</p></div>' +
+      '<section class="about-sec" aria-labelledby="ab-kim"><h2 class="label-h" id="ab-kim">Hazırlayanlar</h2><div class="info-cards">' +
+      [["Efe Erman", bolum], ["Cem Gedikoğlu", bolum], ["Kadem Kalender", bolum]].map(kart).join("") + '</div></section>' +
+      '<section class="about-sec" aria-labelledby="ab-ne"><h2 class="label-h" id="ab-ne">Her derste</h2><div class="info-cards">' +
+      [["Sunum", "Öğretmenle birlikte izlenen çizimli slaytlar ve sondaki sorular."], ["Deftere yaz", "Defterine geçireceğin kısa ders notu."], ["Etkinlik", "Önce sitede, sonra kendi bilgisayarında yapacağın görevler."]].map(kart).join("") + '</div></section>' +
       '<div class="row"><a class="btn" href="#home">← Ana sayfa</a></div>';
   }
   function viewNotFound() { return '<div class="empty">' + mascot() + '<h2>Bu sayfa bulunamadı</h2><p>' + (isStudent() ? "Ana sayfaya dönüp sınıfını seçebilirsin." : "Ana sayfadan sınıf ve hafta seçebilirsiniz.") + '</p><a class="btn" href="#home">Ana sayfaya dön</a></div>'; }

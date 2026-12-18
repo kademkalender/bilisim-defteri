@@ -1410,8 +1410,5 @@ select{font:inherit;min-height:var(--size-control-sm);padding:0 var(--space-3);b
 .ar-sayfa h4{margin:8px 0 6px;font-size:1.15rem}
 .ar-sayfa p{margin:0;line-height:1.55}
 
-/* Hakkında sayfası */
-.about{max-width:62ch;margin-bottom:var(--space-5)}
-.about h2{font-size:var(--fs-lg);margin:0 0 var(--space-2)}
-.about p{margin:var(--space-2) 0;line-height:1.55}
-.about ul{margin:var(--space-2) 0;padding-left:1.3em;font-weight:700;line-height:1.7}
+/* Hakkımızda sayfası: yol, başlık, iki bölüm (bilgi kartlarıyla) */
+.about-sec{margin:var(--space-6) 0}
