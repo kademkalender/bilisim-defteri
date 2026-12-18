@@ -448,7 +448,7 @@ body{background:var(--surface-subtle)}
     where: "Her sayfa.",
     rules: ["Beyaz zemin (<code>--surface-default</code>), altta ince çizgi ve hafif gölge (<code>--shadow-sm</code>); sayfa kayınca üstte kalır. Gri sayfa zemininden ayrı durur.", "Öğrencide yalnızca logo; menü bağlantısı ve Öğretmen düğmesi yok (öğretmen rolü siteden kapalı, site hep öğrenci olarak açılır). Öğretmen menüsüne yeni bağlantı eklenmez, 1024 px'te ikinci satıra taşar.", "1180 px altında düğme iç boşluğu 8 px, arama en az 160 px: 1024 px'te tek satır.", "Görünüm düğmesiyle öğrenci hâline geçin."],
     props: [
-      { k: "aktif", l: "Açık sayfa", t: "seg", d: "", o: [["", "Ana sayfa"], ["kazanimlar", "Kazanım"], ["kagitlar", "Kâğıtlar"], ["ogretmen", "Masa"]] },
+      { k: "aktif", l: "Açık sayfa", t: "seg", d: "", o: [["", "Ana sayfa"], ["kazanimlar", "Kazanım"], ["kagitlar", "Kâğıtlar"], ["ogretmen", "Masa"], ["hakkinda", "Hakkında"]] },
       { k: "buyuk", l: "A+ açık", t: "bool", d: false }
     ],
     render: function (p) {
@@ -456,6 +456,7 @@ body{background:var(--surface-subtle)}
       return '<header class="top"><div class="top-in"><a class="logo" href="#home"><img class="logo-img" src="assets/maskot.webp" alt="">Bilişim Defteri</a>' +
         '<div class="search" role="search"><label for="ds-q2" class="sr">Ders ara</label><input id="ds-q2" type="search" placeholder="Ders, hafta, kod" autocomplete="off"></div>' +
         '<nav aria-label="Ana menü">' + link("kazanimlar", "Kazanım haritası") + link("kagitlar", "Çalışma kâğıtları") + link("ogretmen", "Sınıf ayarları") +
+        '<a class="chip-btn" href="#hakkinda"' + (p.aktif === "hakkinda" ? ' aria-current="page"' : "") + '>Hakkında</a>' +
         '<span class="top-set"><button type="button" class="chip-btn t-only" aria-label="Yazıyı büyüt" aria-pressed="' + bool(p.buyuk) + '">A+</button></span></nav></div></header>';
     },
     // Bandın sıkı düzeni ekran genişliğine (1180 px) bağlı; önizleme geniş ekrandaki gibi çizilir, sahne yatay kayar

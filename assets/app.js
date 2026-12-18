@@ -1,7 +1,7 @@
 /* =====================================================================
    Bilişim Defteri — uygulama
    - İnternetsiz çalışır: tüm içerik content/ klasöründeki .js dosyalarından gelir (fetch yok).
-   - Sayfalar adres çubuğundaki # ile seçilir: #home, #sinif-5, #ders-<id>, #sinav, #kazanimlar, #kagitlar, #ogretmen, #yazdir-<id>
+   - Sayfalar adres çubuğundaki # ile seçilir: #home, #sinif-5, #ders-<id>, #hakkinda, #sinav, #kazanimlar, #kagitlar, #ogretmen, #yazdir-<id>
    - Ayarlar (rol, sınıf, sınıf ortamı, işletim sistemi, internet) tarayıcıda saklanır.
    - Rol: öğretmen ve öğrenci aynı siteyi farklı görür. Şifre yok, bu bir güvenlik değil düzen ayrımıdır.
    ===================================================================== */
@@ -1351,6 +1351,14 @@
     $("#q").placeholder = isStudent() ? "Ders ya da hafta ara" : "Ders, hafta, kod";
   }
 
+  // Hakkında: sitenin ne olduğu ve kimlerin hazırladığı
+  function viewAbout() {
+    return '<div class="hello"><h1>Hakkında</h1><p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersi için hazırlanmış bir ders sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre yazılır. Site internet olmadan da çalışır.</p></div>' +
+      '<div class="card about"><h2>Hazırlayanlar</h2><p>Yıldız Teknik Üniversitesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencileri:</p>' +
+      '<ul><li>Efe Erman</li><li>Cem Gedikoğlu</li><li>Kadem Kalender</li></ul>' +
+      '<p>Site, öğretmenlik uygulaması derslerinde sınıfta kullanılıyor.</p></div>' +
+      '<div class="row"><a class="btn" href="#home">← Ana sayfa</a></div>';
+  }
   function viewNotFound() { return '<div class="empty">' + mascot() + '<h2>Bu sayfa bulunamadı</h2><p>' + (isStudent() ? "Ana sayfaya dönüp sınıfını seçebilirsin." : "Ana sayfadan sınıf ve hafta seçebilirsiniz.") + '</p><a class="btn" href="#home">Ana sayfaya dön</a></div>'; }
 
   /* ---------- Arama ---------- */
@@ -1403,6 +1411,7 @@
     else if (h === "kazanimlar") app.innerHTML = viewMap();
     else if (h === "kagitlar") app.innerHTML = viewSheets();
     else if (h === "dersler") app.innerHTML = viewAll();
+    else if (h === "hakkinda") app.innerHTML = viewAbout();
     else if (h === "sinav") { app.innerHTML = viewExam(); bindExam(); }
     else if (h === "ogretmen") { app.innerHTML = viewTeacher(); bindTeacher(); }
     else app.innerHTML = viewNotFound();

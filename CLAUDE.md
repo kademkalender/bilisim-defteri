@@ -40,7 +40,7 @@ Hook gelen commit bildirirse:
 ## Yapı
 
 - `index.html`: Giriş dosyası, tüm script sıralaması burada.
-- `assets/app.js`: Tek bir IIFE. Hash tabanlı yönlendirme: `#home`, `#sinif-5`, `#ders-<id>`, `#yazdir-<id>`, `#sinif-5-<hafta>`, `#dersler` (öğrencinin hazır dersleri), `#sinav`, `#kazanimlar`, `#kagitlar`, `#ogretmen`. Görünümler `viewX()` ile HTML döndürür, olaylar `bindX()` ile bağlanır.
+- `assets/app.js`: Tek bir IIFE. Hash tabanlı yönlendirme: `#home`, `#sinif-5`, `#ders-<id>`, `#yazdir-<id>`, `#sinif-5-<hafta>`, `#dersler` (öğrencinin hazır dersleri), `#hakkinda` (hazırlayanlar, üst menüde), `#sinav`, `#kazanimlar`, `#kagitlar`, `#ogretmen`. Görünümler `viewX()` ile HTML döndürür, olaylar `bindX()` ile bağlanır.
   - **Kapalı bölümler:** Site hep öğrenci olarak açılır (`S.role = "ogrenci"`). Rol seçimi ve Öğretmen düğmesi yok; `#sinav`, `#kazanimlar`, `#kagitlar`, `#ogretmen` ve ders planı sekmesi kodda duruyor ama hiçbir düğme açmıyor. Derste yalnızca Sunum, Deftere yaz ve Etkinlik var; Oyun, Mini test ve Bulmaca `EK_BOLUM = false` ile gizli. İkisi de `app.js` başında, geri açmak için orayı değiştirin. Ders dosyalarındaki `quiz`, `crossword`, `sort` alanları ve `dogrula.js` kontrolleri yerinde kalır.
 - `assets/ikonlar.js`: `BD.icons`, arayüzün SVG ikonları. `app.js` içindeki `icon(ad)` bunları çizer. Yeni ikon önce buraya eklenir.
 - `assets/crossword.js`: `buildCrossword(entries)` fonksiyonu. Kelime + ipucu listesinden ızgara kurar. Harf temizleme tek yerde: `cwClean(s)`. Bulmaca bölümü şu an kapalı (`EK_BOLUM`).
