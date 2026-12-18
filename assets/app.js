@@ -155,7 +155,7 @@
     return (term ? '<div class="wk-term">' + term + '</div>' : "") + '<div class="wk-strip" role="group" aria-label="' + (term ? term + " haftaları" : "Haftalar") + '">' + page(-1) + plan.slice(at, Math.min(at + STRIP, t[1])).map(function (x) {
       var ready = x.lesson && lessonById(x.lesson), now = x.w === nowW;
       return '<button type="button" class="wk-chip' + (ready ? "" : x.event ? " event" : " soon") + (now ? " now" : "") + '" data-wk="' + x.w + '" aria-pressed="' + (x.w === sel) + '"' + (ready ? ' style="--c:var(--theme-' + x.theme + ')"' : "") +
-        ' aria-label="' + x.w + '. hafta: ' + esc(x.title) + (now ? ", takvime göre bu hafta" : "") + (ready ? "" : x.event ? ", özel hafta" : ", sunumu ders haftasından önce eklenecek") + '"><b>' + x.w + '</b><small>' + (now ? "takvim" : x.event ? "özel" : "hafta") + '</small></button>';
+        ' aria-label="' + x.w + '. hafta: ' + esc(x.title) + (now ? ", takvime göre bu hafta" : "") + (ready ? "" : x.event ? ", özel hafta" : ", sunumu ders haftasından önce eklenecek") + '">' + (now ? '<span class="wk-maskot" aria-hidden="true"><img src="assets/maskot.webp" alt=""></span>' : "") + '<b>' + x.w + '</b><small>' + (now ? "bu hafta" : x.event ? "özel" : "hafta") + '</small></button>';
     }).join("") + page(1) + '</div>';
   }
   function nowWeek() { return BD.calendar && window.schoolWeek ? window.schoolWeek(new Date(), BD.calendar) : { w: 1, state: "once" }; }
