@@ -41,14 +41,101 @@ BD.lesson({
     // DESTE-BITIR
   ],
 
+  // Etkinlik (laboratuvar): sitede kart gruplama, 3 tur. Altında gerçek bilgisayar adımları.
+  uygulama: { tur: "grupla", aciklama: "Kartları doğru gruba yerleştir. Üç tur var, her turda site cevabını kontrol eder.", turlar: [
+    { baslik: "Yazılım türleri: İşletim sistemi mi, uygulama yazılımı mı?", ipucu: "Bilgisayarı ya da telefonu baştan sona mı yönetiyor, yoksa belli bir işi mi yapıyor?",
+      gruplar: ["İşletim sistemi", "Uygulama yazılımı"],
+      kartlar: [
+        ["Pardus", 0, "Pardus TÜBİTAK'ın yaptığı işletim sistemidir."],
+        ["Windows", 0, "Windows bilgisayarlarda en çok kullanılan işletim sistemidir."],
+        ["Android", 0, "Android telefon ve tabletlerin işletim sistemidir."],
+        ["macOS", 0, "macOS Apple bilgisayarların işletim sistemidir."],
+        ["Hesap makinesi", 1, "Hesap makinesi belli bir işi yapar."],
+        ["Resim programı", 1, "Resim programı işletim sisteminden sonra kurulur."],
+        ["Müzik çalar", 1, "Müzik çalar şarkı açma işini yapar."],
+        ["Oyun", 1, "Oyun bir uygulama yazılımıdır."]
+      ] },
+    { baslik: "Depolama: Bu veri nerede saklanıyor?", ipucu: "Kasanın içinde mi, takıp çıkardığımız bir parçada mı, yoksa internetteki sunucularda mı?",
+      gruplar: ["Dahili depolama", "Harici depolama", "Bulut depolama"],
+      kartlar: [
+        ["Kasanın içindeki disk", 0, "Kasanın içindeki disk dahili depolamadır."],
+        ["İşletim sisteminin kurulu olduğu yer", 0, "İşletim sistemi ve programlar dahili diskte durur."],
+        ["Flaş bellek", 1, "Flaş belleği takıp çıkarırız, harici depolamadır."],
+        ["Taşınabilir disk", 1, "Taşınabilir disk yedekleme ve taşıma içindir."],
+        ["İnternetteki sunucuda duran fotoğraf", 2, "İnternetteki sunucular bulut depolamadır."],
+        ["Her yerden açılan, internetteki dosya", 2, "Bulut depolama internet ister."]
+      ] },
+    { baslik: "Sorunlar: Donanım sorunu mu, yazılım sorunu mu?", ipucu: "Sorun dokunabildiğin bir parçada ya da kabloda mı, yoksa bir programda ya da ayarda mı?",
+      gruplar: ["Donanım sorunu", "Yazılım sorunu"],
+      kartlar: [
+        ["Farenin pili bitti", 0, "Pil farenin bir parçasıdır."],
+        ["Yazıcıda kâğıt kalmadı", 0, "Kâğıt yazıcının içindedir, elle doldururuz."],
+        ["Hoparlörün kablosu çıkmış", 0, "Kablo dokunabildiğimiz bir parçadır."],
+        ["Klavyenin bir tuşu kırık", 0, "Kırık tuş bir donanım sorunudur."],
+        ["Bilgisayarın sesi kısık", 1, "Ses ayarı bir yazılım ayarıdır."],
+        ["Program dondu", 1, "Donan program bir yazılım sorunudur."],
+        ["Belge yanlış yazıcıya gönderildi", 1, "Yazıcı seçimi bir ayardır."],
+        ["Ekran dili yanlış seçilmiş", 1, "Dil seçimi bir ayardır."]
+      ] }
+  ] },
+
   notebook: [
-    { t: "<mark>İşletim sistemi</mark>: Bilgisayarı ve programları yöneten yazılımdır. Örnek: Pardus, Windows. Ekranda gördüğümüz bölümüne <mark>kullanıcı arayüzü</mark> denir.", b: "a" },
-    { t: "Görevleri: <mark>dosya yönetimi, bellek yönetimi, işlem yönetimi</mark>. İşletim sisteminin kalbine <mark>çekirdek</mark> denir.", b: "a" },
-    { t: "İşletim sistemi kullanıcı, programlar ve donanım arasında <mark>köprü</mark> kurar.", b: "b" },
+    { t: "<mark>Yazılım</mark> iki gruptur: <mark>işletim sistemi</mark> (bilgisayarı yönetir: Pardus, Windows) ve <mark>uygulama yazılımı</mark> (belli bir işi yapar: resim, oyun).", b: "a" },
+    { t: "İşletim sistemi <mark>dosyaları, belleği, işlemleri ve donanımı</mark> yönetir. Kullanıcı, uygulama ve donanım arasında <mark>köprü</mark> kurar.", b: "b" },
+    { t: "Kapasite birimleri: <mark>bit → bayt → KB → MB → GB → TB</mark>. Veriyi <mark>dahili, harici ya da bulut</mark> depolamada saklarız.", b: "a" },
     { t: "<mark>Donanım sorunu</mark> parçada ya da kabloda, <mark>yazılım sorunu</mark> programda ya da ayardadır.", b: "b" },
-    { t: "Sorun çözme adımları: <mark>Tanımla → Kontrol et → Ayara bak → Yeniden başlat → Yardım iste</mark>.", b: "b" }
+    { t: "Sorun çözme adımları: <mark>Tanımla → Kontrol et → Yeniden başlat → Yardım iste</mark>. Kasayı asla kendim açmam.", b: "b" }
   ],
 
+  // Deftere yaz: öğretmenin verdiği ders notu, düz beyaz A4 sayfa (assets/defter-sayfa.js).
+  defterSayfa: [
+    { h: "Yazılım" },
+    { p: "Bilgisayarın parçalarını yöneten ve işlerimizi yapmamızı sağlayan komutların bütününe <b>yazılım</b> denir. Günlük hayatta program ya da uygulama da deriz." },
+    { cols: [
+      ["<b>İşletim sistemi</b>", "En temel yazılımdır.", "Donanımı ve programları yönetir.", "O olmadan bilgisayar çalışmaz.", "Pardus, Windows, Android"],
+      ["<b>Uygulama yazılımı</b>", "İşletim sisteminden sonra kurulur.", "Belli bir işi yapar.", "Yazı, resim, müzik, oyun.", "Hesap makinesi, resim programı"]
+    ] },
+    { p: "İşletim sistemi bir <b>köprüdür</b>: Şarkıya çift tıklarım (kullanıcı), müzik çalar açar (uygulama), işletim sistemi isteği iletir, hoparlörden ses gelir (donanım)." },
+    { dl: [
+      ["Dosyalar", "Dosyaları klasörlerde saklar ve bulur."],
+      ["Bellek", "Açık programlara yer ayırır."],
+      ["İşlemler", "Programları sıraya koyar."],
+      ["Donanım", "Ekranı, yazıcıyı, sesi çalıştırır."]
+    ] },
+    { h: "İşletim sistemleri" },
+    { tablo: { bas: ["İşletim sistemi", "Nerede?", "Kaynak"], satir: [
+      ["Pardus", "TÜBİTAK'ın yerli ve millî işletim sistemi", "Açık"],
+      ["Windows", "Bilgisayarlarda en çok kullanılan", "Kapalı"],
+      ["macOS", "Apple bilgisayarlarda", "Kapalı"],
+      ["Linux", "Pardus Linux tabanlıdır", "Açık"],
+      ["Android", "Telefon ve tabletlerde en yaygın", "Açık"],
+      ["iOS", "Apple telefonlarda", "Kapalı"]
+    ] } },
+    { p: "<b>Açık kaynak</b> yazılımın kodunu herkes görebilir ve geliştirebilir, genellikle ücretsizdir. <b>Kapalı kaynak</b> yazılımın kodunu yalnızca yapan şirket görür, çoğu lisans ücreti ister." },
+    { h: "Veri ve depolama" },
+    { tablo: { bas: ["Birim", "Ne kadar?"], satir: [
+      ["Bit", "0 ya da 1, en küçük birim"],
+      ["Bayt", "1 harf, 8 bit"],
+      ["Kilobayt (KB)", "Kısa bir yazı"],
+      ["Megabayt (MB)", "Bir şarkı, bir fotoğraf"],
+      ["Gigabayt (GB)", "Bir film"],
+      ["Terabayt (TB)", "Binlerce film"]
+    ] } },
+    { dl: [
+      ["Dahili depolama", "Kasanın içindeki disk. İşletim sistemi ve programlar burada."],
+      ["Harici depolama", "Flaş bellek, taşınabilir disk. Yedekleme ve taşıma için."],
+      ["Bulut depolama", "İnternetteki sunucular. İnternet gerekir, ücretli ya da ücretsiz olabilir."]
+    ] },
+    { h: "Sorunlar ve çözümler" },
+    { cols: [
+      ["<b>Donanım sorunu</b>", "Parçada ya da kabloda.", "Kablo çıkmış.", "Farenin pili bitmiş.", "Yazıcıda kâğıt yok."],
+      ["<b>Yazılım sorunu</b>", "Programda ya da ayarda.", "Ses kısılmış.", "Program donmuş.", "Yanlış yazıcı seçilmiş."]
+    ] },
+    { ul: ["1. Tanımla: Ne çalışmıyor?", "2. Kontrol et: Kablo takılı mı, cihaz açık mı?", "3. Yeniden başlat: Programı ya da bilgisayarı.", "4. Yardım iste: Öğretmenine söyle."] },
+    { p: "Güvenlik: Kasayı asla kendim açmam, fişe ıslak elle dokunmam, bilmediğim dosyayı açmam." }
+  ],
+
+  // Oyun bölümü şu an kapalı (app.js EK_BOLUM); açılırsa yakala oyunu çıkar.
   sort: {
     title: "Donanım sorunu mu, yazılım sorunu mu?",
     intro: "Her sorunu doğru gruba yerleştir.",
@@ -66,10 +153,11 @@ BD.lesson({
   activities: {
     lab: {
       title: "İşletim sistemimi tanıyorum",
-      goal: "Bilgisayarındaki işletim sistemini bul, işlem ve bellek yönetimini gözünle gör, bir yazılım ayarını kontrol et.",
+      goal: "Önce sitede kartları gruplara yerleştir. Sonra bilgisayarındaki işletim sistemini bul, işlem ve bellek yönetimini gözünle gör, bir yazılım ayarını kontrol et.",
       needs: ["Her öğrenciye ya da her iki öğrenciye bir bilgisayar", "Sorun kartları (öğretmen notlarında)"],
       b: ["a", "b"],
       steps: [
+        "Etkinlik bölümündeki üç turu bitir: yazılım türleri, depolama, donanım mı yazılım mı.",
         "Bilgisayar açılırken ekranı izle. İşletim sisteminin adı ya da simgesi göründü mü? Defterine yaz.",
         { t: "İşletim sisteminin adını ve sürümünü bul.", pardus: "Uygulamalar menüsünde \"Hakkında\" ya da \"Sistem Bilgisi\" diye ara.", windows: "Başlat → Ayarlar → Sistem → Hakkında" },
         { t: "Görev Yöneticisi'ni aç. Açık programları ve kullandıkları belleği gör.", pardus: "Uygulamalar menüsünde \"Görev Yöneticisi\" ya da \"Sistem Gözlemcisi\" diye ara.", windows: "Ctrl + Shift + Esc tuşlarına aynı anda bas." },
@@ -82,16 +170,16 @@ BD.lesson({
     },
     tahta: {
       title: "Günün BT Uzmanı",
-      goal: "Doğru-yanlış oyunuyla işletim sistemini pekiştir, sorun çözme algoritmasını sınıfça kur ve sorun kartlarını çöz.",
+      goal: "Kart gruplamayı sınıfça yap, doğru-yanlış oyunuyla işletim sistemini pekiştir, sorun çözme algoritmasını sınıfça kur ve sorun kartlarını çöz.",
       needs: ["Etkileşimli tahta ya da projeksiyon", "Her öğrenciye bir kâğıt (bir yüzünde D, öbür yüzünde Y)", "Sorun kartları"],
       b: ["a", "b"],
       steps: [
+        "Öğretmen Etkinlik bölümündeki kart gruplamayı tahtada açar. Sıra grupları her kart için 20 saniye konuşur, bir gönüllü yerleştirir.",
         "Herkes kâğıdının bir yüzüne büyük bir D, öbür yüzüne Y yazar.",
         "Öğretmen, öğretmen notlarındaki 8 önermeyi sırayla okur. Öğrenciler doğru bildikleri yüzü kaldırır.",
         "Yanlış cevap veren oturur, öğretmen doğrusunu hemen açıklar. Ayakta kalanlar \"Günün BT Uzmanı\" olur.",
-        "Tahtaya sorun çözme algoritması 5 adım olarak, oklarla çizilir.",
-        "Gruplar birer sorun kartı alır. Algoritmayı kullanarak çözümü anlatır, sorunun donanım mı yazılım mı olduğunu söyler.",
-        "Gönüllüler \"Donanım sorunu mu, yazılım sorunu mu?\" oyununu oynar."
+        "Tahtaya sorun çözme algoritması 4 adım olarak, oklarla çizilir: Tanımla, Kontrol et, Yeniden başlat, Yardım iste.",
+        "Gruplar birer sorun kartı alır. Algoritmayı kullanarak çözümü anlatır, sorunun donanım mı yazılım mı olduğunu söyler."
       ]
     },
     kagit: {
@@ -102,7 +190,7 @@ BD.lesson({
       steps: [
         "Sınıf 4 gruba ayrılır. Her grup bir sorun kartı alır: yazıcı çalışmıyor, bilgisayar açılmıyor, hoparlörden ses gelmiyor, fare hareket etmiyor.",
         "Gruplar sorunun olası nedenlerini listeler ve her nedenin yanına donanım mı yazılım mı olduğunu yazar.",
-        "Gruplar 5 adımlı sorun çözme algoritmasını kendi sorunlarına göre oklarla bir afişe çizer.",
+        "Gruplar 4 adımlı sorun çözme algoritmasını kendi sorunlarına göre oklarla bir afişe çizer.",
         "Afişler sınıfa asılır. Her grup afişini anlatır, diğer gruplar başka bir çözüm önerebilir.",
         "Herkes çalışma kâğıdını tek başına doldurur."
       ],
@@ -152,22 +240,25 @@ BD.lesson({
       "İşletim sistemini tanımlar ve iki örnek verir. (a)",
       "İşletim sisteminin dosya, bellek ve işlem yönetimi görevlerini açıklar. (a)",
       "İşletim sisteminin kullanıcı, program ve donanım arasındaki köprü rolünü bir örnekle anlatır. (b)",
+      "Kapasite birimlerini küçükten büyüğe sıralar, dahili, harici ve bulut depolamaya örnek verir. (a)",
       "Bir sorunun donanım mı yazılım mı olduğunu doğru belirler. (b)",
       "Sorun çözme adımlarını sırasıyla ve güvenli biçimde uygular. (b)",
       "Her ölçüt 3 düzeyde puanlanır: 3 tam, 2 kısmen, 1 geliştirilmeli. Sebat eden, pes etmeden yeni yol deneyen öğrenci gözlem notuyla desteklenir."
     ]
   },
 
+  // Ders planı (öğretmende): sıra Sunum → Etkinlik → Deftere yaz. Değerlendirme soruları sunumun sonunda.
   flow: [
     { part: "1. ders" },
-    { m: 5, h: "Giriş", d: "\"Okulun müdürü olmasaydı?\" sorusu ve ilk \"Tahmin et\" slaytı." },
-    { m: 20, h: "Slayt", d: "İşletim sistemi, görevleri, köprü akışı, neden farklı işletim sistemleri, donanım ve yazılım sorunları, sorun çözme adımları, ses tahmini, güvenlik." },
-    { m: 10, h: "Deftere Yaz", d: "Öğrenciler 5 maddeyi defterlerine geçirir." },
-    { m: 5, h: "Donanım mı, yazılım mı? oyunu", d: "Sınıflandırma oyunu." },
+    { m: 5, h: "Dikkat çekme", d: "Okulda müdür, zil ve ders programı olmasaydı (2. slayt)? Dersin konuları (3. slayt)." },
+    { m: 15, h: "Yazılım", d: "Yazılım nedir, işletim sistemi ve uygulama yazılımı, köprü, işletim sisteminin görevleri (4-8. slayt). Eşleştirme: bir gönüllü tahtada kartları sürükler (9. slayt)." },
+    { m: 10, h: "İşletim sistemleri", d: "Pardus, Windows, macOS, Linux, Android, iOS; açık ve kapalı kaynak (10-12. slayt)." },
+    { m: 10, h: "Veri ve depolama", d: "Kapasite birimleri merdiveni, dahili, harici ve bulut depolama (13-15. slayt)." },
     { part: "2. ders" },
-    { m: 25, h: "Etkinlik", d: "Sınıf ortamına göre işletim sistemini keşif, Günün BT Uzmanı ya da sorun çözme afişi." },
-    { m: 5, h: "Farklılaştırma", d: "Destekleme ve zenginleştirme kartları." },
-    { m: 10, h: "Mini test ve bulmaca", d: "\"Sorun çıkınca pes etmem, adım adım denerim\" cümlesiyle kapanış." }
+    { m: 10, h: "Sorunlar ve çözümler", d: "Sık sorunlar, donanım mı yazılım mı, 4 adımda sorun çözme ve güvenlik (16-19. slayt)." },
+    { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 4 soru: öğrenciler cevabı parmakla gösterir, sonra doğru şık açılır. Öz değerlendirme slaytıyla kapanış (20-25. slayt)." },
+    { m: 17, h: "Etkinlik", d: "Sınıf ortamına göre kart gruplama ve işletim sistemimi tanıyorum (laboratuvar), Günün BT Uzmanı (tahta) ya da sorun çözme afişi (bilgisayarsız sınıf)." },
+    { m: 8, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. Bitiremeyenler evde tamamlar." }
   ],
 
   teacherNotes: [

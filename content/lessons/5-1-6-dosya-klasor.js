@@ -50,6 +50,46 @@ BD.lesson({
     { t: "<mark>Sıkıştırma</mark> dosyaların kapladığı alanı küçültür (.zip). Göndermek ve saklamak için kullanılır. Her gün kullandığımız dosyalar için gerekmez.", b: "c" }
   ],
 
+  // Deftere yaz: öğretmenin verdiği ders notu, düz beyaz A4 sayfa (assets/defter-sayfa.js).
+  defterSayfa: [
+    { h: "Dosya ve klasör" },
+    { dl: [
+      ["Dosya", "Bilgisayara kaydettiğimiz her bilgidir. İçinde yazı, resim, ses ya da video olabilir."],
+      ["Klasör", "Dosyaları düzenli saklamak için kullandığımız raftır. Klasörün içinde alt klasörler olabilir."]
+    ] },
+    { p: "Bir dosya adının parçaları: <b>tatil_resmi</b> (dosya adı) <b>.</b> (nokta) <b>jpg</b> (uzantı). Dosya ve klasör adlarında şu işaretler kullanılamaz: ? * / \\ | \" :" },
+    { tablo: { bas: ["Tür", "Uzantılar"], satir: [
+      ["Ses", ".mp3 .wav"],
+      ["Resim", ".jpg .png .gif"],
+      ["Video", ".mp4 .avi .mov"],
+      ["Yazı ve belge", ".docx .odt .pdf .txt"],
+      ["Sunum ve tablo", ".pptx .xlsx"],
+      ["Diğer", ".zip .rar (sıkıştırılmış), .exe (program)"]
+    ] } },
+    { p: "Örnek klasör ağacı: <b>5A_Ayse</b> ana klasörünün içinde <b>Resimler</b> (tatil.jpg) ve <b>Yazilar</b> (odev.docx, siir.txt) alt klasörleri." },
+    { h: "Temel işlemler" },
+    { tablo: { bas: ["İşlem", "Nasıl?"], satir: [
+      ["Oluştur", "Sağ tık → Yeni → Klasör"],
+      ["Yeniden adlandır", "Seç ve F2'ye bas"],
+      ["Kopyala", "Ctrl + C, sonra Ctrl + V"],
+      ["Kes (taşı)", "Ctrl + X, sonra Ctrl + V"],
+      ["Sil", "Seç ve Delete'e bas"],
+      ["Geri al", "Ctrl + Z"]
+    ] } },
+    { cols: [
+      ["<b>Taşıma</b>", "Kes → Yapıştır.", "Dosya eski yerinden gider.", "Yeni yerinde tek bir tane olur."],
+      ["<b>Kopyalama</b>", "Kopyala → Yapıştır.", "Aslı yerinde kalır.", "Yeni yerde bir eşi daha olur."]
+    ] },
+    { p: "Silinen dosya önce <b>Geri Dönüşüm Kutusu</b>'na (Pardus'ta Çöp) gider. Yanlışlıkla sildiysem oradan geri yüklerim." },
+    { ul: ["Gruplandırırım: Benzer dosyalar aynı klasöre.", "İyi adlandırırım: Adında konu ya da tarih olsun. Örnek: 5A_Ayse_Odev1", "Sıralarım: Ada, türe ya da tarihe göre.", "Ararım: Klasör penceresindeki büyüteçli kutuya adını yazarım."] },
+    { h: "Sıkıştırma" },
+    { p: "Sıkıştırma dosyaların kapladığı alanı küçültür. Sıkıştırılmış dosyanın uzantısı <b>.zip</b> ya da <b>.rar</b> olur. Yer kazanırız, çok dosyayı tek pakette hızlı göndeririz, eski dosyaları arşivleriz." },
+    { cols: [
+      ["<b>Sıkıştır</b>", "Çok dosyayı birlikte göndereceksen.", "Bilgisayarda yer azaldıysa.", "Eski dosyaları saklayacaksan."],
+      ["<b>Gerek yok</b>", "Her gün kullandığın dosyada.", ".jpg, .mp4 gibi zaten sıkışık dosyalarda.", "Tek, küçük bir dosyada."]
+    ] }
+  ],
+
   sort: {
     title: "Masaüstünü toparla!",
     intro: "Dosyaları uzantılarına bakarak doğru klasöre yerleştir.",
@@ -171,7 +211,7 @@ BD.lesson({
         "Öğretmen tahtada karışık bir masaüstü açar ya da 2. slaytı gösterir.",
         "Öğrenciler sırayla yönerge verir, öğretmen ya da gönüllü öğrenci uygular: \"Sağ tıkla, yeni klasör oluştur, adını Resimler yap.\"",
         "Yeniden adlandırma, kopyalama, taşıma ve silme işlemleri tahtada birer kez gösterilir.",
-        "Gönüllüler sırayla tahtaya gelip aşağıdaki \"Masaüstünü toparla\" oyununu oynar.",
+        "Öğretmen Etkinlik bölümündeki sanal masaüstünü tahtada tam ekran açar. Gönüllüler görevleri sırayla yapar, sınıf her adımı yüksek sesle söyler.",
         "Öğretmen bir klasörü sıkıştırır ve önceki ile sonraki boyutu tahtada gösterir.",
         "Sınıfça tartışın: Hangi durumlarda sıkıştırmak işe yarar, hangi durumlarda zaman kaybettirir?"
       ]
@@ -233,16 +273,17 @@ BD.lesson({
     ]
   },
 
+  // Ders planı (öğretmende): sıra Sunum → Etkinlik → Deftere yaz. Değerlendirme soruları sunumun sonunda.
   flow: [
     { part: "1. ders" },
-    { m: 5, h: "Giriş", d: "Kütüphane sorusu ve karışık masaüstü slaytı ile dikkat çekme." },
-    { m: 20, h: "Slayt", d: "Dosya, klasör, uzantı ve temel işlemler. İşlemler tahtada canlı gösterilir." },
-    { m: 10, h: "Deftere Yaz", d: "Öğrenciler 5 maddeyi defterlerine geçirir." },
-    { m: 5, h: "Masaüstünü toparla", d: "Sınıflandırma oyunu." },
+    { m: 5, h: "Dikkat çekme", d: "Dosyalarla dolu masaüstü (2. slayt): aradığın belgeyi nasıl bulursun? Dersin konuları (3. slayt)." },
+    { m: 15, h: "Dosya ve klasör", d: "Dosya, dosya adının parçaları, uzantılar, klasör ağacı (4-8. slayt). Eşleştirme: bir gönüllü tahtada kartları sürükler (9. slayt)." },
+    { m: 20, h: "Temel işlemler", d: "Oluştur, yeniden adlandır, kopyala, taşı, sil; düzenli olmak ve arama (10-15. slayt). İşlemler tahtada canlı gösterilir." },
     { part: "2. ders" },
-    { m: 25, h: "Etkinlik", d: "Sınıf ortamına göre seçilen etkinlik. Sıkıştırma adımı mutlaka yapılır." },
-    { m: 5, h: "Farklılaştırma", d: "Destekleme ve zenginleştirme kartları." },
-    { m: 10, h: "Mini test ve bulmaca", d: "Sıkıştırmanın verimliliği üzerine kısa tartışmayla kapanış." }
+    { m: 8, h: "Sıkıştırma", d: "Çöp poşeti benzetmesi, neden ve ne zaman sıkıştırırız (16-19. slayt)." },
+    { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 4 soru ve öz değerlendirme (20-25. slayt). Windows ve Pardus'ta menü adları (26. slayt)." },
+    { m: 19, h: "Etkinlik", d: "Sınıf ortamına göre sanal masaüstü ve kendi klasör düzenim (laboratuvar), masaüstünü birlikte toparlama (tahta) ya da zarf klasörler (bilgisayarsız sınıf). Görevler 27-28. slaytta." },
+    { m: 8, h: "Deftere yaz", d: "Öğrenciler A4 ders notunu defterine geçirir. Bitiremeyenler evde tamamlar." }
   ],
 
   teacherNotes: [

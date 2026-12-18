@@ -7,6 +7,7 @@
      { dl: [["Terim", "Açıklama"], ...] }   terim: açıklama satırları
      { ul: ["Madde", ...] }
      { cols: [[blok, ...], [blok, ...]] }   yan yana iki sütun (telefonda alt alta)
+     { cols: [["<b>Başlık</b>", "Madde", ...], [...]] }   kısa yol: sütun metinse ilki ara başlık, kalanı madde listesi olur
      { adres: [["zeynep.yilmaz", "kullanıcı adı"], ["@", ""], ...] }   parçalara ayrılmış e-posta adresi
      { tablo: { bas: ["Bölüm", "Görevi"], satir: [["Kime", "..."], ...] } }
    BD.defterSayfa.html(baslik, bloklar): bütün sayfa (article.a4). BD.defterSayfa.govde(bloklar): yalnızca içerik (yazdırma kâğıdı).
@@ -22,7 +23,10 @@
     if (b.p) return '<p>' + b.p + '</p>';
     if (b.dl) return '<dl class="a4-dl">' + b.dl.map(function (d) { return '<div><dt>' + d[0] + ':</dt> <dd>' + d[1] + '</dd></div>'; }).join("") + '</dl>';
     if (b.ul) return '<ul>' + b.ul.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>';
-    if (b.cols) return '<div class="a4-cols">' + b.cols.map(function (c) { return '<div>' + c.map(function (x) { return blok(x, say); }).join("") + '</div>'; }).join("") + '</div>';
+    if (b.cols) return '<div class="a4-cols">' + b.cols.map(function (c) {
+      if (typeof c[0] === "string") c = [{ alt: c[0] }, { ul: c.slice(1) }]; // metin sütunu: başlık + maddeler
+      return '<div>' + c.map(function (x) { return blok(x, say); }).join("") + '</div>';
+    }).join("") + '</div>';
     if (b.adres) return '<p class="a4-adres">' + b.adres.map(function (a) { return '<span><b>' + esc(a[0]) + '</b><small>' + esc(a[1] || " ") + '</small></span>'; }).join("") + '</p>';
     if (b.tablo) return '<table class="a4-tablo"><thead><tr>' + b.tablo.bas.map(function (x) { return '<th scope="col">' + x + '</th>'; }).join("") + '</tr></thead><tbody>' +
       b.tablo.satir.map(function (r) { return '<tr>' + r.map(function (x, i) { return i ? '<td>' + x + '</td>' : '<th scope="row">' + x + '</th>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>';

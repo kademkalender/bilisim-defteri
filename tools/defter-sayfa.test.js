@@ -35,3 +35,9 @@ test("11. hafta dersinin defter sayfası çizilir", function () {
   assert.strictEqual((h.match(/<h3>/g) || []).length, 5);
   assert.ok(h.indexOf("gmail") > 0 && h.indexOf("ornekposta") < 0);
 });
+
+test("metin sütunu başlık ve madde listesi olarak çizilir", function () {
+  var h = D.govde([{ cols: [["<b>Olumlu</b>", "Hızlı iletişim"], ["<b>Olumsuz</b>", "Bağımlılık"]] }]);
+  assert.ok(h.indexOf("<h4><b>Olumlu</b></h4><ul><li>Hızlı iletişim</li></ul>") > 0);
+  assert.ok(h.indexOf("<li>Bağımlılık</li>") > 0);
+});
