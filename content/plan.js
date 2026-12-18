@@ -24,7 +24,7 @@ BD.plan = {
     { w: 9, theme: 2, outcome: "BTY.5.2.1", also: ["BTY.5.2.2"], title: "Görsel Düzenleme Programlarına Giriş", lesson: "5-2-1-gorsel-duzenleme" },
     { w: 10, theme: 2, outcome: "BTY.5.2.2", also: ["BTY.5.2.3"], title: "Görsel Tasarıma Yönelik Kurgu ve Görsel Ürün Geliştirme", lesson: "5-2-2-gorsel-kurgu" },
     { w: 11, theme: 2, outcome: "BTY.5.2.4", title: "Kelime İşlemci Programlarına Giriş", lesson: "5-2-4-kelime-islemci" },
-    { w: 12, theme: 2, outcome: "BTY.5.2.5", title: "Kelime İşlemci Dosyası Geliştirme", lesson: null },
+    { w: 12, theme: 2, outcome: "BTY.5.2.5", title: "Kelime İşlemci Dosyası Geliştirme", lesson: "5-2-5-kelime-islemci-dosyasi" },
     { w: 13, theme: 2, outcome: "BTY.5.2.6", title: "Sunum Programlarına Giriş", lesson: "5-2-6-sunum-programlarina-giris" },
     { w: 14, theme: 2, outcome: "BTY.5.2.7", title: "Sunum Dosyası Oluşturma", lesson: null },
     { w: 15, theme: 3, outcome: "BTY.5.3.1", title: "Bilgisayar Ağları ve Ağ Bileşenleri", lesson: null },

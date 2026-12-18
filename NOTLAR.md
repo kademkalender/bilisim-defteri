@@ -16,6 +16,19 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · 5. sınıf 12. hafta (Kadem, Claude ile)
+**Ne yapıldı**
+- 12. hafta Kelime İşlemci Dosyası Geliştirme (BTY.5.2.5, a ve b) kaynak sunum olmadan kazanımdan ve yıllık plandan yazıldı: deste (tools/deste/desteler/5-2-5-kelime-islemci-dosyasi.js), ders dosyası, plan.js bağlantısı. PowerPoint ile "Damla Damla Tasarruf" dört slaytlık dosya uygulaması (Pardus'ta LibreOffice Impress), kart gruplama (sekmeler, ölçütler, .pptx/.pdf), A4 defter sayfası, üç ortam etkinliği, akran değerlendirmesi (2 yıldız 1 dilek).
+- dogrula.js 0 hata; birim testleri 80/80.
+
+**Kararlar**
+- İlk sürüm Word ileydi; Kadem "word değil power point olsun" dedi. Deste ve ders PowerPoint'e çevrildi (23. slayt PowerPoint/Impress karşılaştırması). Kazanım etiketi BTY.5.2.5 ve plan başlığı aynı kaldı, öğretmen notunda yazıyor.
+
+**Yarım kalan işler**
+- [ ] Kadem'in 12. hafta onayı. 14. hafta kaynağı bekleniyor.
+
+---
+
 ## 2026-12-18 · 5. sınıf 7-11. hafta sunumları (Kadem, Claude ile)
 **Ne yapıldı**
 - Kadem'in eski sunumlarının içeriğiyle tools/deste düzeninde yeni desteler: 7. hafta Yazılım (5-1-5-isletim-sistemi-sorunlar), 8. hafta Dosya ve Klasör Yönetimi (5-1-6-dosya-klasor), 9. hafta Görsel Düzenleme (5-2-1-gorsel-duzenleme), 10. hafta Görsel Kurgu (5-2-2-gorsel-kurgu), 11. hafta Kelime İşlemci (5-2-4-kelime-islemci). Commit'ler: a3905b3, 14aa0d7, 13867c3, 88da552, c92f2c2, e738c49.
