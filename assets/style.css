@@ -1352,3 +1352,38 @@ select{font:inherit;min-height:var(--size-control-sm);padding:0 var(--space-3);b
 .gr-grup:not([aria-disabled]):hover,.gr-grup.ust{border-color:var(--action-primary);background:var(--action-primary-subtle)}
 .gr-yerli{background:var(--feedback-success-subtle);color:var(--feedback-success);border-radius:var(--radius-sm);padding:6px 10px;font-weight:700;font-size:.9rem}
 @media (max-width:700px){.gr-gruplar{grid-template-columns:1fr 1fr !important}}
+
+/* Tablolama benzetimi (assets/tablo.js): yeşil başlık şeridi, araç çubuğu, ad kutusu + formül çubuğu, ızgara, grafik */
+.tb{border:1px solid #C9D1DC;border-radius:var(--radius-md);overflow:hidden;background:#fff}
+.tb-baslik{background:#1F7A45;color:#fff;font-weight:700;font-size:.9rem;padding:8px 14px}
+.tb-arac{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:#F4F6F9;border-bottom:1px solid #DDE2EA}
+.tb-btn{font:inherit;font-size:.88rem;font-weight:700;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid #C9D1DC;background:#fff;color:var(--text-primary);cursor:pointer}
+.tb-btn:hover{border-color:#1F7A45;background:#EAF5EE}
+.tb-btn.on{background:#D8EEDF;border-color:#1F7A45}
+.tb-ayrac{width:1px;height:26px;background:#C9D1DC;margin:0 4px}
+.tb-etk{font-size:.85rem;color:var(--text-secondary);font-weight:700}
+.tb-cubuk{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #DDE2EA}
+.tb-ad{width:96px;font:inherit;font-weight:700;font-size:.9rem;padding:6px 8px;border:1px solid #C9D1DC;border-radius:6px;text-align:center}
+.tb-fx{font-style:italic;font-weight:700;color:var(--text-secondary);font-family:Georgia,serif}
+.tb-formul{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:6px 10px;border:1px solid #C9D1DC;border-radius:6px;font-family:Consolas,"DejaVu Sans Mono",monospace}
+.tb-ad:focus,.tb-formul:focus{outline:2px solid #1F7A45;outline-offset:0}
+.tb-not{margin:0;padding:8px 12px;background:#FFF6DB;font-size:.9rem;border-bottom:1px solid #F0E2B0}
+.tb-kap{overflow:auto;max-height:430px}
+.tb-tablo{border-collapse:collapse;font-size:.92rem;user-select:none;min-width:100%}
+.tb-tablo:focus{outline:none}
+.tb-tablo th{background:#F1F3F7;color:#5B6270;font-weight:700;font-size:.8rem;border:1px solid #DDE2EA;padding:4px 6px;position:sticky;top:0}
+.tb-tablo th.on{background:#D8EEDF;color:#1F5A36}
+.tb-sb{cursor:pointer;min-width:120px}
+.tb-sn{width:36px;position:static !important}
+.tb-kose{width:36px}
+.tb-h{border:1px solid #E3E7EE;height:30px;padding:2px 8px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;cursor:cell}
+.tb-h.sayi{text-align:right;font-variant-numeric:tabular-nums}
+.tb-h.kalin{font-weight:800}
+.tb-h.hata{color:#B3261E;font-weight:700}
+.tb-h.ic{background:#E3F2E8}
+.tb-h.sec{outline:3px solid #1F7A45;outline-offset:-2px;background:#fff}
+.tb-tablo:focus .tb-h.sec{box-shadow:inset 0 0 0 1px #fff}
+.tb-duz{width:100%;border:0;font:inherit;padding:0;outline:none;background:transparent}
+.tb-grafik{margin:0;padding:12px 16px 16px;border-top:1px solid #DDE2EA}
+.tb-grafik figcaption{font-weight:700;margin-bottom:6px}
+.tb-grafik svg{width:100%;max-width:600px;height:auto;display:block;font-family:inherit}

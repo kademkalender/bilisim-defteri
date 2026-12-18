@@ -53,7 +53,7 @@ BD.plan = {
   "6": [
     { w: 1, theme: 1, outcome: "BTY.6.1.1", title: "Yenilikçi Bilişim Teknolojileri", lesson: "6-1-1-yenilikci-bt" },
     { w: 2, theme: 1, outcome: "BTY.6.1.2", title: "Bilişim Teknolojilerinin Geleceği", lesson: "6-1-2-bt-gelecegi" },
-    { w: 3, theme: 2, outcome: "BTY.6.2.1", also: ["BTY.6.2.2"], title: "Tablolama Programları ve Veri Soruları", lesson: null },
+    { w: 3, theme: 2, outcome: "BTY.6.2.1", also: ["BTY.6.2.2"], title: "Tablolama Programları ve Veri Soruları", lesson: "6-2-1-tablolama" },
     { w: 4, theme: 2, outcome: "BTY.6.2.3", also: ["BTY.6.2.4"], title: "Veri Toplama ve Tablolarla Analiz", lesson: null },
     { w: 5, event: true, title: "Code Week", note: "Avrupa Kodlama Haftası. Bu hafta sınıfça kodlama etkinlikleri yapılır.", lesson: null },
     { w: 6, theme: 2, outcome: "BTY.6.2.5", also: ["BTY.6.2.6"], title: "Ses Düzenleme ve Kurgu", lesson: null },
