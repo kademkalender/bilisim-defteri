@@ -16,6 +16,28 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · GitHub'dan güncelleme alındı
+**Gelen commit'ler**
+- d6e68ce (cemgedikoglu) 6. sınıf 13. hafta: Güvenli Siber Ortam ve Lisans Türleri sunumu (BTY.6.4.3, BTY.6.4.4)
+- 55e2e6a (cemgedikoglu) README.md (NOTLAR.md'ye 2026-12-14 kaydı)
+
+**Değişen dosyalar**
+- `content/lessons/6-4-3-siber-guvenlik-lisans.js` (yeni), `content/img/6-4-3-siber-guvenlik-lisans/` (36 görsel), `content/plan.js`, `index.html`, `NOTLAR.md`
+
+**dogrula.js:** 0 hata, 2 uyarı (6-3-2 slayt sayısı; BTY.5.2.3 hiçbir haftada yok).
+
+## 2026-12-14 · Kullanıcı + Claude Code (Opus 5.5)
+**Ne yapıldı**
+- 508418c 5. sınıf 11. hafta "Sunum Programlarına Giriş" (BTY.5.2.6) yalnızca sunumla eklendi: `content/lessons/5-2-6-sunum-programlarina-giris.js`, öğretmenin PowerPoint dosyasından 18 slayt.
+- df8f76e Sunum öğretmenin görselli PDF'iyle değiştirildi (22 slayt, bölüm geçiş slaytlarıyla).
+
+**Kararlar**
+- 11. haftanın kazanımı sunum kapağına göre BTY.5.2.6 yapıldı; covers a, b, ç (c sunumda yok).
+- PDF kapağında "13. HAFTA" yazıyor; öğretmen sunumun 11. haftada kalmasını istedi.
+
+**Yarım kalan işler**
+- [ ] BTY.5.2.3 (Görsel dosyası geliştirebilme) hiçbir haftada yok; 13. hafta da BTY.5.2.6 gösteriyor. Okulun yıllık planına göre düzeltilecek.
+
 ## 2026-12-14 · Kullanıcı + Claude Code (Opus 5.5)
 **Ne yapıldı**
 - 6. sınıf 13. hafta (BTY.6.4.3, BTY.6.4.4) siteye 12. haftadaki gibi yalnızca sunumla girdi: `content/lessons/6-4-3-siber-guvenlik-lisans.js`, `sadeceSunum: true`, 36 slayt (1600×900 PNG, `content/img/6-4-3-siber-guvenlik-lisans/`, toplam 3,3 MB). plan.js 13. hafta ve index.html bağlandı.
