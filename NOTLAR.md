@@ -16,6 +16,29 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · 6. sınıf 1-10. haftalar yeniden (Claude ile)
+**Ne yapıldı**
+- 6. sınıfın 1-10. haftaları 11. hafta düzeninde sıfırdan hazırlandı (5. hafta Code Week). Her derste çizimli sunum (tools/deste ile 1600×900), sitede eşleştirme ve 4 tıklanabilir soru, A4 ders notu, lab/tahta/kâğıt etkinlikleri (Pardus ve Windows ayrı), akış, değerlendirme, öğretmen notları. Hepsi `yakinda: true, testYok: true`.
+- a61bf7d 1. hafta Yenilikçi Bilişim Teknolojileri · 7faf4d0 2. hafta Bilişim Teknolojilerinin Geleceği (kart gruplama, assets/grupla.js)
+- 86d9153 3. hafta Tablolama Programları · ff0682f 4. hafta Veri Toplama ve Tablolarla Analiz (sitede çalışan hesap tablosu, assets/tablo.js: formül, sıralama, grafik)
+- 72a05d8 6. hafta Ses Düzenleme ve Kurgu · c78e8b2 7. hafta Ses Dosyamızı Oluşturalım
+- 8f6b21e 8. hafta Video Düzenleme ve Kurgu · 2f3df5c 9. hafta Video Dosyamızı Oluşturalım
+- 296ca28 10. hafta İleri Düzey İnternet Araması (internetsiz arama benzetimi, assets/arama.js: tırnak, eksi, site:, filetype:, OR)
+- f933c16 Ana sayfa: hafta şeridinin üstünde 1. dönem / 2. dönem düğmeleri
+- Ortak altyapı: assets/uyg.js (Etkinlik uygulaması ve görev paneli), tools/deste (sunum çizici ve cek.js), katalogda uyg-panel, grupla, tablo, arama-benzetimi girdileri; testler grupla, tablo, arama (87/87 geçiyor)
+
+**Kararlar**
+- Kullanıcı: ses ve video haftalarında benzetim yok; Etkinlik'te program önerilir (Audacity; OpenShot ya da Shotcut, ücretsiz ve üyeliksiz) ve ne yapılacağı adım adım yazılır. Yazılan ses benzetimi kaldırıldı (c78e8b2).
+- Arama benzetiminde sonuçlar örnek sayfalardır; gov.tr adresleri gerçek alan adlarını gösterir, öğretmen notunda belirtildi.
+- Slayt sayıları 18-24 (dogrula 7-11 önerir, uyarı); 11. hafta da 23 slayt olduğu için böyle bırakıldı.
+
+**Yarım kalan işler**
+- [ ] Kullanıcının 1-10. haftalara geri bildirimi
+- [ ] Push (bu kayıtla birlikte yerelde 9 commit)
+- [ ] CLAUDE.md ve README.md hâlâ kaldırılan Sınav/Öğretmen/Oyun bölümlerinden söz ediyor; güncellenmeli
+
+---
+
 ## 2026-12-18 · GitHub'dan güncelleme alındı (2)
 **Gelen commit'ler**
 - 765f981 cemgedikoglu: 5. sınıf haftalık planı okulun 2026-2027 yıllık planına göre düzeltildi
