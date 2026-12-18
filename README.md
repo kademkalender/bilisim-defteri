@@ -47,7 +47,7 @@ Biten bölümün sekmesinde numara yerine ✓ görünür. Tarayıcının geri tu
 
 **Kaldırılan bölümler.** Sınıfta işlevsiz bulunduğu için şunlar siteden kaldırıldı; hiçbir düğme açmaz ama kodları duruyor: Oyun, Mini test ve Bulmaca sekmeleri (`assets/app.js` başında `EK_BOLUM = false`), Sınav çalışma soruları (`#sinav`), öğretmen modülü (ders planı sekmesi, Kazanım haritası, Çalışma kâğıtları, yazdırılabilir çalışma kâğıdı, Sınıf ayarları, büyük yazı A+; `S.role = "ogrenci"`). Ders dosyalarındaki `quiz`, `crossword` ve `sort` alanları ile bunların `dogrula.js` kontrolleri yerinde kalır; geri açmak için `app.js` başındaki iki satırı değiştirmek yeter.
 
-Ana sayfada sınıf seçilir. Haftalar şeritte dönem dönem görünür; şeridin sonundaki "2. dönem" düğmesiyle öteki döneme geçilir (5. sınıfta 37, 6. sınıfta 36 hafta); hazır haftaya basınca "Başla" düğmesi açılır, henüz hazır olmayan haftada en yakın hazır ders önerilir. Arama kutusu hafta numarasını da anlar (`7`, `7. hafta`); aramadan seçilen hafta açılır ve ekrana gelir.
+Ana sayfada sınıf seçilir. Haftalar şeritte dönem dönem görünür; şeridin üstündeki **1. dönem / 2. dönem** düğmeleriyle dönem değişir, şeridin ucundaki ‹ › okları haftaları kaydırır (5. sınıfta 37, 6. sınıfta 36 hafta); hazır haftaya basınca "Başla" düğmesi açılır, henüz hazır olmayan haftada en yakın hazır ders önerilir. Arama kutusu hafta numarasını da anlar (`7`, `7. hafta`); aramadan seçilen hafta açılır ve ekrana gelir.
 
 ---
 

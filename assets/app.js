@@ -147,12 +147,17 @@
     if (at == null) at = idx - Math.floor(STRIP / 2);
     at = stripAt[g] = Math.max(t[0], Math.min(at, t[1] - STRIP));
     var term = t[2];
-    // Dönemin ucundaki düğme öbür döneme geçer: mavi dolu, altında dönemin adı
+    // Dönemin ucundaki ok öbür döneme geçer (yalnızca ‹ ›; dönem adı üstteki düğmelerde)
     var page = function (dir) {
       var off = dir < 0 ? at === 0 : at + STRIP >= n, cross = dir < 0 ? at === t[0] && t[0] > 0 : at + STRIP >= t[1] && t[1] < n, to = dir < 0 ? "1. dönem" : "2. dönem";
-      return '<button type="button" class="wk-page' + (cross ? ' term' : '') + '" data-page="' + dir + '" aria-label="' + (cross ? to + 'e geç' : (dir < 0 ? "Önceki" : "Sonraki") + ' haftalar') + '"' + (off ? " disabled" : "") + '><b>' + (dir < 0 ? "‹" : "›") + '</b>' + (cross ? '<small>' + to + '</small>' : '') + '</button>';
+      return '<button type="button" class="wk-page" data-page="' + dir + '" aria-label="' + (cross ? to + 'e geç' : (dir < 0 ? "Önceki" : "Sonraki") + ' haftalar') + '"' + (off ? " disabled" : "") + '><b>' + (dir < 0 ? "‹" : "›") + '</b></button>';
     };
-    return (term ? '<div class="wk-term">' + term + '</div>' : "") + '<div class="wk-strip" role="group" aria-label="' + (term ? term + " haftaları" : "Haftalar") + '">' + page(-1) + plan.slice(at, Math.min(at + STRIP, t[1])).map(function (x) {
+    // Dönem düğmeleri (katalog: Seçim düğmesi): basınca şerit o dönemin ilk haftasına gider
+    var b2 = plan.map(function (x) { return x.w; }).indexOf(term2Week());
+    var terms = term ? '<div class="wk-term" role="group" aria-label="Dönem">' + [["1. dönem", 0], ["2. dönem", b2]].map(function (d) {
+      return '<button type="button" class="chip-btn" data-term="' + d[1] + '" aria-pressed="' + (term === d[0]) + '">' + d[0] + '</button>';
+    }).join("") + '</div>' : "";
+    return terms + '<div class="wk-strip" role="group" aria-label="' + (term ? term + " haftaları" : "Haftalar") + '">' + page(-1) + plan.slice(at, Math.min(at + STRIP, t[1])).map(function (x) {
       var ready = x.lesson && lessonById(x.lesson), now = x.w === nowW;
       return '<button type="button" class="wk-chip' + (ready ? "" : x.event ? " event" : " soon") + (now ? " now" : "") + '" data-wk="' + x.w + '" aria-pressed="' + (x.w === sel) + '"' + (ready ? ' style="--c:var(--theme-' + x.theme + ')"' : "") +
         ' aria-label="' + x.w + '. hafta: ' + esc(x.title) + (now ? ", takvime göre bu hafta" : "") + (ready ? "" : x.event ? ", özel hafta" : ", sunumu ders haftasından önce eklenecek") + '">' + (now ? '<span class="wk-maskot" aria-hidden="true"><img src="assets/maskot.webp" alt=""></span>' : "") + '<b>' + x.w + '</b><small>' + (now ? "bu hafta" : x.event ? "özel" : "hafta") + '</small></button>';
@@ -235,8 +240,9 @@
     };
     // Hafta şeridi ve "Bu haftaya dön": kart yenilenir, odak şeritte aynı yerdeki düğmede kalır
     $("#wkList").onclick = function (e) {
-      var b = e.target.closest("[data-wk], [data-page]"); if (!b) return;
+      var b = e.target.closest("[data-wk], [data-page], [data-term]"); if (!b) return;
       var nav = $$(".wk-strip button"), k = nav.indexOf(b);
+      if (b.hasAttribute("data-term")) { stripAt[S.grade] = +b.getAttribute("data-term"); this.innerHTML = weekList(S.grade); var tb = $('.wk-term [aria-pressed="true"]', this); if (tb) tb.focus(); return; }
       if (b.hasAttribute("data-page")) stripAt[S.grade] = stripMove((BD.plan[S.grade] || []).slice().sort(function (x, y) { return x.w - y.w; }), stripAt[S.grade], +b.getAttribute("data-page"));
       else { shownWeek[S.grade] = +b.getAttribute("data-wk"); if (k < 0) stripAt[S.grade] = null; }
       this.innerHTML = weekList(S.grade);

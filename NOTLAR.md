@@ -26,7 +26,7 @@ Kayıt şablonu:
 
 **Kararlar**
 - Hakkımızda sayfası kutusuz, düz metin: kullanıcı kartlı sürümü beğenmedi. Başlık "Hakkımızda" (yazım rehberindeki "biz demez" kuralına bilinçli istisna; metinde "biz" yok). "Site internet olmadan da çalışır" cümlesi yazılmaz.
-- Dönem geçişi için ayrı düğme yok; şeritteki "2. dönem" düğmesi yeterli.
+- Dönem geçişi şeridin üstündeki 1. dönem / 2. dönem düğmeleriyle (kullanıcı geri istedi); şeridin ucundaki oklarda dönem adı yazmaz, yalnızca ‹ ›.
 - `tahta` ve `kagit` etkinlikleri sitede görünmese de yazılmaya devam eder (CLAUDE.md değişmez kuralı).
 
 **Yarım kalan işler**
