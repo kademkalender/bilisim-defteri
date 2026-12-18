@@ -1353,7 +1353,7 @@
 
   // Hakkında: sitenin ne olduğu ve kimlerin hazırladığı
   function viewAbout() {
-    return '<div class="hello"><h1>Hakkında</h1><p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersi için hazırlanmış bir ders sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre yazılır. Site internet olmadan da çalışır.</p></div>' +
+    return '<div class="hello"><h1>Hakkında</h1><p>Bilişim Defteri, 5. ve 6. sınıf Bilişim Teknolojileri ve Yazılım dersi için hazırlanmış bir ders sitesidir. Dersler MEB Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına göre yazılır.</p></div>' +
       '<div class="card about"><h2>Hazırlayanlar</h2><p>Yıldız Teknik Üniversitesi Bilgisayar ve Öğretim Teknolojileri Öğretmenliği öğrencileri:</p>' +
       '<ul><li>Efe Erman</li><li>Cem Gedikoğlu</li><li>Kadem Kalender</li></ul>' +
       '<p>Site, öğretmenlik uygulaması derslerinde sınıfta kullanılıyor.</p></div>' +
