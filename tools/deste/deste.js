@@ -132,7 +132,7 @@
     bicim: function () { return svg(r(10, 30, 100, 60, 10, "#fff", ' stroke="' + C.gray + '" stroke-width="3"') + t(32, 74, "K", C.navy, 34, 800) + '<text x="60" y="74" font-family="Georgia,serif" font-style="italic" font-size="34" fill="' + C.navy + '" text-anchor="middle">T</text>' + t(88, 74, "A", C.navy, 34) + ln("M78 80h20", C.coral, 4)); },
   };
   window.ILL = ILL;
-  var ill = function (ad) { if (!ad) return ""; if (!ILL[ad]) throw new Error("Çizim yok: " + ad); return ILL[ad](); };
+  var ill = function (ad) { if (!ad) return ""; if (ad.indexOf("logo:") === 0) return '<img class="logo" src="logolar/' + ad.slice(5) + '.png" alt="">'; if (!ILL[ad]) throw new Error("Çizim yok: " + ad); return ILL[ad](); };
   var esc = function (s) { return String(s == null ? "" : s); }; // deste metni bizim yazdığımız HTML, kaçırılmaz
 
   var RENK = { coral: C.coral, teal: C.teal, purple: C.purple, green: C.green, blue: C.blue, yellow: "#C98A00", navy: C.navy };

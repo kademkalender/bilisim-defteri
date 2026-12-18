@@ -35,7 +35,7 @@
   };
   var tablo = '<table style="width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden">' +
     satir(["Program", "Nerede çalışır?", "Ücret", "Kolaylık", "Ne için?"], true) +
-    satir(["Paint", "Windows'ta hazır gelir", "Ücretsiz", "Çok kolay", "Basit çizim, boyama"]) +
+    satir(['<img class="logo-satir" src="logolar/paint.png" alt="">Paint', "Windows'ta hazır gelir", "Ücretsiz", "Çok kolay", "Basit çizim, boyama"]) +
     satir(["Pinta", "Pardus (Yazılım Merkezi)", "Ücretsiz", "Kolay", "Paint'e benzer çizim"]) +
     satir(["LibreOffice Draw", "Pardus'ta hazır, Windows", "Ücretsiz", "Orta", "Afiş, şema, şekil"]) +
     satir(["GIMP", "Pardus ve Windows", "Ücretsiz", "Orta", "Fotoğraf düzenleme"]) +
@@ -128,13 +128,13 @@
     { site: { soru: { ust: "SORU 4 / 4", opts: ["Paint, çünkü en kolayı", "Hiçbir program bunu yapamaz", "Not Defteri", "GIMP gibi daha çok aracı olan bir program"], ok: 3, why: "Fotoğrafı ayrıntılı düzeltmek için GIMP gibi daha çok aracı olan bir program daha verimlidir." }, h: "Eski bir aile fotoğrafını ayrıntılı onarmak istiyorsun. Hangisi daha verimli olur?", b: "ç" } },
     { tip: "oz", ad: "oz", maddeler: ["Pikseli ve görsellerin temel özelliklerini açıklayabilirim.", "İşime uygun görsel düzenleme programını seçebilirim.", "Paint ile Canva'yı internet ve ücret açısından karşılaştırabilirim.", "Kullandığım programın işime yarayıp yaramadığını değerlendirebilirim."] },
     { tip: "karsi", ad: "paint-canva", ust: "Karşılaştıralım", baslik: "Paint ve Canva", b: "b",
-      sol: { renk: "blue", ill: "palet", b: "Paint", maddeler: ["İnternetsiz çalışır", "Ücretsiz, Windows'ta hazır gelir", "Boş sayfaya kendin çizersin", "Dosya bilgisayarda kalır"] },
+      sol: { renk: "blue", ill: "logo:paint", b: "Paint", maddeler: ["İnternetsiz çalışır", "Ücretsiz, Windows'ta hazır gelir", "Boş sayfaya kendin çizersin", "Dosya bilgisayarda kalır"] },
       sag: { renk: "teal", ill: "dunya", b: "Canva", maddeler: ["İnternet gerekir", "Ücretsiz sürümü var, hesap ister", "Hazır şablonlarla afiş yapılır", "Dosya internette saklanır"] },
       not: "Pardus'ta Paint yerine Pinta kullanılır; o da internetsiz ve ücretsizdir." },
-    { tip: "bolum", ad: "b3", no: 3, renk: "blue", baslik: "Uygulama: Paint", alt: "Arayüzü tanıyalım, ilk görselimizi yapalım", ill: "firca" },
+    { tip: "bolum", ad: "b3", no: 3, renk: "blue", baslik: "Uygulama: Paint", alt: "Arayüzü tanıyalım, ilk görselimizi yapalım", ill: "logo:paint" },
     { tip: "serbest", ad: "arayuz", ust: "Arayüz", baslik: "Paint programının ekranı", b: "c", html: arayuz, not: "Pardus'ta Pinta programının ekranı da buna benzer: araçlar solda, renkler altta.", altEk: "Ekranda İlk Görsel Çalışmam.png dosyası açık; çizim alanında güneş, çimen, kırmızı bir ev ve Okulum yazısı var. Etiketler: 1 Menü: Dosya, Kaydet, Aç, Yeni. 2 Araçlar: kalem, yazı, doldurma, silgi. 3 Şekiller: daire, kare, üçgen, çizgi. 4 Renkler: önce rengi seç, sonra çiz. 5 Çizim alanı: resmin yapıldığı beyaz alan" },
     { tip: "akis", ad: "adimlar", ust: "Uygulama", baslik: "İlk görsel çalışmamız: Okulum", b: "c", adimlar: [
-      { ill: "ekran", b: "Aç", p: "Paint ya da Pinta", renk: "blue" },
+      { ill: "logo:paint", b: "Aç", p: "Paint ya da Pinta", renk: "blue" },
       { ill: "boyut", b: "Şekil çiz", p: "Kare, üçgen, daire", renk: "teal" },
       { ill: "palet", b: "Boya", p: "Doldurma aracıyla", renk: "yellow" },
       { ill: "yazi", b: "Yazı ekle", p: "Başlık yaz", renk: "purple" },

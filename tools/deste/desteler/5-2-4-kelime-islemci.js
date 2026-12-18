@@ -32,8 +32,8 @@
   var tablo = '<table style="width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden">' +
     satir(["Program", "Neler yapılır?", "İnternet", "Ücret", "Nerede?"], true) +
     satir(["LibreOffice Writer", "Biçim, tablo, resim, PDF", "Gerekmez", "Ücretsiz", "Pardus'ta hazır, Windows"]) +
-    satir(["Microsoft Word", "Biçim, tablo, resim, PDF", "Gerekmez", "Ücretli", "Windows ve Mac"]) +
-    satir(["Google Dokümanlar", "Birlikte yazma", "Gerekir", "Ücretsiz, hesap ister", "Tarayıcıda"]) +
+    satir(['<img class="logo-satir" src="logolar/word.png" alt="">Microsoft Word', "Biçim, tablo, resim, PDF", "Gerekmez", "Ücretli", "Windows ve Mac"]) +
+    satir(['<img class="logo-satir" src="logolar/google-docs.png" alt="">Google Dokümanlar', "Birlikte yazma", "Gerekir", "Ücretsiz, hesap ister", "Tarayıcıda"]) +
     satir(["Metin düzenleyici", "Yalnızca düz yazı", "Gerekmez", "Ücretsiz", "Not Defteri, Metin Düzenleyici"]) +
     "</table>";
 
@@ -66,7 +66,7 @@
     ] },
     { site: { eslestir: { ust: "ÖZELLİĞİ BULALIM", text: "Her işi **kelime işlemcinin uygun özelliğiyle** eşleştir.", pairs: [["Başlığı büyük ve kırmızı yapmak", "Biçimlendirme"], ["Yanlış yazılan kelimeyi değiştirmek", "Düzeltme"], ["Ödeve bir resim koymak", "Resim ekleme"], ["Belgeyi değiştirilemez paylaşmak", "PDF olarak kaydetme"]] }, h: "Özelliği bulalım", b: "a" } },
     { tip: "kartlar", ad: "uzanti", ust: "Dosya uzantıları", baslik: "Kelime işlemci dosyalarının uzantıları", b: "a", kolon: 4, kartlar: [
-      { ill: "belge", b: ".docx", p: "Microsoft Word belgesi", renk: "teal" },
+      { ill: "logo:word", b: ".docx", p: "Microsoft Word belgesi", renk: "teal" },
       { ill: "belge", b: ".odt", p: "LibreOffice Writer belgesi", renk: "blue" },
       { ill: "bicim", b: ".rtf", p: "Çoğu programda açılan zengin metin", renk: "purple" },
       { ill: "pdf", b: ".pdf", p: "Değiştirilemez, kolay paylaşılır", renk: "coral" }
@@ -105,12 +105,12 @@
     { site: { soru: { ust: "SORU 4 / 4", opts: ["Hatalı kelimeyi silip düzeltebilmek", "Her seferinde baştan yazmak", "Yazıyı yalnızca bir kez yazdırabilmek", "Resim ekleyememek"], ok: 0, why: "Kelime işlemcide hatayı düzeltir, metni kopyalarız; baştan yazmak gerekmez. Bu zaman kazandırır." }, h: "Kelime işlemci, kâğıt kaleme göre neden daha verimlidir?", b: "ç" } },
     { tip: "oz", ad: "oz", maddeler: ["Kelime işlemci programlarının temel özelliklerini sayabilirim.", "İşime ve okuluma uygun kelime işlemci programını seçebilirim.", "Word ile Google Dokümanlar'ı karşılaştırabilirim.", "Kelime işlemcinin nerelerde işime yaradığını açıklayabilirim."] },
     { tip: "karsi", ad: "word-docs", ust: "Karşılaştıralım", baslik: "Microsoft Word ve Google Dokümanlar", b: "b",
-      sol: { renk: "blue", ill: "belge", b: "Microsoft Word", maddeler: ["İnternetsiz çalışır", "Ücretli: lisans gerekir", "Bilgisayara kurulur, dosya bilgisayarda", "Kaydetmeyi sen yaparsın: Ctrl + S"] },
-      sag: { renk: "green", ill: "dunya", b: "Google Dokümanlar", maddeler: ["İnternet gerekir", "Ücretsiz: Google hesabı gerekir", "Tarayıcıda açılır, dosya internette", "Kendiliğinden kaydeder, birlikte yazılır"] } },
-    { tip: "bolum", ad: "b3", no: 3, renk: "purple", baslik: "Uygulama: Word", alt: "Arayüzü tanıyalım, ilk belgemizi hazırlayalım", ill: "bicim" },
+      sol: { renk: "blue", ill: "logo:word", b: "Microsoft Word", maddeler: ["İnternetsiz çalışır", "Ücretli: lisans gerekir", "Bilgisayara kurulur, dosya bilgisayarda", "Kaydetmeyi sen yaparsın: Ctrl + S"] },
+      sag: { renk: "green", ill: "logo:google-docs", b: "Google Dokümanlar", maddeler: ["İnternet gerekir", "Ücretsiz: Google hesabı gerekir", "Tarayıcıda açılır, dosya internette", "Kendiliğinden kaydeder, birlikte yazılır"] } },
+    { tip: "bolum", ad: "b3", no: 3, renk: "purple", baslik: "Uygulama: Word", alt: "Arayüzü tanıyalım, ilk belgemizi hazırlayalım", ill: "logo:word" },
     { tip: "serbest", ad: "arayuz", ust: "Arayüz", baslik: "Microsoft Word ekranı", b: "c", html: arayuz, not: "Pardus'taki LibreOffice Writer'ın ekranı da buna benzer: menüler üstte, yazma alanı ortada.", altEk: "Ekranda Word'de davetiye.docx dosyası açık. Sayfada Doğum Günü Davetiyesi başlığı ve Sevgili arkadaşım, Cumartesi saat 14.00'te doğum günü partime seni de bekliyorum yazısı var. Etiketler: 1 Sekmeler: Dosya, Giriş, Ekle, Resim. 2 Hızlı erişim: kaydet, geri al, yinele. 3 Giriş sekmesi: yazı tipi, boyut, kalın, italik, altı çizili, renk. 4 Cetvel: kenar boşlukları. 5 Yazma alanı: metni yazdığımız sayfa. 6 Durum çubuğu: sayfa ve kelime sayısı" },
     { tip: "akis", ad: "adimlar", ust: "Uygulama", baslik: "İlk belgemiz: Davetiye", b: "c", adimlar: [
-      { ill: "ekran", b: "Aç", p: "Microsoft Word", renk: "blue" },
+      { ill: "logo:word", b: "Aç", p: "Microsoft Word", renk: "blue" },
       { ill: "kalem", b: "Yaz", p: "Başlık ve iki cümle", renk: "teal" },
       { ill: "bicim", b: "Biçimlendir", p: "Boyut, renk, kalın", renk: "purple" },
       { ill: "belge", b: "Kaydet", p: "davetiye.docx", renk: "yellow" },

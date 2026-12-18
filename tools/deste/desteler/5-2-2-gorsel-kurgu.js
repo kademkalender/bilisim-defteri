@@ -87,7 +87,7 @@
     { site: { soru: { ust: "SORU 4 / 4", opts: ["Kahramanlar", "Olay", "Mekân", "Mesaj"], ok: 2, why: "Hikâyenin nerede geçtiği mekândır: okul bahçesi, teneffüs." }, h: "\"Okul bahçesi, teneffüs\" hikâyenin hangi unsurudur?", b: "c" } },
     { tip: "oz", ad: "oz", maddeler: ["Görsel için bir gerçek hayat problemi seçebilirim.", "Hikâyenin unsurlarını sayabilirim.", "Bu unsurlarla kısa bir hikâye yazabilirim.", "Hikâyemi bütünlük ve kullanışlılık açısından değerlendirebilirim."] },
     { tip: "karsi", ad: "paint-canva", ust: "Karşılaştıralım", baslik: "Afişimi hangisiyle yaparım: Paint mi, Canva mı?",
-      sol: { renk: "blue", ill: "palet", b: "Paint", maddeler: ["İnternetsiz çalışır", "Ücretsiz, Windows'ta hazır gelir", "Her şeyi kendin çizersin", "Dosya bilgisayarda kalır"] },
+      sol: { renk: "blue", ill: "logo:paint", b: "Paint", maddeler: ["İnternetsiz çalışır", "Ücretsiz, Windows'ta hazır gelir", "Her şeyi kendin çizersin", "Dosya bilgisayarda kalır"] },
       sag: { renk: "teal", ill: "dunya", b: "Canva", maddeler: ["İnternet gerekir", "Ücretsiz sürümü var, hesap ister", "Hazır afiş şablonları ve görseller", "Bazı görseller ücretlidir"] },
       not: "Canva 13 yaşından küçükler için yalnızca öğretmen hesabıyla kullanılır. Pardus'ta Paint yerine Pinta ya da LibreOffice Draw kullanılır." },
     { tip: "bolum", ad: "b3", no: 3, renk: "teal", baslik: "Uygulama: Afişimi Tasarlıyorum", alt: "Hikâyeden görsele", ill: "afis" },
