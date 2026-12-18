@@ -36,6 +36,18 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · GitHub'dan güncelleme alındı (2) (Claude ile)
+**Ne yapıldı**
+- Gelen commit'ler: Muhammet Kadem Kalender, PR #1 (d432430): 5. sınıf 7-11. hafta sunum desteleri, Etkinlik ve Deftere yaz bölümleri, Word, Paint ve Google Dokümanlar logoları (a3905b3, 14aa0d7, 13867c3, 88da552, c92f2c2, e738c49, 06b039e, b8e8b77, 9095d08). cemgedikoglu 7c4756c: 5. sınıf 3. hafta örnek kullanıcı adı "GokkusagiKalem" yerine "MerakliBaykus".
+- Değişen dosyalar: 125 dosya; başlıcaları content/lessons/5-1-5-isletim-sistemi-sorunlar.js, 5-1-6-dosya-klasor.js, 5-2-1-gorsel-duzenleme.js, 5-2-2-gorsel-kurgu.js, 5-2-4-kelime-islemci.js, content/plan.js, index.html, tools/deste/ (deste.js, deste.css, cek.js, yeni desteler, logolar/)
+- `git pull --no-rebase` çakışmasız birleşti; yerel "Bilişim Defterim" adı ve cek.js tırnak düzeltmesi korundu
+- `node tools/dogrula.js`: 0 hata, 21 uyarı (slayt sayısı uyarıları); testler 80/80
+
+**Yarım kalan işler**
+- [ ] Yeni 5. sınıf destelerinde Word, Paint ve Google Dokümanlar logoları var; CLAUDE.md'de "Marka logosu çizilmez" kuralı duruyor. Ekip karar vermeli: kural mı değişecek, logolar mı çıkacak?
+
+---
+
 ## 2026-12-18 · GitHub'dan güncelleme alındı (Claude ile)
 **Ne yapıldı**
 - Gelen commit: a638019 cemgedikoglu, "5. sınıf 3. hafta: örnek kullanıcı adı \"MaviBalina\" yerine \"GokkusagiKalem\""
