@@ -32,7 +32,7 @@ Kayıt şablonu:
 
 **Yarım kalan işler**
 - [ ] Kullanıcının 6. sınıf 1-10. haftalara geri bildirimi
-- [ ] 5. sınıf 13. hafta (kullanıcının PowerPoint sunumu) yapay zekâ araçları slaytında Tome geçiyor; Tome 2025'te sunum ürününü kapattı. Sunum kullanıcının, değiştirmek için onay bekleniyor
+- [x] 5. sınıf 13. hafta yapay zekâ araçları slaytında Tome (2025'te sunum ürününü kapattı) yerine Prezi yazıldı; kaynak dosya repoda olmadığı için PNG üzerinde düzenlendi (kullanıcı istedi)
 - [ ] ICERIK-REHBERI'ndeki slayt ölçüsü (7-11) çizimli destelerle (18-24) uyuşmuyor; kural değiştirilsin mi, karar verilmedi
 
 ---
