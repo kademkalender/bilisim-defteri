@@ -16,6 +16,26 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · 5. sınıf 7-11. hafta sunumları (Kadem, Claude ile)
+**Ne yapıldı**
+- Kadem'in eski sunumlarının içeriğiyle tools/deste düzeninde yeni desteler: 7. hafta Yazılım (5-1-5-isletim-sistemi-sorunlar), 8. hafta Dosya ve Klasör Yönetimi (5-1-6-dosya-klasor), 9. hafta Görsel Düzenleme (5-2-1-gorsel-duzenleme), 10. hafta Görsel Kurgu (5-2-2-gorsel-kurgu), 11. hafta Kelime İşlemci (5-2-4-kelime-islemci). Commit'ler: a3905b3, 14aa0d7, 13867c3, 88da552, c92f2c2, e738c49.
+- 06b039e Kadem'in verdiği Word, Paint ve Google Dokümanlar logoları (tools/deste/logolar/, `ill: "logo:ad"`); CLAUDE.md'deki logo kuralı buna göre değişti.
+- Kadem onayından sonra siteye eklendi: 9-11 yeni sadeceSunum dersleri ve plan.js bağlantıları; 7 ve 8'de yalnızca slides DESTE-BASLA/BITIR ile değişti, etkinlik ve defter aynı kaldı.
+- 1-6. haftalar örnek alınarak 7-11. haftalara Etkinlik ve Deftere yaz eklendi: 9, 10, 11 tam derse çevrildi (sadeceSunum kalktı; grupla uygulaması, A4 defter sayfası, lab/tahta/kâğıt etkinlikleri, akış, öğretmen notları). 7'ye grupla ve defter sayfası, 8'e defter sayfası; ikisinin akışı yeni slaytlara göre yazıldı.
+- assets/defter-sayfa.js: metin sütunlu `cols` (["<b>Başlık</b>", "madde"...]) hiç çizilmiyordu, 5-1-2, 5-1-4 ve 6. sınıfın bazı derslerinde boş kalıyordu. Artık başlık + madde listesi çizilir (test eklendi).
+- dogrula.js 0 hata; birim testleri 80/80. Önceki: 79/79. tools/sim-tarayici.test.js 7/8 başarısız ("Menüde yok: Sil"), bu değişiklikten önce de aynı şekilde başarısız.
+
+**Kararlar**
+- Kadem'in kaynak PDF numaraları siteden 2 eksik (PDF 7 = site 9).
+- Uygulama bölümü sunumun en sonunda, hemen öncesinde internetli/internetsiz, ücretli/ücretsiz program karşılaştırması. Kelime işlemci uygulaması Word ile.
+- Yalnızca Kadem'in verdiği logolar kullanılır.
+
+**Yarım kalan işler**
+- [ ] 12. hafta (Kelime İşlemci Dosyası Geliştirme) ve 14. hafta için kaynak bekleniyor.
+- [ ] sim-tarayici testindeki menü hatası incelenmeli.
+
+---
+
 ## 2026-12-18 · GitHub'dan güncelleme alındı (Claude ile)
 **Ne yapıldı**
 - Gelen commit: a638019 cemgedikoglu, "5. sınıf 3. hafta: örnek kullanıcı adı \"MaviBalina\" yerine \"GokkusagiKalem\""
