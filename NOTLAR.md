@@ -49,6 +49,15 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · GitHub'dan güncelleme alındı (3) (Claude ile)
+**Ne yapıldı**
+- Gelen commit'ler: Muhammet Kadem Kalender, PR #2 (bed6d8c): 5. sınıf 12. hafta Kelime İşlemci Dosyası Geliştirme (0ede70e), uygulama Word yerine PowerPoint (decdd4c)
+- Değişen dosyalar: 25 dosya; başlıcaları content/lessons/5-2-5-kelime-islemci-dosyasi.js, tools/deste/desteler/5-2-5-kelime-islemci-dosyasi.js, content/img/5-2-5-kelime-islemci-dosyasi/, content/plan.js, index.html
+- `git pull --no-rebase` çakışmasız birleşti; telefon notu korundu
+- `node tools/dogrula.js`: 0 hata, 22 uyarı (slayt sayısı uyarıları); testler 80/80
+
+---
+
 ## 2026-12-18 · GitHub'dan güncelleme alındı (2) (Claude ile)
 **Ne yapıldı**
 - Gelen commit'ler: Muhammet Kadem Kalender, PR #1 (d432430): 5. sınıf 7-11. hafta sunum desteleri, Etkinlik ve Deftere yaz bölümleri, Word, Paint ve Google Dokümanlar logoları (a3905b3, 14aa0d7, 13867c3, 88da552, c92f2c2, e738c49, 06b039e, b8e8b77, 9095d08). cemgedikoglu 7c4756c: 5. sınıf 3. hafta örnek kullanıcı adı "GokkusagiKalem" yerine "MerakliBaykus".
