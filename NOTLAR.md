@@ -16,6 +16,22 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · Kullanıcı + Claude Code (Opus 5.5)
+**Ne yapıldı**
+- 92154bc GitHub'dan cemgedikoglu'nun 6. sınıf 13. hafta commit'leri çekildi, kayıt eklendi (aşağıda).
+- 6ecf52c Üst banttan "Sınav çalışma soruları" bağlantısı ve "Öğretmen" düğmesi kaldırıldı. İlk açılıştaki rol seçimi ekranı da kalktı: site hep öğrenci olarak açılır (`app.js` başında `S.role = "ogrenci"`). Önceden öğretmen kaydı olan bilgisayar da öğrenci açılır; öğretmen sayfalarına adresle gelen ana sayfaya düşer. Rol kartı CSS'ten ve katalogdan çıktı, katalogdaki Üst bant güncellendi.
+- 481882f Derslerden Oyun, Mini test ve Bulmaca bölümleri kaldırıldı; derste yalnızca Sunum, Deftere yaz ve Etkinlik (`app.js` başında `EK_BOLUM = false`). Katalogdaki Bölüm kartı açıklaması güncellendi.
+- Doğrulama: dogrula.js 0 hata (2 eski uyarı), testler 65/65. Tarayıcıda 12 dersin hepsi açıldı, bölümler doğru, konsol temiz. Üç commit push edildi.
+
+**Kararlar**
+- Öğretmen tarafı yalnızca arayüzden kapatıldı, silinmedi: ders planı, kazanım haritası, çalışma kâğıtları, sınıf ayarları kodda duruyor. Geri açmak için `S.role = "ogrenci"` satırı kaldırılır ve üst banda düğme geri konur.
+- Oyun, Mini test ve Bulmaca derste işlevsiz bulundu. Kodları ve ders dosyalarındaki içerik (quiz, crossword, sort) duruyor; `EK_BOLUM = true` ile geri açılır. dogrula.js bu içerikleri hâlâ denetliyor.
+- `#sinav` sayfası kodda duruyor ama siteden bağlantı yok.
+
+**Yarım kalan işler**
+- [ ] CLAUDE.md ve README.md hâlâ öğretmen rolünü, Sınav çalışma sorularını, Oyun/Mini test/Bulmaca bölümlerini anlatıyor; güncellenmeli.
+- [ ] 5. sınıf: BTY.5.2.3 hiçbir haftada yok, 13. hafta da BTY.5.2.6 gösteriyor (takvime göre bu hafta 13.).
+
 ## 2026-12-18 · GitHub'dan güncelleme alındı
 **Gelen commit'ler**
 - d6e68ce (cemgedikoglu) 6. sınıf 13. hafta: Güvenli Siber Ortam ve Lisans Türleri sunumu (BTY.6.4.3, BTY.6.4.4)
