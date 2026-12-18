@@ -40,16 +40,25 @@ Hook gelen commit bildirirse:
 ## Yapı
 
 - `index.html`: Giriş dosyası, tüm script sıralaması burada.
-- `assets/app.js`: Tek bir IIFE. Hash tabanlı yönlendirme: `#home`, `#sinif-5`, `#ders-<id>`, `#yazdir-<id>`, `#sinif-5-<hafta>`, `#dersler` (öğrencinin hazır dersleri), `#sinav` (öğrencinin sınav çalışma soruları), `#kazanimlar`, `#kagitlar`, `#ogretmen`. Görünümler `viewX()` ile HTML döndürür, olaylar `bindX()` ile bağlanır.
+- `assets/app.js`: Tek bir IIFE. Hash tabanlı yönlendirme: `#home`, `#sinif-5`, `#ders-<id>`, `#yazdir-<id>`, `#sinif-5-<hafta>`, `#dersler` (öğrencinin hazır dersleri), `#sinav`, `#kazanimlar`, `#kagitlar`, `#ogretmen`. Görünümler `viewX()` ile HTML döndürür, olaylar `bindX()` ile bağlanır.
+  - **Kapalı bölümler:** Site hep öğrenci olarak açılır (`S.role = "ogrenci"`). Rol seçimi ve Öğretmen düğmesi yok; `#sinav`, `#kazanimlar`, `#kagitlar`, `#ogretmen` ve ders planı sekmesi kodda duruyor ama hiçbir düğme açmıyor. Derste yalnızca Sunum, Deftere yaz ve Etkinlik var; Oyun, Mini test ve Bulmaca `EK_BOLUM = false` ile gizli. İkisi de `app.js` başında, geri açmak için orayı değiştirin. Ders dosyalarındaki `quiz`, `crossword`, `sort` alanları ve `dogrula.js` kontrolleri yerinde kalır.
 - `assets/ikonlar.js`: `BD.icons`, arayüzün SVG ikonları. `app.js` içindeki `icon(ad)` bunları çizer. Yeni ikon önce buraya eklenir.
-- `assets/crossword.js`: `buildCrossword(entries)` fonksiyonu. Kelime + ipucu listesinden ızgara kurar. Harf temizleme tek yerde: `cwClean(s)`.
+- `assets/crossword.js`: `buildCrossword(entries)` fonksiyonu. Kelime + ipucu listesinden ızgara kurar. Harf temizleme tek yerde: `cwClean(s)`. Bulmaca bölümü şu an kapalı (`EK_BOLUM`).
 - `assets/shuffle.js`: `shuffleOrder(n, dersId)`. 0..n-1'i ders id'sine göre hep aynı, karışık sırada verir.
-- `assets/oyun-core.js`: Oyun bölümünün mantığı. `gameKind(ders)` dersin oyununu verir (`story` varsa macera, yoksa `sort.oyun`: balon, yakala ya da bant), `gameRounds` turları, `gamePick` ekrana gelecek sıradaki kartı. DOM'a dokunmaz; oyunların görünümü `app.js` içinde (`gameHtml`, `bindGame`, `bindStory`). Test: `node --test tools/oyun-core.test.js`.
+- `assets/oyun-core.js`: Oyun bölümünün mantığı (bölüm şu an kapalı, `EK_BOLUM`). `gameKind(ders)` dersin oyununu verir (`story` varsa macera, yoksa `sort.oyun`: balon, yakala ya da bant), `gameRounds` turları, `gamePick` ekrana gelecek sıradaki kartı. DOM'a dokunmaz; oyunların görünümü `app.js` içinde (`gameHtml`, `bindGame`, `bindStory`). Test: `node --test tools/oyun-core.test.js`.
 - `assets/hafta.js`: `schoolWeek(tarih, BD.calendar)`. Öğrenci ana sayfasındaki "Bu hafta" kartı için bugünün kaçıncı öğretim haftası olduğunu bulur. Takvim `content/plan.js` içinde, MEB çalışma takviminden alınır ve her yıl güncellenir. Test: `node --test tools/hafta.test.js`.
 - `assets/iletisim.js`: `BD.iletisim`. Slaytta oynayan iletişim süreci simülasyonu (gönderen, mesaj, kanal, alıcı, geri bildirim, gürültü). Ders slaytında `{ iletisim: true, h }`. `html(state)` DOM'a dokunmaz, `mount(el)` düğmeleri bağlar. Test: `node --test tools/iletisim.test.js`.
 - `assets/eslestir.js`: `BD.eslestir`. Slaytta sürükle-bırak eşleştirme (fare, dokunma, önce kart sonra kutu, klavye). Ders slaytında `{ eslestir: { text, pairs }, h }`. Test: `node --test tools/eslestir.test.js`.
 - `assets/soru.js`: `BD.soru`. Sunum sonundaki dört şıklı, tıklanabilir soru; soru ve cevap tek slaytta. Ders slaytında `{ soru: { ust, opts, ok, why }, h }`. Test: `node --test tools/soru.test.js`.
 - `assets/yaris.js`: `BD.yaris`. Slaytta iki kişilik "Yapmalı mıyım?" yarışması (adlar, sırayla durumlar, 60 sn, yarış pisti, sonuç). Ders slaytında `{ yaris: { ust, baslik, sorular }, h }`. Durum fonksiyonları DOM'a dokunmaz, `mount(el, d, { onDon })` bağlar. Test: `node --test tools/yaris.test.js`.
+- `assets/defter-sayfa.js`: "Deftere yaz" bölümündeki A4 ders notu. Ders dosyasında `defterSayfa: [blok]`; bloklar `h`, `alt`, `p`, `ul`, `dl`, `cols`, `tablo` (`ol` yok, numaralı liste için `ul` içine "1. ..." yaz). Yoksa `notebook` listesi gösterilir. Test: `tools/defter-sayfa.test.js`.
+- `assets/uyg.js`: `BD.uyg`. Etkinlik bölümünde sitenin içinde çalışan uygulamalar ve ortak görev paneli. Ders dosyasında `uygulama: { tur, aciklama, ... }`; her tür `BD.uyg.kayit(tur, { mount, sayi })` ile kaydolur, ilerleme `bd:uyg:<id>`. Uygulama bitince gerçek bilgisayarda deneme adımları gelir. Türler:
+  - `assets/grupla.js` (`grupla`): kartları gruplara yerleştirme, tur tur. Test: `tools/grupla.test.js`.
+  - `assets/tablo.js` (`tablo`): küçük hesap tablosu (formül, sıralama, grafik); görevlerde `cozum` cevap anahtarı. Test: `tools/tablo.test.js`.
+  - `assets/arama.js` (`arama`): internetsiz arama motoru; tırnak, eksi, `site:`, `filetype:`, `OR`. Sonuçlar ders dosyasında örnek sayfalardır. Test: `tools/arama.test.js`.
+  - Ses ve video düzenleme haftalarında bilinçli olarak benzetim yok: Etkinlik'te program önerilir (Audacity; OpenShot ya da Shotcut) ve ne yapılacağı adım adım yazılır.
+- `assets/gmail.js`: 6. sınıf e-posta dersi için rehberli Gmail benzetimi (ders dosyasında `gmail`). Yazılanlar hiçbir yere gönderilmez. Test: `tools/gmail.test.js`.
+- `tools/deste/`: Çizimli sunum slaytları. Her dersin destesi `tools/deste/desteler/<id>.js` içinde (kapak, bolum, kartlar, akis, karsi, yan, oz, serbest türleri ve ILL ikon kitaplığı). `node tools/deste/cek.js <id>` başsız Chrome'la 1600×900 PNG'leri `content/img/<id>/` altına çeker ve ders dosyasındaki `// DESTE-BASLA` ile `// DESTE-BITIR` arasındaki slayt listesini yeniden yazar. Marka logosu çizilmez, marka adı yazılabilir.
 - `assets/sim-core.js`: Sanal masaüstünün mantığı (bellekte dosya sistemi, işlemler, görev kontrolü). DOM'a dokunmaz. Test: `node --test tools/*.test.js`.
 - `assets/sim-ui.js`: `SimUI.mount(el, {...})`. Sanal masaüstünün görünümü, fare, dokunma ve klavye. Senaryo ders dosyasındaki `sim` alanındadır, kuralları `ICERIK-REHBERI.md`'de. Tarayıcı testi: `tools/sim-tarayici.test.js` iki senaryoyu başsız Chrome'da fare, klavye ve dokunmayla oynar (yaklaşık 2 dk). Chrome bulunamazsa atlanır, yol `BD_CHROME` ile verilir.
 - `tools/ux-test/`: Sentetik kullanılabilirlik testi (persona betiği, iki versiyon, videolu HTML rapor). Görevler `ux-test.config.mjs` içinde, kullanım README'de. Sonuçlar `results/` altında, git dışı.
@@ -108,5 +117,6 @@ Hook gelen commit bildirirse:
 ## Bir değişiklikten sonra
 
 - `index.html` dosyasını tarayıcıda `file://` ile aç ve konsolda hata olmadığını kontrol et.
-- Ders eklediysen: üç ortamı tek tek dene, bulmacada ipucu eksik olmadığına bak, `#yazdir-<id>` sayfasının yazdırma önizlemesini kontrol et, `#kazanimlar` sayfasında dersin doğru yerde göründüğünü doğrula.
+- Ders eklediysen: dersi aç; Sunum, Deftere yaz ve Etkinlik bölümlerini dene (varsa uygulamayı sonuna kadar oyna), konsolda hata olmadığına bak. Kapalı bölümler (bulmaca, test, öğretmen sayfaları) için `dogrula.js` yeterli.
+- Testler: `node --test tools/*.test.js` (Windows'ta `node --test tools/` çalışmaz, dosyaları glob ile ver).
 - Varsa `node tools/dogrula.js` komutunu çalıştır.

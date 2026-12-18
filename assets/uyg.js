@@ -1,4 +1,4 @@
-/* Etkinlik uygulamaları: Etkinlik bölümünde sitenin içinde çalışan benzetimler (tablo, arama, ses, video, gruplama).
+/* Etkinlik uygulamaları: Etkinlik bölümünde sitenin içinde çalışan benzetimler (gruplama, tablo, arama).
    Ders dosyasında: uygulama: { tur: "tablo", ... }. Her tür BD.uyg.kayit(tur, { mount, sayi }) ile kaydolur.
      mount(el, cfg, o): el içine kurulur. o = { id, img, onDone(bitti) }.
      sayi(cfg): bölüm kartında yazan görev sayısı.

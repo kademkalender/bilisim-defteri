@@ -37,30 +37,25 @@ Claude Code ile çalışıyorsanız oturum başı kontrolü otomatiktir. Her otu
 
 Bu ilkelere göre:
 - **İnternet gerekmez.** Tüm içerik sitenin içindedir. Dış font, dış kütüphane, video bağlantısı yoktur. Araştırma etkinlikleri için dersin içinde **bilgi kartları** vardır.
-- **Bilgisayar gerekmez.** Her dersin bir **yazdırılabilir çalışma kâğıdı** vardır: konu özeti, deftere yaz, bilgisayarsız etkinlik, test, boş bulmaca ve cevap anahtarı. Programdaki "teknolojik altyapı yoksa basılı kaynaklar kullanılabilir" notuna dayanır.
+- **Bilgisayar gerekmez.** Her dersin `tahta` ve `kagit` etkinlikleri ve bir **yazdırılabilir çalışma kâğıdı** (`#yazdir-<id>`) vardır. Programdaki "teknolojik altyapı yoksa basılı kaynaklar kullanılabilir" notuna dayanır.
 - **Pardus öncelikli.** MEB okullarındaki bilgisayarlar ve etkileşimli tahtalar (ETAP) çoğunlukla Pardus kullanır. Yönergeler LibreOffice gibi Pardus'ta hazır gelen programlara göre yazılır.
 - **Eski bilgisayarlarda çalışır.** Toplam boyut birkaç yüz KB'dir. Chrome 84+, Firefox 78+ hedeflenir. Yeni CSS özellikleri (color-mix, :has, container query) kullanılmaz.
-- **Etkileşimli tahtaya uygun.** Dokunmayla oynanan oyunlar (sürükle-bırak yerine dokun-yerleştir), tam ekran slayt ve öğretmen görünümünde büyük yazı (A+) modu vardır.
+- **Etkileşimli tahtaya uygun.** Tam ekran slayt, dokunmayla çalışan eşleştirme ve sorular, büyük yazı (A+) modu vardır.
 
 ### 3. Dersteki akışa uygun
-Öğretmen sunumu tahtada açar, öğrenciler aynı dersi kendi bilgisayarında açar. Site ilk açılışta "Öğrenciyim / Öğretmenim" diye sorar ve seçimi o bilgisayarda hatırlar. Şifre yoktur: bu bir güvenlik değil, düzen ayrımıdır.
+Öğretmen sunumu tahtada açar, öğrenciler aynı dersi kendi bilgisayarında açar. Site hep öğrenci görünümünde açılır; rol seçimi ve şifre yoktur.
 
-Ders sayfası sekmelidir, aynı anda tek bölüm görünür. **Öğrencinin** sekmeleri:
+Ders sayfası sekmelidir, aynı anda tek bölüm görünür:
 
-1. **Sunum:** Öğretmenle birlikte takip edilir.
-2. **Deftere yaz:** Sadece yazılması gereken 3–5 madde.
-3. **Etkinlik:** Adım adım, bilgisayarın işletim sistemine göre.
-4. **Oyun:** Dersin konusuna göre dört oyundan biri. Balon patlat (istenen gruptaki balonları patlat), Maskotla yakala (düşen kartlardan istenenleri yakala, ötekilerden kaç), Kargo bandı (banttaki paketi doğru kutuya koy) ya da Hikâyeli macera (bir günün durumlarında doğru yolu seç). Puan ve süre yok.
-5. **Mini test:** Sorular tek tek gelir, her soruda 45 saniye (Sınıf ayarlarından kapatılabilir). Anında geri bildirim; süre dolunca doğru cevap ve nedeni gösterilir. Cevaplar saklanır, test bitince yeniden çözülebilir.
-6. **Bulmaca:** Kelime + ipucu listesinden otomatik oluşan çengel bulmaca.
+1. **Sunum:** Çizimli slaytlar (1600×900 PNG, `tools/deste` ile çizilir). Sitede çalışan eşleştirme slaytı ve sonda tıklanabilir sorular vardır. Öğretmenle birlikte takip edilir.
+2. **Deftere yaz:** A4 ders notu (`defterSayfa`); öğrenci defterine geçirir. Yoksa 3–5 maddelik liste (`notebook`).
+3. **Etkinlik:** Varsa önce sitenin içinde çalışan uygulama (kart gruplama, hesap tablosu, arama motoru, sanal masaüstü, e-posta), site her görevi kontrol eder. Sonra aynı iş gerçek bilgisayarda, işletim sistemine göre adım adım ("Yaptım" düğmesiyle).
 
 Biten bölümün sekmesinde numara yerine ✓ görünür. Tarayıcının geri tuşu önceki sekmeye döner.
 
-Öğrenci menüsündeki **Sınav çalışma soruları** (`#sinav`) her zaman açıktır. Sınıfın hazır derslerindeki mini test sorularını dönemlere göre, her dersi açılır bir kutuda toplar. Çözümler dersteki testten ayrı saklanır (`bd:sinav:<id>`). Yeni soru yazılmaz, sorular derslerin `quiz` alanından gelir. Soruların üstünde "Hatırla" bilgi kartları dersin `notebook` maddeleridir. "PDF olarak kaydet" düğmesi (tek ders ya da bütün dersler) tarayıcının yazdırma penceresini açar, kâğıtta kartlar, sorular ve cevap anahtarı vardır.
+**Kapalı bölümler.** Sınıfta işlevsiz bulunduğu için şunlar siteden kaldırıldı ama kodda duruyor: Oyun, Mini test ve Bulmaca sekmeleri (`assets/app.js` başında `EK_BOLUM = false`), Sınav çalışma soruları (`#sinav`), öğretmen görünümü (ders planı sekmesi, Kazanım haritası, Çalışma kâğıtları, Sınıf ayarları; `S.role = "ogrenci"`). Ders dosyalarındaki `quiz`, `crossword` ve `sort` alanları ile bunların `dogrula.js` kontrolleri yerinde kalır; geri açmak için `app.js` başındaki iki satırı değiştirmek yeter.
 
-**Öğretmen** derse ilk sekme olan "Ders planı" ile başlar. Bu sekmede öğrenme çıktısını, 80 dakikalık ders akışını, ölçme aracını, notları, yazdırılacak kâğıdı ve cevap anahtarını görür. Kazanım haritası, Çalışma kâğıtları ve Sınıf ayarları ayrı sayfalardır ve yalnızca öğretmen görünümündedir.
-
-Ana sayfada sınıf seçilir, haftalar temalara bölünmüş listede numarası ve ders adıyla görünür (`7. hafta · Dosya ve Klasör Yönetimi`). Öğrenci tema adı görmez, haftalar 1. dönem (1–18) ve 2. dönem (19–36) altında sırayla listelenir; hazır haftaya basınca "Derse gir" düğmesi açılır. Öğretmen temalara bölünmüş listede satıra basınca kazanım, çalışma kâğıdı ve ders akışı açılır. Listenin üstünde o bilgisayarda son açılan ders "Kaldığın yer" olarak durur. Arama kutusu hafta numarasını da anlar (`7`, `7. hafta`); aramadan seçilen hafta açılır ve ekrana gelir.
+Ana sayfada sınıf seçilir. Haftalar şeritte dönem dönem görünür; şeridin sonundaki "2. dönem" düğmesiyle öteki döneme geçilir (5. sınıfta 37, 6. sınıfta 36 hafta); hazır haftaya basınca "Başla" düğmesi açılır, henüz hazır olmayan haftada en yakın hazır ders önerilir. Arama kutusu hafta numarasını da anlar (`7`, `7. hafta`); aramadan seçilen hafta açılır ve ekrana gelir.
 
 ---
 
@@ -73,23 +68,34 @@ bilisim-defteri/
 ├─ assets/
 │  ├─ style.css                Tasarım (sadece açık tema)
 │  ├─ mulish.css               Gömülü yazı tipi (lisans: mulish-OFL.txt)
-│  ├─ app.js                   Sayfalar, oyunlar, test, yazdırma
+│  ├─ app.js                   Sayfalar, ders sekmeleri, yazdırma
 │  ├─ ikonlar.js               Arayüzün SVG ikonları (BD.icons)
-│  ├─ crossword.js             Bulmaca oluşturucu ve harf temizleme (cwClean)
-│  ├─ shuffle.js               Ders id'sine göre tekrarlanabilir karıştırma
-│  ├─ oyun-core.js             Oyunun türü, turları ve sıradaki kart (gameKind, gameRounds, gamePick)
-│  ├─ hafta.js                 Okul takviminden bugünün kaçıncı öğretim haftası olduğu
+│  ├─ crossword.js             Bulmaca oluşturucu ve harf temizleme (cwClean; bölüm kapalı)
+│  ├─ oyun-core.js             Oyunun türü, turları ve sıradaki kart (bölüm kapalı)
 │  ├─ iletisim.js              İletişim süreci simülasyonu (slayt: iletisim: true)
 │  ├─ eslestir.js              Sürükle-bırak eşleştirme slaytı (slayt: eslestir)
-│  └─ soru.js                  Tıklanabilir dört şıklı soru slaytı (slayt: soru)
+│  ├─ soru.js                  Tıklanabilir dört şıklı soru slaytı (slayt: soru)
+│  ├─ yaris.js                 İki kişilik "Yapmalı mıyım?" yarışması (slayt: yaris)
+│  ├─ defter-sayfa.js          Deftere yaz bölümündeki A4 ders notu (defterSayfa)
+│  ├─ uyg.js                   Etkinlik uygulamaları ve ortak görev paneli (uygulama: { tur })
+│  ├─ grupla.js                Uygulama: kart gruplama
+│  ├─ tablo.js                 Uygulama: hesap tablosu (formül, sıralama, grafik)
+│  ├─ arama.js                 Uygulama: internetsiz arama motoru (operatörler)
+│  ├─ gmail.js                 Rehberli e-posta benzetimi
+│  ├─ sim-core.js, sim-ui.js   Sanal masaüstü (mantık ve görünüm)
+│  └─ hafta.js, shuffle.js …   Yardımcılar
 ├─ content/
 │  ├─ program.js               Resmi öğrenme çıktıları (MEB'den birebir)
 │  ├─ plan.js                  Haftalık plan, okul takvimi, varsayılan ayarlar
+│  ├─ img/<ders-id>/           Sunum slaytlarının PNG'leri
 │  └─ lessons/
 │     ├─ _SABLON.js            Yeni ders şablonu
-│     ├─ 5-1-5-bilgisayar-sistemleri.js
-│     ├─ 5-1-6-dosya-klasor.js
-│     └─ 6-1-1-yenilikci-bt.js
+│     └─ <ders-id>.js          Her ders bir dosya (ör. 6-3-1-ileri-arama.js)
+├─ tools/
+│  ├─ dogrula.js               İçerik doğrulama (commit öncesi çalışır)
+│  ├─ deste/                   Sunum çizici: desteler/<ders-id>.js → cek.js ile PNG
+│  ├─ *.test.js                node:test testleri
+│  └─ ux-test/                 Sentetik kullanılabilirlik testi
 ├─ README.md
 ├─ NOTLAR.md                   Çalışma günlüğü (en yeni kayıt üstte)
 ├─ TASARIM-SISTEMI.md          Renk, yazı, ölçü ve bileşen kuralları
@@ -128,24 +134,20 @@ node tools/dogrula.js
 
 ---
 
-## Demo durumu
+## Durum
 
-| Sınıf | Tema | Öğrenme çıktıları | Hazır ders |
-|---|---|---|---|
-| 5 | 1. Bilişim Teknolojilerinin Hayatımızdaki Yeri | BTY.5.1.1 – 5.1.6 eklendi | BTY.5.1.5, BTY.5.1.6 |
-| 6 | 1. Bilişim Teknolojilerinin Hayatımızdaki Yeri | BTY.6.1.1 – 6.1.2 eklendi | BTY.6.1.1 |
-| 5–6 | 2.–6. temalar | Eklenecek | – |
+| Sınıf | Hazır dersler (hafta) | Öğrenme çıktıları |
+|---|---|---|
+| 5 | 1, 2, 3, 4, 6, 7, 8, 13 | `program.js`'te bütün temalar (BTY.5.1.1 – 5.6.4) |
+| 6 | 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13 (5. hafta Code Week) | `program.js`'te bütün temalar (BTY.6.1.1 – 6.6.3) |
 
-**Hafta numaraları örnektir**, rehber öğretmenin yıllık planına göre `content/plan.js` içinde güncellenmelidir.
+Hafta düzeni okulun 2026-2027 yıllık planına göredir (`content/plan.js`). Hazır derslerin bir kısmı `yakinda: true` ile işaretlidir.
 
 ---
 
 ## Yol haritası
 
-- [ ] 5. ve 6. sınıf Tema 1'in kalan dersleri (BTY.5.1.1–5.1.4, BTY.6.1.2)
-- [ ] Diğer temaların öğrenme çıktılarının `program.js`'e eklenmesi
-- [ ] Rehber öğretmenin yıllık planına göre hafta düzeni
-- [ ] Slaytlara görsel ekleme desteği (Canva / PowerPoint'ten PNG)
+- [ ] Kalan haftaların dersleri (plan.js'te `lesson: null` olanlar)
 - [ ] Yönetim paneli (Supabase): ders formu, slayt yükleme, bulmaca önizleme. Panel içeriği yine bu `.js` biçiminde dışa aktarabilmeli, böylece internetsiz kullanım bozulmaz.
 - [ ] Kayıtlı "Yaptım" ve defter işaretleri adım sırasına göre tutuluyor. Ders içeriğinde adım ya da madde eklenip silinince işaretler kayabilir. Adımlara sabit kimlik vermek ya da içerik değişince kayıtları sıfırlamak gerekebilir.
 - [ ] Gerçek sınıfta kullanılabilirlik testi (öğrenci gözlemi + öğretmen görüşmesi)
@@ -156,15 +158,6 @@ node tools/dogrula.js
 
 - MEB TYMM Bilişim Teknolojileri ve Yazılım, 5. sınıf 1. tema: https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/674
 - MEB TYMM Bilişim Teknolojileri ve Yazılım, 6. sınıf 1. tema: https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/681
-
-## Sentetik kullanılabilirlik testi
-
-```
-node tools/ux-test/runner.mjs
-node tools/ux-test/report.mjs
-```
-
-Betiklenmiş bir persona aynı görevleri iki versiyonda (bir git commit'i ve şimdiki hâl) yapar: tıklama, tuş, kaydırma ve dolayım sayılır, süre sabit bir tempo modeliyle hesaplanır, ekran kaydı alınır. Sonuç `tools/ux-test/results/report.html` dosyasıdır (videolar içinde, git'e girmez). Görevler, versiyonlar ve rapor metni `tools/ux-test/ux-test.config.mjs` içindedir. Yüklü Chrome ve Node 22+ ister, npm paketi kullanmaz. Bu kullanıcı araştırması değildir; gerçek öğrencilerle yapılan testin yerini tutmaz.
 
 ## Sentetik kullanılabilirlik testi
 
