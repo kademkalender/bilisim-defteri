@@ -16,6 +16,15 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-18 · GitHub'dan güncelleme alındı (Claude ile)
+**Ne yapıldı**
+- Gelen commit: a638019 cemgedikoglu, "5. sınıf 3. hafta: örnek kullanıcı adı \"MaviBalina\" yerine \"GokkusagiKalem\""
+- Değişen dosyalar: content/lessons/5-1-3-dijital-vatandaslik.js, content/img/5-1-3-dijital-vatandaslik/06-kullanici-adi.png
+- `git pull --no-rebase` çakışmasız birleşti; yereldeki 5-1-3 düzeltmesi ("Oyun şifresini saklamak") korundu
+- `node tools/dogrula.js`: 0 hata, 16 uyarı (slayt sayısı uyarıları)
+
+---
+
 ## 2026-12-18 · Belgeler, dönem düğmeleri, Hakkımızda (Claude ile)
 **Ne yapıldı**
 - ea5b3d2 GitHub'dan cemgedikoglu'nun 4f5e506 commit'i (5. sınıf 1, 2, 3, 4 ve 6. haftalar yeniden) alındı. NOTLAR.md'de çakışma çıktı, kullanıcının onayıyla iki kayıt da tutuldu. 6. sınıf 1-10. haftalar push edildi.
