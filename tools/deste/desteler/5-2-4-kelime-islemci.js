@@ -85,15 +85,6 @@
       sol: { renk: "purple", ill: "yapayzeka", b: "Yardım eder", maddeler: ["Fikir ve başlık önerir", "Yazım hatalarını gösterir", "Metni kısaltabilir"] },
       sag: { renk: "coral", ill: "kilit", b: "Dikkat et", maddeler: ["Yanlış bilgi verebilir", "Ödevi senin yerine yazmamalı", "Başkasının yazısını kopyalama"] },
       not: "Yapay zekâ araçlarının çoğu internet ve hesap ister; çoğu 13 yaşından küçüklere uygun değildir. Okulda yalnızca öğretmeninle kullan." },
-    { tip: "bolum", ad: "b3", no: 3, renk: "purple", baslik: "Word Arayüzü", alt: "İlk belgemizi hazırlayalım", ill: "bicim" },
-    { tip: "serbest", ad: "arayuz", ust: "Arayüz", baslik: "Microsoft Word ekranı", b: "c", html: arayuz, not: "Pardus'taki LibreOffice Writer'ın ekranı da buna benzer: menüler üstte, yazma alanı ortada.", altEk: "Ekranda Word'de davetiye.docx dosyası açık. Sayfada Doğum Günü Davetiyesi başlığı ve Sevgili arkadaşım, Cumartesi saat 14.00'te doğum günü partime seni de bekliyorum yazısı var. Etiketler: 1 Sekmeler: Dosya, Giriş, Ekle, Resim. 2 Hızlı erişim: kaydet, geri al, yinele. 3 Giriş sekmesi: yazı tipi, boyut, kalın, italik, altı çizili, renk. 4 Cetvel: kenar boşlukları. 5 Yazma alanı: metni yazdığımız sayfa. 6 Durum çubuğu: sayfa ve kelime sayısı" },
-    { tip: "akis", ad: "adimlar", ust: "Uygulama", baslik: "İlk belgemiz: Davetiye", b: "c", adimlar: [
-      { ill: "ekran", b: "Aç", p: "Microsoft Word", renk: "blue" },
-      { ill: "kalem", b: "Yaz", p: "Başlık ve iki cümle", renk: "teal" },
-      { ill: "bicim", b: "Biçimlendir", p: "Boyut, renk, kalın", renk: "purple" },
-      { ill: "belge", b: "Kaydet", p: "davetiye.docx", renk: "yellow" },
-      { ill: "pdf", b: "PDF yap", p: "Farklı Kaydet → PDF", renk: "coral" }
-    ], not: "Kısayollar: Ctrl + S kaydeder, Ctrl + Z son yaptığını geri alır." },
     { tip: "kartlar", ad: "kullanim", ust: "Değerlendirme", baslik: "Kelime işlemci nerede işimize yarar?", b: "ç", kolon: 3, kartlar: [
       { ill: "egitim", b: "Ödev, proje", p: "Kapaklı, düzenli ödev", renk: "blue" },
       { ill: "mektup", b: "Mektup, dilekçe", p: "Resmî ve kişisel yazılar", renk: "coral" },
@@ -110,8 +101,20 @@
     { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
     { site: { soru: { ust: "SORU 1 / 4", opts: ["Resim çizmek", "Metin yazıp biçimlendirmek", "Video kurgulamak", "Hesap tablosu hazırlamak"], ok: 1, why: "Kelime işlemci programları metin yazmak ve biçimlendirmek için kullanılır." }, h: "Kelime işlemci programı en çok hangi iş için kullanılır?", b: "a" } },
     { site: { soru: { ust: "SORU 2 / 4", opts: ["Google Dokümanlar", "Yapay zekâ yazı aracı", "Microsoft Word", "Hiçbiri"], ok: 2, why: "Word bilgisayara kuruludur, internetsiz çalışır; tablo, resim ve PDF işlerini yapar." }, h: "Okulda internet yok, bilgisayarlarda Word kurulu. Ödevi hangi programla yazarız?", b: "b" } },
-    { site: { soru: { ust: "SORU 3 / 4", opts: ["K düğmesi", "Durum çubuğu", "Cetvel", "Ctrl + Z"], ok: 0, why: "K (kalın) düğmesi seçili yazıyı kalın yapar." }, h: "Word'de seçili yazıyı kalın yapmak için hangisini kullanırız?", b: "c" } },
+    { site: { soru: { ust: "SORU 3 / 4", opts: ["Microsoft Word", "Google Dokümanlar", "İkisi de çalışmaz", "İkisi de aynı"], ok: 0, why: "Word bilgisayara kuruludur, internetsiz çalışır; Google Dokümanlar internet ister." }, h: "Okulda internet kesildi. Hangisiyle yazmaya devam edebilirsin?", b: "b" } },
     { site: { soru: { ust: "SORU 4 / 4", opts: ["Hatalı kelimeyi silip düzeltebilmek", "Her seferinde baştan yazmak", "Yazıyı yalnızca bir kez yazdırabilmek", "Resim ekleyememek"], ok: 0, why: "Kelime işlemcide hatayı düzeltir, metni kopyalarız; baştan yazmak gerekmez. Bu zaman kazandırır." }, h: "Kelime işlemci, kâğıt kaleme göre neden daha verimlidir?", b: "ç" } },
-    { tip: "oz", ad: "oz", maddeler: ["Kelime işlemci programlarının temel özelliklerini sayabilirim.", "İşime ve okuluma uygun kelime işlemci programını seçebilirim.", "Word'de yazı yazıp biçimlendirebilir ve kaydedebilirim.", "Kelime işlemcinin nerelerde işime yaradığını açıklayabilirim."] }
+    { tip: "oz", ad: "oz", maddeler: ["Kelime işlemci programlarının temel özelliklerini sayabilirim.", "İşime ve okuluma uygun kelime işlemci programını seçebilirim.", "Word ile Google Dokümanlar'ı karşılaştırabilirim.", "Kelime işlemcinin nerelerde işime yaradığını açıklayabilirim."] },
+    { tip: "karsi", ad: "word-docs", ust: "Karşılaştıralım", baslik: "Microsoft Word ve Google Dokümanlar", b: "b",
+      sol: { renk: "blue", ill: "belge", b: "Microsoft Word", maddeler: ["İnternetsiz çalışır", "Ücretli: lisans gerekir", "Bilgisayara kurulur, dosya bilgisayarda", "Kaydetmeyi sen yaparsın: Ctrl + S"] },
+      sag: { renk: "green", ill: "dunya", b: "Google Dokümanlar", maddeler: ["İnternet gerekir", "Ücretsiz: Google hesabı gerekir", "Tarayıcıda açılır, dosya internette", "Kendiliğinden kaydeder, birlikte yazılır"] } },
+    { tip: "bolum", ad: "b3", no: 3, renk: "purple", baslik: "Uygulama: Word", alt: "Arayüzü tanıyalım, ilk belgemizi hazırlayalım", ill: "bicim" },
+    { tip: "serbest", ad: "arayuz", ust: "Arayüz", baslik: "Microsoft Word ekranı", b: "c", html: arayuz, not: "Pardus'taki LibreOffice Writer'ın ekranı da buna benzer: menüler üstte, yazma alanı ortada.", altEk: "Ekranda Word'de davetiye.docx dosyası açık. Sayfada Doğum Günü Davetiyesi başlığı ve Sevgili arkadaşım, Cumartesi saat 14.00'te doğum günü partime seni de bekliyorum yazısı var. Etiketler: 1 Sekmeler: Dosya, Giriş, Ekle, Resim. 2 Hızlı erişim: kaydet, geri al, yinele. 3 Giriş sekmesi: yazı tipi, boyut, kalın, italik, altı çizili, renk. 4 Cetvel: kenar boşlukları. 5 Yazma alanı: metni yazdığımız sayfa. 6 Durum çubuğu: sayfa ve kelime sayısı" },
+    { tip: "akis", ad: "adimlar", ust: "Uygulama", baslik: "İlk belgemiz: Davetiye", b: "c", adimlar: [
+      { ill: "ekran", b: "Aç", p: "Microsoft Word", renk: "blue" },
+      { ill: "kalem", b: "Yaz", p: "Başlık ve iki cümle", renk: "teal" },
+      { ill: "bicim", b: "Biçimlendir", p: "Boyut, renk, kalın", renk: "purple" },
+      { ill: "belge", b: "Kaydet", p: "davetiye.docx", renk: "yellow" },
+      { ill: "pdf", b: "PDF yap", p: "Farklı Kaydet → PDF", renk: "coral" }
+    ], not: "Kısayollar: Ctrl + S kaydeder, Ctrl + Z son yaptığını geri alır." },
   ] };
 })();
