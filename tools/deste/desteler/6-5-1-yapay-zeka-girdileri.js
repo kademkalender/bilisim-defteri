@@ -19,15 +19,6 @@
   var avci = '<div style="display:flex;gap:40px;justify-content:center;margin-bottom:22px">' + cip(1, "Doğru bilgi", "#2F7F45") + cip(2, "Yanlış bilgi", "#D94A2B") + cip(3, "Kişisel görüş", "#6448D1") + "</div>" +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + CUMLE.map(function (c, i) { return satir(String.fromCharCode(65 + i), c); }).join("") + "</div>";
 
-  var sutun = function (renk, acik, bas, maddeler) {
-    return '<div style="background:' + acik + ';border-radius:26px;padding:26px 30px"><div style="font-family:Fredoka;font-weight:600;font-size:38px;color:' + renk + ';margin-bottom:16px">' + bas + "</div>" +
-      maddeler.map(function (m) { return '<div style="background:#fff;border-radius:16px;padding:14px 20px;font-size:28px;color:#1B2440;margin-top:12px">' + m + "</div>"; }).join("") + "</div>";
-  };
-  var cevap = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px">' +
-    sutun("#2F7F45", "#E3F1E6", "Doğru bilgi", ["A. Kaktüsler çöl iklimine uyum sağlar.", "D. Bitkiler besin üretmek için güneş ışığına ihtiyaç duyar."]) +
-    sutun("#D94A2B", "#FBE3DD", "Yanlış bilgi", ["B. Mantarlar bitki değildir; ayrı bir canlı grubudur.", "E. Örümcekler böcek değildir; böceklerin 6, örümceklerin 8 bacağı vardır."]) +
-    sutun("#6448D1", "#E6E0FA", "Kişisel görüş", ["C. En güzel mevsim ilkbahardır.", "F. Ayçiçeği en sevdiğim çiçektir."]) + "</div>";
-
   var hucre = function (t, bas) { return '<td style="border:2px solid #C9D3E3;padding:14px 16px;font-size:25px;' + (bas ? "background:#1B2440;color:#fff;font-weight:700" : "background:#fff;color:#1B2440") + '">' + t + "</td>"; };
   var tablo = '<table style="border-collapse:collapse;width:100%;border-radius:18px;overflow:hidden">' +
     "<tr>" + ["Uygulama", "Girdi türü", "Örnek girdi", "Kaynak 1", "Kaynak 2", "Bilgiler uyuşuyor mu?"].map(function (t) { return hucre(t, true); }).join("") + "</tr>" +
@@ -63,11 +54,30 @@
         '<div style="margin-top:14px">' + sahne[d[1]] + '</div><div style="font-size:26px;line-height:1.35;text-align:center;color:' + NV + '">' + d[2] + "</div></div>";
     }).join("") + "</div>" +
     '<div style="margin-top:30px;background:#fff;border-radius:24px;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px">' +
-    '<div style="font-family:Fredoka;font-weight:600;font-size:28px;color:' + NV + '">Kaç parmak?</div>' + TUR.map(function (t, i) {
+    '<div style="font-family:Fredoka;font-weight:600;font-size:28px;color:' + NV + '">Girdi türleri:</div>' + TUR.map(function (t, i) {
       return '<div style="display:flex;align-items:center;gap:14px;background:' + t[1] + '1A;border:3px solid ' + t[1] + ';border-radius:18px;padding:10px 18px">' +
         '<div style="width:52px;height:52px;border-radius:50%;background:' + t[1] + ';color:#fff;font-family:Fredoka;font-weight:600;font-size:32px;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</div>' +
         '<div style="font-family:Fredoka;font-weight:600;font-size:28px;color:' + t[1] + '">' + t[0] + "</div></div>";
     }).join("") + "</div>";
+
+  // İyi girdi sorusu: kardeş senin hesabından hep çocuk şarkısı dinlerse öneriler ne olur?
+  var sarki = function (renk, ic) {
+    return '<div style="display:flex;align-items:center;gap:14px;background:#F1F6F9;border-radius:14px;padding:10px 14px"><div style="width:54px;height:54px;border-radius:12px;background:' + renk + ';display:flex;align-items:center;justify-content:center">' + ic + '</div>' +
+      '<div style="flex:1"><div style="font-weight:800;font-size:22px;color:#1B2440">Çocuk şarkısı</div><div style="height:8px;width:60%;border-radius:4px;background:#C9D1DC;margin-top:6px"></div></div>' +
+      '<svg width="26" height="26" viewBox="0 0 26 26"><path d="M7 4l14 9l-14 9z" fill="#8A94A6"/></svg></div>';
+  };
+  var ordek = '<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="16" cy="16" r="9" fill="#FFC23D"/><ellipse cx="20" cy="28" rx="14" ry="9" fill="#FFC23D"/><path d="M24 15l8 2l-8 3z" fill="#D94A2B"/><circle cx="17" cy="14" r="2" fill="#1B2440"/></svg>';
+  var ayi = '<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="10" cy="10" r="6" fill="#C98B5E"/><circle cx="30" cy="10" r="6" fill="#C98B5E"/><circle cx="20" cy="22" r="14" fill="#C98B5E"/><ellipse cx="20" cy="27" rx="6" ry="5" fill="#F6E3CC"/><circle cx="15" cy="19" r="2" fill="#1B2440"/><circle cx="25" cy="19" r="2" fill="#1B2440"/><circle cx="20" cy="25" r="2" fill="#1B2440"/></svg>';
+  var tren = '<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="12" width="22" height="16" rx="3" fill="#D94A2B"/><rect x="24" y="6" width="12" height="22" rx="3" fill="#2F6FD6"/><circle cx="11" cy="31" r="4" fill="#1B2440"/><circle cx="29" cy="31" r="4" fill="#1B2440"/></svg>';
+  var tablet = '<div style="width:470px;background:#1B2440;border-radius:40px;padding:22px"><div style="background:#fff;border-radius:22px;padding:22px 22px 26px">' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#6448D1"/><path d="M13 10v12a4 4 0 1 1 -2 -3.5V10l11 -2v11a4 4 0 1 1 -2 -3.5V10.5z" fill="#fff"/></svg><b style="font-family:Fredoka;font-weight:600;font-size:28px;color:#1B2440">Müzik</b></div>' +
+    '<div style="font-size:21px;font-weight:700;color:#8A94A6;margin:8px 0 12px">Senin hesabın · Bu hafta dinlenenler</div>' +
+    '<div style="display:flex;flex-direction:column;gap:10px">' + sarki("#FFF1CC", ordek) + sarki("#FBE3DC", ayi) + sarki("#DCE8FB", tren) + sarki("#FFF1CC", ordek) + "</div></div></div>";
+  var oneri = '<div style="display:flex;gap:60px;align-items:center">' +
+    '<div style="flex:1;display:flex;flex-direction:column;gap:26px">' +
+    '<div style="background:#fff;border-left:10px solid #D94A2B;border-radius:22px;padding:28px 34px;font-size:32px;line-height:1.45;color:#1B2440">Küçük kardeşin bir hafta boyunca <b>senin hesabından</b> hep çocuk şarkıları dinledi. Müzik uygulaması, sana şarkı önermek için dinlenenleri girdi olarak kullanır.</div>' +
+    '<div style="background:#2F6FD6;border-radius:22px;padding:30px 34px;font-family:Fredoka;font-weight:600;font-size:42px;line-height:1.25;color:#fff">Uygulama şimdi sana hangi şarkıları önerir? Neden?</div>' +
+    "</div>" + tablet + "</div>";
 
   window.DESTE = { id: "6-5-1-yapay-zeka-girdileri", hafta: 14, slaytlar: [
     { tip: "kapak", ad: "kapak", baslik: "Yapay Zekâ Girdileri", alt: "Yapay zekâ neyle öğrenir? · Girdiler hakkında bilgi toplama", ill: "yapayzeka" },
@@ -100,18 +110,13 @@
       { ill: "grafik", b: "Sayısal veri", p: "Hava sıcaklığı ölçümleri", renk: "teal" },
       { ill: "saat", b: "Sensör verisi", p: "Akıllı saatin hareket sensörü", renk: "green" }
     ] },
-    { tip: "serbest", ad: "hangi-tur", ust: "Söz sende", baslik: "Hangi girdi türü?", html: hangiTur, altEk: "A. Sesli asistana \"Yarın hava nasıl?\" demek. B. Son 10 yılın yağış miktarları. C. Çeviri uygulamasına bir cümle yazmak. D. Akıllı saatin attığın adımları sayması. E. Telefonun kilidini yüzünle açmak. Kaç parmak? 1 metin, 2 görsel, 3 ses, 4 sayısal veri, 5 sensör verisi" },
+    { tip: "serbest", ad: "hangi-tur", ust: "Söz sende", baslik: "Hangi girdi türü?", html: hangiTur, altEk: "A. Sesli asistana \"Yarın hava nasıl?\" demek. B. Son 10 yılın yağış miktarları. C. Çeviri uygulamasına bir cümle yazmak. D. Akıllı saatin attığın adımları sayması. E. Telefonun kilidini yüzünle açmak. Girdi türleri: 1 metin, 2 görsel, 3 ses, 4 sayısal veri, 5 sensör verisi" },
     { tip: "bolum", ad: "b2", no: 2, renk: "green", baslik: "İyi Girdi", alt: "Çok veri yetmez, doğru veri gerekir", ill: "tamam" },
     { tip: "karsi", ad: "miktar", ust: "Veri miktarı", baslik: "Bitkileri tanıyan bir yapay zekâ",
       sol: { renk: "coral", ill: "yanlis", b: "100 bitki resmi", maddeler: ["Az sayıda örnek", "Bitkileri sık sık karıştırır"] },
       sag: { renk: "green", ill: "tamam", b: "500.000 doğru etiketli resim", maddeler: ["Çok sayıda ve çeşitli örnek", "Bitkileri daha doğru tanır"] },
       not: "Peki resimler çok ama etiketleri yanlışsa ne olur?" },
-    { tip: "yan", ad: "kedi", ust: "Söz sende", baslik: "1000 kedi fotoğrafı", ill: "resim", tanimlar: [
-      { t: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor. Ama fotoğrafların yarısının altında \"köpek\" yazıyor.", renk: "coral" },
-      { t: "1. Yapay zekâ bu fotoğraflardan doğru şeyler öğrenebilir mi?", renk: "blue" },
-      { t: "2. Fotoğraf çok olduğu hâlde neden yanlış sonuç verebilir?", renk: "blue" },
-      { t: "3. Fotoğrafların doğru etiketlenmesi neden önemli?", renk: "blue" }
-    ] },
+    { tip: "serbest", ad: "oneri", ust: "Söz sende", baslik: "Senin hesabın, kardeşinin şarkıları", html: oneri, altEk: "Küçük kardeşin bir hafta boyunca senin hesabından hep çocuk şarkıları dinledi. Müzik uygulaması, sana şarkı önermek için dinlenenleri girdi olarak kullanır. Uygulama şimdi sana hangi şarkıları önerir? Neden? Tablette bu hafta dinlenenler: dört çocuk şarkısı" },
     { tip: "karsi", ad: "cop", ust: "Çöp girerse çöp çıkar", baslik: "Girdi nasılsa sonuç da öyle olur",
       sol: { renk: "coral", ill: "yanlis", b: "Hatalı girdi", maddeler: ["Yanlış etiket", "Eski bilgi", "Konuyla ilgisiz veri", "Sonuç: yanlış cevap"] },
       sag: { renk: "green", ill: "tamam", b: "İyi girdi", maddeler: ["Doğru etiket", "Güncel bilgi", "Çeşitli ve güvenilir kaynaklar", "Sonuç: doğru cevap"] },
@@ -122,11 +127,8 @@
       { ill: "yanlis", b: "Yanlış bilgi", p: "Bilimsel olarak hatalı ya da yanıltıcıdır", renk: "coral" },
       { ill: "dusunce", b: "Kişisel görüş", p: "Bir kişinin beğenisine ve düşüncesine dayanır", renk: "purple" }
     ], not: "Bitkileri tanıyan bir yapay zekâya girdi olarak yalnızca doğru bilgileri vermeliyiz." },
-    { tip: "serbest", ad: "avcilar", ust: "Girdi avcıları", baslik: "Bu cümle hangisi? Parmağınla göster", html: avci,
-      altEk: "1 parmak doğru bilgi, 2 parmak yanlış bilgi, 3 parmak kişisel görüş. A. " + CUMLE[0] + " B. " + CUMLE[1] + " C. " + CUMLE[2] + " D. " + CUMLE[3] + " E. " + CUMLE[4] + " F. " + CUMLE[5] },
-    { tip: "serbest", ad: "avcilar-cevap", ust: "Cevaplar", baslik: "Yapay zekâya hangilerini girdi olarak veririz?", html: cevap,
-      not: "Yalnızca doğru bilgileri. Yanlış bilgi yapay zekâyı yanıltır, kişisel görüş ise herkes için doğru değildir.",
-      altEk: "Doğru bilgi: A. Kaktüsler çöl iklimine uyum sağlar. D. Bitkiler besin üretmek için güneş ışığına ihtiyaç duyar. Yanlış bilgi: B. Mantarlar bitki değildir; ayrı bir canlı grubudur. E. Örümcekler böcek değildir; böceklerin 6, örümceklerin 8 bacağı vardır. Kişisel görüş: C. En güzel mevsim ilkbahardır. F. Ayçiçeği en sevdiğim çiçektir." },
+    { tip: "serbest", ad: "avcilar", ust: "Girdi avcıları", baslik: "Bu cümle hangisi?", html: avci,
+      altEk: "1 doğru bilgi, 2 yanlış bilgi, 3 kişisel görüş. A. " + CUMLE[0] + " B. " + CUMLE[1] + " C. " + CUMLE[2] + " D. " + CUMLE[3] + " E. " + CUMLE[4] + " F. " + CUMLE[5] },
     { tip: "bolum", ad: "b4", no: 4, renk: "coral", baslik: "Girdiler Hakkında Bilgi Toplama", alt: "Aracı belirle, bul, doğrula, kaydet", ill: "arama" },
     { tip: "akis", ad: "adimlar", ust: "Bilgi toplama", baslik: "Dört adımda bilgi toplarız", adimlar: [
       { ill: "liste", b: "1. Aracı belirle", p: "Bilgiyi nerede arayacağım?", renk: "blue" },

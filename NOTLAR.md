@@ -22,6 +22,8 @@ Kayıt şablonu:
 - Etkinlik: tablo uygulamasında araştırma tablosu (uygulama, girdi türü, örnek girdi, kaynak 1, kaynak 2, bilgiler uyuşuyor mu?). Arama gerçek bir arama motorunda, ayrı sekmede; üyelik yok
 - Sunuma 7. slayt olarak (akış slaytından sonra, kullanıcı kararı) "Yapay zekâ neyle öğrenir?" videosu (71 sn, Ema sesiyle, altyazılı) eklendi; sunum 30 slayt. Video destedeki çizimlerle `tools/deste/video.html` + `video-cek.js` ile üretildi. 1. ders süreleri 5/12/10/10/3
 - "Hangi girdi türü?" slaytı yeniden çizildi (durumlar A-E çizimli, altta 1-5 renkli tür anahtarı); cevap slaytı kaldırıldı, cevapları öğretmen söyler. Sunum 29 slayt
+- "1000 kedi fotoğrafı" slaytı yerine tek sorulu yeni örnek (12. slayt): kardeş senin hesabından hep çocuk şarkısı dinlerse müzik uygulaması ne önerir? Sondaki 2. soru kedi etiketi örneğiyle kaldı (videodaki kedi örneğine bağlanıyor)
+- Girdi avcıları cevap slaytı kaldırıldı (cevaplar ders akışında ve planda); slaytlardan "Parmağınla göster" ifadeleri çıkarıldı. Sunum 28 slayt
 - Günlük plan Word şablonuyla yazıldı (12. haftanın planı şablon): İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil). Beceriler MEB tymm sayfasından (tema 5, ünite 687)
 
 **Kararlar**
