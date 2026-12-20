@@ -167,7 +167,7 @@
     { tip: "serbest", ad: "iddia-1", ust: "Sınıfça araştıralım", baslik: "Doğru mu, yanlış mı?", b: "ç", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın." },
     { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "c", kolon: 4, kartlar: [
       { ill: "kalem", b: "Adını yaz", p: "Etkinlik bölümünde adını yaz, Başla'ya tıkla", renk: "blue" },
-      { ill: "soru", b: "9 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
+      { ill: "soru", b: "8 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
       { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
       { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }
     ], not: "Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku." },
