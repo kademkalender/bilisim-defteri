@@ -39,6 +39,19 @@ test("operatörler: tırnak, eksi, site:, filetype:, OR", function () {
   assert.ok(!A.coz("a or b").op.or, "küçük harf or operatör değil");
 });
 
+test("güvenilir mi işaretleme: hepsi işaretlenmeden sonuç yok, sonra işaret kilitlenir", function () {
+  var cfg = { sonuclar: [{ id: "x", guvenilir: true }, { id: "y", guvenilir: false }] }, st = A.yeni();
+  A.isaretle(st, "x", true);
+  assert.deepStrictEqual(A.isaretsiz(st, cfg), ["y"]);
+  assert.strictEqual(A.degerlendir(st, cfg), null);
+  assert.ok(!A.sart(st, { tip: "degerlendirildi" }));
+  A.isaretle(st, "y", true);
+  var r = A.degerlendir(st, cfg);
+  assert.strictEqual(r.dogru, 1); assert.strictEqual(r.toplam, 2);
+  assert.ok(A.sart(st, { tip: "degerlendirildi" }));
+  A.isaretle(st, "y", false); assert.strictEqual(st.isaret.y, true, "sonuçtan sonra değişmez");
+});
+
 test("şartlar: sonuç ve açma", function () {
   var cfg = { sonuclar: S }, st = A.yeni();
   assert.ok(!A.sart(st, { tip: "sonuc" }), "aramadan önce sağlanmaz");
@@ -69,10 +82,15 @@ test("derslerdeki arama görevleri: cevap anahtarıyla hepsi sırayla sağlanıy
       assert.ok(g.metin && g.ipucu && g.sart && g.cozum, yer + ": metin, ipucu, şart, cevap anahtarı");
       (g.sart.icerir || []).concat(g.sart.icermez || [], g.sart.id ? [g.sart.id] : [], g.sart.ids || []).forEach(function (id) { assert.ok(idler.indexOf(id) >= 0, yer + ": sonuç yok " + id); });
       assert.ok(!A.sart(st, g.sart), yer + ": başta zaten sağlanmış olmamalı");
-      g.cozum.forEach(function (a) { if (a.ara) A.sorgula(st, u, a.ara); if (a.ac) A.ac(st, a.ac); });
+      g.cozum.forEach(function (a) {
+        if (a.ara) A.sorgula(st, u, a.ara); if (a.ac) A.ac(st, a.ac);
+        if (a.isaret) Object.keys(a.isaret).forEach(function (id) { A.isaretle(st, id, a.isaret[id]); });
+        if (a.degerlendir) assert.strictEqual(A.degerlendir(st, u).dogru, u.sonuclar.length, yer + ": cevap anahtarı hepsini doğru işaretlemeli");
+      });
       assert.ok(A.sart(st, g.sart), yer + ": cevap anahtarından sonra şart sağlanmıyor (" + JSON.stringify(st.liste) + ")");
       n++;
     });
+    if (u.degerlendir) u.sonuclar.forEach(function (r) { assert.strictEqual(typeof r.guvenilir, "boolean", L.id + " " + r.id + ": guvenilir"); assert.ok(r.neden, L.id + " " + r.id + ": neden"); });
     });
   });
   assert.ok(n > 0, "en az bir arama görevi");

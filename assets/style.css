@@ -1466,6 +1466,22 @@ textarea.pu-yazi{padding:var(--space-2) var(--space-3);resize:vertical}
 .ar-sayfa{padding:12px 16px 18px;border-top:1px solid #E3E8EF}
 .ar-sayfa h4{margin:8px 0 6px;font-size:1.15rem}
 .ar-sayfa p{margin:0;line-height:1.55}
+/* Güvenilir mi işaretleme ve sonuç ekranı (degerlendir: true) */
+.ar-isaret{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ar-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:4px 16px 16px}
+.ar-alt .hint{margin:0}
+.ar-sonuc{padding:12px 16px 18px;border-top:1px solid #E3E8EF}
+.ar-puan{margin:0 0 10px;font-size:1.1rem}
+.ar-sonuc ul{list-style:none;margin:0 0 14px;padding:0}
+.ar-sonuc li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #EEF1F5}
+.ar-sonuc li b{display:block}
+.ar-sonuc small{display:block;font-size:.85rem;font-weight:700}
+.ar-sonuc li.ok small{color:var(--feedback-success)}
+.ar-sonuc li.no small{color:var(--feedback-error)}
+.ar-sonuc p{margin:2px 0 0;font-size:.9rem;line-height:1.45}
+.ar-sim{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:800;color:#fff}
+.ar-sonuc li.ok .ar-sim{background:var(--feedback-success)}
+.ar-sonuc li.no .ar-sim{background:var(--feedback-error)}
 
 /* Hakkımızda sayfası: yol, başlık, iki kısa paragraf */
 .hello.about p{color:var(--text-primary);line-height:1.6;margin-top:var(--space-3)}
