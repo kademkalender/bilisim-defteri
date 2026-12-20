@@ -134,7 +134,7 @@
       { ill: "liste", b: "1. Aracı belirle", p: "Bilgiyi nerede arayacağım?", renk: "blue" },
       { ill: "arama", b: "2. Bilgiyi bul", p: "Seçtiğim araçla ararım", renk: "purple" },
       { ill: "guvenilir", b: "3. Doğrula", p: "İkinci bir güvenilir kaynakla karşılaştırırım", renk: "green" },
-      { ill: "tablo", b: "4. Kaydet", p: "Bulduklarımı tabloya yazarım", renk: "coral" }
+      { ill: "tablo", b: "4. Kaydet", p: "Bulduklarımı düzenli bir şekilde kaydederim", renk: "coral" }
     ] },
     { tip: "kartlar", ad: "araclar", ust: "1. Aracı belirle", baslik: "Bilgiyi nerede arayabiliriz?", b: "a", kolon: 4, kartlar: [
       { ill: "arama", b: "Arama motoru", p: "Anahtar kelimelerle sayfaları buluruz", renk: "blue" },
@@ -154,7 +154,7 @@
       { ill: "saat", b: "Akıllı saat", p: "Sensör ve sayısal veri", renk: "green" },
       { ill: "oneri", b: "Öneri sistemi", p: "İzlediğin ve beğendiğin içerikler", renk: "teal" }
     ], not: "1. derste öğrendiğimiz girdi türleri bu uygulamalarda karşımıza çıkıyor." },
-    { tip: "serbest", ad: "kaydet", ust: "4. Kaydet", baslik: "Bulduklarımızı tabloya yazalım", b: "ç", html: tablo,
+    { tip: "serbest", ad: "kaydet", ust: "4. Kaydet", baslik: "Bulduklarımızı düzenli bir şekilde kaydedelim", b: "ç", html: tablo,
       not: "Çeviri uygulamasını birlikte inceledik, sesli asistanı sınıfça dolduracağız. Sonra sıra sizin uygulamanızda.",
       altEk: "Tablonun sütunları: Uygulama, Girdi türü, Örnek girdi, Kaynak 1, Kaynak 2, Bilgiler uyuşuyor mu? Örnek satır: Çeviri uygulaması, Metin, Türkçe cümleler ve İngilizce karşılıkları, Bir e-ansiklopedi, Resmî bir bilim sitesi, Evet. İkinci satır sesli asistan için sınıfça doldurulacak. Üçüncü satır sizin uygulamanız." },
     { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
@@ -167,7 +167,7 @@
       "Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim.",
       "Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim.",
       "Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim.",
-      "Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp tabloya kaydedebilirim."
+      "Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim."
     ] }
   ] };
 })();

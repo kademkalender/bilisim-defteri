@@ -132,17 +132,17 @@ BD.lesson({
     { img: "15-bilgi-turleri.png", alt: "HER BİLGİ İYİ BİR GİRDİ MİDİR? Üç tür ifade. Doğru bilgi. Güvenilir kaynaklarda yer alır, kanıtlanabilir. Yanlış bilgi. Bilimsel olarak hatalı ya da yanıltıcıdır. Kişisel görüş. Bir kişinin beğenisine ve düşüncesine dayanır. Bitkileri tanıyan bir yapay zekâya girdi olarak yalnızca doğru bilgileri vermeliyiz." },
     { img: "16-avcilar.png", alt: "GİRDİ AVCILARI. Bu cümle hangisi? 1 doğru bilgi, 2 yanlış bilgi, 3 kişisel görüş. A. Kaktüsler çöl iklimine uyum sağlar. B. Mantarlar bir bitki türüdür. C. En güzel mevsim ilkbahardır. D. Bitkiler besin üretmek için güneş ışığına ihtiyaç duyar. E. Örümcekler birer böcektir. F. Ayçiçeği en sevdiğim çiçektir." },
     { img: "17-b4.png", alt: "4. Girdiler Hakkında Bilgi Toplama. Aracı belirle, bul, doğrula, kaydet." },
-    { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı tabloya yazarım." },
+    { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim." },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
     { img: "21-uygulamalar.png", alt: "ARAŞTIRMA. Hangi uygulama, hangi girdi? Çeviri uygulaması. Metin. Sesli asistan. Ses. Yüz tanıma. Görsel. Akıllı saat. Sensör ve sayısal veri. Öneri sistemi. İzlediğin ve beğendiğin içerikler. 1. derste öğrendiğimiz girdi türleri bu uygulamalarda karşımıza çıkıyor.", b: "b" },
-    { img: "22-kaydet.png", alt: "4. KAYDET. Bulduklarımızı tabloya yazalım. Tablonun sütunları: Uygulama, Girdi türü, Örnek girdi, Kaynak 1, Kaynak 2, Bilgiler uyuşuyor mu? Örnek satır: Çeviri uygulaması, Metin, Türkçe cümleler ve İngilizce karşılıkları, Bir e-ansiklopedi, Resmî bir bilim sitesi, Evet. İkinci satır sesli asistan için sınıfça doldurulacak. Üçüncü satır sizin uygulamanız. Çeviri uygulamasını birlikte inceledik, sesli asistanı sınıfça dolduracağız. Sonra sıra sizin uygulamanızda.", b: "ç" },
+    { img: "22-kaydet.png", alt: "4. KAYDET. Bulduklarımızı düzenli bir şekilde kaydedelim. Tablonun sütunları: Uygulama, Girdi türü, Örnek girdi, Kaynak 1, Kaynak 2, Bilgiler uyuşuyor mu? Örnek satır: Çeviri uygulaması, Metin, Türkçe cümleler ve İngilizce karşılıkları, Bir e-ansiklopedi, Resmî bir bilim sitesi, Evet. İkinci satır sesli asistan için sınıfça doldurulacak. Üçüncü satır sizin uygulamanız. Çeviri uygulamasını birlikte inceledik, sesli asistanı sınıfça dolduracağız. Sonra sıra sizin uygulamanızda.", b: "ç" },
     { img: "23-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
     {soru: {ust: "SORU 1 / 4",opts: ["Görsel","Ses","Sensör verisi","Sayısal veri"],ok: 1,why: "Sesli asistana konuşarak soru sorarız. Mikrofonun kaydettiği ses, yapay zekânın girdisidir."},h: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda yapay zekâya hangi tür girdi verirsin?"},
     {soru: {ust: "SORU 2 / 4",opts: ["Fotoğraf çok olduğu için kedileri doğru tanır","Etiketler önemsiz olduğu için hiçbir şey değişmez","Kedi ile köpeği karıştırabilir, çünkü girdi hatalıdır","Yalnızca köpekleri tanımayı öğrenir"],ok: 2,why: "Çok veri tek başına yetmez. Etiketler yanlışsa yapay zekâ da yanlış öğrenir: çöp girerse çöp çıkar."},h: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor ama yarısının altında \"köpek\" yazıyor. Ne olur?"},
     {soru: {ust: "SORU 3 / 4",opts: ["Bitkiler güneş ışığına ihtiyaç duyar.","Kaktüsler çöl iklimine uyum sağlar.","Mantarlar bir bitki türü değildir.","Lale dünyanın en güzel çiçeğidir."],ok: 3,why: "\"En güzel\" bir beğenidir, kişiden kişiye değişir. Diğer üçü güvenilir kaynaklarda yer alan doğru bilgilerdir."},h: "Hangisi kişisel görüştür?"},
     {soru: {ust: "SORU 4 / 4",opts: ["Aynı bilgiyi ikinci bir güvenilir kaynakta ararım","İlk çıkan sonuca güvenirim","Reklamdaki bilgiyi kullanırım","Bir arkadaşıma sorar, o ne derse kabul ederim"],ok: 0,why: "Bilgiyi doğrulamak için ikinci bir güvenilir kaynakla karşılaştırırız. Bilgiler uyuşmuyorsa üçüncü bir kaynağa bakarız."},h: "Yapay zekâ girdileri hakkında bir sitede bilgi buldun. Bu bilgiyi nasıl doğrularsın?",b: "c"},
-    { img: "28-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Yapay zekânın girdilerle öğrendiğini açıklayabilirim. Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim. Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim. Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim. Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp tabloya kaydedebilirim.", end: true }
+    { img: "28-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Yapay zekânın girdilerle öğrendiğini açıklayabilirim. Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim. Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim. Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim. Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim.", end: true }
     // DESTE-BITIR
   ],
 
@@ -151,7 +151,7 @@ BD.lesson({
     { t: "Yapay zekâ <mark>girdi → öğrenme → model → çıktı</mark> sırasıyla çalışır. <mark>Çöp girerse çöp çıkar</mark>: girdi doğru, güncel ve konuya uygun olmalı.", b: "c" },
     { t: "Yapay zekâya girdi olarak <mark>doğru bilgi</mark> veririz; <mark>yanlış bilgi</mark> ve <mark>kişisel görüş</mark> vermeyiz.", b: "c" },
     { t: "Bilgi toplama: <mark>aracı belirle</mark>, <mark>bul</mark>, <mark>doğrula</mark> (ikinci kaynak), <mark>kaydet</mark> (tablo).", b: "a" },
-    { t: "Bulduklarımızı <mark>tabloya kaydederiz</mark>: uygulama, girdi türü, örnek girdi, iki kaynak, <mark>bilgiler uyuşuyor mu?</mark>", b: "ç" }
+    { t: "Bulduklarımızı <mark>düzenli bir şekilde kaydederiz</mark>, örneğin bir tabloya: uygulama, girdi türü, örnek girdi, iki kaynak, <mark>bilgiler uyuşuyor mu?</mark>", b: "ç" }
   ],
   defterSayfa: [
     { h: "Yapay zekâ ve girdi" },
@@ -172,6 +172,6 @@ BD.lesson({
       [{ alt: "Kişisel görüş" }, { ul: ["Beğeniye dayanır", "En güzel mevsim ilkbahardır."] }]
     ] },
     { h: "Bilgi toplama adımları" },
-    { ul: ["1. Aracı belirle: arama motoru, e-ansiklopedi, resmî web siteleri.", "2. Bilgiyi bul: seçtiğin araçla ara.", "3. Doğrula: kim yazmış, ne zaman yazılmış, ikinci bir kaynak ne diyor?", "4. Kaydet: bulduklarını tabloya yaz."] }
+    { ul: ["1. Aracı belirle: arama motoru, e-ansiklopedi, resmî web siteleri.", "2. Bilgiyi bul: seçtiğin araçla ara.", "3. Doğrula: kim yazmış, ne zaman yazılmış, ikinci bir kaynak ne diyor?", "4. Kaydet: bulduklarını düzenli bir şekilde kaydet; örneğin bir tabloya."] }
   ]
 });
