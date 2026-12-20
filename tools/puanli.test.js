@@ -1,0 +1,44 @@
+/* assets/puanli.js testleri (durum işlemleri) ve derslerdeki yarışma verisinin denetimi. Çalıştırma: node --test tools/puanli.test.js */
+var test = require("node:test"), assert = require("node:assert");
+var vm = require("vm"), fs = require("fs"), path = require("path");
+
+var ROOT = path.join(__dirname, ".."), box = { console: console };
+box.window = box;
+vm.createContext(box);
+["assets/uyg.js", "assets/puanli.js"].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), box, { filename: f }); });
+var P = box.BD.puanli;
+var cfg = { sure: 60, sorular: [{ q: "1", opts: ["a", "b", "c", "d"], ok: 1 }, { q: "2", opts: ["a", "b", "c", "d"], ok: 0 }] };
+
+test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap sayılmaz", function () {
+  var st = P.basla(P.yeni(), "Ada", 0);
+  assert.strictEqual(P.kalan(st, cfg, 10000), 50);
+  var c = P.cevapla(st, cfg, 1, 10000);
+  assert.strictEqual(c.ok, true); assert.strictEqual(c.puan, 500 + Math.round(500 * 50 / 60));
+  assert.strictEqual(P.cevapla(st, cfg, 0, 11000), null);
+  P.ileri(st, cfg, 20000); assert.strictEqual(st.q, 1);
+  assert.strictEqual(P.cevapla(st, cfg, 3, 21000).puan, 0);
+  P.ileri(st, cfg, 22000); assert.strictEqual(st.q, 2);
+  assert.strictEqual(P.dogru(st), 1); assert.strictEqual(P.toplam(st), c.puan);
+});
+
+test("süre dolunca cevap 0 puan sayılır, cevapsız soruda ilerlenmez", function () {
+  var st = P.basla(P.yeni(), "Can", 0);
+  P.ileri(st, cfg, 5000); assert.strictEqual(st.q, 0, "cevap yokken ilerlemez");
+  var c = P.cevapla(st, cfg, 1, 61000);
+  assert.strictEqual(c.ok, false); assert.strictEqual(c.sec, null); assert.strictEqual(c.puan, 0);
+});
+
+test("derslerdeki puanli verisi: dört şık, geçerli ok, soru metni", function () {
+  var dir = path.join(ROOT, "content/lessons"), n = 0;
+  fs.readdirSync(dir).filter(function (f) { return /\.js$/.test(f) && f[0] !== "_"; }).forEach(function (f) {
+    var L; var b2 = { BD: { lesson: function (x) { L = x; } } }; vm.createContext(b2);
+    try { vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), b2); } catch (e) { return; }
+    if (!L || !L.uygulama || L.uygulama.tur !== "puanli") return;
+    n++;
+    L.uygulama.sorular.forEach(function (Q, i) {
+      assert.ok(Q.q, f + " " + i + ": soru"); assert.strictEqual(Q.opts.length, 4, f + " " + i + ": dört şık");
+      assert.ok(Q.ok >= 0 && Q.ok < 4, f + " " + i + ": ok");
+    });
+  });
+  assert.ok(n >= 1, "en az bir ders puanli kullanıyor");
+});

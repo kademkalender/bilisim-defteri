@@ -19,7 +19,7 @@
   var avci = '<div style="display:flex;gap:40px;justify-content:center;margin-bottom:22px">' + cip(1, "Doğru bilgi", "#2F7F45") + cip(2, "Yanlış bilgi", "#D94A2B") + cip(3, "Kişisel görüş", "#6448D1") + "</div>" +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + CUMLE.map(function (c, i) { return satir(String.fromCharCode(65 + i), c); }).join("") + "</div>";
 
-  // "Doğru mu, yanlış mı? Kanıtla!" yarışması: iddia slaytları. Cevaplar öğretmende: örnek doğru (makine çevirisi iki dilli metinlerle eğitilir), grup iddiası yanlış (hareket sensörü).
+  // "Doğru mu, yanlış mı? Kanıtla!" yarışması: iddia slaytları. Cevaplar öğretmende: örnek doğru (makine çevirisi iki dilli metinlerle eğitilir), sınıfça iddia yanlış (hareket sensörü).
   var simge = {
     yuz: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="30" y="6" width="60" height="108" rx="12" fill="#1B2440"/><rect x="36" y="18" width="48" height="84" rx="6" fill="#E8F0FF"/><circle cx="60" cy="56" r="17" fill="#F2C29B"/><circle cx="54" cy="53" r="2.4" fill="#1B2440"/><circle cx="66" cy="53" r="2.4" fill="#1B2440"/><path d="M54 62q6 5 12 0" stroke="#1B2440" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M40 36v-8h8M80 36v-8h-8M40 76v8h8M80 76v8h-8" stroke="#6448D1" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
     saat: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="42" y="6" width="36" height="108" rx="12" fill="#2F7F45"/><rect x="28" y="30" width="64" height="60" rx="16" fill="#1B2440"/><path d="M44 60h8l5-12l7 24l5-12h8" stroke="#FFC23D" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
@@ -36,9 +36,9 @@
       '<div style="flex:1;display:flex;flex-direction:column;gap:18px">' +
         '<div style="font:700 26px Fredoka;letter-spacing:2px;color:#D94A2B">KANITLA</div>' +
         adim(1, "Konunun adıyla arayın", "İddiayı değil: … nedir?", "#2F6FD6") +
-        adim(2, "İki site açın", "İki bilgisayarda iki farklı site", "#6448D1") +
+        adim(2, "İki site açın", "İki farklı site, kimin yazdığı belli", "#6448D1") +
         adim(3, "Karşılaştırın", "İki site aynı şeyi söylüyor mu?", "#2F7F45") +
-        adim(4, "Kaydedin", "Kararınızı ve iki sitenin adını yazın", "#D94A2B") +
+        adim(4, "Kaydedin", "Kararı ve iki sitenin adını yazın", "#D94A2B") +
       "</div></div>";
   };
 
@@ -163,13 +163,13 @@
       { ill: "takvim", b: "Ne zaman yazılmış?", p: "Bilgi güncel mi?", renk: "purple" },
       { ill: "terazi", b: "Başka kaynak ne diyor?", p: "Aynı bilgiyi ikinci bir güvenilir kaynakta ararız", renk: "green" }
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
-    { tip: "kartlar", ad: "yarisma", ust: "Grup yarışması", baslik: "Doğru mu, yanlış mı? Kanıtla!", b: "ç", kolon: 4, kartlar: [
-      { ill: "cocuklar", b: "Grubunuzla", p: "3-4 kişi, iki bilgisayar", renk: "blue" },
-      { ill: "arama", b: "Konunun adıyla arayın", p: "İddiayı değil, konunun adını yazın: … nedir?", renk: "purple" },
-      { ill: "terazi", b: "Karşılaştırın", p: "İki farklı site aynı şeyi söylüyor mu?", renk: "green" },
-      { ill: "kalem", b: "Kaydedin", p: "Kararınızı ve iki sitenin adını yazın", renk: "coral" }
-    ], not: "Süre bitince her grup sırayla kararını ve iki sitesini söyler. Puan: doğru karar 1 · iki güvenilir site 1. Hız puanı yok." },
-    { tip: "serbest", ad: "ornek-iddia", ust: "Önce ben göstereyim", baslik: "Örnek iddia", b: "b", html: iddia("ceviri", "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir."), altEk: "İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
-    { tip: "serbest", ad: "iddia-1", ust: "Grup yarışması", baslik: "Doğru mu, yanlış mı?", b: "c", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." }
+    { tip: "serbest", ad: "ornek-iddia", ust: "Önce ben göstereyim", baslik: "Örnek iddia", b: "b", html: iddia("ceviri", "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir."), altEk: "İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın." },
+    { tip: "serbest", ad: "iddia-1", ust: "Sınıfça araştıralım", baslik: "Doğru mu, yanlış mı?", b: "ç", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın." },
+    { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "c", kolon: 4, kartlar: [
+      { ill: "kalem", b: "Adını yaz", p: "Etkinlik bölümünde adını yaz, Başla'ya tıkla", renk: "blue" },
+      { ill: "soru", b: "10 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
+      { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
+      { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }
+    ], not: "Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku." },
   ] };
 })();

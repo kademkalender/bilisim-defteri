@@ -160,7 +160,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/uyg.js"></script>
 <script src="assets/grupla.js"></script>
 <script src="assets/tablo.js"></script>
-<script src="assets/doldur.js"></script>
+<script src="assets/puanli.js"></script>
 <script src="assets/arama.js"></script>
 <script>
 /* Bilişim Defterim tasarım sistemi kataloğu.
@@ -692,23 +692,20 @@ body{background:var(--surface-subtle)}
     variants: [["İlk görev", {}], ["İpucu açık", { durum: "ipucu" }], ["Bir görev bitti", { durum: "1" }], ["Bitti", { durum: "son" }]]
   });
 
-  add({ id: "doldur", group: "Ders içeriği", name: "Boşluk doldurma", cls: ".dl, .dl-gorev, .dl-alan, .dl-yardim",
-    desc: "Tek görevli, gerçek bilgisayarda yapılan bir işin kaydı: üstte görev kartı, altında numaralı boşluklar, her boşluğun altında ne yapılacağını anlatan yardımcı bilgi. Tablo ve görev paneli yoktur.",
-    where: "Etkinlik bölümü, uygulama: { tur: \"doldur\", ust, gorev, bitis, alanlar: [{ id, etiket, yardim, sec }] } (assets/doldur.js). Altına \"Şimdi gerçek bilgisayarında dene\" kartı gelmez.",
-    rules: ["Görev kartı sarı zeminde: küçük büyük harfli üst yazı (örneğin İDDİA) ve kalın görev metni.", "Boşluklar sırayla numaralı; numara dolunca yeşile döner. En çok 6 boşluk.", "Yardımcı bilgi her zaman açık, ikincil renkte ve kısa: ne yazılacağı, nereye bakılacağı, bir örnek. Cevabı vermez.", "Seçimli boşluk (<code>sec</code>) <code>.chip-btn</code> düğmeleridir, <code>aria-pressed</code> ile; ötekiler etiketli yazı kutusu.", "Altta \"3 / 6 boşluk dolu\"; hepsi dolunca yeşil bitiş cümlesi ve Etkinlik bölümü bitti sayılır.", "Yazılanlar o bilgisayarda saklanır (<code>bd:doldur:&lt;id&gt;</code>)."],
-    props: [{ k: "durum", l: "Durum", t: "seg", d: "bos", o: [["bos", "Boş"], ["yarim", "Yarısı dolu"], ["dolu", "Hepsi dolu"]] }],
+  add({ id: "puanli", group: "Ders içeriği", name: "Puanlı bilgi yarışması", cls: ".pu, .pu-sik, .pu-ust",
+    desc: "Her öğrencinin kendi bilgisayarında, kendi hızında oynadığı dört şıklı, süreli yarışma. Hızlı ve doğru cevap daha çok puan alır; sonda toplam puan büyük görünür, öğretmen dolaşıp bakar.",
+    where: "Etkinlik bölümü, uygulama: { tur: \"puanli\", sure, sorular: [{ q, opts, ok, why }] } (assets/puanli.js). Altına \"Şimdi gerçek bilgisayarında dene\" kartı gelmez.",
+    rules: ["Başta ad kutusu ve \"Başla\"; ad boşsa uyarı ve odak ad kutusuna.", "Üst satırda \"Soru 3 / 8\", toplam puan ve sağda kalan saniye; son 10 saniyede sayaç mercan.", "Dört şık 2×2, harf (A-D) ve renkli kenar: mavi, mor, petrol, mercan. Renk tek başına anlam taşımaz, harf ve metin yazılıdır.", "Cevaptan ya da süre dolunca: doğru şık yeşil, seçilen yanlış şık kesik kenarlı, ötekiler soluk; altında sonuç, gerekçe ve \"Sonraki soru\" (odak ona geçer).", "Puan: doğruysa 500 + kalan süreye göre en çok 500; yanlış ya da süre dolarsa 0.", "Sonda büyük puan, doğru sayısı ve \"Yeniden oyna\". Kayıt <code>bd:puanli:&lt;id&gt;</code>, sayfa yenilenince kaldığı yerden sürer."],
+    props: [{ k: "durum", l: "Durum", t: "seg", d: "giris", o: [["giris", "Giriş"], ["soru", "Soru"], ["cevap", "Cevaplandı"], ["son", "Sonuç"]] }],
     render: function (p) {
-      var cfg = { ust: "İddia", gorev: "Akıllı saatler attığın adımları kamerayla sayar.", bitis: "Görev tamam! Kararınızı ve iki sitenizi sınıfa söyleyin.", alanlar: [
-        { id: "soru", etiket: "Aradığınız soru", yardim: "İddiayı olduğu gibi yazmayın; konunun adını ve nedir yazın. Örnek: adımsayar nedir" },
-        { id: "site1", etiket: "1. sitenin adı", yardim: "Reklamları atlayın; kimin yazdığı belli bir site seçin." },
-        { id: "ayni", etiket: "İki site aynı şeyi söylüyor mu?", yardim: "Söylemiyorsa üçüncü bir siteye bakın.", sec: ["Evet", "Hayır"] },
-        { id: "karar", etiket: "Kararınız", sec: ["Doğru", "Yanlış"] }] };
-      var id = "dlk" + Math.random().toString(36).slice(2), v = p.durum === "dolu" ? { soru: "adımsayar nedir", site1: "Bir e-ansiklopedi", ayni: "Evet", karar: "Yanlış" } : p.durum === "yarim" ? { soru: "adımsayar nedir", site1: "Bir e-ansiklopedi" } : {};
-      setTimeout(function () { var el = document.getElementById(id); if (!el) return; try { localStorage.setItem("bd:doldur:" + id, JSON.stringify(v)); } catch (e) {} BD.doldur.mount(el, cfg, { id: id }); try { localStorage.removeItem("bd:doldur:" + id); } catch (e) {} }, 0);
+      var cfg = { sure: 60, sorular: [{ q: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda hangi tür girdi verirsin?", opts: ["Görsel", "Ses", "Sensör verisi", "Sayısal veri"], ok: 1, why: "Mikrofonun kaydettiği ses girdidir." }, { q: "İkinci soru", opts: ["A", "B", "C", "D"], ok: 0 }] };
+      var id = "puk" + Math.random().toString(36).slice(2), t = Date.now() - 12000;
+      var st = p.durum === "soru" ? { ad: "Ada ve Can", q: 0, t: t, cevap: [] } : p.durum === "cevap" ? { ad: "Ada ve Can", q: 0, t: t, cevap: [{ sec: 2, ok: false, puan: 0 }] } : p.durum === "son" ? { ad: "Ada ve Can", q: 2, t: t, cevap: [{ sec: 1, ok: true, puan: 900 }, { sec: 0, ok: true, puan: 640 }] } : null;
+      setTimeout(function () { var el = document.getElementById(id); if (!el) return; try { if (st) localStorage.setItem("bd:puanli:" + id, JSON.stringify(st)); } catch (e) {} BD.puanli.mount(el, cfg, { id: id }); try { localStorage.removeItem("bd:puanli:" + id); } catch (e) {} }, 0);
       return '<div id="' + id + '"></div>';
     },
     width: "full",
-    variants: [["Boş", {}], ["Yarısı dolu", { durum: "yarim" }], ["Hepsi dolu", { durum: "dolu" }]]
+    variants: [["Giriş", {}], ["Soru", { durum: "soru" }], ["Cevaplandı", { durum: "cevap" }], ["Sonuç", { durum: "son" }]]
   });
 
   add({ id: "grupla", group: "Ders içeriği", name: "Kart gruplama", cls: ".gr-havuz, .gr-kart, .gr-grup",

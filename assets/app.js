@@ -47,13 +47,13 @@
   };
   var norm = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, ""); };
 
-  // Öğrenci ilerlemesini siler: act:<id>:<ortam>, nb:<id>, cw:<id>, quiz:<id>, quiz:<id>:t, sinav:<id>, sim:<id>, oyun:<id>, sort:<id> (eski sınıflandırma oyunu), uyg:<id>, doldur:<id> (boşluklara yazılanlar), son açılan ders (last). lessonId yoksa tüm dersler.
+  // Öğrenci ilerlemesini siler: act:<id>:<ortam>, nb:<id>, cw:<id>, quiz:<id>, quiz:<id>:t, sinav:<id>, sim:<id>, oyun:<id>, sort:<id> (eski sınıflandırma oyunu), uyg:<id>, puanli:<id> (puanlı yarışma), son açılan ders (last). lessonId yoksa tüm dersler.
   // Ayarlar (settings, big, printOpts) bu öneklerle başlamadığı için hiç dokunulmaz.
   function clearProgress(lessonId) {
     var keys = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i) || "", m = /^bd:(act|nb|nbA4|gm|cw|quiz|sinav|sim|oyun|sort|uyg|doldur):(.+)$/.exec(k);
+        var k = localStorage.key(i) || "", m = /^bd:(act|nb|nbA4|gm|cw|quiz|sinav|sim|oyun|sort|uyg|puanli):(.+)$/.exec(k);
         if (k === "bd:last" && (!lessonId || store.get("last") === lessonId)) keys.push(k);
         if (!m) continue;
         var id = m[1] === "act" || /:t$/.test(m[2]) ? m[2].replace(/:[^:]*$/, "") : m[2]; // quiz:<id>:t sayacın bitiş anı
@@ -352,14 +352,14 @@
 
   // Sanal masaüstü: lab'da ana etkinlik, tahtada tam genişlikte. Gerçek bilgisayar adımları altta düğmesiz kalır.
   // Gmail simülasyonu (L.gmail, assets/gmail.js) da aynı yerde: rehberli ilk e-posta; altında gerçek bilgisayar adımları yok
-  // Etkinlik uygulamaları (L.uygulama, assets/uyg.js): tablo, arama, ses, video, gruplama benzetimleri; altında gerçek bilgisayar adımları kalır (boşluk doldurmada kalmaz)
+  // Etkinlik uygulamaları (L.uygulama, assets/uyg.js): tablo, arama, ses, video, gruplama benzetimleri; altında gerçek bilgisayar adımları kalır (puanlı yarışmada kalmaz)
   var uygOf = function (L) { return L.uygulama && BD.uyg ? BD.uyg.al(L.uygulama.tur) : null; };
   var hasSim = function (L) { return !!((L.sim && window.SimUI) || (L.gmail && BD.gmail) || uygOf(L)) && envNow() !== "kagit"; };
   function simHtml(L) {
     var env = envNow(), A = L.activities.lab;
     var h = '<div id="sim"></div>';
-    // "doldur" türü zaten gerçek bilgisayardaki işin kaydıdır: altına ikinci bir adım listesi gelmez
-    if (env === "lab" && !L.gmail && !(L.uygulama && L.uygulama.tur === "doldur")) h += '<div class="card activity" style="margin-top:20px"><h3>Şimdi gerçek bilgisayarında dene</h3>' +
+    // Puanlı yarışmanın altına gerçek bilgisayar adımları gelmez
+    if (env === "lab" && !L.gmail && !(L.uygulama && L.uygulama.tur === "puanli")) h += '<div class="card activity" style="margin-top:20px"><h3>Şimdi gerçek bilgisayarında dene</h3>' +
       '<div class="goal"><b>' + (isStudent() ? "Görev:" : "Hedef:") + '</b> ' + esc(A.goal) + '</div>' +
       '<ol class="act-steps">' + A.steps.map(function (st, i) { return stepHtml(st, i, false, "", true); }).join("") + '</ol>' +
       '<p class="hint" style="margin:0">' + (isStudent() ? "Bitirince öğretmenine göster." : L.yakinda ? "Sınıfı dolaşırken bakın." : "Kontrol listesi Ders planı bölümünde.") + '</p></div>';

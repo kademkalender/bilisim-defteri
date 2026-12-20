@@ -2,8 +2,8 @@
    Süreç bileşenleri: a) bilgiye ulaşmak için kullanacağı araçları belirler  b) araçları kullanarak bilgileri bulur
    c) ulaşılan bilgileri doğrular  ç) ulaşılan bilgileri kaydeder
    1. ders: girdi kavramı, girdi türleri, iyi girdi, doğru bilgi / yanlış bilgi / kişisel görüş (tüm sınıfla, parmak kaldırarak).
-   2. ders: dört adımda bilgi toplama; "Doğru mu, yanlış mı? Kanıtla!" yarışması: öğretmen bir iddiayı tahtada gösterir,
-   3-4 kişilik gruplar (rol yok, grup başına iki bilgisayar) bir iddiayı gerçek bir arama motorunda araştırır, iki kaynakla kanıtlar ve sitedeki karta kaydeder; sonra her grup sırayla kararını ve iki sitesini söyler.
+   2. ders: dört adımda bilgi toplama; öğretmen bir iddiayı tahtada araştırarak gösterir, ikinci iddia sınıfça araştırılır (parmak kaldırarak).
+   Ders, her öğrencinin kendi bilgisayarında oynadığı puanlı bilgi yarışmasıyla biter (10 soru, 1'er dakika).
    Hiçbir araç üyelik istemez. */
 BD.lesson({
   id: "6-5-1-yapay-zeka-girdileri",
@@ -15,45 +15,44 @@ BD.lesson({
   yakinda: true,
   testYok: true,
 
-  // Etkinlik: yarışmanın kayıt kartı (boşluk doldurma). Arama gerçek bir arama motorunda (tarayıcının başka sekmesinde) yapılır.
-  uygulama: { tur: "doldur",
-    aciklama: "Doğru mu, yanlış mı? Kanıtla! Grubunuzla iddiayı gerçek bir arama motorunda araştırın ve boşlukları doldurun. Süre bitince kararınızı ve iki sitenizi sınıfa söyleyeceksiniz.",
-    ust: "İddia", gorev: "Akıllı saatler attığın adımları kamerayla sayar.",
-    bitis: "Görev tamam! Süre bitince kararınızı ve iki sitenizi sınıfa söyleyin.",
-    alanlar: [
-      { id: "soru", etiket: "Arama kutusuna ne yazdınız?", yardim: "Yeni sekme açın (Ctrl+T) ve bir arama motoruna gidin. İddiayı olduğu gibi yazmayın; konunun adını ve \"nedir\" yazın. Örnek: adımsayar nedir. Sosyal medya ya da alışveriş sonuçları çıkarsa sonuna \"vikipedi\" ekleyin." },
-      { id: "site1", etiket: "1. sitenin adı", yardim: "Sponsorlu sonuçları ve reklamları atlayın. Kimin yazdığı belli bir site seçin: e-ansiklopedi, üniversite ya da resmî bir kurum. Sitenin adı sayfanın üstünde ya da adres çubuğunda yazar." },
-      { id: "site2", etiket: "2. sitenin adı", yardim: "Öteki bilgisayarda farklı bir site açın. Aynı sitenin başka bir sayfası sayılmaz." },
-      { id: "ayni", etiket: "İki site aynı şeyi söylüyor mu?", yardim: "İki ekranı yan yana koyup okuyun. Söylemiyorsa üçüncü bir siteye bakın.", sec: ["Evet", "Hayır"] },
-      { id: "karar", etiket: "İddia doğru mu, yanlış mı?", yardim: "Sitelerde okuduğunuza göre grupça karar verin.", sec: ["Doğru", "Yanlış"] },
-      { id: "neden", etiket: "Neden? Sitelerde ne yazıyordu?", yardim: "Kısa bir cümle yeter. Sınıfa bunu söyleyeceksiniz." }
+  // Etkinlik: puanlı bilgi yarışması (assets/puanli.js). Her öğrenci kendi bilgisayarında, kendi hızında; internet gerekmez.
+  uygulama: { tur: "puanli", sure: 60,
+    aciklama: "Bilgi yarışması! Adını yaz ve başla. 10 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
+    sorular: [
+      { q: "Yapay zekâya öğrenmesi için verilen örneklere ne denir?", opts: ["Çıktı", "Model", "Girdi", "Program"], ok: 2, why: "Yapay zekâya verilen metin, görsel, ses ve sayılar girdidir. Yapay zekâ girdilerle öğrenir." },
+      { q: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda hangi tür girdi verirsin?", opts: ["Görsel", "Ses", "Sensör verisi", "Metin"], ok: 1, why: "Mikrofonun kaydettiği konuşma ses girdisidir." },
+      { q: "Akıllı saat attığın adımları neyle sayar?", opts: ["Hareket sensörüyle", "Kamerayla", "Mikrofonla", "Klavyeyle"], ok: 0, why: "Akıllı saatin hareket sensörü her adımı algılar. Bu, sensör verisidir." },
+      { q: "Telefonun kilidini yüzünle açarken yapay zekâya hangi tür girdi verilir?", opts: ["Ses", "Metin", "Sayısal veri", "Görsel"], ok: 3, why: "Kamera yüzünün görüntüsünü alır. Görüntü, görsel girdidir." },
+      { q: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor ama yarısının altında \"köpek\" yazıyor. Ne olur?", opts: ["Kedileri çok iyi tanır", "Kedi ile köpeği karıştırır", "Hiçbir şey değişmez", "Yalnızca renkleri öğrenir"], ok: 1, why: "Etiketler yanlışsa yapay zekâ da yanlış öğrenir: çöp girerse çöp çıkar." },
+      { q: "Hangisi kişisel görüştür?", opts: ["Bitkiler güneş ışığına ihtiyaç duyar.", "Lale dünyanın en güzel çiçeğidir.", "Kaktüsler çöl iklimine uyum sağlar.", "Örümceklerin sekiz bacağı vardır."], ok: 1, why: "\"En güzel\" bir beğenidir, kişiden kişiye değişir." },
+      { q: "Hangisi yanlış bilgidir?", opts: ["Mantarlar bir bitki türüdür.", "Arılar çiçeklerden nektar toplar.", "Su 100 derecede kaynar.", "Ay, Dünya'nın çevresinde döner."], ok: 0, why: "Mantarlar bitki değildir, ayrı bir canlı grubudur." },
+      { q: "Bir sitede yapay zekâ hakkında bilgi buldun. Bu bilgiyi nasıl doğrularsın?", opts: ["İlk çıkan sonuca güvenirim", "Reklamdaki bilgiyi kullanırım", "Aynı bilgiyi ikinci bir güvenilir sitede ararım", "Bir arkadaşıma sorarım, o ne derse kabul ederim"], ok: 2, why: "Bilgiyi ikinci bir güvenilir kaynakla karşılaştırırız. Uyuşmuyorsa üçüncü bir kaynağa bakarız." },
+      { q: "Müzik uygulaması sana şarkı önermek için neyi girdi olarak kullanır?", opts: ["Telefonunun rengini", "Hava durumunu", "Saatin kaç olduğunu", "Dinlediğin şarkıları"], ok: 3, why: "Öneri sistemi dinlediğin ve beğendiğin içeriklere bakar. Başkası senin hesabından dinlerse öneriler de değişir." },
+      { q: "Bilgi ararken hangisi güvenilir bir kaynak sayılmaz?", opts: ["E-ansiklopedi", "Resmî bir kurumun sitesi", "Sponsorlu reklam", "Bir üniversitenin sitesi"], ok: 2, why: "Reklamlar bir şey satmak için yazılır. \"Sponsorlu\" diye işaretli sonuçlar kaynak değildir." }
     ] },
 
   activities: {
     lab: {
-      title: "Doğru mu, yanlış mı? Kanıtla!", b: ["a", "b", "c", "ç"],
-      goal: "Grubunuzla bir iddiayı gerçek bir arama motorunda araştırın. İddia doğru mu, yanlış mı? İki güvenilir siteyle kanıtlayın ve Etkinlik bölümündeki boşluklara kaydedin.",
-      needs: ["3-4 kişilik gruba iki internete bağlı bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "Üyelik gerekmez"],
+      title: "Bilgi yarışması", b: ["a", "c"],
+      goal: "Kendi bilgisayarında 10 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
+      needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
-        "Bir bilgisayarda Etkinlik bölümündeki kartı açık tutun.",
-        { t: "İki bilgisayarda da tarayıcıda yeni bir sekme açın ve bir arama motoruna gidin.", pardus: "Firefox'ta Ctrl+T ile yeni sekme açın. Adres çubuğuna bir arama motorunun adresini yazın.", windows: "Chrome'da ya da Edge'de Ctrl+T ile yeni sekme açın. Adres çubuğuna bir arama motorunun adresini yazın." },
-        "İddiayı olduğu gibi yazmayın; konunun adıyla arayın. Örnek: \"adımsayar nedir\". Sosyal medya ya da alışveriş sonuçları çıkarsa sonuna \"vikipedi\" ekleyin.",
-        "Sponsorlu sonuçları atlayın. İki bilgisayarda iki farklı site açın: kimin yazdığı belli olsun.",
-        "İki ekranı yan yana koyun: iki site aynı şeyi söylüyor mu? İddia doğru mu, yanlış mı? Grupça karar verin.",
-        "Kararınızı, iki sitenin adını ve nedenini karttaki boşluklara yazın.",
-        "Süre bitince her grup sırayla kararını ve iki sitesinin adını söyler."
+        "Etkinlik bölümünde adını yaz ve Başla'ya tıkla.",
+        "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
+        "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
+        "Yarışma bitince puanını öğretmenine göster."
       ]
     },
     tahta: {
-      title: "Doğru mu, yanlış mı? Sınıfça kanıtlıyoruz", b: ["a", "b", "c", "ç"],
-      goal: "Sınıfça bir iddiayı araştır, iki siteyle kanıtla ve boşluklara yaz.",
+      title: "İddiayı sınıfça araştırıyoruz", b: ["a", "b", "c", "ç"],
+      goal: "Sınıfça bir iddiayı araştır, iki siteyle kanıtla ve sonucu tahtaya yaz.",
       needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet bağlantısı"],
       steps: [
-        "Öğretmen tahtada Etkinlik bölümündeki kartı ve yeni bir sekmede arama motorunu açar.",
         "Öğretmen iddiayı okur. Sınıf tahmin eder: doğru mu, yanlış mı? Parmak kaldırarak oylanır.",
         "Bir öğrenci konunun adını söyler (\"… nedir?\"), öğretmen arama kutusuna yazar. Sınıf açılacak sonucu seçer ve nedenini söyler.",
         "İkinci bir site açılır. Sınıf karşılaştırır: iki site aynı şeyi söylüyor mu?",
-        "Öğretmen kararı ve iki sitenin adını karttaki boşluklara yazar. Tahmin doğru çıktı mı, konuşulur."
+        "Öğretmen kararı ve iki sitenin adını tahtaya yazar. Tahmin doğru çıktı mı, konuşulur.",
+        "Sonra bilgi yarışması tahtada sınıfça oynanabilir: öğrenciler cevabı parmakla (1-2-3-4) gösterir."
       ]
     },
     kagit: {
@@ -82,17 +81,16 @@ BD.lesson({
     { m: 3, h: "Kapanış", d: "\"Yapay zekâya hangi girdileri vermeliyiz?\" sorusuyla özet." },
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
-    { m: 6, h: "Öğretmen gösterir", d: "Yarışma kuralları (21. slayt). Öğretmen tahtada \"Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir.\" iddiasını araştırır ve sesli düşünür: iddiayı olduğu gibi yazmaz, konunun adıyla arar (\"makine çevirisi nedir\"); ilk sonuç reklam mı, bu siteyi kim yazmış, ikinci kaynak ne diyor? Kararı (doğru) ve iki sitenin adını sınıfa söyler (22. slayt). Sonra Etkinlik bölümündeki kartı açıp boşlukları ve yardımcı bilgileri gösterir. Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
-    { m: 2, h: "Gruplar", d: "Sınıf 3-4 kişilik gruplara ayrılır, her gruba iki bilgisayar. Rol yok: herkes arar, herkes karar verir." },
-    { m: 10, h: "Grupların iddiası", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (23. slayt). Gruplar 10 dakika araştırır, iki bilgisayarda iki farklı site açıp karşılaştırır, kararını ve iki sitenin adını Etkinlik kartındaki boşluklara yazar." },
-    { m: 10, h: "Her grup cevaplıyor", d: "Gruplar sırayla, her biri yaklaşık 1 dakikada kararını, iki sitenin adını ve iki sitenin aynı şeyi söyleyip söylemediğini söyler. Puan: doğru karar 1, iki güvenilir site 1; hız puanı yok. Farklı karar veren grup olursa \"Hangi siteye baktınız?\" diye sorulur. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
-    { m: 5, h: "Kapanış", d: "Puanlar söylenir. \"İki site bize tek sitenin söyleyemeyeceği neyi söyledi?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
+    { m: 7, h: "Öğretmen gösterir", d: "Öğretmen tahtada \"Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir.\" iddiasını araştırır ve sesli düşünür (21. slayt): iddiayı olduğu gibi yazmaz, konunun adıyla arar (\"makine çevirisi nedir\"); ilk sonuç reklam mı, bu siteyi kim yazmış, ikinci site ne diyor? Kararı (doğru) ve iki sitenin adını tahtaya yazar. Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
+    { m: 8, h: "Sınıfça araştıralım", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (22. slayt). Sınıf önce parmak kaldırarak tahmin eder. Öğrenciler arama kelimesini (\"adımsayar nedir\"), açılacak siteyi ve ikinci siteyi söyler, öğretmen tahtada arar. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (23. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 10 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
+    { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
-    tool: "Gözlem ve grupların cevapları",
+    tool: "Gözlem ve bilgi yarışması puanları",
     items: [
       "Yapay zekâ girdileri hakkında bilgi aramak için arama motoru, e-ansiklopedi ve resmî siteler gibi uygun araçları belirler. (a)",
-      "Seçtiği araçla bir yapay zekâ uygulamasının girdileri hakkındaki bir iddiayla ilgili bilgiyi bulur. (b)",
+      "Bir yapay zekâ uygulamasının girdileri hakkındaki bir iddiayla ilgili bilgiyi bulmak için arama kelimesi ve site önerir. (b)",
       "Bulduğu bilgiyi ikinci bir güvenilir kaynakla karşılaştırarak doğrular. (c)",
       "Bulduğu bilgileri düzenli biçimde kaydeder. (ç)"
     ]
@@ -101,10 +99,9 @@ BD.lesson({
     "Laboratuvarda güvenli arama (SafeSearch) ayarının açık olduğunu kontrol edin.",
     "Gündelik sorular sosyal medya ve alışveriş sonuçları getirebilir. Konunun adıyla aratın: \"makine çevirisi nedir\", \"adımsayar nedir\". Gerekirse sonuna \"vikipedi\" eklenir.",
     "Öğrenciler yapay zekâ sohbet aracı kullanmaz; çoğu üyelik ister. Sohbet aracının cevabının da doğrulanması gerektiği yalnızca konuşulur.",
-    "Etkinlik kartına yazılanlar o bilgisayarın tarayıcısında saklanır. Her grup kartı bir bilgisayarda açık tutar, diğer bilgisayarda ikinci siteyi açar.",
-    "Yarışmada hız puanı vermeyin: hız, ilk sonucu ya da reklamı alıp geçmeyi ödüllendirir. \"İki kaynak aynı şeyi söylüyor mu?\" sorusuna Hayır diyen gruplarla iki kaynağın neden farklı olabileceğini konuşun: tarih, yazar, konunun farklı yanı.",
+    "Bilgi yarışması internet gerektirmez; her bilgisayar kendi puanını tutar, sayfa yenilense de kaldığı yerden sürer. Bilgisayarlar birbirini görmez: bitirenlerin puanına dolaşarak bakın.",
     "7. slayttaki video (71 sn) seslidir: akıllı tahtanın hoparlörünü önceden açın. Video, tanım ve akış slaytlarında anlatılanları kedi örneğiyle toplar; sonra \"Videoda girdi neydi, çıktı neydi?\" diye sorun.",
-    "Bu derste Mini test ve sunum sonu soruları yok; ders yarışmayla biter. Ölçme gözlem ve grupların cevaplarıyla yapılır."
+    "Bu derste Mini test ve sunum sonu soruları yok; ders bilgi yarışmasıyla biter. Ölçme gözlem ve yarışma puanlarıyla yapılır."
   ],
 
   hook: "Telefon yüzünü tanıyıp kilidi açıyor, sesli asistan sorunu anlıyor. Yapay zekâ bunları neyle öğrendi?",
@@ -132,9 +129,9 @@ BD.lesson({
     { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim." },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-yarisma.png", alt: "GRUP YARIŞMASI. Doğru mu, yanlış mı? Kanıtla! Grubunuzla. 3-4 kişi, iki bilgisayar. Konunun adıyla arayın. İddiayı değil, konunun adını yazın: … nedir? Karşılaştırın. İki farklı site aynı şeyi söylüyor mu? Kaydedin. Kararınızı ve iki sitenin adını yazın. Süre bitince her grup sırayla kararını ve iki sitesini söyler. Puan: doğru karar 1 · iki güvenilir site 1. Hız puanı yok.", b: "ç" },
-    { img: "22-ornek-iddia.png", alt: "ÖNCE BEN GÖSTEREYİM. Örnek iddia. İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "b" },
-    { img: "23-iddia-1.png", alt: "GRUP YARIŞMASI. Doğru mu, yanlış mı? İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "c", end: true }
+    { img: "21-ornek-iddia.png", alt: "ÖNCE BEN GÖSTEREYİM. Örnek iddia. İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın.", b: "b" },
+    { img: "22-iddia-1.png", alt: "SINIFÇA ARAŞTIRALIM. Doğru mu, yanlış mı? İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın.", b: "ç" },
+    { img: "23-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 10 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "c", end: true }
     // DESTE-BITIR
   ],
 

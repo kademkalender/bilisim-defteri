@@ -34,6 +34,9 @@ Kayıt şablonu:
 - Örnek iddia yüz tanıma yerine çeviri oldu (Efe): "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir." Doğru; arama "makine çevirisi nedir".
 - Günlük plan Word şablonuyla yazıldı (12. haftanın planı şablon): İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil). Beceriler MEB tymm sayfasından (tema 5, ünite 687)
 
+- Grup yarışması kaldırıldı (Efe: "sınıfta zor olur", "kahoot tarzı bir şey"). Yerine puanlı bilgi yarışması: yeni uygulama türü `puanli` (assets/puanli.js, katalogda "Puanlı bilgi yarışması", test tools/puanli.test.js). Her öğrenci adını yazar, 10 soru, her soru 1 dk, 4 şık; doğru cevap 500 + kalan süreye göre en çok 500 puan; sonda puan ve doğru sayısı, öğretmen dolaşıp bakar. `doldur` türü silindi.
+- Ortak liderlik tablosu ve öğretmenin kodla başlatması konuşuldu: internetsiz sitede bilgisayarlar birbirini göremediği için ortak tablo olmaz; Efe kodsuz, kendi hızında yarışmayı seçti.
+- İddialar artık sınıfça araştırılıyor: 21. slayt örnek iddia (öğretmen gösterir), 22. slayt akıllı saat iddiası (sınıfça, tahtada), 23. slayt bilgi yarışması kuralları. Ders akışı, tahta etkinliği, Word plan buna göre güncellendi.
 **Kararlar**
 - Örnek sunum (başkasına ait, filigranlı) yalnızca fikir için kullanıldı. 1. ders girdi kavramı, 2. ders bilgi toplama; süreler 4/6/5/17/5/3
 - Hazır kaynak bağlantısı yerine görev ipuçlarında hazır arama cümleleri (öğrencinin kendi araştırması korunsun)
