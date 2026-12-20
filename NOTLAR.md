@@ -18,41 +18,30 @@ Kayıt şablonu:
 
 ## 2026-12-20 · 6. sınıf 14. hafta: Yapay Zekâ Girdileri (Efe, Claude ile)
 **Ne yapıldı**
-- 6. sınıf 14. hafta (BTY.6.5.1 a-ç) eklendi: `content/lessons/6-5-1-yapay-zeka-girdileri.js`, deste `tools/deste/desteler/6-5-1-yapay-zeka-girdileri.js` (29 slayt, 4 tıklanabilir soru), `content/plan.js` ve `index.html` bağlandı
-- Etkinlik: tablo uygulamasında araştırma tablosu (uygulama, girdi türü, örnek girdi, kaynak 1, kaynak 2, bilgiler uyuşuyor mu?). Arama gerçek bir arama motorunda, ayrı sekmede; üyelik yok
-- Sunuma 7. slayt olarak (akış slaytından sonra, kullanıcı kararı) "Yapay zekâ neyle öğrenir?" videosu (71 sn, Ema sesiyle, altyazılı) eklendi; sunum 30 slayt. Video destedeki çizimlerle `tools/deste/video.html` + `video-cek.js` ile üretildi. 1. ders süreleri 5/12/10/10/3
-- "Hangi girdi türü?" slaytı yeniden çizildi (durumlar A-E çizimli, altta 1-5 renkli tür anahtarı); cevap slaytı kaldırıldı, cevapları öğretmen söyler. Sunum 29 slayt
-- "1000 kedi fotoğrafı" slaytı yerine tek sorulu yeni örnek (12. slayt): kardeş senin hesabından hep çocuk şarkısı dinlerse müzik uygulaması ne önerir? Sondaki 2. soru kedi etiketi örneğiyle kaldı (videodaki kedi örneğine bağlanıyor)
-- Girdi avcıları cevap slaytı kaldırıldı (cevaplar ders akışında ve planda); slaytlardan "Parmağınla göster" ifadeleri çıkarıldı. Sunum 28 slayt
-- Kaydet adımı "Bulduklarımı düzenli bir şekilde kaydederim" oldu (Efe: tabloya yazmak şart değil).
-- 2. dersin ikili tablo araştırması kaldırıldı, yerine grup yarışması geldi (Efe'nin kararı; education-agent corroboration skill'iyle değerlendirildi): "Doğru mu, yanlış mı? Kanıtla!". 3-4 kişilik gruplar, rol yok, grup başına iki bilgisayar, gerçek arama motoru. Öğretmen önce örnek iddiayı gösterir (sesli asistan kamera kullanır: yanlış), gruplar iki iddia çözer (akıllı saat adımları kamerayla sayar: yanlış; çeviri uygulamaları iki dilli metinle eğitilir: doğru). Puan kanıta göre, hız puanı yok; her iddiadan sonra sınıfça karşılaştırma. Slaytlar 21-24 (yarisma, ornek-iddia, iddia-1, iddia-2), sunum 30 slayt. Etkinlik tablosu 5 sütun (iddia, karar, kaynak 1, kaynak 2, aynı şeyi söylüyor mu), 2 görev. Akış, tahta etkinliği, çalışma kâğıdının 3. bölümü ve Word plan buna göre güncellendi. Not: daha önceki "grup çalışması yok" kararının bu derste istisnası.
-- Yarışma sadeleşti (Efe): örnek iddia "yüz tanıma yüzü tanımak için mikrofonu kullanır" oldu (sesli asistan-kamera iddiası tartışmalıydı, bazı akıllı ekranlarda kamera var). "Ara" adımı "Soruyu arayın: iddiayı değil, … nasıl çalışır?" oldu; iddiayı aynen aratmak yanıltır. Kontrol 8 grupta uzun süreceği için tek iddia kaldı (akıllı saat); süre bitince her grup sırayla kararını ve iki sitesini söyler. Puan: doğru karar 1, iki güvenilir site 1. Sunum 29 slayt, Etkinlik 1 görev.
-- Etkinlik sayfası sadeleşti (Efe: "tablolara gerek yok, boşluklar ve yardımcı bilgi"). Yeni uygulama türü `doldur` (assets/doldur.js, katalogda "Boşluk doldurma", test tools/doldur.test.js): sarı iddia kartı, altında 6 numaralı boşluk (aranan soru, 1. site, 2. site, aynı şeyi söylüyor mu, karar, neden), her birinin altında yardımcı bilgi. Altına ayrıca gerçek bilgisayar adımları gelmez. "Öğrenci ilerlemesi" silme artık `uyg:` ve `doldur:` kayıtlarını da siler.
-- Sunum sonundaki Değerlendirme bölümü ve 4 tıklanabilir soru kaldırıldı (Efe: ders yarışmayla bitecek). Öz değerlendirme slaytı son slayt olarak kaldı; sunum 24 slayt. Yarışma süreleri 10+10 dk oldu.
-- Öz değerlendirme slaytı da kaldırıldı (Efe); ders yarışma ve kapanış sorusuyla biter, sunum 23 slayt.
-- Arama örnekleri düzeltildi (Efe: "telefon yüzümü nasıl tanır" Instagram'a yönlendiriyor). Gündelik soru yerine konunun adıyla aranır: "adımsayar nedir"; sosyal medya ya da alışveriş çıkarsa sonuna "vikipedi". Slayt adımı "Konunun adıyla arayın", Etkinlik yardımcı bilgisi, öğretmen notu ve plan buna göre.
-- Örnek iddia yüz tanıma yerine çeviri oldu (Efe): "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir." Doğru; arama "makine çevirisi nedir".
-- Günlük plan Word şablonuyla yazıldı (12. haftanın planı şablon): İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil). Beceriler MEB tymm sayfasından (tema 5, ünite 687)
+- a0f6020 6. sınıf 14. hafta (BTY.6.5.1 a-ç) eklendi: ders dosyası `content/lessons/6-5-1-yapay-zeka-girdileri.js`, deste `tools/deste/desteler/6-5-1-yapay-zeka-girdileri.js`, `content/plan.js` ve `index.html` bağlandı.
+- 231bd7b, 5e2c8e8 "Yapay zekâ neyle öğrenir?" videosu (71 sn, Ema sesiyle, altyazılı) destedeki çizimlerle üretildi, 7. slayta kondu.
+- 069a0bf "Hangi girdi türü?" slaytı yeniden çizildi (durumlar A-E, tür anahtarı 1-5); cevap slaytı yok, cevapları öğretmen söyler.
+- 749651a Müzik önerisi örneği (kardeş senin hesabından çocuk şarkısı dinlerse); Girdi avcıları cevap slaytı ve "Parmağınla göster" ifadeleri kaldırıldı.
+- 665ed4f Kaydet adımı "Bulduklarımı düzenli bir şekilde kaydederim".
+- cb0820c "İyi girdi" her yerde "Doğru ve güvenilir girdi" oldu.
+- 2b4870b → 2aebfdc Etkinlik birkaç kez değişti: tablo araştırması → "Doğru mu, yanlış mı? Kanıtla!" grup yarışması (iddia slaytları, `doldur` boşluk doldurma kartı) → puanlı bilgi yarışması (4f16533) → yarışmadan sonra araştırmacı görevi (0794d60). Sonunda grup yarışması, iddia slaytları, `doldur` türü ve araştırmacı görevi kaldırıldı.
+- 4f16533 Yeni uygulama türü `puanli` (assets/puanli.js, katalogda "Puanlı bilgi yarışması", test tools/puanli.test.js): her öğrenci kendi bilgisayarında adını yazar, soru başına 1 dk, 4 şık; doğru cevap 500 + kalan süreye göre en çok 500 puan; sonda puan ve doğru sayısı. İnternet gerekmez. İsteğe bağlı `gorev` (araştırmacı görevi) kodu ve katalog örneği başka dersler için duruyor, bu derste kullanılmıyor.
+- b8e7fc6 Yarışmada Efe'nin 8 soruluk BTY.6.5.1 seti var (a, b, c, ç için ikişer soru); şıkları ve gerekçeleri Claude yazdı, doğru şıklar A-D'ye ikişer dağıldı.
+- a6b123a, 4986b73 Sunum sonundaki 4 soru ve öz değerlendirme slaytı kaldırıldı; ders yarışmayla biter.
+- 2aebfdc Video oynamıyordu: WebM tam renk aralığıyla (color_range=pc) kodlanmıştı, Chrome "video decode error" veriyordu. MP4 ve WebM TV aralığında yeniden kodlandı; `tools/deste/video-cek.js` artık iki çıktıyı da TV aralığına çeviriyor.
+- Son durum: sunum 21 slayt (21. slayt bilgi yarışması kuralları); lab etkinliği bilgi yarışması, tahta etkinliği "Bilgi yarışması sınıfça" (cevaplar parmakla 1-4), kâğıt etkinliği değişmedi.
+- Günlük plan Word şablonuyla yazıldı: İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil, betik scratchpad'de). Planda 1. ders / 2. ders ayrımı ve dakika yok (cf7b083).
 
-- Grup yarışması kaldırıldı (Efe: "sınıfta zor olur", "kahoot tarzı bir şey"). Yerine puanlı bilgi yarışması: yeni uygulama türü `puanli` (assets/puanli.js, katalogda "Puanlı bilgi yarışması", test tools/puanli.test.js). Her öğrenci adını yazar, 10 soru, her soru 1 dk, 4 şık; doğru cevap 500 + kalan süreye göre en çok 500 puan; sonda puan ve doğru sayısı, öğretmen dolaşıp bakar. `doldur` türü silindi.
-- Ortak liderlik tablosu ve öğretmenin kodla başlatması konuşuldu: internetsiz sitede bilgisayarlar birbirini göremediği için ortak tablo olmaz; Efe kodsuz, kendi hızında yarışmayı seçti.
-- Word planda 1. ders / 2. ders ayrımı ve dakikalar kaldırıldı (Efe: "öyle kalsın"); 2. dersin kısa kalması kabul edildi. Sitedeki (kapalı) Ders planı akışı dakikalarıyla duruyor.
-- İddia slaytları (örnek iddia ve akıllı saat iddiası) sunumdan, ders akışından ve Word plandan kaldırıldı (Efe). Sunum 21 slayt; tahta etkinliği "Bilgi yarışması sınıfça" oldu. 2. ders akışı şu an 4+13+3 = 20 dk, kalan süre Efe'ye soruldu.
-- Video oynamıyordu: WebM tam renk aralığıyla (JPEG karelerden, color_range=pc) kodlanmıştı, Chrome "video decode error" veriyordu. MP4 ve WebM TV aralığına çevrilerek yeniden kodlandı; `tools/deste/video-cek.js` artık iki çıktıyı da TV aralığına çeviriyor. 6-4-1 videoları zaten TV aralığında.
-- Araştırmacı görevi bu dersten kaldırıldı (Efe): 24. slayt, ders dosyasındaki `gorev` alanı ve akış çıktı; 2. ders akışı yeniden 4+7+8+13+3 dk. `puanli` içindeki isteğe bağlı görev kodu ve katalogdaki örneği başka dersler için yerinde duruyor.
-- Yarışma soruları Efe'nin yeni 8 soruluk BTY.6.5.1 setiyle değiştirildi (a, b, c, ç için ikişer soru, yapay zekâ girdileri bağlamında); şıkları ve gerekçeleri Claude yazdı, doğru şıklar A-D arasında ikişer.
-- Yarışmadan sonra "Araştırmacı görevi" eklendi (Efe): `puanli` türüne isteğe bağlı `gorev` alanı. Sonuç ekranının altında her bilgisayara 8 konudan biri rastgele düşer (bd:puanli-gorev:<id>, yeniden oynansa da değişmez); 5 adım (arama motorunu aç, konuyla ilgili ara, uygun site bul, güncel ve güvenilir mi kontrol et, bilgiyi ve sitenin adını kaydet), 1-4 "Yaptım" ile, 5. adım iki kutuyla. 24. slayt eklendi; 2. ders akışı: 4+6+5+10+12+3 dk. Katalog, test ve Word plan güncellendi.
-- Yarışma soruları Efe'nin yazdığı 9 soruyla değiştirildi (a: araştırmaya başlama 2, b: bilgiye ulaşma 3, c: değerlendirme 2, ç: kaydetme 2); şıkları ve gerekçeleri Claude yazdı, doğru şıklar A-D arasında dağıtıldı.
-- "İyi girdi" kavramı her yerde "Doğru ve güvenilir girdi" oldu (Efe): 3, 10, 13 ve 15. slaytlar, ders akışı, deftere yaz, Word plan.
-- Yarışma soruları yenilendi (Efe: "kazanımla ilgili olmalıydı"): 10 soru BTY.6.5.1 a-ç süreç bileşenlerine göre (araç belirleme 2, bulma 3, doğrulama 3, kaydetme 2), hepsi yapay zekâ girdileri bağlamında. Doğru şıklar A-D arasında dağıtıldı.
-- İddialar artık sınıfça araştırılıyor: 21. slayt örnek iddia (öğretmen gösterir), 22. slayt akıllı saat iddiası (sınıfça, tahtada), 23. slayt bilgi yarışması kuralları. Ders akışı, tahta etkinliği, Word plan buna göre güncellendi.
 **Kararlar**
-- Örnek sunum (başkasına ait, filigranlı) yalnızca fikir için kullanıldı. 1. ders girdi kavramı, 2. ders bilgi toplama; süreler 4/6/5/17/5/3
-- Hazır kaynak bağlantısı yerine görev ipuçlarında hazır arama cümleleri (öğrencinin kendi araştırması korunsun)
+- Grup çalışması bu derste denendi ama "sınıfta zor olur" diye vazgeçildi; etkinlik bireysel ya da bilgisayarda ikili.
+- Ortak liderlik tablosu ve kodla başlatma konuşuldu: internetsiz sitede bilgisayarlar birbirini göremez; kodsuz, kendi hızında yarışma seçildi. Öğretmen puanlara dolaşarak bakar.
+- Yarışma soruları kazanımın süreç bileşenlerine (a-ç) bağlı olmalı; 1. dersin konu soruları (girdi türleri, kişisel görüş) yarışmaya konmaz.
+- Arama örnekleri konunun adıyla ("… nedir"); gündelik soru cümlesi sosyal medyaya götürüyor.
+- 2. dersin kısa kalması kabul edildi (Efe: "öyle kalsın").
 
 **Yarım kalan işler**
-- [ ] Deftere yaz için ders içinde süre yok; evde ya da sonraki ders başında (planda yazılı)
-
+- [ ] Sitedeki (kapalı) Ders planı akışında hâlâ 1. ders / 2. ders ayrımı ve dakikalar var; Word planla aynı olsun mu, sorulmadı.
+- [ ] Deftere yaz için ders içinde süre yok; evde ya da sonraki ders başında (planda yazılı).
 ---
 
 ## 2026-12-18 · 5. sınıf 12. hafta (Kadem, Claude ile)
