@@ -65,7 +65,7 @@ BD.plan = {
     { w: 11, theme: 3, outcome: "BTY.6.3.2", also: ["BTY.6.3.3"], title: "İletişim Teknolojileri ve E-posta", lesson: "6-3-2-iletisim-eposta" },
     { w: 12, theme: 4, outcome: "BTY.6.4.1", also: ["BTY.6.4.2"], title: "Bilişim Suçları ve Telif Hakkı", lesson: "6-4-1-bilisim-etigi-telif" },
     { w: 13, theme: 4, outcome: "BTY.6.4.3", also: ["BTY.6.4.4"], title: "Siber Güvenlik ve Lisans Türleri", lesson: "6-4-3-siber-guvenlik-lisans" },
-    { w: 14, theme: 5, outcome: "BTY.6.5.1", title: "Yapay Zekâ Girdileri", lesson: null },
+    { w: 14, theme: 5, outcome: "BTY.6.5.1", title: "Yapay Zekâ Girdileri", lesson: "6-5-1-yapay-zeka-girdileri" },
     { w: 15, theme: 5, outcome: "BTY.6.5.2", title: "Yapay Zekâ Aracı Seçelim", lesson: null },
     { w: 16, theme: 5, outcome: "BTY.6.5.2", title: "Yapay Zekâ Aracını Kullanalım", lesson: null },
     { w: 17, theme: 5, outcome: "BTY.6.5.3", title: "Yapay Zekâ Modeli Oluşturalım", lesson: null },

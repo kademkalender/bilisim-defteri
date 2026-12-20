@@ -16,6 +16,21 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-20 · 6. sınıf 14. hafta: Yapay Zekâ Girdileri (Efe, Claude ile)
+**Ne yapıldı**
+- 6. sınıf 14. hafta (BTY.6.5.1 a-ç) eklendi: `content/lessons/6-5-1-yapay-zeka-girdileri.js`, deste `tools/deste/desteler/6-5-1-yapay-zeka-girdileri.js` (29 slayt, 4 tıklanabilir soru), `content/plan.js` ve `index.html` bağlandı
+- Etkinlik: tablo uygulamasında araştırma tablosu (uygulama, girdi türü, örnek girdi, kaynak 1, kaynak 2, bilgiler uyuşuyor mu?). Arama gerçek bir arama motorunda, ayrı sekmede; üyelik yok
+- Günlük plan Word şablonuyla yazıldı (12. haftanın planı şablon): İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil). Beceriler MEB tymm sayfasından (tema 5, ünite 687)
+
+**Kararlar**
+- Örnek sunum (başkasına ait, filigranlı) yalnızca fikir için kullanıldı. 1. ders girdi kavramı, 2. ders bilgi toplama; süreler 4/6/5/17/5/3
+- Hazır kaynak bağlantısı yerine görev ipuçlarında hazır arama cümleleri (öğrencinin kendi araştırması korunsun)
+
+**Yarım kalan işler**
+- [ ] Deftere yaz için ders içinde süre yok; evde ya da sonraki ders başında (planda yazılı)
+
+---
+
 ## 2026-12-18 · 5. sınıf 12. hafta (Kadem, Claude ile)
 **Ne yapıldı**
 - 12. hafta Kelime İşlemci Dosyası Geliştirme (BTY.5.2.5, a ve b) kaynak sunum olmadan kazanımdan ve yıllık plandan yazıldı: deste (tools/deste/desteler/5-2-5-kelime-islemci-dosyasi.js), ders dosyası, plan.js bağlantısı. PowerPoint ile "Damla Damla Tasarruf" dört slaytlık dosya uygulaması (Pardus'ta LibreOffice Impress), kart gruplama (sekmeler, ölçütler, .pptx/.pdf), A4 defter sayfası, üç ortam etkinliği, akran değerlendirmesi (2 yıldız 1 dilek).
