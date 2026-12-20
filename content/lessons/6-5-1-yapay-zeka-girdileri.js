@@ -3,7 +3,7 @@
    c) ulaşılan bilgileri doğrular  ç) ulaşılan bilgileri kaydeder
    1. ders: girdi kavramı, girdi türleri, doğru ve güvenilir girdi, doğru bilgi / yanlış bilgi / kişisel görüş (tüm sınıfla, parmak kaldırarak).
    2. ders: dört adımda bilgi toplama; öğretmen bir iddiayı tahtada araştırarak gösterir, ikinci iddia sınıfça araştırılır (parmak kaldırarak).
-   Ders, her öğrencinin kendi bilgisayarında oynadığı puanlı bilgi yarışmasıyla biter (10 soru, 1'er dakika).
+   Ders, her öğrencinin kendi bilgisayarında oynadığı puanlı bilgi yarışmasıyla biter (9 soru, 1'er dakika).
    Hiçbir araç üyelik istemez. */
 BD.lesson({
   id: "6-5-1-yapay-zeka-girdileri",
@@ -17,24 +17,23 @@ BD.lesson({
 
   // Etkinlik: puanlı bilgi yarışması (assets/puanli.js). Her öğrenci kendi bilgisayarında, kendi hızında; internet gerekmez.
   uygulama: { tur: "puanli", sure: 60,
-    aciklama: "Bilgi yarışması! Adını yaz ve başla. 10 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
+    aciklama: "Bilgi yarışması! Adını yaz ve başla. 9 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
-      { q: "Yüz tanıma uygulamalarının hangi girdilerle öğrendiğini araştıracaksın. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Oyun uygulaması", "Arama motoru"], ok: 3, why: "Arama motoru anahtar kelimelerle bilgi bulmamızı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
-      { q: "\"Girdi\" kelimesinin anlamını kısaca öğrenmek istiyorsun. En uygun araç hangisi?", opts: ["E-ansiklopedi", "Müzik uygulaması", "Fotoğraf galerisi", "Takvim"], ok: 0, why: "E-ansiklopedi kavramların anlamını ve temel bilgileri verir." },
-      { q: "Akıllı saatlerin adımları nasıl saydığını arayacaksın. Hangi arama daha iyi sonuç verir?", opts: ["saat", "adımsayar nedir", "spor ayakkabı", "akıllı saat fiyatları"], ok: 1, why: "Konunun adını yazıp \"nedir\" eklersek bilgi veren sayfalara ulaşırız." },
-      { q: "Sesli asistanların hangi girdiyle çalıştığını aradın, sonuçlar alışveriş sitelerine gidiyor. Ne yaparsın?", opts: ["Aramayı bırakırım", "Ürün yorumlarını okurum", "Konunun adıyla yeniden ararım: \"sesli asistan nedir\"", "İlk sonucu kaydederim"], ok: 2, why: "Konunun adıyla ararsak bilgi veren sayfalar gelir. Gerekirse sonuna \"vikipedi\" ekleriz." },
-      { q: "Arama sonuçlarında en üstte \"Sponsorlu\" yazan bir sonuç var. Bu nedir?", opts: ["Reklam", "En güvenilir kaynak", "Bir ansiklopedi", "Okulun sitesi"], ok: 0, why: "\"Sponsorlu\" sonuçlar reklamdır, bir şey satmak için oradadır. Bilgi için kaynak sayılmaz." },
-      { q: "Yapay zekâ sohbet aracı sana bir bilgi verdi. Ne yapmalısın?", opts: ["Hemen deftere yazarım", "Arkadaşlarıma gönderirim", "Güvenilir bir kaynakta kontrol ederim", "Sohbet aracı yanılmaz, bir şey yapmam"], ok: 2, why: "Sohbet araçları da yanlış bilgi verebilir. Cevabı mutlaka güvenilir bir kaynakla doğrularız." },
-      { q: "Çeviri uygulamaları hakkında iki site farklı şeyler söylüyor. Ne yaparsın?", opts: ["İlk açtığım siteye inanırım", "Daha uzun yazıya inanırım", "Hangisi hoşuma giderse onu seçerim", "Kimin ve ne zaman yazdığına bakar, üçüncü bir kaynağa bakarım"], ok: 3, why: "Kaynaklar uyuşmazsa yazarına ve tarihine bakar, başka bir güvenilir kaynakla karşılaştırırız." },
-      { q: "Yapay zekâ hakkındaki bir sayfa 15 yıl önce yazılmış. Neden dikkat etmeliyiz?", opts: ["Eski sayfalar hep doğrudur", "Teknoloji değiştiği için bilgi güncel olmayabilir", "Tarihin hiçbir önemi yoktur", "Eski sayfalar açılmaz"], ok: 1, why: "Yapay zekâ hızla değişiyor. Bilginin ne zaman yazıldığına bakarız: güncel mi?" },
-      { q: "Yapay zekâ girdileri hakkında bulduğun bilgiyi nasıl kaydedersin?", opts: ["Aklımda tutarım", "Yalnızca sayfanın rengini not alırım", "Bilgiyi ve kaynağın adını düzenli bir şekilde yazarım", "Hiçbir şey yazmam, sonra yine ararım"], ok: 2, why: "Bulduğumuzu kaynağıyla birlikte düzenli yazarsak sonra kolayca kullanırız." },
-      { q: "Bilgiyi kaydederken neden sitenin adını da yazarız?", opts: ["Sayfa dolsun diye", "Gerektiğinde yeniden bakıp kontrol edebilmek için", "Site sahibi istediği için", "Yazı daha uzun görünsün diye"], ok: 1, why: "Kaynağın adı yazılıysa bilgiye yeniden ulaşır, kontrol edebiliriz." }
+      { q: "Yapay zekânın ne olduğunu öğrenmek istiyorsun. Arama motoruna nasıl bir ifade yazarsın?", opts: ["yapay zekâ nedir", "bilgisayar oyunları", "en güzel robot oyuncak", "telefon fiyatları"], ok: 0, why: "Konunun adını yazıp \"nedir\" eklersek konuyu anlatan sayfalara ulaşırız." },
+      { q: "Arama yaptığında karşına yapay zekâ ile ilgili birçok sonuç çıktı. Hangisinin araştırma konunla daha ilgili olduğuna nasıl karar verirsin?", opts: ["En üstteki sonucu seçerim", "Başlığı ve kısa açıklamayı okuyup konumla ilgili olanı seçerim", "En renkli sonucu seçerim", "\"Sponsorlu\" yazan sonucu seçerim"], ok: 1, why: "Sonucun başlığı ve altındaki kısa açıklama, sayfanın konunla ilgili olup olmadığını gösterir. \"Sponsorlu\" sonuçlar reklamdır." },
+      { q: "Yapay zekânın günlük hayatta nerelerde kullanıldığını araştırıyorsun. Daha doğru sonuçlara ulaşmak için nasıl bir arama yaparsın?", opts: ["yapay zekâ", "günlük hayat", "yapay zekâ günlük hayatta nerelerde kullanılır", "robot"], ok: 2, why: "Aradığımızı anahtar kelimelerle açıkça yazarsak sonuçlar konumuza daha uygun olur." },
+      { q: "Arama sonuçlarında aynı konuyla ilgili farklı internet siteleri çıktı. İhtiyacın olan bilgiyi bulmak için ne yaparsın?", opts: ["Rastgele bir siteye girerim", "Yalnızca ilk siteye bakarım", "Reklamı en çok olan siteyi seçerim", "Sitelere göz atar, aradığım bilgiyi içeren güvenilir siteyi seçerim"], ok: 3, why: "Sayfaların başlıklarına göz atar, bilgiyi içeren ve kimin yazdığı belli olan siteyi seçeriz." },
+      { q: "Aradığın bilgiyi bulamadığında nasıl bir yol izlersin?", opts: ["Farklı anahtar kelimelerle ya da başka bir araçla yeniden ararım", "Araştırmayı bırakırım", "Bilgiyi kendim uydururum", "Aynı aramayı tekrar tekrar yaparım"], ok: 0, why: "Farklı kelimeler denemek ya da e-ansiklopedi gibi başka bir araç kullanmak yeni sonuçlar getirir." },
+      { q: "Bir internet sitesinde yapay zekânın insanlardan daha akıllı olduğu yazıyor. Bu bilginin doğruluğunu nasıl araştırırsın?", opts: ["Siteye hemen inanırım", "Arkadaşlarımla paylaşırım", "Bilgiyi başka güvenilir kaynaklarda da ararım", "Sitenin rengine bakarım"], ok: 2, why: "Bir bilgiyi tek siteye bakarak kabul etmeyiz. Kimin yazdığına bakar, başka güvenilir kaynaklarla karşılaştırırız." },
+      { q: "Bulduğun iki internet sitesinde birbirinden farklı bilgiler var. Hangi bilginin doğru olduğuna nasıl karar verirsin?", opts: ["Daha uzun yazılmış olana inanırım", "İlk okuduğuma inanırım", "Hoşuma gidene inanırım", "Kimin ve ne zaman yazdığına bakar, üçüncü bir güvenilir kaynakla karşılaştırırım"], ok: 3, why: "Kaynaklar uyuşmazsa yazarına ve tarihine bakar, başka bir güvenilir kaynakla karşılaştırırız." },
+      { q: "Araştırmanda kullanacağın bir bilgiyi buldun. Daha sonra tekrar ulaşabilmek için ne yaparsın?", opts: ["Aklımda tutmaya çalışırım", "Bilgiyi ve sitenin adresini düzenli bir şekilde kaydederim", "Tarayıcıyı kapatırım", "Hiçbir şey yapmam, sonra yine ararım"], ok: 1, why: "Bilgiyi ve sitenin adresini kaydedersek ya da sayfayı yer imlerine eklersek sonra kolayca ulaşırız." },
+      { q: "Araştırmanda kullandığın internet sitesinin adını neden kaydetmelisin?", opts: ["Sayfa dolsun diye", "Site sahibi istediği için", "Bilginin nereden geldiğini göstermek ve gerektiğinde yeniden kontrol edebilmek için", "Yazı daha uzun görünsün diye"], ok: 2, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
     ] },
 
   activities: {
     lab: {
       title: "Bilgi yarışması", b: ["a", "b", "c", "ç"],
-      goal: "Kendi bilgisayarında 10 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
+      goal: "Kendi bilgisayarında 9 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
         "Etkinlik bölümünde adını yaz ve Başla'ya tıkla.",
@@ -83,7 +82,7 @@ BD.lesson({
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
     { m: 7, h: "Öğretmen gösterir", d: "Öğretmen tahtada \"Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir.\" iddiasını araştırır ve sesli düşünür (21. slayt): iddiayı olduğu gibi yazmaz, konunun adıyla arar (\"makine çevirisi nedir\"); ilk sonuç reklam mı, bu siteyi kim yazmış, ikinci site ne diyor? Kararı (doğru) ve iki sitenin adını tahtaya yazar. Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
     { m: 8, h: "Sınıfça araştıralım", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (22. slayt). Sınıf önce parmak kaldırarak tahmin eder. Öğrenciler arama kelimesini (\"adımsayar nedir\"), açılacak siteyi ve ikinci siteyi söyler, öğretmen tahtada arar. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
-    { m: 13, h: "Bilgi yarışması", d: "Kurallar (23. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 10 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (23. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 9 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
     { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
@@ -131,7 +130,7 @@ BD.lesson({
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
     { img: "21-ornek-iddia.png", alt: "ÖNCE BEN GÖSTEREYİM. Örnek iddia. İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın.", b: "b" },
     { img: "22-iddia-1.png", alt: "SINIFÇA ARAŞTIRALIM. Doğru mu, yanlış mı? İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın.", b: "ç" },
-    { img: "23-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 10 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "c", end: true }
+    { img: "23-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 9 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "c", end: true }
     // DESTE-BITIR
   ],
 
