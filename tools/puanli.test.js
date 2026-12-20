@@ -28,6 +28,16 @@ test("süre dolunca cevap 0 puan sayılır, cevapsız soruda ilerlenmez", functi
   assert.strictEqual(c.ok, false); assert.strictEqual(c.sec, null); assert.strictEqual(c.puan, 0);
 });
 
+test("araştırmacı görevi: konu rastgele, son adım iki kutu dolunca sayılır", function () {
+  var g = { konular: [{ t: "a", ara: "x" }, { t: "b", ara: "y" }], adimlar: [{ t: "1" }, { t: "2" }, { t: "3" }] };
+  assert.strictEqual(P.gorevYeni(g, 0).i, 0); assert.strictEqual(P.gorevYeni(g, 0.99).i, 1); assert.strictEqual(P.gorevYeni(g, 1).i, 1);
+  var gs = P.gorevYeni(g, 0); gs.tik = [true, true];
+  assert.strictEqual(P.gorevBitti(gs, g), false);
+  gs.bilgi = "Kamera yüzün görüntüsünü alır."; gs.site = "  ";
+  assert.strictEqual(P.gorevBitti(gs, g), false, "site adı boş");
+  gs.site = "Vikipedi"; assert.strictEqual(P.gorevBitti(gs, g), true);
+});
+
 test("derslerdeki puanli verisi: dört şık, geçerli ok, soru metni", function () {
   var dir = path.join(ROOT, "content/lessons"), n = 0;
   fs.readdirSync(dir).filter(function (f) { return /\.js$/.test(f) && f[0] !== "_"; }).forEach(function (f) {
@@ -39,6 +49,12 @@ test("derslerdeki puanli verisi: dört şık, geçerli ok, soru metni", function
       assert.ok(Q.q, f + " " + i + ": soru"); assert.strictEqual(Q.opts.length, 4, f + " " + i + ": dört şık");
       assert.ok(Q.ok >= 0 && Q.ok < 4, f + " " + i + ": ok");
     });
+    var G = L.uygulama.gorev;
+    if (G) {
+      assert.ok(G.konular.length >= 2, f + ": görevde en az iki konu");
+      G.konular.forEach(function (K, i) { assert.ok(K.t && K.ara, f + " konu " + i + ": t ve ara"); });
+      assert.ok(G.adimlar.length >= 2 && G.adimlar.every(function (A) { return A.t; }), f + ": görev adımları");
+    }
   });
   assert.ok(n >= 1, "en az bir ders puanli kullanıyor");
 });

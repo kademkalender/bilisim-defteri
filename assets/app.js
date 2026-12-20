@@ -47,13 +47,13 @@
   };
   var norm = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, ""); };
 
-  // Öğrenci ilerlemesini siler: act:<id>:<ortam>, nb:<id>, cw:<id>, quiz:<id>, quiz:<id>:t, sinav:<id>, sim:<id>, oyun:<id>, sort:<id> (eski sınıflandırma oyunu), uyg:<id>, puanli:<id> (puanlı yarışma), son açılan ders (last). lessonId yoksa tüm dersler.
+  // Öğrenci ilerlemesini siler: act:<id>:<ortam>, nb:<id>, cw:<id>, quiz:<id>, quiz:<id>:t, sinav:<id>, sim:<id>, oyun:<id>, sort:<id> (eski sınıflandırma oyunu), uyg:<id>, puanli:<id> (puanlı yarışma), puanli-gorev:<id> (araştırmacı görevi), son açılan ders (last). lessonId yoksa tüm dersler.
   // Ayarlar (settings, big, printOpts) bu öneklerle başlamadığı için hiç dokunulmaz.
   function clearProgress(lessonId) {
     var keys = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i) || "", m = /^bd:(act|nb|nbA4|gm|cw|quiz|sinav|sim|oyun|sort|uyg|puanli):(.+)$/.exec(k);
+        var k = localStorage.key(i) || "", m = /^bd:(act|nb|nbA4|gm|cw|quiz|sinav|sim|oyun|sort|uyg|puanli|puanli-gorev):(.+)$/.exec(k);
         if (k === "bd:last" && (!lessonId || store.get("last") === lessonId)) keys.push(k);
         if (!m) continue;
         var id = m[1] === "act" || /:t$/.test(m[2]) ? m[2].replace(/:[^:]*$/, "") : m[2]; // quiz:<id>:t sayacın bitiş anı

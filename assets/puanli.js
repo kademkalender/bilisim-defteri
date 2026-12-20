@@ -1,9 +1,15 @@
 /* Puanlı bilgi yarışması (uygulama türü "puanli"): her öğrenci kendi bilgisayarında, kendi hızında oynar.
    Akış: adını yazar → sorular sırayla, her biri cfg.sure saniye (varsayılan 60), dört şık → cevaptan sonra doğru şık, gerekçe ve puan,
    "Sonraki soru" → sonda toplam puan ve doğru sayısı (öğretmen dolaşıp bakar). Doğru cevap 500 + kalan süreye göre en çok 500 puan.
-   Ders dosyasında: uygulama: { tur: "puanli", aciklama, sure: 60, sorular: [{ q, opts: [4 şık], ok: 0-3, why }] }
+   İsteğe bağlı araştırmacı görevi (cfg.gorev): yarışma bitince sonucun altında, bu bilgisayara rastgele düşen bir araştırma konusu ve
+   adım adım yönerge çıkar. Öğrenci gerçek bir arama motorunda araştırır; 1-4. adımları "Yaptım" ile işaretler, son adımda bulduğu bilgiyi
+   ve sitenin adını yazar. Konu bilgisayarda saklanır, sayfa yenilense ya da yarışma yeniden oynansa da değişmez.
+   Ders dosyasında: uygulama: { tur: "puanli", aciklama, sure: 60, sorular: [{ q, opts: [4 şık], ok: 0-3, why }],
+     gorev: { baslik, konular: [{ t: "görev cümlesi", ara: "örnek arama" }], adimlar: [{ t, y }] } }   (y içinde {ara} konunun örnek aramasıyla değişir;
+     son adım kayıt adımıdır: altında "Bulduğun bilgi" ve "Sitenin adı" kutuları çıkar)
    Kayıt: bd:puanli:<id> (ad, sıradaki soru, sorunun başladığı an, cevaplar); sayfa yenilenince kaldığı yerden sürer.
-   Durum fonksiyonları (yeni, basla, kalan, cevapla, ileri, toplam) DOM'a dokunmaz. Test: node --test tools/puanli.test.js */
+   bd:puanli-gorev:<id> (konu sırası, işaretli adımlar, bilgi, site).
+   Durum fonksiyonları (yeni, basla, kalan, cevapla, ileri, toplam, gorevYeni, gorevBitti) DOM'a dokunmaz. Test: node --test tools/puanli.test.js */
 (function () {
   "use strict";
   var BD = window.BD = window.BD || {};
@@ -23,6 +29,13 @@
   };
   var ileri = function (st, cfg, t) { if (st.cevap[st.q]) { st.q++; st.t = t; } return st; };
   var toplam = function (st) { return st.cevap.reduce(function (p, c) { return p + (c ? c.puan : 0); }, 0); };
+  // Araştırmacı görevi: konu rastgele seçilir (r: 0-1 arası sayı, test için verilebilir)
+  var gorevYeni = function (g, r) { return { i: Math.min(g.konular.length - 1, Math.floor((r == null ? Math.random() : r) * g.konular.length)), tik: [], bilgi: "", site: "" }; };
+  var gorevSayi = function (gs, g) {
+    var n = 0; for (var i = 0; i < g.adimlar.length - 1; i++) if (gs.tik[i]) n++;
+    return n + (gs.bilgi.trim() && gs.site.trim() ? 1 : 0);
+  };
+  var gorevBitti = function (gs, g) { return gorevSayi(gs, g) === g.adimlar.length; };
   var dogru = function (st) { return st.cevap.filter(function (c) { return c && c.ok; }).length; };
 
   var depo = {
@@ -36,6 +49,25 @@
     var st = depo.al(key) || yeni();
     if (!st.cevap) st = yeni();
     var kaydet = function () { depo.koy(key, st); };
+    var G = cfg.gorev, gkey = "bd:puanli-gorev:" + (o.id || "x"), gs = null;
+    if (G) { gs = depo.al(gkey); if (!gs || !gs.tik || !G.konular[gs.i]) { gs = gorevYeni(G); depo.koy(gkey, gs); } }
+    var durum = function () { return gorevSayi(gs, G) + " / " + G.adimlar.length + " adım"; };
+    var gorevHtml = function () {
+      var K = G.konular[gs.i], son = G.adimlar.length - 1;
+      return '<section class="card pu-gorev" aria-labelledby="pu-gb"><p class="pu-gust">' + esc(G.baslik || "Araştırmacı görevi") + '</p>' +
+        '<h3 id="pu-gb" class="pu-gkonu">' + esc(K.t) + '</h3>' +
+        '<ol class="pu-gliste">' + G.adimlar.map(function (A, i) {
+          var dolu = i < son ? !!gs.tik[i] : !!(gs.bilgi.trim() && gs.site.trim());
+          var h = '<li class="pu-gadim' + (dolu ? " dolu" : "") + '"><span class="pu-gno" aria-hidden="true">' + (dolu ? "✓" : i + 1) + '</span><div class="pu-gic">' +
+            '<p class="pu-gbas">' + esc(A.t) + '</p>' + (A.y ? '<p class="pu-gyar">' + esc(A.y.replace("{ara}", "\"" + K.ara + "\"")) + "</p>" : "");
+          if (i < son) h += '<button type="button" class="chip-btn pu-gtik" data-g="' + i + '" aria-pressed="' + dolu + '">' + (dolu ? "✓ Yaptım" : "Yaptım") + "</button>";
+          else h += '<label class="pu-etiket" for="pu-gbilgi">Bulduğun bilgi</label><textarea id="pu-gbilgi" class="pu-yazi pu-galan" rows="3" maxlength="400">' + esc(gs.bilgi) + '</textarea>' +
+            '<label class="pu-etiket" for="pu-gsite">Yararlandığın sitenin adı</label><input id="pu-gsite" class="pu-yazi" maxlength="80" autocomplete="off" value="' + esc(gs.site) + '">';
+          return h + "</div></li>";
+        }).join("") + "</ol>" +
+        '<p class="pu-gdurum" aria-live="polite">' + durum() + '</p>' +
+        '<p class="pu-gson"' + (gorevBitti(gs, G) ? "" : " hidden") + '>Görev tamam! Artık bir araştırmacısın. Bulduklarını öğretmenine göster.</p></section>';
+    };
 
     var html = function () {
       if (st.q < 0) return '<div class="pu-giris"><p class="pu-yon">' + N + " soru, her soru için " + sureOf(cfg) + " saniye. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.</p>" +
@@ -54,7 +86,7 @@
       return h;
     };
     var ciz = function (odak) {
-      el.innerHTML = '<div class="card pu">' + html() + "</div>";
+      el.innerHTML = '<div class="card pu">' + html() + "</div>" + (G && st.q >= N ? gorevHtml() : "");
       var f = odak && el.querySelector(odak); if (f) f.focus();
     };
     var tik = function () {
@@ -76,7 +108,18 @@
       else if (c.contains("pu-sonraki")) {
         ileri(st, cfg, Date.now()); kaydet(); ciz(st.q < N ? ".pu-sik" : ".pu-yeni");
         if (st.q >= N && o.onDone) o.onDone(true);
+      } else if (c.contains("pu-gtik")) {
+        var gi = +b.getAttribute("data-g"); gs.tik[gi] = !gs.tik[gi]; depo.koy(gkey, gs); ciz('.pu-gtik[data-g="' + gi + '"]');
       } else if (c.contains("pu-yeni")) { var a = st.ad; st = yeni(); st.ad = a; kaydet(); ciz("#pu-ad"); }
+    });
+    // Kayıt kutuları: yazdıkça saklanır; yeniden çizmeden adım durumu güncellenir
+    el.addEventListener("input", function (e) {
+      if (!G || (e.target.id !== "pu-gbilgi" && e.target.id !== "pu-gsite")) return;
+      gs[e.target.id === "pu-gbilgi" ? "bilgi" : "site"] = e.target.value; depo.koy(gkey, gs);
+      var dolu = !!(gs.bilgi.trim() && gs.site.trim()), li = el.querySelector(".pu-gadim:last-child");
+      li.classList.toggle("dolu", dolu); li.querySelector(".pu-gno").textContent = dolu ? "✓" : G.adimlar.length;
+      el.querySelector(".pu-gdurum").textContent = durum();
+      el.querySelector(".pu-gson").hidden = !gorevBitti(gs, G);
     });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "pu-ad") { var b = el.querySelector(".pu-basla"); if (b) b.click(); } });
     ciz();
@@ -84,6 +127,6 @@
     timer = setInterval(tik, 250);
   }
 
-  BD.puanli = { yeni: yeni, basla: basla, kalan: kalan, puan: puan, cevapla: cevapla, ileri: ileri, toplam: toplam, dogru: dogru, mount: mount };
+  BD.puanli = { yeni: yeni, basla: basla, kalan: kalan, puan: puan, cevapla: cevapla, ileri: ileri, toplam: toplam, dogru: dogru, gorevYeni: gorevYeni, gorevBitti: gorevBitti, mount: mount };
   if (BD.uyg) BD.uyg.kayit("puanli", { mount: mount, sayi: function (cfg) { return cfg.sorular.length; } });
 })();

@@ -171,5 +171,12 @@
       { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
       { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }
     ], not: "Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku." },
+    { tip: "akis", ad: "arastirmaci", ust: "Yarışmadan sonra", baslik: "Araştırmacı görevi", b: "ç", adimlar: [
+      { ill: "arama", b: "1. Arama motorunu aç", p: "Yeni sekmede", renk: "blue" },
+      { ill: "kalem", b: "2. Konuyla ilgili ara", p: "Konunun adıyla: … nedir?", renk: "purple" },
+      { ill: "site", b: "3. Uygun site bul", p: "Reklamı ve sosyal medyayı atla", renk: "teal" },
+      { ill: "guvenilir", b: "4. Kontrol et", p: "Güncel mi, güvenilir mi?", renk: "green" },
+      { ill: "tablo", b: "5. Kaydet", p: "Bilgiyi ve sitenin adını yaz", renk: "coral" }
+    ], not: "Her bilgisayara rastgele bir konu düşer. Görev, yarışma bitince puanının altında çıkar." },
   ] };
 })();
