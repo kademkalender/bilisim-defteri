@@ -36,6 +36,7 @@ Kayıt şablonu:
 
 - Grup yarışması kaldırıldı (Efe: "sınıfta zor olur", "kahoot tarzı bir şey"). Yerine puanlı bilgi yarışması: yeni uygulama türü `puanli` (assets/puanli.js, katalogda "Puanlı bilgi yarışması", test tools/puanli.test.js). Her öğrenci adını yazar, 10 soru, her soru 1 dk, 4 şık; doğru cevap 500 + kalan süreye göre en çok 500 puan; sonda puan ve doğru sayısı, öğretmen dolaşıp bakar. `doldur` türü silindi.
 - Ortak liderlik tablosu ve öğretmenin kodla başlatması konuşuldu: internetsiz sitede bilgisayarlar birbirini göremediği için ortak tablo olmaz; Efe kodsuz, kendi hızında yarışmayı seçti.
+- Word planda 1. ders / 2. ders ayrımı ve dakikalar kaldırıldı (Efe: "öyle kalsın"); 2. dersin kısa kalması kabul edildi. Sitedeki (kapalı) Ders planı akışı dakikalarıyla duruyor.
 - İddia slaytları (örnek iddia ve akıllı saat iddiası) sunumdan, ders akışından ve Word plandan kaldırıldı (Efe). Sunum 21 slayt; tahta etkinliği "Bilgi yarışması sınıfça" oldu. 2. ders akışı şu an 4+13+3 = 20 dk, kalan süre Efe'ye soruldu.
 - Video oynamıyordu: WebM tam renk aralığıyla (JPEG karelerden, color_range=pc) kodlanmıştı, Chrome "video decode error" veriyordu. MP4 ve WebM TV aralığına çevrilerek yeniden kodlandı; `tools/deste/video-cek.js` artık iki çıktıyı da TV aralığına çeviriyor. 6-4-1 videoları zaten TV aralığında.
 - Araştırmacı görevi bu dersten kaldırıldı (Efe): 24. slayt, ders dosyasındaki `gorev` alanı ve akış çıktı; 2. ders akışı yeniden 4+7+8+13+3 dk. `puanli` içindeki isteğe bağlı görev kodu ve katalogdaki örneği başka dersler için yerinde duruyor.
