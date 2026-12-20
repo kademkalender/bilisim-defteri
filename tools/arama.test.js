@@ -48,6 +48,9 @@ test("şartlar: sonuç ve açma", function () {
   A.sorgula(st, cfg, "yokböylebirşey");
   assert.ok(!A.sart(st, { tip: "sonuc", icermez: ["a"] }), "boş sonuç sayılmaz");
   A.ac(st, "c"); assert.ok(A.sart(st, { tip: "acildi", id: "c" }));
+  var iki = { tip: "acildi", ids: ["c", "d", "e"], en: 2 };
+  assert.ok(!A.sart(st, iki), "üçünden yalnızca biri açıldı");
+  A.ac(st, "e"); assert.ok(A.sart(st, iki), "üçünden ikisi açıldı");
 });
 
 var dersler = [];
@@ -59,16 +62,17 @@ fs.readdirSync(path.join(ROOT, "content/lessons")).filter(function (f) { return 
 test("derslerdeki arama görevleri: cevap anahtarıyla hepsi sırayla sağlanıyor", function () {
   var n = 0;
   dersler.forEach(function (L) {
-    var u = L.uygulama; if (!u || u.tur !== "arama") return;
+    [].concat(L.uygulama || []).forEach(function (u) { if (u.tur !== "arama") return;
     var st = A.yeni(), idler = u.sonuclar.map(function (r) { return r.id; });
     u.gorevler.forEach(function (g, i) {
       var yer = L.id + " görev " + (i + 1);
       assert.ok(g.metin && g.ipucu && g.sart && g.cozum, yer + ": metin, ipucu, şart, cevap anahtarı");
-      (g.sart.icerir || []).concat(g.sart.icermez || [], g.sart.id ? [g.sart.id] : []).forEach(function (id) { assert.ok(idler.indexOf(id) >= 0, yer + ": sonuç yok " + id); });
+      (g.sart.icerir || []).concat(g.sart.icermez || [], g.sart.id ? [g.sart.id] : [], g.sart.ids || []).forEach(function (id) { assert.ok(idler.indexOf(id) >= 0, yer + ": sonuç yok " + id); });
       assert.ok(!A.sart(st, g.sart), yer + ": başta zaten sağlanmış olmamalı");
       g.cozum.forEach(function (a) { if (a.ara) A.sorgula(st, u, a.ara); if (a.ac) A.ac(st, a.ac); });
       assert.ok(A.sart(st, g.sart), yer + ": cevap anahtarından sonra şart sağlanmıyor (" + JSON.stringify(st.liste) + ")");
       n++;
+    });
     });
   });
   assert.ok(n > 0, "en az bir arama görevi");

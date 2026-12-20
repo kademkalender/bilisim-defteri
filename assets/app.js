@@ -47,7 +47,7 @@
   };
   var norm = function (s) { return String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, ""); };
 
-  // Öğrenci ilerlemesini siler: act:<id>:<ortam>, nb:<id>, cw:<id>, quiz:<id>, quiz:<id>:t, sinav:<id>, sim:<id>, oyun:<id>, sort:<id> (eski sınıflandırma oyunu), uyg:<id>, puanli:<id> (puanlı yarışma), puanli-gorev:<id> (araştırmacı görevi), son açılan ders (last). lessonId yoksa tüm dersler.
+  // Öğrenci ilerlemesini siler: act:<id>:<ortam>, nb:<id>, cw:<id>, quiz:<id>, quiz:<id>:t, sinav:<id>, sim:<id>, oyun:<id>, sort:<id> (eski sınıflandırma oyunu), uyg:<id>, uyg:<id>:<parça> (çok parçalı etkinlik), puanli:<id> (puanlı yarışma), puanli-gorev:<id> (araştırmacı görevi), son açılan ders (last). lessonId yoksa tüm dersler.
   // Ayarlar (settings, big, printOpts) bu öneklerle başlamadığı için hiç dokunulmaz.
   function clearProgress(lessonId) {
     var keys = [];
@@ -56,7 +56,7 @@
         var k = localStorage.key(i) || "", m = /^bd:(act|nb|nbA4|gm|cw|quiz|sinav|sim|oyun|sort|uyg|puanli|puanli-gorev):(.+)$/.exec(k);
         if (k === "bd:last" && (!lessonId || store.get("last") === lessonId)) keys.push(k);
         if (!m) continue;
-        var id = m[1] === "act" || /:t$/.test(m[2]) ? m[2].replace(/:[^:]*$/, "") : m[2]; // quiz:<id>:t sayacın bitiş anı
+        var id = m[1] === "act" || /:t$/.test(m[2]) || (m[1] === "uyg" && /:\d+$/.test(m[2])) ? m[2].replace(/:[^:]*$/, "") : m[2]; // quiz:<id>:t sayacın bitiş anı
         if (!lessonId || id === lessonId) keys.push(k);
       }
       keys.forEach(function (k) { localStorage.removeItem(k); });
@@ -352,14 +352,17 @@
 
   // Sanal masaüstü: lab'da ana etkinlik, tahtada tam genişlikte. Gerçek bilgisayar adımları altta düğmesiz kalır.
   // Gmail simülasyonu (L.gmail, assets/gmail.js) da aynı yerde: rehberli ilk e-posta; altında gerçek bilgisayar adımları yok
-  // Etkinlik uygulamaları (L.uygulama, assets/uyg.js): tablo, arama, ses, video, gruplama benzetimleri; altında gerçek bilgisayar adımları kalır (puanlı yarışmada kalmaz)
-  var uygOf = function (L) { return L.uygulama && BD.uyg ? BD.uyg.al(L.uygulama.tur) : null; };
+  // Etkinlik uygulamaları (L.uygulama, assets/uyg.js): tablo, arama, ses, video, gruplama benzetimleri; altında gerçek bilgisayar adımları kalır (puanlı yarışmada kalmaz).
+  // L.uygulama bir dizi de olabilir: parçalar sırayla açılır, bir sonraki parça öncekisi bitince gelir.
+  var uygList = function (L) { return L.uygulama ? [].concat(L.uygulama) : []; };
+  var uygOf = function (L) { var u = uygList(L); return u.length && BD.uyg && u.every(function (x) { return BD.uyg.al(x.tur); }) ? BD.uyg.al(u[0].tur) : null; };
+  var uygPuanli = function (L) { return uygList(L).some(function (x) { return x.tur === "puanli"; }); };
   var hasSim = function (L) { return !!((L.sim && window.SimUI) || (L.gmail && BD.gmail) || uygOf(L)) && envNow() !== "kagit"; };
   function simHtml(L) {
     var env = envNow(), A = L.activities.lab;
     var h = '<div id="sim"></div>';
     // Puanlı yarışmanın altına gerçek bilgisayar adımları gelmez
-    if (env === "lab" && !L.gmail && !(L.uygulama && L.uygulama.tur === "puanli")) h += '<div class="card activity" style="margin-top:20px"><h3>Şimdi gerçek bilgisayarında dene</h3>' +
+    if (env === "lab" && !L.gmail && !uygPuanli(L)) h += '<div class="card activity" style="margin-top:20px"><h3>Şimdi gerçek bilgisayarında dene</h3>' +
       '<div class="goal"><b>' + (isStudent() ? "Görev:" : "Hedef:") + '</b> ' + esc(A.goal) + '</div>' +
       '<ol class="act-steps">' + A.steps.map(function (st, i) { return stepHtml(st, i, false, "", true); }).join("") + '</ol>' +
       '<p class="hint" style="margin:0">' + (isStudent() ? "Bitirince öğretmenine göster." : L.yakinda ? "Sınıfı dolaşırken bakın." : "Kontrol listesi Ders planı bölümünde.") + '</p></div>';
@@ -496,7 +499,7 @@
         (T ? '<span class="band-code">' + L.outcome + '</span></div>' : only ? '</div>' : '<div class="band-prog" id="bandProg"><span></span><div class="bar"><span></span></div></div>' +
         '<div class="band-cta" id="bandCta"' + (active === "hub" ? "" : " hidden") + '><button type="button" class="btn on-color" id="secNext" data-tab="slayt">Başla: Sunum</button></div></div>' +
         panel("hub", "Bölümler", "", '<div class="sec-cards">' + tabs.slice(1).map(function (t, i) {
-          var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.defterSayfa ? "1 sayfa" : L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.gmail ? BD.gmail.ADIM.length - 1 : uygOf(L) ? uygOf(L).sayi(L.uygulama) : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
+          var n = { slayt: function () { return L.slides.length + " slayt"; }, defter: function () { return L.defterSayfa ? "1 sayfa" : L.notebook.length + " madde"; }, etkinlik: function () { return (L.sim ? L.sim.tasks.length : L.gmail ? BD.gmail.ADIM.length - 1 : uygOf(L) ? uygList(L).reduce(function (t, x) { return t + BD.uyg.al(x.tur).sayi(x); }, 0) : L.activities.lab.steps.length) + " görev"; }, oyun: function () { return GI[3]; }, test: function () { return L.quiz.length + " soru"; }, bulmaca: function () { return L.crossword.length + " kelime"; } }[t[0]](); // yalnızca var olan bölüm sayılır (yakında dersinde etkinlik ve test yok)
           return '<button type="button" class="sec-card sec-' + t[0] + '" data-tab="' + t[0] + '"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true" data-n="' + (i + 1) + '">' + (i + 1) + '</span><b>' + t[1] + '</b><small>' + n + '</small></button>';
         }).join("") + (soon ? [["etkinlik", "Etkinlik"], ["test", "Mini test"]].filter(function (t) { return !(t[0] === "etkinlik" && L.activities) && !(t[0] === "test" && (L.testYok || !EK_BOLUM)); }).map(function (t) {
           return '<div class="sec-card soon" role="img" aria-label="' + t[1] + ', yakında"><span class="sq">' + icon(t[0]) + '</span><span class="badge" aria-hidden="true">Yakında</span><b>' + t[1] + '</b><small>Hazırlanıyor</small></div>';
@@ -543,7 +546,7 @@
 
       (YR ? panel("etkinlik", "Etkinlik", T ? "Öğrenciler ikili oynar: adlarını yazar, durumları sırayla cevaplar. Her durumda 60 saniye var." : "Arkadaşınla adlarınızı yazın, durumları sırayla cevaplayın.",
         '<div class="deck yr-deck"><div class="stage"><div class="slide slide-em slide-yaris on"><div class="yaris-yer"></div></div></div></div>') : "") +
-      (only || (soon && !L.activities) ? "" : panel("etkinlik", "Etkinlik", L.gmail && envNow() !== "kagit" ? (T ? "Öğrenciler öğretmene ilk e-postayı simülasyonda gönderir. Rehber ekranı karartıp sıradaki adımı aydınlatır. Yazılanlar hiçbir yere gönderilmez." : "Öğretmenine ilk e-postanı gönder. Aydınlanan yere bak, balondakini yap.") : T ? ((L.sim || uygOf(L)) && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : uygOf(L) && envNow() === "lab" ? (L.uygulama.aciklama || "Görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
+      (only || (soon && !L.activities) ? "" : panel("etkinlik", "Etkinlik", L.gmail && envNow() !== "kagit" ? (T ? "Öğrenciler öğretmene ilk e-postayı simülasyonda gönderir. Rehber ekranı karartıp sıradaki adımı aydınlatır. Yazılanlar hiçbir yere gönderilmez." : "Öğretmenine ilk e-postanı gönder. Aydınlanan yere bak, balondakini yap.") : T ? ((L.sim || uygOf(L)) && envNow() === "lab" ? "Öğrenciler görevleri önce sanal masaüstünde yapar, site her adımı kontrol eder. Ardından aynı adımları gerçek bilgisayarda dener." : "Yönergeler seçtiğiniz sınıf ortamına göre değişir. Ortamı Sınıf ayarları'ndan değiştirebilirsiniz.") : uygOf(L) && envNow() === "lab" ? (uygList(L)[0].aciklama || "Görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene.") : L.sim && envNow() === "lab" ? "Sanal masaüstünde görevleri sırayla yap, site her adımı kontrol eder. Sonra gerçek bilgisayarında dene." : 'Görevleri sırayla yap. Bitirdiğin adımda "Yaptım"a tıkla.',
         (T ? '<div class="env-switch"><span class="lbl">Sınıf ortamı:</span>' + envBtns + '<span class="hint">Seçime göre etkinlik değişir.</span></div>' +
           (S.env === "kagit" ? '<div class="hook"><b>Bilgisayarsız sınıf</b>Bu dersin tamamını çalışma kâğıdıyla yapabilirsiniz. <a href="#yazdir-' + id + '">Çalışma kâğıdını aç</a></div>' : "") : "") +
         (L.infoCards ? '<h3 style="font-size:var(--fs-lg)">Bilgi kartları <span class="hint" style="font-weight:400">internet olmadan araştırma için</span></h3><div class="info-cards">' + L.infoCards.map(function (c) { return '<div class="info-card"><h3>' + esc(c.h) + '</h3><p>' + esc(c.p) + '</p></div>'; }).join("") + '</div>' : "") +
@@ -846,7 +849,23 @@
       BD.gmail.mount(simEl, { img: "content/img/" + L.id + "/", ben: L.gmail.ben, ogretmen: L.gmail.ogretmen, arkadas: L.gmail.arkadas, dosyalar: L.gmail.dosyalar, onDone: function (d) { if (d) { store.set("gm:" + L.id, true); if (simLab) setTabDone("etkinlik", true); } } });
     } else if (simEl && uygOf(L)) { // bitti işareti saklanır
       if (simLab) setTabDone("etkinlik", !!store.get("uyg:" + L.id, false));
-      uygOf(L).mount(simEl, L.uygulama, { id: L.id, img: "content/img/" + L.id + "/", wide: envNow() === "tahta", onDone: function (d) { if (d) { store.set("uyg:" + L.id, true); if (simLab) setTabDone("etkinlik", true); } } });
+      var parca = uygList(L);
+      if (parca.length === 1) uygOf(L).mount(simEl, parca[0], { id: L.id, img: "content/img/" + L.id + "/", wide: envNow() === "tahta", onDone: function (d) { if (d) { store.set("uyg:" + L.id, true); if (simLab) setTabDone("etkinlik", true); } } });
+      else { // birden çok parça: her biri kendi kartında; sıradaki parça öncekisi bitince (ya da daha önce bitmişse hemen) açılır
+        simEl.innerHTML = parca.map(function (x, i) { return '<section class="uy-parca" aria-labelledby="uyp' + i + '"><h3 id="uyp' + i + '">' + (i + 1) + ". " + esc(x.baslik || "") + '</h3><div class="uy-yer"></div></section>'; }).join("");
+        var yer = simEl.querySelectorAll(".uy-yer");
+        var ac = function (i) {
+          if (i >= parca.length || yer[i].getAttribute("data-acik")) return;
+          yer[i].setAttribute("data-acik", "1");
+          BD.uyg.al(parca[i].tur).mount(yer[i], parca[i], { id: L.id, img: "content/img/" + L.id + "/", wide: envNow() === "tahta", onDone: function (d) {
+            if (!d) return;
+            store.set("uyg:" + L.id + ":" + i, true);
+            if (i === parca.length - 1) { store.set("uyg:" + L.id, true); if (simLab) setTabDone("etkinlik", true); } else ac(i + 1);
+          } });
+        };
+        parca.forEach(function (x, i) { if (i && !store.get("uyg:" + L.id + ":" + (i - 1), false)) yer[i].innerHTML = '<p class="hint">' + (i === 1 ? "Önce yukarıdaki görevi bitir, sonra burası açılır." : "Önceki bölümü bitirince burası açılır.") + "</p>"; });
+        ac(0); parca.forEach(function (x, i) { if (i && store.get("uyg:" + L.id + ":" + (i - 1), false)) ac(i); });
+      }
     } else if (simEl) window.SimUI.mount(simEl, { lesson: L, os: osNow(), wide: envNow() === "tahta", store: store, onDone: function (d) { if (simLab) setTabDone("etkinlik", d); } });
     var ol = simLab ? null : $(".act-steps");
     if (ol) ol.addEventListener("click", function (e) {

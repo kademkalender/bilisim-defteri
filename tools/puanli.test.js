@@ -43,13 +43,14 @@ test("derslerdeki puanli verisi: dört şık, geçerli ok, soru metni", function
   fs.readdirSync(dir).filter(function (f) { return /\.js$/.test(f) && f[0] !== "_"; }).forEach(function (f) {
     var L; var b2 = { BD: { lesson: function (x) { L = x; } } }; vm.createContext(b2);
     try { vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), b2); } catch (e) { return; }
-    if (!L || !L.uygulama || L.uygulama.tur !== "puanli") return;
+    var U = L && [].concat(L.uygulama || []).filter(function (u) { return u.tur === "puanli"; })[0];
+    if (!U) return;
     n++;
-    L.uygulama.sorular.forEach(function (Q, i) {
+    U.sorular.forEach(function (Q, i) {
       assert.ok(Q.q, f + " " + i + ": soru"); assert.strictEqual(Q.opts.length, 4, f + " " + i + ": dört şık");
       assert.ok(Q.ok >= 0 && Q.ok < 4, f + " " + i + ": ok");
     });
-    var G = L.uygulama.gorev;
+    var G = U.gorev;
     if (G) {
       assert.ok(G.konular.length >= 2, f + ": görevde en az iki konu");
       G.konular.forEach(function (K, i) { assert.ok(K.t && K.ara, f + " konu " + i + ": t ve ara"); });

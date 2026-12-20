@@ -30,6 +30,8 @@ Kayıt şablonu:
 - a6b123a, 4986b73 Sunum sonundaki 4 soru ve öz değerlendirme slaytı kaldırıldı; ders yarışmayla biter.
 - 2aebfdc Video oynamıyordu: WebM tam renk aralığıyla (color_range=pc) kodlanmıştı, Chrome "video decode error" veriyordu. MP4 ve WebM TV aralığında yeniden kodlandı; `tools/deste/video-cek.js` artık iki çıktıyı da TV aralığına çeviriyor.
 - Son durum: sunum 21 slayt (21. slayt bilgi yarışması kuralları); lab etkinliği bilgi yarışması, tahta etkinliği "Bilgi yarışması sınıfça" (cevaplar parmakla 1-4), kâğıt etkinliği değişmedi.
+- Ders ve sunum education-agent skill'leriyle (ölçme geçerliliği, bilişsel yük) değerlendirildi. En büyük bulgu: öğrenciler derste hiç bilgi toplamıyordu, yarışma yalnızca "ne yapardın?" diye soruyordu. Efe'nin kararıyla Etkinlik'e yarışmadan önce internetsiz arama görevi eklendi: "Sesli asistanlar hangi girdiyi kullanır?" Sonuçlarda sponsorlu reklam, sosyal medya gönderisi, 2009 tarihli yazı, ilgisiz sayfa ve iki güvenilir sayfa var; tek görev (Efe: "1 görev yeter"), iki güvenilir sayfa açılınca biter ve yarışmayı açar. Kaydetme defterde. Sunuma 21. slayt "Etkinlik 1" eklendi (sunum 22 slayt), akış, lab/tahta etkinliği ve Word plan güncellendi.
+- Kod: `uygulama` artık dizi olabilir (parçalar sırayla açılır, `bd:uyg:<id>:<parça>`); `arama` türüne `operatorler: false`, sonuç `etiket` ("Sponsorlu") ve `acildi { ids, en }` şartı eklendi. Katalog ve CLAUDE.md güncellendi.
 - Günlük plan Word şablonuyla yazıldı: İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil, betik scratchpad'de). Planda 1. ders / 2. ders ayrımı ve dakika yok (cf7b083).
 
 **Kararlar**
@@ -41,6 +43,7 @@ Kayıt şablonu:
 
 **Yarım kalan işler**
 - [ ] Sitedeki (kapalı) Ders planı akışında hâlâ 1. ders / 2. ders ayrımı ve dakikalar var; Word planla aynı olsun mu, sorulmadı.
+- [ ] Değerlendirmenin diğer önerileri yapılmadı: yarışmanın saçma çeldiricileri, hız puanının ağırlığı, 3. ve 4. sorular, 1. dersteki kavram yükü ve biyoloji cümleli Girdi avcıları.
 - [ ] Deftere yaz için ders içinde süre yok; evde ya da sonraki ders başında (planda yazılı).
 ---
 

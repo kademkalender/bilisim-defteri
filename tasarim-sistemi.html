@@ -682,7 +682,7 @@ body{background:var(--surface-subtle)}
   add({ id: "uyg-panel", group: "Ders içeriği", name: "Etkinlik uygulaması ve görev paneli", cls: ".uy, .uy-panel",
     desc: "Etkinlik bölümünde sitenin içinde çalışan benzetimlerin (gruplama, tablo, arama) ortak çerçevesi: solda uygulama, sağda görev paneli. Site her görevi kendisi kontrol eder.",
     where: "Etkinlik bölümü, dersin uygulama alanı varsa (laboratuvar ve tahta; kâğıtta yok). Çerçeve ve panel: BD.uyg (assets/uyg.js). Altında gerçek bilgisayar adımları kalır.",
-    rules: ["Panelde üstte \"Görev 2 / 5\" ve ilerleme çubuğu, altında o anki görev mavi kutuda kalın yazılır.", "İpucu ilk anda gizli: \"İpucu göster\" düğmesiyle açılır, sarı kutuda çıkar ve odak ona geçer.", "Görev bitince kendiliğinden geçilir; yeşil \"✓\" satırı biten görevi söyler, ekran okuyucuya <code>role=status</code> ile duyurulur.", "Görev listesi: bitenler yeşil ✓, o anki koyu, sıradakiler gri. 900 pikselden dar ekranda panel üste çıkar, liste gizlenir.", "Bütün görevler bitince \"Görev tamam!\" yazar, bölüm bitti sayılır (<code>bd:uyg:&lt;ders&gt;</code>). \"Baştan başla\" her şeyi sıfırlar."],
+    rules: ["Etkinlik iki ya da daha çok uygulamadan oluşabilir (<code>uygulama: [ ... ]</code>). Parçalar alt alta, her biri kendi <code>.uy-parca</code> bölümünde, \"1. Araştır\" gibi numaralı başlıkla gelir; aralarında ince çizgi. Sıradaki parça öncekisi bitince açılır, o zamana kadar yerinde \"Önce yukarıdaki görevi bitir, sonra burası açılır.\" yazar. Bölüm, son parça bitince bitti sayılır.", "Panelde üstte \"Görev 2 / 5\" ve ilerleme çubuğu, altında o anki görev mavi kutuda kalın yazılır.", "İpucu ilk anda gizli: \"İpucu göster\" düğmesiyle açılır, sarı kutuda çıkar ve odak ona geçer.", "Görev bitince kendiliğinden geçilir; yeşil \"✓\" satırı biten görevi söyler, ekran okuyucuya <code>role=status</code> ile duyurulur.", "Görev listesi: bitenler yeşil ✓, o anki koyu, sıradakiler gri. 900 pikselden dar ekranda panel üste çıkar, liste gizlenir.", "Bütün görevler bitince \"Görev tamam!\" yazar, bölüm bitti sayılır (<code>bd:uyg:&lt;ders&gt;</code>). \"Baştan başla\" her şeyi sıfırlar."],
     props: [{ k: "durum", l: "Durum", t: "seg", d: "0", o: [["0", "İlk görev"], ["ipucu", "İpucu açık"], ["1", "Bir görev bitti"], ["son", "Bitti"]] }],
     render: function (p) {
       var id = "uyk" + Math.random().toString(36).slice(2), g = [{ metin: "Teknolojileri tanı", ipucu: "AR'de gerçek dünyayı görmeye devam edersin.", tamam: function (s) { return s > 0; } }, { metin: "Hayatı kolaylaştırma", ipucu: "Zaman mı, sağlık mı, öğrenme mi?", tamam: function (s) { return s > 1; } }, { metin: "Kullanım alanları", ipucu: "Nerede kullanılıyor?", tamam: function (s) { return s > 2; } }];
@@ -746,14 +746,16 @@ body{background:var(--surface-subtle)}
   add({ id: "arama-benzetimi", group: "Ders içeriği", name: "Arama benzetimi", cls: ".ar, .ar-liste, .ar-bas",
     desc: "İnternetsiz çalışan küçük bir arama motoru: tırnak, eksi, site:, filetype: ve OR operatörleriyle sonuçların daralmasını gösterir. Sonuçlar ders dosyasında yazılır.",
     where: "Etkinlik bölümü, uygulama: { tur: \"arama\", sonuclar, gorevler } (assets/arama.js). Görev paneliyle birlikte.",
-    rules: ["Üstte tarayıcı adres çubuğu (sorguyla birlikte), altında yuvarlak arama kutusu ve Ara düğmesi, altında beş operatörün kısa listesi.", "Sonuçlar arama motorundaki gibi: yeşil adres, mavi altı çizili başlık (düğme), kısa özet. PDF ve sunu dosyalarında küçük etiket.", "Sonuç sayısı <code>role=status</code> ile duyurulur. Sonuç yoksa \"Sonuç yok. Sorguyu değiştirip yeniden dene.\"", "Başlığa basınca sayfanın metni açılır, odak \"← Sonuçlara dön\" düğmesine geçer.", "Türkçe büyük-küçük harf ve şapka fark etmez; OR yalnızca büyük harfle operatördür. Sonuçlar örnektir, gerçek sayfa açılmaz."],
+    rules: ["Operatörlerin öğretilmediği derslerde <code>operatorler: false</code> ile operatör şeridi gizlenir; kutu ve sonuçlar aynı kalır.", "Sonuca <code>etiket</code> verilebilir (\"Sponsorlu\" gibi); dosya türü etiketiyle aynı küçük <code>.tag</code> kullanılır. Kaynak değerlendirmesi için reklam, sosyal medya ve eski tarihli sayfalar bilerek konur; sayfa metninde yazar ve tarih yazılır.", "Şart <code>acildi { ids, en }</code>: listedeki sayfalardan en az <code>en</code> tanesi açılınca görev biter (iki güvenilir kaynağı karşılaştırma).", "Üstte tarayıcı adres çubuğu (sorguyla birlikte), altında yuvarlak arama kutusu ve Ara düğmesi, altında beş operatörün kısa listesi.", "Sonuçlar arama motorundaki gibi: yeşil adres, mavi altı çizili başlık (düğme), kısa özet. PDF ve sunu dosyalarında küçük etiket.", "Sonuç sayısı <code>role=status</code> ile duyurulur. Sonuç yoksa \"Sonuç yok. Sorguyu değiştirip yeniden dene.\"", "Başlığa basınca sayfanın metni açılır, odak \"← Sonuçlara dön\" düğmesine geçer.", "Türkçe büyük-küçük harf ve şapka fark etmez; OR yalnızca büyük harfle operatördür. Sonuçlar örnektir, gerçek sayfa açılmaz."],
     props: [{ k: "durum", l: "Durum", t: "seg", d: "bos", o: [["bos", "Başta"], ["sonuc", "Sonuçlar"], ["sayfa", "Sayfa açık"]] }],
     render: function (p) {
       var cfg = { adres: "ara.okul", sonuclar: [
         { id: "a", baslik: "Güneş Enerjisi Nedir? Nasıl Çalışır?", url: "www.cocukbilim.ornek.org/gunes-enerjisi", ozet: "Güneş enerjisi, güneşten gelen ışığın ve ısının elektriğe dönüştürülmesidir.", icerik: "Güneş panelleri ışığı elektriğe çevirir." },
         { id: "b", baslik: "Güneş Enerjisi Ders Notu", url: "www.meb.gov.tr/dosyalar/gunes-enerjisi.pdf", tur: "pdf", ozet: "Güneş enerjisinin kullanım alanlarını anlatan ders notu." },
         { id: "c", baslik: "Güneş Gözlüğü Modelleri", url: "www.ornekgozluk.com/gunes-gozlugu", ozet: "Yeni sezon güneş gözlüğü modelleri." }],
+        operatorler: p.op !== "yok",
         gorevler: [{ metin: "Tırnakla ara.", ipucu: "\"güneş enerjisi\"", sart: { tip: "sonuc", op: ["tirnak"] } }] };
+      if (p.op === "yok") cfg.sonuclar.unshift({ id: "r", etiket: "Sponsorlu", baslik: "Güneş Enerjisi Sistemlerinde İndirim", url: "www.ornekmarket.com/gunes", ozet: "Güneş enerjisi paneli kampanyası, hemen satın al." });
       var id = "ark" + Math.random().toString(36).slice(2);
       setTimeout(function () { var el = document.getElementById(id); if (!el) return; BD.arama.mount(el, cfg, { id: "katalog", onDone: function () {} });
         if (p.durum !== "bos") { el.querySelector(".ar-q").value = "güneş enerjisi"; el.querySelector(".ar-form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); }
@@ -761,7 +763,7 @@ body{background:var(--surface-subtle)}
       return '<div id="' + id + '"></div>';
     },
     width: "full",
-    variants: [["Başta", {}], ["Sonuçlar", { durum: "sonuc" }], ["Sayfa açık", { durum: "sayfa" }]]
+    variants: [["Başta", {}], ["Sonuçlar", { durum: "sonuc" }], ["Sayfa açık", { durum: "sayfa" }], ["Operatörsüz, sponsorlu sonuç", { durum: "sonuc", op: "yok" }]]
   });
 
   add({ id: "test", group: "Ders içeriği", name: "Test sorusu", cls: ".q, .opts",
