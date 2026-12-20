@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Video</title>
+<!-- Yalnızca video çekerken kullanılır (tools/deste/video-cek.js); site bu dosyayı yüklemez.
+     ?v=<ad>&t=12.5 o anın karesini gösterir; ?v=<ad>&oynat=1 gerçek zamanlı oynatır. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=block">
+<script>window.DESTE = { id: "video", hafta: 0, slaytlar: [] };</script>
+<script src="deste.js"></script>
+<script>var v = /[?&]v=([\w-]+)/.exec(location.search); document.write('<script src="videolar/' + v[1] + '-zaman.js"><\/script><script src="videolar/' + v[1] + '.js"><\/script>');</script>
+</head><body></body></html>

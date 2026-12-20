@@ -48,6 +48,7 @@
       { ill: "arama", b: "Bilgi toplama", p: "Aracı belirle, bul, doğrula, kaydet", renk: "purple" }
     ] },
     { tip: "bolum", ad: "b1", no: 1, renk: "blue", baslik: "Yapay Zekâ Neyle Öğrenir?", alt: "Girdi, öğrenme, model, çıktı", ill: "robot" },
+    { site: { video: "yz-nasil-ogrenir.mp4", webm: "yz-nasil-ogrenir.webm", poster: "video-kapak.jpg", alt: "Video: Yapay zekâ neyle öğrenir? (71 saniye, sesli ve altyazılı). Telefon yüzü tanıyıp kilidi açıyor: bunu ona kim öğretti? Kimse kural yazmadı, yapay zekâ örneklerden öğrenir. Küçük bir çocuk kediyi defalarca görür ve her seferinde bu bir kedi diye duyar; sonra hiç görmediği bir kediyi de tanır. Yapay zekâya verilen örneklere girdi denir: altında kedi ya da köpek yazan binlerce fotoğraf. Yapay zekâ kulak, bıyık, kuyruk gibi ortak özellikleri bulur; buna öğrenme denir. Öğrendiklerini bir modelde toplar. Yeni bir fotoğraf gösterilince model bu bir kedi der; bu cevaba çıktı denir. Girdi, öğrenme, model, çıktı: yapay zekâ aldığı girdi kadar iyi öğrenir. Telefon da yüzünü kurulumda farklı açılardan gösterilen fotoğraflarla öğrendi; onlar telefonun girdisiydi." } },
     { tip: "yan", ad: "tanim", ust: "Kavramlar", baslik: "Yapay zekâ ve girdi", ill: "yapayzeka", tanimlar: [
       { t: "Yapay zekâ: bilgisayarların görüntü tanıma, çeviri yapma, öneri sunma gibi normalde insan zekâsı gerektiren işleri yapmasını sağlayan teknolojidir.", renk: "blue" },
       { t: "Girdi: yapay zekâya öğrenmesi ya da işlemesi için verilen metin, görsel, ses, sayı gibi her türlü veridir.", renk: "purple" }
@@ -57,7 +58,7 @@
       { ill: "buyutec", b: "2. Öğrenme", p: "Örneklerdeki benzerlikler bulunur", renk: "purple" },
       { ill: "yapayzeka", b: "3. Model", p: "Öğrendikleriyle bir model oluşur", renk: "teal" },
       { ill: "tamam", b: "4. Çıktı", p: "Yeni bir durumda sonuç üretir", renk: "green" }
-    ], not: "Bir bebek çevresini görüp dinleyerek öğrenir. Yapay zekâ da verilen girdilerle öğrenir." },
+    ], not: "Videodaki çocuk kediyi örneklerden tanımayı öğrendi. Yapay zekâ da verilen girdilerle öğrenir." },
     { tip: "kartlar", ad: "turler", ust: "Girdi türleri", baslik: "Yapay zekâya hangi girdiler verilir?", kolon: 5, kartlar: [
       { ill: "yazi", b: "Metin", p: "Sohbet robotuna yazılan soru", renk: "blue" },
       { ill: "resim", b: "Görsel", p: "Yüz tanımaya verilen fotoğraf", renk: "purple" },
