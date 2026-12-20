@@ -160,6 +160,7 @@ body{background:var(--surface-subtle)}
 <script src="assets/uyg.js"></script>
 <script src="assets/grupla.js"></script>
 <script src="assets/tablo.js"></script>
+<script src="assets/doldur.js"></script>
 <script src="assets/arama.js"></script>
 <script>
 /* Bilişim Defterim tasarım sistemi kataloğu.
@@ -689,6 +690,25 @@ body{background:var(--surface-subtle)}
       return '<div style="max-width:300px"><aside class="uy-panel" id="' + id + '" aria-label="Görevler"></aside></div>';
     },
     variants: [["İlk görev", {}], ["İpucu açık", { durum: "ipucu" }], ["Bir görev bitti", { durum: "1" }], ["Bitti", { durum: "son" }]]
+  });
+
+  add({ id: "doldur", group: "Ders içeriği", name: "Boşluk doldurma", cls: ".dl, .dl-gorev, .dl-alan, .dl-yardim",
+    desc: "Tek görevli, gerçek bilgisayarda yapılan bir işin kaydı: üstte görev kartı, altında numaralı boşluklar, her boşluğun altında ne yapılacağını anlatan yardımcı bilgi. Tablo ve görev paneli yoktur.",
+    where: "Etkinlik bölümü, uygulama: { tur: \"doldur\", ust, gorev, bitis, alanlar: [{ id, etiket, yardim, sec }] } (assets/doldur.js). Altına \"Şimdi gerçek bilgisayarında dene\" kartı gelmez.",
+    rules: ["Görev kartı sarı zeminde: küçük büyük harfli üst yazı (örneğin İDDİA) ve kalın görev metni.", "Boşluklar sırayla numaralı; numara dolunca yeşile döner. En çok 6 boşluk.", "Yardımcı bilgi her zaman açık, ikincil renkte ve kısa: ne yazılacağı, nereye bakılacağı, bir örnek. Cevabı vermez.", "Seçimli boşluk (<code>sec</code>) <code>.chip-btn</code> düğmeleridir, <code>aria-pressed</code> ile; ötekiler etiketli yazı kutusu.", "Altta \"3 / 6 boşluk dolu\"; hepsi dolunca yeşil bitiş cümlesi ve Etkinlik bölümü bitti sayılır.", "Yazılanlar o bilgisayarda saklanır (<code>bd:doldur:&lt;id&gt;</code>)."],
+    props: [{ k: "durum", l: "Durum", t: "seg", d: "bos", o: [["bos", "Boş"], ["yarim", "Yarısı dolu"], ["dolu", "Hepsi dolu"]] }],
+    render: function (p) {
+      var cfg = { ust: "İddia", gorev: "Akıllı saatler attığın adımları kamerayla sayar.", bitis: "Görev tamam! Kararınızı ve iki sitenizi sınıfa söyleyin.", alanlar: [
+        { id: "soru", etiket: "Aradığınız soru", yardim: "İddiayı olduğu gibi yazmayın, soruya çevirin. Örnek: akıllı saat adımları nasıl sayar" },
+        { id: "site1", etiket: "1. sitenin adı", yardim: "Reklamları atlayın; kimin yazdığı belli bir site seçin." },
+        { id: "ayni", etiket: "İki site aynı şeyi söylüyor mu?", yardim: "Söylemiyorsa üçüncü bir siteye bakın.", sec: ["Evet", "Hayır"] },
+        { id: "karar", etiket: "Kararınız", sec: ["Doğru", "Yanlış"] }] };
+      var id = "dlk" + Math.random().toString(36).slice(2), v = p.durum === "dolu" ? { soru: "akıllı saat adımları nasıl sayar", site1: "Bir e-ansiklopedi", ayni: "Evet", karar: "Yanlış" } : p.durum === "yarim" ? { soru: "akıllı saat adımları nasıl sayar", site1: "Bir e-ansiklopedi" } : {};
+      setTimeout(function () { var el = document.getElementById(id); if (!el) return; try { localStorage.setItem("bd:doldur:" + id, JSON.stringify(v)); } catch (e) {} BD.doldur.mount(el, cfg, { id: id }); try { localStorage.removeItem("bd:doldur:" + id); } catch (e) {} }, 0);
+      return '<div id="' + id + '"></div>';
+    },
+    width: "full",
+    variants: [["Boş", {}], ["Yarısı dolu", { durum: "yarim" }], ["Hepsi dolu", { durum: "dolu" }]]
   });
 
   add({ id: "grupla", group: "Ders içeriği", name: "Kart gruplama", cls: ".gr-havuz, .gr-kart, .gr-grup",

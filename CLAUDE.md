@@ -55,6 +55,7 @@ Hook gelen commit bildirirse:
 - `assets/uyg.js`: `BD.uyg`. Etkinlik bölümünde sitenin içinde çalışan uygulamalar ve ortak görev paneli. Ders dosyasında `uygulama: { tur, aciklama, ... }`; her tür `BD.uyg.kayit(tur, { mount, sayi })` ile kaydolur, ilerleme `bd:uyg:<id>`. Uygulama bitince gerçek bilgisayarda deneme adımları gelir. Türler:
   - `assets/grupla.js` (`grupla`): kartları gruplara yerleştirme, tur tur. Test: `tools/grupla.test.js`.
   - `assets/tablo.js` (`tablo`): küçük hesap tablosu (formül, sıralama, grafik); görevlerde `cozum` cevap anahtarı. Test: `tools/tablo.test.js`.
+  - `assets/doldur.js` (`doldur`): tek görevli boşluk doldurma kartı; her boşluğun altında yardımcı bilgi, tablo ve görev paneli yok. Gerçek bilgisayardaki işin kaydıdır, altına "Şimdi gerçek bilgisayarında dene" gelmez. Yazılanlar `bd:doldur:<id>`. Test: `tools/doldur.test.js`.
   - `assets/arama.js` (`arama`): internetsiz arama motoru; tırnak, eksi, `site:`, `filetype:`, `OR`. Sonuçlar ders dosyasında örnek sayfalardır. Test: `tools/arama.test.js`.
   - Ses ve video düzenleme haftalarında bilinçli olarak benzetim yok: Etkinlik'te program önerilir (Audacity; OpenShot ya da Shotcut) ve ne yapılacağı adım adım yazılır.
 - `assets/gmail.js`: 6. sınıf e-posta dersi için rehberli Gmail benzetimi (ders dosyasında `gmail`). Yazılanlar hiçbir yere gönderilmez. Test: `tools/gmail.test.js`.
