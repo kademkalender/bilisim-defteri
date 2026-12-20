@@ -35,7 +35,7 @@
         '<div style="display:flex;gap:26px;margin-top:34px">' + secenek("Doğru", "#2F7F45") + secenek("Yanlış", "#D94A2B") + "</div></div>" +
       '<div style="flex:1;display:flex;flex-direction:column;gap:18px">' +
         '<div style="font:700 26px Fredoka;letter-spacing:2px;color:#D94A2B">KANITLA</div>' +
-        adim(1, "Soruyu arayın", "İddiayı değil: … nasıl çalışır?", "#2F6FD6") +
+        adim(1, "Konunun adıyla arayın", "İddiayı değil: … nedir?", "#2F6FD6") +
         adim(2, "İki site açın", "İki bilgisayarda iki farklı site", "#6448D1") +
         adim(3, "Karşılaştırın", "İki site aynı şeyi söylüyor mu?", "#2F7F45") +
         adim(4, "Kaydedin", "Kararınızı ve iki sitenin adını yazın", "#D94A2B") +
@@ -165,18 +165,11 @@
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
     { tip: "kartlar", ad: "yarisma", ust: "Grup yarışması", baslik: "Doğru mu, yanlış mı? Kanıtla!", b: "ç", kolon: 4, kartlar: [
       { ill: "cocuklar", b: "Grubunuzla", p: "3-4 kişi, iki bilgisayar", renk: "blue" },
-      { ill: "arama", b: "Soruyu arayın", p: "İddiayı değil, soruyu yazın: … nasıl çalışır?", renk: "purple" },
+      { ill: "arama", b: "Konunun adıyla arayın", p: "İddiayı değil, konunun adını yazın: … nedir?", renk: "purple" },
       { ill: "terazi", b: "Karşılaştırın", p: "İki farklı site aynı şeyi söylüyor mu?", renk: "green" },
       { ill: "kalem", b: "Kaydedin", p: "Kararınızı ve iki sitenin adını yazın", renk: "coral" }
     ], not: "Süre bitince her grup sırayla kararını ve iki sitesini söyler. Puan: doğru karar 1 · iki güvenilir site 1. Hız puanı yok." },
-    { tip: "serbest", ad: "ornek-iddia", ust: "Önce ben göstereyim", baslik: "Örnek iddia", b: "b", html: iddia("yuz", "Telefonun yüz tanıma özelliği, yüzünü tanımak için mikrofonu kullanır."), altEk: "İddia: Telefonun yüz tanıma özelliği, yüzünü tanımak için mikrofonu kullanır. Doğru mu, yanlış mı? Kanıtla: 1. Soruyu arayın: iddiayı olduğu gibi yazmayın, soruya çevirin (… nasıl çalışır?). 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
-    { tip: "serbest", ad: "iddia-1", ust: "Grup yarışması", baslik: "Doğru mu, yanlış mı?", b: "c", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Soruyu arayın: iddiayı olduğu gibi yazmayın, soruya çevirin (… nasıl çalışır?). 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
-    { tip: "oz", ad: "oz", maddeler: [
-      "Yapay zekânın girdilerle öğrendiğini açıklayabilirim.",
-      "Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim.",
-      "Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim.",
-      "Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim.",
-      "Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim."
-    ] }
+    { tip: "serbest", ad: "ornek-iddia", ust: "Önce ben göstereyim", baslik: "Örnek iddia", b: "b", html: iddia("yuz", "Telefonun yüz tanıma özelliği, yüzünü tanımak için mikrofonu kullanır."), altEk: "İddia: Telefonun yüz tanıma özelliği, yüzünü tanımak için mikrofonu kullanır. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
+    { tip: "serbest", ad: "iddia-1", ust: "Grup yarışması", baslik: "Doğru mu, yanlış mı?", b: "c", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." }
   ] };
 })();
