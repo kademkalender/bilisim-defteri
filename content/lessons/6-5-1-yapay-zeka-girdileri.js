@@ -84,10 +84,9 @@ BD.lesson({
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
     { m: 6, h: "Öğretmen gösterir", d: "Yarışma kuralları (21. slayt). Öğretmen tahtada \"Telefonun yüz tanıma özelliği, yüzünü tanımak için mikrofonu kullanır.\" iddiasını araştırır ve sesli düşünür: iddiayı olduğu gibi yazmaz, soruya çevirir (\"yüz tanıma nasıl çalışır\"); ilk sonuç reklam mı, bu siteyi kim yazmış, ikinci kaynak ne diyor? Kararı ve iki sitenin adını sınıfa söyler (22. slayt). Sonra Etkinlik bölümündeki kartı açıp boşlukları ve yardımcı bilgileri gösterir. Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
     { m: 2, h: "Gruplar", d: "Sınıf 3-4 kişilik gruplara ayrılır, her gruba iki bilgisayar. Rol yok: herkes arar, herkes karar verir." },
-    { m: 8, h: "Grupların iddiası", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (23. slayt). Gruplar 8 dakika araştırır, iki bilgisayarda iki farklı site açıp karşılaştırır, kararını ve iki sitenin adını Etkinlik kartındaki boşluklara yazar." },
-    { m: 8, h: "Her grup cevaplıyor", d: "Gruplar sırayla, her biri yaklaşık 1 dakikada kararını, iki sitenin adını ve iki sitenin aynı şeyi söyleyip söylemediğini söyler. Puan: doğru karar 1, iki güvenilir site 1; hız puanı yok. Farklı karar veren grup olursa \"Hangi siteye baktınız?\" diye sorulur. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
+    { m: 10, h: "Grupların iddiası", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (23. slayt). Gruplar 10 dakika araştırır, iki bilgisayarda iki farklı site açıp karşılaştırır, kararını ve iki sitenin adını Etkinlik kartındaki boşluklara yazar." },
+    { m: 10, h: "Her grup cevaplıyor", d: "Gruplar sırayla, her biri yaklaşık 1 dakikada kararını, iki sitenin adını ve iki sitenin aynı şeyi söyleyip söylemediğini söyler. Puan: doğru karar 1, iki güvenilir site 1; hız puanı yok. Farklı karar veren grup olursa \"Hangi siteye baktınız?\" diye sorulur. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
     { m: 2, h: "Kapanış", d: "Puanlar söylenir. \"İki site bize tek sitenin söyleyemeyeceği neyi söyledi?\"" },
-    { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 4 soru: öğrenciler cevabı parmakla (1-2-3-4) gösterir, sonra doğru şık açılır." },
     { m: 3, h: "Öz değerlendirme", d: "Öz değerlendirme slaytıyla kapanış. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
@@ -105,12 +104,12 @@ BD.lesson({
     "Etkinlik kartına yazılanlar o bilgisayarın tarayıcısında saklanır. Her grup kartı bir bilgisayarda açık tutar, diğer bilgisayarda ikinci siteyi açar.",
     "Yarışmada hız puanı vermeyin: hız, ilk sonucu ya da reklamı alıp geçmeyi ödüllendirir. \"İki kaynak aynı şeyi söylüyor mu?\" sorusuna Hayır diyen gruplarla iki kaynağın neden farklı olabileceğini konuşun: tarih, yazar, konunun farklı yanı.",
     "7. slayttaki video (71 sn) seslidir: akıllı tahtanın hoparlörünü önceden açın. Video, tanım ve akış slaytlarında anlatılanları kedi örneğiyle toplar; sonra \"Videoda girdi neydi, çıktı neydi?\" diye sorun.",
-    "Bu derste Mini test yok. Ölçme sunum sonundaki 4 soru ve öz değerlendirme slaytıyla yapılır."
+    "Bu derste Mini test ve sunum sonu soruları yok; ders yarışmayla ve öz değerlendirme slaytıyla biter. Ölçme gözlem, grupların cevapları ve öz değerlendirmeyle yapılır."
   ],
 
   hook: "Telefon yüzünü tanıyıp kilidi açıyor, sesli asistan sorunu anlıyor. Yapay zekâ bunları neyle öğrendi?",
 
-  // Slaytlar tools/deste ile çizildi (1600×900). 4 soru tıklanabilir (assets/soru.js).
+  // Slaytlar tools/deste ile çizildi (1600×900).
   slides: [
     // DESTE-BASLA (bu satırla DESTE-BITIR arası node tools/deste/cek.js ile yazılır, elle düzenleme)
     { img: "01-kapak.png", alt: "6. SINIF · BİLİŞİM TEKNOLOJİLERİ VE YAZILIM · 14. HAFTA. Yapay Zekâ Girdileri. Yapay zekâ neyle öğrenir? · Girdiler hakkında bilgi toplama." },
@@ -136,12 +135,7 @@ BD.lesson({
     { img: "21-yarisma.png", alt: "GRUP YARIŞMASI. Doğru mu, yanlış mı? Kanıtla! Grubunuzla. 3-4 kişi, iki bilgisayar. Soruyu arayın. İddiayı değil, soruyu yazın: … nasıl çalışır? Karşılaştırın. İki farklı site aynı şeyi söylüyor mu? Kaydedin. Kararınızı ve iki sitenin adını yazın. Süre bitince her grup sırayla kararını ve iki sitesini söyler. Puan: doğru karar 1 · iki güvenilir site 1. Hız puanı yok.", b: "ç" },
     { img: "22-ornek-iddia.png", alt: "ÖNCE BEN GÖSTEREYİM. Örnek iddia. İddia: Telefonun yüz tanıma özelliği, yüzünü tanımak için mikrofonu kullanır. Doğru mu, yanlış mı? Kanıtla: 1. Soruyu arayın: iddiayı olduğu gibi yazmayın, soruya çevirin (… nasıl çalışır?). 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "b" },
     { img: "23-iddia-1.png", alt: "GRUP YARIŞMASI. Doğru mu, yanlış mı? İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Soruyu arayın: iddiayı olduğu gibi yazmayın, soruya çevirin (… nasıl çalışır?). 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "c" },
-    { img: "24-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
-    {soru: {ust: "SORU 1 / 4",opts: ["Görsel","Ses","Sensör verisi","Sayısal veri"],ok: 1,why: "Sesli asistana konuşarak soru sorarız. Mikrofonun kaydettiği ses, yapay zekânın girdisidir."},h: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda yapay zekâya hangi tür girdi verirsin?"},
-    {soru: {ust: "SORU 2 / 4",opts: ["Fotoğraf çok olduğu için kedileri doğru tanır","Etiketler önemsiz olduğu için hiçbir şey değişmez","Kedi ile köpeği karıştırabilir, çünkü girdi hatalıdır","Yalnızca köpekleri tanımayı öğrenir"],ok: 2,why: "Çok veri tek başına yetmez. Etiketler yanlışsa yapay zekâ da yanlış öğrenir: çöp girerse çöp çıkar."},h: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor ama yarısının altında \"köpek\" yazıyor. Ne olur?"},
-    {soru: {ust: "SORU 3 / 4",opts: ["Bitkiler güneş ışığına ihtiyaç duyar.","Kaktüsler çöl iklimine uyum sağlar.","Mantarlar bir bitki türü değildir.","Lale dünyanın en güzel çiçeğidir."],ok: 3,why: "\"En güzel\" bir beğenidir, kişiden kişiye değişir. Diğer üçü güvenilir kaynaklarda yer alan doğru bilgilerdir."},h: "Hangisi kişisel görüştür?"},
-    {soru: {ust: "SORU 4 / 4",opts: ["Aynı bilgiyi ikinci bir güvenilir kaynakta ararım","İlk çıkan sonuca güvenirim","Reklamdaki bilgiyi kullanırım","Bir arkadaşıma sorar, o ne derse kabul ederim"],ok: 0,why: "Bilgiyi doğrulamak için ikinci bir güvenilir kaynakla karşılaştırırız. Bilgiler uyuşmuyorsa üçüncü bir kaynağa bakarız."},h: "Yapay zekâ girdileri hakkında bir sitede bilgi buldun. Bu bilgiyi nasıl doğrularsın?",b: "c"},
-    { img: "29-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Yapay zekânın girdilerle öğrendiğini açıklayabilirim. Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim. Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim. Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim. Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim.", end: true }
+    { img: "24-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Yapay zekânın girdilerle öğrendiğini açıklayabilirim. Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim. Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim. Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim. Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim.", end: true }
     // DESTE-BITIR
   ],
 
