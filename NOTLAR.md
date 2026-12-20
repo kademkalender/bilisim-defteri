@@ -30,7 +30,8 @@ Kayıt şablonu:
 - Etkinlik sayfası sadeleşti (Efe: "tablolara gerek yok, boşluklar ve yardımcı bilgi"). Yeni uygulama türü `doldur` (assets/doldur.js, katalogda "Boşluk doldurma", test tools/doldur.test.js): sarı iddia kartı, altında 6 numaralı boşluk (aranan soru, 1. site, 2. site, aynı şeyi söylüyor mu, karar, neden), her birinin altında yardımcı bilgi. Altına ayrıca gerçek bilgisayar adımları gelmez. "Öğrenci ilerlemesi" silme artık `uyg:` ve `doldur:` kayıtlarını da siler.
 - Sunum sonundaki Değerlendirme bölümü ve 4 tıklanabilir soru kaldırıldı (Efe: ders yarışmayla bitecek). Öz değerlendirme slaytı son slayt olarak kaldı; sunum 24 slayt. Yarışma süreleri 10+10 dk oldu.
 - Öz değerlendirme slaytı da kaldırıldı (Efe); ders yarışma ve kapanış sorusuyla biter, sunum 23 slayt.
-- Arama örnekleri düzeltildi (Efe: "telefon yüzümü nasıl tanır" Instagram'a yönlendiriyor). Gündelik soru yerine konunun adıyla aranır: "yüz tanıma sistemi nedir", "adımsayar nedir"; sosyal medya ya da alışveriş çıkarsa sonuna "vikipedi". Slayt adımı "Konunun adıyla arayın", Etkinlik yardımcı bilgisi, öğretmen notu ve plan buna göre.
+- Arama örnekleri düzeltildi (Efe: "telefon yüzümü nasıl tanır" Instagram'a yönlendiriyor). Gündelik soru yerine konunun adıyla aranır: "adımsayar nedir"; sosyal medya ya da alışveriş çıkarsa sonuna "vikipedi". Slayt adımı "Konunun adıyla arayın", Etkinlik yardımcı bilgisi, öğretmen notu ve plan buna göre.
+- Örnek iddia yüz tanıma yerine çeviri oldu (Efe): "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir." Doğru; arama "makine çevirisi nedir".
 - Günlük plan Word şablonuyla yazıldı (12. haftanın planı şablon): İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil). Beceriler MEB tymm sayfasından (tema 5, ünite 687)
 
 **Kararlar**
