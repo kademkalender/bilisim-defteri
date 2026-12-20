@@ -19,29 +19,6 @@
   var avci = '<div style="display:flex;gap:40px;justify-content:center;margin-bottom:22px">' + cip(1, "Doğru bilgi", "#2F7F45") + cip(2, "Yanlış bilgi", "#D94A2B") + cip(3, "Kişisel görüş", "#6448D1") + "</div>" +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + CUMLE.map(function (c, i) { return satir(String.fromCharCode(65 + i), c); }).join("") + "</div>";
 
-  // "Doğru mu, yanlış mı? Kanıtla!" yarışması: iddia slaytları. Cevaplar öğretmende: örnek doğru (makine çevirisi iki dilli metinlerle eğitilir), sınıfça iddia yanlış (hareket sensörü).
-  var simge = {
-    yuz: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="30" y="6" width="60" height="108" rx="12" fill="#1B2440"/><rect x="36" y="18" width="48" height="84" rx="6" fill="#E8F0FF"/><circle cx="60" cy="56" r="17" fill="#F2C29B"/><circle cx="54" cy="53" r="2.4" fill="#1B2440"/><circle cx="66" cy="53" r="2.4" fill="#1B2440"/><path d="M54 62q6 5 12 0" stroke="#1B2440" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M40 36v-8h8M80 36v-8h-8M40 76v8h8M80 76v8h-8" stroke="#6448D1" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
-    saat: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="42" y="6" width="36" height="108" rx="12" fill="#2F7F45"/><rect x="28" y="30" width="64" height="60" rx="16" fill="#1B2440"/><path d="M44 60h8l5-12l7 24l5-12h8" stroke="#FFC23D" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
-    ceviri: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="6" y="14" width="70" height="44" rx="12" fill="#2F6FD6"/><path d="M22 58l-6 14l18-14z" fill="#2F6FD6"/><text x="41" y="42" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Nunito">Merhaba</text><rect x="44" y="62" width="70" height="44" rx="12" fill="#6448D1"/><path d="M98 106l6 12l-18-12z" fill="#6448D1"/><text x="79" y="91" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" font-family="Nunito">Hello</text></svg>'
-  };
-  var adim = function (no, b, p, renk) { return '<div style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:18px 22px"><span style="flex:none;width:54px;height:54px;border-radius:50%;background:' + renk + ';color:#fff;font:700 30px Fredoka;display:flex;align-items:center;justify-content:center">' + no + '</span><div><div style="font:600 30px Fredoka;color:#1B2440">' + b + '</div><div style="font-size:24px;color:#4A5672">' + p + "</div></div></div>"; };
-  var secenek = function (t, renk) { return '<span style="flex:1;text-align:center;border:4px solid ' + renk + ";color:" + renk + ';border-radius:999px;padding:12px 0;font:700 34px Fredoka;background:#fff">' + t + "</span>"; };
-  var iddia = function (ic, metin) {
-    return '<div style="display:flex;gap:56px;align-items:center">' +
-      '<div style="flex:1.45;background:#FFF4D6;border-radius:36px;padding:40px 44px">' +
-        '<div style="display:flex;gap:30px;align-items:center"><div style="flex:none;background:#fff;border-radius:50%;width:190px;height:190px;display:flex;align-items:center;justify-content:center">' + simge[ic] + "</div>" +
-        '<div style="font:600 42px/1.25 Fredoka;color:#1B2440">\u201C' + metin + '\u201D</div></div>' +
-        '<div style="display:flex;gap:26px;margin-top:34px">' + secenek("Doğru", "#2F7F45") + secenek("Yanlış", "#D94A2B") + "</div></div>" +
-      '<div style="flex:1;display:flex;flex-direction:column;gap:18px">' +
-        '<div style="font:700 26px Fredoka;letter-spacing:2px;color:#D94A2B">KANITLA</div>' +
-        adim(1, "Konunun adıyla arayın", "İddiayı değil: … nedir?", "#2F6FD6") +
-        adim(2, "İki site açın", "İki farklı site, kimin yazdığı belli", "#6448D1") +
-        adim(3, "Karşılaştırın", "İki site aynı şeyi söylüyor mu?", "#2F7F45") +
-        adim(4, "Kaydedin", "Kararı ve iki sitenin adını yazın", "#D94A2B") +
-      "</div></div>";
-  };
-
   // "Hangi girdi türü?": durumlar harfle (A-E), cevaplar parmakla (1-5); harf ile parmak sayısı karışmasın. Cevaplar: A3 B4 C1 D5 E2
   var NV = "#1B2440", SK = "#F2C29B";
   var sv = function (b) { return '<svg viewBox="0 0 200 150" width="220" height="165">' + b + "</svg>"; };
@@ -146,7 +123,7 @@
     { tip: "serbest", ad: "avcilar", ust: "Girdi avcıları", baslik: "Bu cümle hangisi?", html: avci,
       altEk: "1 doğru bilgi, 2 yanlış bilgi, 3 kişisel görüş. A. " + CUMLE[0] + " B. " + CUMLE[1] + " C. " + CUMLE[2] + " D. " + CUMLE[3] + " E. " + CUMLE[4] + " F. " + CUMLE[5] },
     { tip: "bolum", ad: "b4", no: 4, renk: "coral", baslik: "Girdiler Hakkında Bilgi Toplama", alt: "Aracı belirle, bul, doğrula, kaydet", ill: "arama" },
-    { tip: "akis", ad: "adimlar", ust: "Bilgi toplama", baslik: "Dört adımda bilgi toplarız", adimlar: [
+    { tip: "akis", ad: "adimlar", ust: "Bilgi toplama", baslik: "Dört adımda bilgi toplarız", b: "b", adimlar: [
       { ill: "liste", b: "1. Aracı belirle", p: "Bilgiyi nerede arayacağım?", renk: "blue" },
       { ill: "arama", b: "2. Bilgiyi bul", p: "Seçtiğim araçla ararım", renk: "purple" },
       { ill: "guvenilir", b: "3. Doğrula", p: "İkinci bir güvenilir kaynakla karşılaştırırım", renk: "green" },
@@ -163,20 +140,11 @@
       { ill: "takvim", b: "Ne zaman yazılmış?", p: "Bilgi güncel mi?", renk: "purple" },
       { ill: "terazi", b: "Başka kaynak ne diyor?", p: "Aynı bilgiyi ikinci bir güvenilir kaynakta ararız", renk: "green" }
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
-    { tip: "serbest", ad: "ornek-iddia", ust: "Önce ben göstereyim", baslik: "Örnek iddia", b: "b", html: iddia("ceviri", "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir."), altEk: "İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın." },
-    { tip: "serbest", ad: "iddia-1", ust: "Sınıfça araştıralım", baslik: "Doğru mu, yanlış mı?", b: "ç", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın." },
-    { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "c", kolon: 4, kartlar: [
+    { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "ç", kolon: 4, kartlar: [
       { ill: "kalem", b: "Adını yaz", p: "Etkinlik bölümünde adını yaz, Başla'ya tıkla", renk: "blue" },
       { ill: "soru", b: "8 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
       { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
       { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }
     ], not: "Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku." },
-    { tip: "akis", ad: "arastirmaci", ust: "Yarışmadan sonra", baslik: "Araştırmacı görevi", b: "ç", adimlar: [
-      { ill: "arama", b: "1. Arama motorunu aç", p: "Yeni sekmede", renk: "blue" },
-      { ill: "kalem", b: "2. Konuyla ilgili ara", p: "Konunun adıyla: … nedir?", renk: "purple" },
-      { ill: "site", b: "3. Uygun site bul", p: "Reklamı ve sosyal medyayı atla", renk: "teal" },
-      { ill: "guvenilir", b: "4. Kontrol et", p: "Güncel mi, güvenilir mi?", renk: "green" },
-      { ill: "tablo", b: "5. Kaydet", p: "Bilgiyi ve sitenin adını yaz", renk: "coral" }
-    ], not: "Her bilgisayara rastgele bir konu düşer. Görev, yarışma bitince puanının altında çıkar." },
   ] };
 })();

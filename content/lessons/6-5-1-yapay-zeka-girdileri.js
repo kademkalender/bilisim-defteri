@@ -2,9 +2,8 @@
    Süreç bileşenleri: a) bilgiye ulaşmak için kullanacağı araçları belirler  b) araçları kullanarak bilgileri bulur
    c) ulaşılan bilgileri doğrular  ç) ulaşılan bilgileri kaydeder
    1. ders: girdi kavramı, girdi türleri, doğru ve güvenilir girdi, doğru bilgi / yanlış bilgi / kişisel görüş (tüm sınıfla, parmak kaldırarak).
-   2. ders: dört adımda bilgi toplama; öğretmen bir iddiayı tahtada araştırarak gösterir, ikinci iddia sınıfça araştırılır (parmak kaldırarak).
-   Ardından her öğrenci kendi bilgisayarında puanlı bilgi yarışmasını oynar (8 soru, 1'er dakika); yarışmadan sonra bilgisayarına rastgele düşen
-   araştırmacı görevini gerçek bir arama motorunda yapar (ara, site bul, kontrol et, kaydet).
+   2. ders: dört adımda bilgi toplama (araç belirle, bul, doğrula, kaydet).
+   Ders, her öğrencinin kendi bilgisayarında oynadığı puanlı bilgi yarışmasıyla biter (8 soru, 1'er dakika).
    Hiçbir araç üyelik istemez. */
 BD.lesson({
   id: "6-5-1-yapay-zeka-girdileri",
@@ -18,7 +17,7 @@ BD.lesson({
 
   // Etkinlik: puanlı bilgi yarışması (assets/puanli.js). Her öğrenci kendi bilgisayarında, kendi hızında; internet gerekmez.
   uygulama: { tur: "puanli", sure: 60,
-    aciklama: "Bilgi yarışması! Adını yaz ve başla. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın. Yarışmadan sonra seni bir araştırmacı görevi bekliyor.",
+    aciklama: "Bilgi yarışması! Adını yaz ve başla. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmamızı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
       { q: "Yapay zekâda kullanılan \"girdi\" kelimesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["E-ansiklopedi ya da sözlük", "Oyun uygulaması", "Fotoğraf galerisi", "Hesap makinesi"], ok: 0, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
@@ -28,51 +27,30 @@ BD.lesson({
       { q: "İki farklı internet sitesinde yapay zekânın kullanabildiği girdiler hakkında farklı bilgiler buldun. Ne yaparsın?", opts: ["İlk okuduğuma inanırım", "Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Daha uzun yazılmış olana inanırım", "Hoşuma gidene inanırım"], ok: 1, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
       { q: "Araştırmanda yapay zekânın metin, fotoğraf ve sesleri girdi olarak kullanabildiğini öğrendin. Bu bilgileri daha sonra kullanmak üzere nasıl kaydedersin?", opts: ["Kısa notlar alır ya da bir belgeye yazarım", "Aklımda tutmaya çalışırım", "Tarayıcıyı kapatırım", "Hiçbir şey yapmam, sonra yine ararım"], ok: 0, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
       { q: "Araştırmanda yararlandığın internet sitesinin adını neden not etmelisin?", opts: ["Sayfa dolsun diye", "Site sahibi istediği için", "Yazı daha uzun görünsün diye", "Bilginin nereden geldiğini göstermek ve gerektiğinde yeniden kontrol edebilmek için"], ok: 3, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
-    ],
-    // Araştırmacı görevi: yarışmadan sonra, her bilgisayara rastgele bir konu (gerçek arama motorunda, ayrı sekmede)
-    gorev: { baslik: "Araştırmacı görevi",
-      konular: [
-        { t: "Yapay zekânın yüz tanıma sistemlerinde nasıl kullanıldığını araştır.", ara: "yüz tanıma sistemi nedir" },
-        { t: "Yapay zekânın çeviri uygulamalarında nasıl kullanıldığını araştır.", ara: "makine çevirisi nedir" },
-        { t: "Yapay zekânın sesli asistanlarda nasıl kullanıldığını araştır.", ara: "sesli asistan nedir" },
-        { t: "Yapay zekânın müzik ve video öneri sistemlerinde nasıl kullanıldığını araştır.", ara: "öneri sistemi nedir" },
-        { t: "Yapay zekânın akıllı saatlerde nasıl kullanıldığını araştır.", ara: "akıllı saat nasıl çalışır" },
-        { t: "Yapay zekânın sürücüsüz arabalarda nasıl kullanıldığını araştır.", ara: "sürücüsüz araba nedir" },
-        { t: "Yapay zekânın hava durumu tahmininde nasıl kullanıldığını araştır.", ara: "yapay zekâ hava tahmini" },
-        { t: "Yapay zekânın sağlıkta, hastanelerde nasıl kullanıldığını araştır.", ara: "yapay zekâ sağlıkta nasıl kullanılır" }
-      ],
-      adimlar: [
-        { t: "Arama motorunu aç.", y: "Tarayıcıda yeni bir sekme aç (Ctrl+T) ve bir arama motoruna git. Bu sayfayı kapatma." },
-        { t: "Konuyla ilgili bir arama yap.", y: "Görev cümlesini olduğu gibi yazma, konunun adını yaz. Örnek: {ara}. Sosyal medya ya da alışveriş sonuçları çıkarsa sonuna \"vikipedi\" ekle." },
-        { t: "Araştırmana uygun bir internet sitesi bul.", y: "\"Sponsorlu\" sonuçları ve sosyal medyayı atla. Başlığı ve kısa açıklaması konuna uyan, kimin yazdığı belli bir site seç." },
-        { t: "Bulduğun bilginin güncel ve güvenilir olup olmadığını kontrol et.", y: "Kim yazmış? Ne zaman yazılmış? İkinci bir site de aynı şeyi söylüyor mu?" },
-        { t: "Bilgiyi ve yararlandığın sitenin adını kaydet.", y: "Yapay zekâ burada ne yapıyor, hangi girdileri kullanıyor? Bir iki cümleyle kendi sözlerinle yaz." }
-      ] } },
+    ] },
 
   activities: {
     lab: {
-      title: "Bilgi yarışması ve araştırmacı görevi", b: ["a", "b", "c", "ç"],
-      goal: "Önce 8 soruluk bilgi yarışmasını oyna. Sonra bilgisayarına düşen araştırmacı görevini gerçek bir arama motorunda yap: ara, site bul, kontrol et, kaydet.",
-      needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "Araştırmacı görevi için internet", "Üyelik gerekmez"],
+      title: "Bilgi yarışması", b: ["a", "b", "c", "ç"],
+      goal: "Kendi bilgisayarında 8 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
+      needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
-        "Etkinlik bölümünde adını yaz ve Başla'ya tıkla. Her soru için 1 dakikan var.",
-        "Soruyu oku, dört şıktan birine tıkla. Doğru cevabı ve nedenini okuyup Sonraki soru'ya geç.",
-        "Yarışma bitince puanının altında araştırmacı görevin çıkar. Her bilgisayara farklı bir konu düşebilir.",
-        { t: "Yeni bir sekmede arama motorunu aç. Etkinlik sayfasını kapatma.", pardus: "Firefox'ta Ctrl+T ile yeni sekme aç, adres çubuğuna bir arama motorunun adını yaz.", windows: "Chrome'da Ctrl+T ile yeni sekme aç, adres çubuğuna bir arama motorunun adını yaz." },
-        "Görevdeki adımları sırayla yap, her birini bitirince Yaptım'a tıkla.",
-        "Bulduğun bilgiyi ve sitenin adını kutulara yaz. Görev tamam yazınca öğretmenine göster."
+        "Etkinlik bölümünde adını yaz ve Başla'ya tıkla.",
+        "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
+        "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
+        "Yarışma bitince puanını öğretmenine göster."
       ]
     },
     tahta: {
-      title: "İddiayı sınıfça araştırıyoruz", b: ["a", "b", "c", "ç"],
-      goal: "Sınıfça bir iddiayı araştır, iki siteyle kanıtla ve sonucu tahtaya yaz.",
-      needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet bağlantısı"],
+      title: "Bilgi yarışması sınıfça", b: ["a", "b", "c", "ç"],
+      goal: "Bilgi yarışmasını sınıfça oyna: soruyu oku, cevabını parmağınla göster.",
+      needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet gerekmez"],
       steps: [
-        "Öğretmen iddiayı okur. Sınıf tahmin eder: doğru mu, yanlış mı? Parmak kaldırarak oylanır.",
-        "Bir öğrenci konunun adını söyler (\"… nedir?\"), öğretmen arama kutusuna yazar. Sınıf açılacak sonucu seçer ve nedenini söyler.",
-        "İkinci bir site açılır. Sınıf karşılaştırır: iki site aynı şeyi söylüyor mu?",
-        "Öğretmen kararı ve iki sitenin adını tahtaya yazar. Tahmin doğru çıktı mı, konuşulur.",
-        "Sonra bilgi yarışması tahtada sınıfça oynanabilir: öğrenciler cevabı parmakla (1-2-3-4) gösterir."
+        "Öğretmen Etkinlik bölümünü tahtada açar, ad yerine sınıfın adını yazar ve Başla'ya tıklar.",
+        "Bir öğrenci soruyu sesli okur. Herkes cevabını parmakla gösterir: A için 1, B için 2, C için 3, D için 4.",
+        "Öğretmen sınıfın çoğunluğunun gösterdiği şıkka tıklar.",
+        "Doğru cevap ve nedeni sesli okunur. Yanlış seçen öğrencilerden biri doğru cevabın nedenini kendi sözleriyle söyler.",
+        "Sekiz soru bitince sınıfın puanı söylenir."
       ]
     },
     kagit: {
@@ -101,29 +79,25 @@ BD.lesson({
     { m: 3, h: "Kapanış", d: "\"Yapay zekâya hangi girdileri vermeliyiz?\" sorusuyla özet." },
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
-    { m: 6, h: "Öğretmen gösterir", d: "Öğretmen tahtada \"Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir.\" iddiasını araştırır ve sesli düşünür (21. slayt): iddiayı olduğu gibi yazmaz, konunun adıyla arar (\"makine çevirisi nedir\"); ilk sonuç reklam mı, bu siteyi kim yazmış, ikinci site ne diyor? Kararı (doğru) ve iki sitenin adını tahtaya yazar. Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
-    { m: 5, h: "Sınıfça araştıralım", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (22. slayt). Sınıf önce parmak kaldırarak tahmin eder. Öğrenciler arama kelimesini (\"adımsayar nedir\"), açılacak siteyi ve ikinci siteyi söyler, öğretmen tahtada arar. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
-    { m: 10, h: "Bilgi yarışması", d: "Kurallar (23. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 8 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. İnternet gerekmez." },
-    { m: 12, h: "Araştırmacı görevi", d: "24. slayt. Yarışma bitince puanın altında her bilgisayara rastgele bir araştırma konusu düşer (yüz tanıma, çeviri, sesli asistan, öneri sistemi, akıllı saat, sürücüsüz araba, hava tahmini, sağlık). Öğrenciler yeni sekmede gerçek bir arama motorunda beş adımı uygular: arama motorunu aç, konunun adıyla ara, uygun site bul, güncel ve güvenilir mi kontrol et, bilgiyi ve sitenin adını görevin altındaki kutulara kaydet. Öğretmen dolaşır: arama kelimesine, seçilen siteye ve yazılan site adına bakar." },
-    { m: 3, h: "Kapanış", d: "Birkaç bilgisayar farklı konulardan ne bulduğunu söyler: yapay zekâ orada hangi girdiyi kullanıyor, hangi siteden öğrendin? \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Deftere yaz bölümü evde ya da sonraki dersin başında." }
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 8 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
+    { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
-    tool: "Gözlem, bilgi yarışması puanları ve araştırmacı görevi kayıtları",
+    tool: "Gözlem ve bilgi yarışması puanları",
     items: [
       "Yapay zekâ girdileri hakkında bilgi aramak için arama motoru, e-ansiklopedi ve resmî siteler gibi uygun araçları belirler. (a)",
-      "Bir yapay zekâ uygulamasının girdileri hakkındaki bir iddiayla ilgili bilgiyi bulmak için arama kelimesi ve site önerir. (b)",
+      "Yapay zekâ girdileri hakkında bilgi bulmak için uygun arama ifadesini ve siteyi seçer. (b)",
       "Bulduğu bilgiyi ikinci bir güvenilir kaynakla karşılaştırarak doğrular. (c)",
       "Bulduğu bilgileri düzenli biçimde kaydeder. (ç)"
     ]
   },
   teacherNotes: [
     "Laboratuvarda güvenli arama (SafeSearch) ayarının açık olduğunu kontrol edin.",
-    "Gündelik sorular sosyal medya ve alışveriş sonuçları getirebilir. Konunun adıyla aratın: \"makine çevirisi nedir\", \"adımsayar nedir\". Gerekirse sonuna \"vikipedi\" eklenir.",
+    "Gündelik sorular sosyal medya ve alışveriş sonuçları getirebilir. Konunun adıyla aratın: \"sesli asistan nedir\", \"yüz tanıma sistemi nedir\". Gerekirse sonuna \"vikipedi\" eklenir.",
     "Öğrenciler yapay zekâ sohbet aracı kullanmaz; çoğu üyelik ister. Sohbet aracının cevabının da doğrulanması gerektiği yalnızca konuşulur.",
     "Bilgi yarışması internet gerektirmez; her bilgisayar kendi puanını tutar, sayfa yenilense de kaldığı yerden sürer. Bilgisayarlar birbirini görmez: bitirenlerin puanına dolaşarak bakın.",
-    "Araştırmacı görevi yarışma bitince puanın altında çıkar ve internet ister. Konu her bilgisayara rastgele düşer (8 konu) ve o bilgisayarda saklanır: sayfa yenilense ya da yarışma yeniden oynansa da değişmez. Yan yana bilgisayarlar çoğunlukla farklı konu alır, bu yüzden kapanışta farklı konular dinlenir. Öğrencinin yazdığı bilgi ve site adı yalnızca o bilgisayarın tarayıcısında kalır; dolaşırken okuyun.",
     "7. slayttaki video (71 sn) seslidir: akıllı tahtanın hoparlörünü önceden açın. Video, tanım ve akış slaytlarında anlatılanları kedi örneğiyle toplar; sonra \"Videoda girdi neydi, çıktı neydi?\" diye sorun.",
-    "Bu derste Mini test ve sunum sonu soruları yok; ders bilgi yarışması ve araştırmacı göreviyle biter. Ölçme gözlem, yarışma puanları ve görev kayıtlarıyla yapılır."
+    "Bu derste Mini test ve sunum sonu soruları yok; ders bilgi yarışmasıyla biter. Ölçme gözlem ve yarışma puanlarıyla yapılır."
   ],
 
   hook: "Telefon yüzünü tanıyıp kilidi açıyor, sesli asistan sorunu anlıyor. Yapay zekâ bunları neyle öğrendi?",
@@ -148,13 +122,10 @@ BD.lesson({
     { img: "15-bilgi-turleri.png", alt: "HER BİLGİ DOĞRU VE GÜVENİLİR BİR GİRDİ MİDİR? Üç tür ifade. Doğru bilgi. Güvenilir kaynaklarda yer alır, kanıtlanabilir. Yanlış bilgi. Bilimsel olarak hatalı ya da yanıltıcıdır. Kişisel görüş. Bir kişinin beğenisine ve düşüncesine dayanır. Bitkileri tanıyan bir yapay zekâya girdi olarak yalnızca doğru bilgileri vermeliyiz." },
     { img: "16-avcilar.png", alt: "GİRDİ AVCILARI. Bu cümle hangisi? 1 doğru bilgi, 2 yanlış bilgi, 3 kişisel görüş. A. Kaktüsler çöl iklimine uyum sağlar. B. Mantarlar bir bitki türüdür. C. En güzel mevsim ilkbahardır. D. Bitkiler besin üretmek için güneş ışığına ihtiyaç duyar. E. Örümcekler birer böcektir. F. Ayçiçeği en sevdiğim çiçektir." },
     { img: "17-b4.png", alt: "4. Girdiler Hakkında Bilgi Toplama. Aracı belirle, bul, doğrula, kaydet." },
-    { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim." },
+    { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim.", b: "b" },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-ornek-iddia.png", alt: "ÖNCE BEN GÖSTEREYİM. Örnek iddia. İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle öğrenir. Doğru mu, yanlış mı? Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın.", b: "b" },
-    { img: "22-iddia-1.png", alt: "SINIFÇA ARAŞTIRALIM. Doğru mu, yanlış mı? İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Konunun adıyla arayın: iddiayı olduğu gibi yazmayın, konunun adını ve nedir yazın. 2. İki site açın: iki farklı site, kimin yazdığı belli. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararı ve iki sitenin adını yazın.", b: "ç" },
-    { img: "23-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "c" },
-    { img: "24-arastirmaci.png", alt: "YARIŞMADAN SONRA. Araştırmacı görevi. 1. Arama motorunu aç. Yeni sekmede. 2. Konuyla ilgili ara. Konunun adıyla: … nedir? 3. Uygun site bul. Reklamı ve sosyal medyayı atla. 4. Kontrol et. Güncel mi, güvenilir mi? 5. Kaydet. Bilgiyi ve sitenin adını yaz. Her bilgisayara rastgele bir konu düşer. Görev, yarışma bitince puanının altında çıkar.", b: "ç", end: true }
+    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "ç", end: true }
     // DESTE-BITIR
   ],
 

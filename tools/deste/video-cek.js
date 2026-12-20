@@ -44,8 +44,10 @@ var bekle = function (ms) { return new Promise(function (r) { setTimeout(r, ms);
   ws.close(); ch.kill();
   if (dene) return console.log("Kareler: " + kareDir);
   var kare = path.join(kareDir, "k%05d.jpg"), mp4 = path.join(cikti, ad + ".mp4"), webm = path.join(cikti, ad + ".webm");
-  cp.execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", kare, "-i", ses, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", mp4], { stdio: "inherit" });
-  cp.execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", kare, "-i", ses, "-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-row-mt", "1", "-c:a", "libopus", "-b:a", "64k", "-shortest", webm], { stdio: "inherit" });
+  // Kareler JPEG: renk aralığı "tam" (pc) gelir. Chrome tam aralıklı VP9'u çözemiyor (video görünür ama oynamaz), bu yüzden iki çıktı da TV aralığına çevrilir.
+  var ARALIK = "scale=in_range=pc:out_range=tv,format=yuv420p";
+  cp.execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", kare, "-i", ses, "-vf", ARALIK, "-color_range", "tv", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", mp4], { stdio: "inherit" });
+  cp.execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", kare, "-i", ses, "-vf", ARALIK, "-color_range", "tv", "-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-row-mt", "1", "-c:a", "libopus", "-b:a", "64k", "-shortest", webm], { stdio: "inherit" });
   cp.execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(kareDir, "k" + String(Math.round(4 * FPS)).padStart(5, "0") + ".jpg"), "-q:v", "4", path.join(cikti, "video-kapak.jpg")]);
   console.log("Hazır: " + mp4 + " (" + Math.round(fs.statSync(mp4).size / 1024) + " KB), " + webm + " (" + Math.round(fs.statSync(webm).size / 1024) + " KB)");
 })().catch(function (e) { console.error(e); ch.kill(); process.exit(1); });
