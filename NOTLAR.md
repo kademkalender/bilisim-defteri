@@ -36,6 +36,7 @@ Kayıt şablonu:
 
 - Grup yarışması kaldırıldı (Efe: "sınıfta zor olur", "kahoot tarzı bir şey"). Yerine puanlı bilgi yarışması: yeni uygulama türü `puanli` (assets/puanli.js, katalogda "Puanlı bilgi yarışması", test tools/puanli.test.js). Her öğrenci adını yazar, 10 soru, her soru 1 dk, 4 şık; doğru cevap 500 + kalan süreye göre en çok 500 puan; sonda puan ve doğru sayısı, öğretmen dolaşıp bakar. `doldur` türü silindi.
 - Ortak liderlik tablosu ve öğretmenin kodla başlatması konuşuldu: internetsiz sitede bilgisayarlar birbirini göremediği için ortak tablo olmaz; Efe kodsuz, kendi hızında yarışmayı seçti.
+- "İyi girdi" kavramı her yerde "Doğru ve güvenilir girdi" oldu (Efe): 3, 10, 13 ve 15. slaytlar, ders akışı, deftere yaz, Word plan.
 - Yarışma soruları yenilendi (Efe: "kazanımla ilgili olmalıydı"): 10 soru BTY.6.5.1 a-ç süreç bileşenlerine göre (araç belirleme 2, bulma 3, doğrulama 3, kaydetme 2), hepsi yapay zekâ girdileri bağlamında. Doğru şıklar A-D arasında dağıtıldı.
 - İddialar artık sınıfça araştırılıyor: 21. slayt örnek iddia (öğretmen gösterir), 22. slayt akıllı saat iddiası (sınıfça, tahtada), 23. slayt bilgi yarışması kuralları. Ders akışı, tahta etkinliği, Word plan buna göre güncellendi.
 **Kararlar**

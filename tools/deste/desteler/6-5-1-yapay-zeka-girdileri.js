@@ -1,5 +1,5 @@
 /* 6. sınıf 14. hafta · BTY.6.5.1 Yapay zekâ girdileri hakkında bilgi toplayabilme (a, b, c, ç)
-   1. ders: yapay zekâ neyle öğrenir (girdi, girdi türleri, iyi girdi, doğru bilgi / yanlış bilgi / kişisel görüş)
+   1. ders: yapay zekâ neyle öğrenir (girdi, girdi türleri, doğru ve güvenilir girdi, doğru bilgi / yanlış bilgi / kişisel görüş)
    2. ders: girdiler hakkında bilgi toplama (aracı belirle, bul, doğrula, kaydet) ve ikili araştırma */
 (function () {
   var CUMLE = [
@@ -76,7 +76,7 @@
         '<div style="font-family:Fredoka;font-weight:600;font-size:28px;color:' + t[1] + '">' + t[0] + "</div></div>";
     }).join("") + "</div>";
 
-  // İyi girdi sorusu: kardeş senin hesabından hep çocuk şarkısı dinlerse öneriler ne olur?
+  // Doğru ve güvenilir girdi sorusu: kardeş senin hesabından hep çocuk şarkısı dinlerse öneriler ne olur?
   var sarki = function (renk, ic) {
     return '<div style="display:flex;align-items:center;gap:14px;background:#F1F6F9;border-radius:14px;padding:10px 14px"><div style="width:54px;height:54px;border-radius:12px;background:' + renk + ';display:flex;align-items:center;justify-content:center">' + ic + '</div>' +
       '<div style="flex:1"><div style="font-weight:800;font-size:22px;color:#1B2440">Çocuk şarkısı</div><div style="height:8px;width:60%;border-radius:4px;background:#C9D1DC;margin-top:6px"></div></div>' +
@@ -104,7 +104,7 @@
     ], not: "Telefon seni tanıyabilmek için önce bir şeyler öğrenmiş olmalı. Neyle öğrendi?" },
     { tip: "kartlar", ad: "hedef", ust: "Bu derste", baslik: "Neler öğreneceğiz?", kolon: 3, kartlar: [
       { ill: "yapayzeka", b: "Girdi nedir?", p: "Yapay zekâ neyle öğrenir?", renk: "blue" },
-      { ill: "tamam", b: "İyi girdi", p: "Doğru bilgi, yanlış bilgi, kişisel görüş", renk: "green" },
+      { ill: "tamam", b: "Doğru ve güvenilir girdi", p: "Doğru bilgi, yanlış bilgi, kişisel görüş", renk: "green" },
       { ill: "arama", b: "Bilgi toplama", p: "Aracı belirle, bul, doğrula, kaydet", renk: "purple" }
     ] },
     { tip: "bolum", ad: "b1", no: 1, renk: "blue", baslik: "Yapay Zekâ Neyle Öğrenir?", alt: "Girdi, öğrenme, model, çıktı", ill: "robot" },
@@ -127,7 +127,7 @@
       { ill: "saat", b: "Sensör verisi", p: "Akıllı saatin hareket sensörü", renk: "green" }
     ] },
     { tip: "serbest", ad: "hangi-tur", ust: "Söz sende", baslik: "Hangi girdi türü?", html: hangiTur, altEk: "A. Sesli asistana \"Yarın hava nasıl?\" demek. B. Son 10 yılın yağış miktarları. C. Çeviri uygulamasına bir cümle yazmak. D. Akıllı saatin attığın adımları sayması. E. Telefonun kilidini yüzünle açmak. Girdi türleri: 1 metin, 2 görsel, 3 ses, 4 sayısal veri, 5 sensör verisi" },
-    { tip: "bolum", ad: "b2", no: 2, renk: "green", baslik: "İyi Girdi", alt: "Çok veri yetmez, doğru veri gerekir", ill: "tamam" },
+    { tip: "bolum", ad: "b2", no: 2, renk: "green", baslik: "Doğru ve Güvenilir Girdi", alt: "Çok veri yetmez, doğru veri gerekir", ill: "tamam" },
     { tip: "karsi", ad: "miktar", ust: "Veri miktarı", baslik: "Bitkileri tanıyan bir yapay zekâ",
       sol: { renk: "coral", ill: "yanlis", b: "100 bitki resmi", maddeler: ["Az sayıda örnek", "Bitkileri sık sık karıştırır"] },
       sag: { renk: "green", ill: "tamam", b: "500.000 doğru etiketli resim", maddeler: ["Çok sayıda ve çeşitli örnek", "Bitkileri daha doğru tanır"] },
@@ -135,10 +135,10 @@
     { tip: "serbest", ad: "oneri", ust: "Söz sende", baslik: "Senin hesabın, kardeşinin şarkıları", html: oneri, altEk: "Küçük kardeşin bir hafta boyunca senin hesabından hep çocuk şarkıları dinledi. Müzik uygulaması, sana şarkı önermek için dinlenenleri girdi olarak kullanır. Uygulama şimdi sana hangi şarkıları önerir? Neden? Tablette bu hafta dinlenenler: dört çocuk şarkısı" },
     { tip: "karsi", ad: "cop", ust: "Çöp girerse çöp çıkar", baslik: "Girdi nasılsa sonuç da öyle olur",
       sol: { renk: "coral", ill: "yanlis", b: "Hatalı girdi", maddeler: ["Yanlış etiket", "Eski bilgi", "Konuyla ilgisiz veri", "Sonuç: yanlış cevap"] },
-      sag: { renk: "green", ill: "tamam", b: "İyi girdi", maddeler: ["Doğru etiket", "Güncel bilgi", "Çeşitli ve güvenilir kaynaklar", "Sonuç: doğru cevap"] },
+      sag: { renk: "green", ill: "tamam", b: "Doğru ve güvenilir girdi", maddeler: ["Doğru etiket", "Güncel bilgi", "Çeşitli ve güvenilir kaynaklar", "Sonuç: doğru cevap"] },
       not: "Çok veri vermek tek başına yetmez. Veriler doğru, güncel ve konuya uygun olmalı." },
     { tip: "bolum", ad: "b3", no: 3, renk: "purple", baslik: "Girdi Avcıları", alt: "Doğru bilgi mi, yanlış bilgi mi, kişisel görüş mü?", ill: "buyutec" },
-    { tip: "kartlar", ad: "bilgi-turleri", ust: "Her bilgi iyi bir girdi midir?", baslik: "Üç tür ifade", kolon: 3, kartlar: [
+    { tip: "kartlar", ad: "bilgi-turleri", ust: "Her bilgi doğru ve güvenilir bir girdi midir?", baslik: "Üç tür ifade", kolon: 3, kartlar: [
       { ill: "tamam", b: "Doğru bilgi", p: "Güvenilir kaynaklarda yer alır, kanıtlanabilir", renk: "green" },
       { ill: "yanlis", b: "Yanlış bilgi", p: "Bilimsel olarak hatalı ya da yanıltıcıdır", renk: "coral" },
       { ill: "dusunce", b: "Kişisel görüş", p: "Bir kişinin beğenisine ve düşüncesine dayanır", renk: "purple" }
