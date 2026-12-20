@@ -2,8 +2,8 @@
    Süreç bileşenleri: a) bilgiye ulaşmak için kullanacağı araçları belirler  b) araçları kullanarak bilgileri bulur
    c) ulaşılan bilgileri doğrular  ç) ulaşılan bilgileri kaydeder
    1. ders: girdi kavramı, girdi türleri, iyi girdi, doğru bilgi / yanlış bilgi / kişisel görüş (tüm sınıfla, parmak kaldırarak).
-   2. ders: dört adımda bilgi toplama; öğretmen çeviri uygulamasıyla gösterir, sesli asistan sınıfça yapılır,
-   ikililer kendi seçtikleri uygulamanın girdilerini gerçek bir arama motorunda arar, iki kaynakla doğrular ve sitedeki tabloya kaydeder.
+   2. ders: dört adımda bilgi toplama; "Doğru mu, yanlış mı? Kanıtla!" yarışması: öğretmen bir iddiayı tahtada gösterir,
+   3-4 kişilik gruplar (rol yok, grup başına iki bilgisayar) iki iddiayı gerçek bir arama motorunda araştırır, iki kaynakla kanıtlar ve sitedeki tabloya kaydeder.
    Hiçbir araç üyelik istemez. */
 BD.lesson({
   id: "6-5-1-yapay-zeka-girdileri",
@@ -15,64 +15,58 @@ BD.lesson({
   yakinda: true,
   testYok: true,
 
-  // Etkinlik: araştırma tablosu. Arama gerçek bir arama motorunda (tarayıcının başka sekmesinde) yapılır, bulunanlar buraya yazılır.
-  uygulama: { tur: "tablo", dosya: "yapay-zeka-girdileri.ods", sutun: 6, satir: 6,
-    aciklama: "Bir yapay zekâ uygulaması seçin, girdilerini gerçek bir arama motorunda araştırın, iki kaynakla doğrulayın ve bu tabloya kaydedin. Arama için tarayıcıda yeni bir sekme açın.",
-    not: "Seçebileceğiniz uygulamalar: yüz tanıma, akıllı saat, öneri sistemi. Çeviri uygulamasını ve sesli asistanı sınıfça inceledik.",
-    veri: { A1: "Uygulama", B1: "Girdi türü", C1: "Örnek girdi", D1: "Kaynak 1", E1: "Kaynak 2", F1: "Bilgiler uyuşuyor mu?",
-      A2: "Çeviri uygulaması", B2: "Metin", C2: "Türkçe cümleler ve İngilizce karşılıkları", D2: "Bir e-ansiklopedi", E2: "Resmî bir bilim sitesi", F2: "Evet",
-      A3: "Sesli asistan" },
+  // Etkinlik: yarışmanın kayıt tablosu. Arama gerçek bir arama motorunda (tarayıcının başka sekmesinde) yapılır, kanıtlar buraya yazılır.
+  uygulama: { tur: "tablo", dosya: "dogru-mu-yanlis-mi.ods", sutun: 5, satir: 4,
+    aciklama: "Doğru mu, yanlış mı? Kanıtla! Grubunuzla iki iddiayı gerçek bir arama motorunda araştırın. Her iddia için kararınızı ve iki kaynağınızı bu tabloya yazın. Arama için tarayıcıda yeni bir sekme açın.",
+    not: "2. satır öğretmenin tahtada çözdüğü örnektir. Siz 3. ve 4. satırları doldurun.",
+    veri: { A1: "İddia", B1: "Doğru mu, yanlış mı?", C1: "Kaynak 1", D1: "Kaynak 2", E1: "İki kaynak aynı şeyi söylüyor mu?",
+      A2: "Sesli asistanlar bizi anlamak için kamerayı kullanır.", B2: "Yanlış: sesimizi mikrofonla alır", C2: "Bir e-ansiklopedi", D2: "Resmî bir bilim sitesi", E2: "Evet",
+      A3: "Akıllı saatler attığın adımları kamerayla sayar.", A4: "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle eğitilir." },
     gorevler: [
-      { metin: "Sınıfça bulduğunuz sesli asistan bilgilerini 3. satıra yazın: B3, C3, D3, E3 ve F3.", ipucu: "Sesli asistanın girdisi ses: mikrofonla kaydedilen konuşmalar. Kaynak sütunlarına tahtada birlikte açtığınız iki sitenin adını yazın.", sart: { tip: "dolu", alan: "B3:F3" }, cozum: [{ yaz: { B3: "Ses", C3: "Söylenen komutlar ve sorular", D3: "Bir e-ansiklopedi", E3: "Resmî bir bilim sitesi", F3: "Evet" } }] },
-      { metin: "1. Aracı belirleyin: A4'e araştıracağınız uygulamayı yazın.", ipucu: "Yüz tanıma, akıllı saat ya da öneri sisteminden birini seçin ve A4'e yazın.", sart: { tip: "dolu", alan: "A4" }, cozum: [{ yaz: { A4: "Yüz tanıma" } }] },
-      { metin: "2. Bilgiyi bulun: arama motorunda arayın. Uygulamanın girdi türünü B4'e, örnek bir girdiyi C4'e yazın.", ipucu: "Tarayıcıda yeni sekme açın. Örnek aramalar: \"yüz tanıma nasıl çalışır\", \"akıllı saat sensörleri\", \"öneri sistemi nasıl çalışır\". Sponsorlu sonuçları atlayın.", sart: { tip: "dolu", alan: "B4:C4" }, cozum: [{ yaz: { B4: "Görsel", C4: "Yüz fotoğrafları" } }] },
-      { metin: "Bilgiyi bulduğunuz sitenin adını D4'e yazın.", ipucu: "Sitenin adı sayfanın üstünde ya da adres çubuğunda yazar. Kimin yazdığı belli olan bir site seçin.", sart: { tip: "dolu", alan: "D4" }, cozum: [{ yaz: { D4: "Bir e-ansiklopedi" } }] },
-      { metin: "3. Doğrulayın: aynı bilgiyi ikinci bir güvenilir kaynakta arayın. Sitenin adını E4'e yazın.", ipucu: "Farklı bir site seçin: e-ansiklopedi, resmî bir kurumun ya da üniversitenin sitesi. Sohbet aracının cevabı kaynak sayılmaz.", sart: { tip: "dolu", alan: "E4" }, cozum: [{ yaz: { E4: "Resmî bir bilim sitesi" } }] },
-      { metin: "İki kaynaktaki bilgiler uyuşuyor mu? F4'e Evet ya da Hayır yazın.", ipucu: "İki kaynak aynı girdi türünü söylüyorsa Evet yazın. Farklı şeyler söylüyorsa Hayır yazın ve üçüncü bir kaynağa bakın.", sart: { tip: "dolu", alan: "F4" }, cozum: [{ yaz: { F4: "Evet" } }] },
-      { metin: "4. Kaydedin: başlıkları kalın yapın. A1'den F1'e kadar seçip Kalın'a tıklayın.", ipucu: "A1'e tıklayın, Shift'e basılıyken F1'e tıklayın. Sonra araç çubuğunda Kalın'a tıklayın.", sart: { tip: "kalin", alan: "A1:F1" }, cozum: [{ sec: "A1:F1", kalin: "A1:F1" }] }
+      { metin: "1. iddiayı araştırın: \"Akıllı saatler attığın adımları kamerayla sayar.\" Kararınızı B3'e, iki kaynağın adını C3 ve D3'e, kaynaklar aynı şeyi söylüyor mu E3'e yazın.", ipucu: "Örnek arama: akıllı saat adım nasıl sayar. Sponsorlu sonuçları atlayın. Kimin yazdığı belli olan iki farklı site açın. Yanlışsa doğrusunu da yazın: saat neyle sayıyor?", sart: { tip: "dolu", alan: "B3:E3" }, cozum: [{ yaz: { B3: "Yanlış: hareket sensörüyle sayar", C3: "Bir e-ansiklopedi", D3: "Bir teknoloji sitesi", E3: "Evet" } }] },
+      { metin: "2. iddiayı araştırın: \"Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle eğitilir.\" Kararınızı B4'e, iki kaynağın adını C4 ve D4'e, kaynaklar aynı şeyi söylüyor mu E4'e yazın.", ipucu: "Örnek arama: çeviri uygulaması nasıl öğrenir. İki farklı site açın; ikisi de aynı şeyi söylüyor mu, karşılaştırın.", sart: { tip: "dolu", alan: "B4:E4" }, cozum: [{ yaz: { B4: "Doğru", C4: "Bir e-ansiklopedi", D4: "Bir üniversite sitesi", E4: "Evet" } }] }
     ] },
 
   activities: {
     lab: {
-      title: "Bir yapay zekâ uygulamasının girdilerini araştırıyoruz", b: ["a", "b", "c", "ç"],
-      goal: "İkili olarak bir yapay zekâ uygulaması seçin. Girdilerini arama motorunda bulun, ikinci bir kaynakla doğrulayın ve tabloya kaydedin.",
-      needs: ["Her iki öğrenciye internete bağlı bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "Üyelik gerekmez"],
+      title: "Doğru mu, yanlış mı? Kanıtla!", b: ["a", "b", "c", "ç"],
+      goal: "Grubunuzla iki iddiayı gerçek bir arama motorunda araştırın. İddia doğru mu, yanlış mı? İki güvenilir kaynakla kanıtlayın ve tabloya kaydedin.",
+      needs: ["3-4 kişilik gruba iki internete bağlı bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "Üyelik gerekmez"],
       steps: [
-        "Etkinlik bölümündeki tabloyu açık tutun.",
-        { t: "Tarayıcıda yeni bir sekme açın ve bir arama motoruna gidin.", pardus: "Firefox'ta Ctrl+T ile yeni sekme açın. Adres çubuğuna bir arama motorunun adresini yazın.", windows: "Chrome'da ya da Edge'de Ctrl+T ile yeni sekme açın. Adres çubuğuna bir arama motorunun adresini yazın." },
-        "Uygulamanızı seçin: yüz tanıma, akıllı saat ya da öneri sistemi.",
-        "Arayın: \"yüz tanıma nasıl çalışır\", \"akıllı saat sensörleri\" ya da \"öneri sistemi nasıl çalışır\".",
-        "Sponsorlu sonuçları atlayın. Kimin yazdığı belli olan bir sayfa açın, uygulamanın hangi girdileri kullandığını bulun.",
-        "Aynı bilgiyi ikinci bir güvenilir sitede arayın. İki kaynak aynı şeyi söylüyor mu?",
-        "Bulduklarınızı Etkinlik bölümündeki tabloya yazın.",
-        { t: "Erken bitirdiyseniz ikinci bir uygulamayı 5. satıra ekleyin.", pardus: "Sekmeler arasında Ctrl+Tab ile geçebilirsiniz.", windows: "Sekmeler arasında Ctrl+Tab ile geçebilirsiniz." }
+        "Bir bilgisayarda Etkinlik bölümündeki tabloyu açık tutun.",
+        { t: "İki bilgisayarda da tarayıcıda yeni bir sekme açın ve bir arama motoruna gidin.", pardus: "Firefox'ta Ctrl+T ile yeni sekme açın. Adres çubuğuna bir arama motorunun adresini yazın.", windows: "Chrome'da ya da Edge'de Ctrl+T ile yeni sekme açın. Adres çubuğuna bir arama motorunun adresini yazın." },
+        "Öğretmen iddiayı tahtada açınca arayın. Örnek: \"akıllı saat adım nasıl sayar\".",
+        "Sponsorlu sonuçları atlayın. İki bilgisayarda iki farklı site açın: kimin yazdığı belli olsun.",
+        "İki ekranı yan yana koyun: iki site aynı şeyi söylüyor mu? İddia doğru mu, yanlış mı? Grupça karar verin.",
+        "Kararınızı ve iki sitenin adını tabloya yazın. İddia yanlışsa doğrusunu da yazın.",
+        "Süre bitince öğretmen sorar: grubunuz kararını ve kaynaklarını söyler."
       ]
     },
     tahta: {
-      title: "Girdileri tahtada birlikte araştırıyoruz", b: ["a", "b", "c", "ç"],
-      goal: "Sınıfça bir yapay zekâ uygulamasının girdilerini bul, iki kaynakla doğrula ve tabloya yaz.",
+      title: "Doğru mu, yanlış mı? Sınıfça kanıtlıyoruz", b: ["a", "b", "c", "ç"],
+      goal: "Sınıfça iki iddiayı araştır, iki kaynakla kanıtla ve tabloya yaz.",
       needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet bağlantısı"],
       steps: [
         "Öğretmen tahtada Etkinlik bölümündeki tabloyu ve yeni bir sekmede arama motorunu açar.",
-        "Sınıf parmak kaldırarak bir uygulama seçer: yüz tanıma, akıllı saat ya da öneri sistemi.",
+        "Öğretmen iddiayı okur. Sınıf tahmin eder: doğru mu, yanlış mı? Parmak kaldırarak oylanır.",
         "Bir öğrenci arama kelimelerini söyler, öğretmen yazar. Sınıf açılacak sonucu seçer ve nedenini söyler.",
-        "Bulunan bilgi ikinci bir sitede kontrol edilir. Sınıf \"Bilgiler uyuşuyor mu?\" sorusuna parmak kaldırarak cevap verir.",
-        "Öğretmen bulunanları tabloya yazar."
+        "İkinci bir site açılır. Sınıf karşılaştırır: iki site aynı şeyi söylüyor mu?",
+        "Öğretmen kararı ve iki kaynağı tabloya yazar. Tahmin doğru çıktı mı, konuşulur."
       ]
     },
     kagit: {
       title: "Yapay zekâ girdileri çalışma kâğıdı", b: ["a", "c", "ç"],
-      goal: "Girdi türlerini ayırt et, bilgileri sınıflandır ve bir araştırma planı yaz.",
+      goal: "Girdi türlerini ayırt et, bilgileri sınıflandır ve bir iddiayı kanıtlama planı yaz.",
       needs: ["Yazdırılmış çalışma kâğıdı", "Kalem"],
       steps: [
         "Birinci bölümde her örneğin girdi türünü yaz.",
         "İkinci bölümde her cümlenin doğru bilgi mi, yanlış bilgi mi, kişisel görüş mü olduğunu yaz.",
-        "Üçüncü bölümde bir uygulama seç; bilgiyi hangi araçla arayacağını ve nasıl doğrulayacağını yaz."
+        "Üçüncü bölümde iddiayı nasıl kanıtlayacağını planla: hangi araç, ne arayacaksın, nasıl doğrulayacaksın?"
       ],
       sheet: [
         { h: "1. Hangi girdi türü? (metin, görsel, ses, sayısal veri, sensör verisi)", type: "table", head: ["Örnek", "Girdi türü"], rows: [["Çeviri uygulamasına bir cümle yazmak", ""], ["Telefonun kilidini yüzünle açmak", ""], ["Sesli asistana \"Yarın hava nasıl?\" demek", ""], ["Akıllı saatin attığın adımları sayması", ""], ["Son 10 yılın yağış miktarları", ""]] },
         { h: "2. Doğru bilgi mi, yanlış bilgi mi, kişisel görüş mü?", type: "table", head: ["Cümle", "Türü"], rows: [["Kaktüsler çöl iklimine uyum sağlar.", ""], ["Mantarlar bir bitki türüdür.", ""], ["En güzel mevsim ilkbahardır.", ""], ["Bitkiler besin üretmek için güneş ışığına ihtiyaç duyar.", ""], ["Örümcekler birer böcektir.", ""], ["Ayçiçeği en sevdiğim çiçektir.", ""]] },
-        { h: "3. Araştırma planım", type: "table", head: ["Soru", "Cevabım"], rows: [["Hangi uygulamayı araştıracağım?", ""], ["Bilgiyi hangi araçla arayacağım?", ""], ["Arama kutusuna ne yazacağım?", ""], ["Bilgiyi nasıl doğrulayacağım?", ""], ["Bulduklarımı nereye kaydedeceğim?", ""]] }
+        { h: "3. Bu iddiayı nasıl kanıtlarım? \"Akıllı saatler attığın adımları kamerayla sayar.\"", type: "table", head: ["Soru", "Cevabım"], rows: [["Bilgiyi hangi araçla arayacağım?", ""], ["Arama kutusuna ne yazacağım?", ""], ["Bilgiyi nasıl doğrulayacağım?", ""], ["Bulduklarımı nasıl kaydedeceğim?", ""]] }
       ]
     }
   },
@@ -86,9 +80,11 @@ BD.lesson({
     { m: 3, h: "Kapanış", d: "\"Yapay zekâya hangi girdileri vermeliyiz?\" sorusuyla özet." },
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
-    { m: 6, h: "Öğretmen gösterir", d: "Uygulamalar ve girdi türleri (21. slayt). Öğretmen tahtada çeviri uygulamasının girdilerini arar, bir kaynak açar ve sesli düşünür: kim yazmış, ne zaman, reklam mı? İkinci kaynakla karşılaştırır, tabloya yazar (22. slayt). Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
-    { m: 5, h: "Birlikte yapalım", d: "Sesli asistan sınıfça: hangi araç, hangi arama kelimeleri, bu kaynak güvenilir mi? Öğrenciler parmak kaldırarak cevaplar, öğretmen tabloya yazar." },
-    { m: 17, h: "İkili araştırma", d: "İkililer yüz tanıma, akıllı saat ya da öneri sisteminden birini seçer; Etkinlik bölümündeki tabloyu doldurur. 5. dakikada kısa ara: birkaç ikilinin ilk satırına bakılır." },
+    { m: 6, h: "Öğretmen gösterir", d: "Yarışma kuralları (21. slayt). Öğretmen tahtada \"Sesli asistanlar bizi anlamak için kamerayı kullanır.\" iddiasını arar ve sesli düşünür: ilk sonuç reklam mı, bu siteyi kim yazmış, ikinci kaynak ne diyor? Kararı ve iki kaynağı tablonun 2. satırına yazar (22. slayt). Sık hatalar: ilk sonuca güvenmek, reklamı kaynak sanmak, tek kaynakla yetinmek." },
+    { m: 2, h: "Gruplar", d: "Sınıf 3-4 kişilik gruplara ayrılır, her gruba iki bilgisayar. Rol yok: herkes arar, herkes karar verir." },
+    { m: 8, h: "1. iddia", d: "\"Akıllı saatler attığın adımları kamerayla sayar.\" (23. slayt). 6 dakika araştırma ve kayıt, 2 dakika sınıfça açıklama: birkaç grup kararını ve kaynaklarını söyler, iki grubun sitesi tahtaya yansıtılıp karşılaştırılır. Cevap: yanlış; akıllı saat adımları hareket sensörüyle (ivmeölçer) sayar." },
+    { m: 8, h: "2. iddia", d: "\"Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle eğitilir.\" (24. slayt). Aynı akış. Cevap: doğru; çeviri uygulamaları iki dilde yazılmış çok sayıda metinle eğitilir. Puan: doğru karar 1, iki kaynak aynı şeyi söylüyorsa +1, kaynağın kimin olduğunu söyleyebilirse +1. Hız puanı yok." },
+    { m: 2, h: "Puanlar", d: "Puanlar söylenir. Kapanış sorusu: \"İki kaynak bize tek kaynağın söyleyemeyeceği neyi söyledi?\"" },
     { m: 5, h: "Değerlendirme", d: "Sunum sonundaki 4 soru: öğrenciler cevabı parmakla (1-2-3-4) gösterir, sonra doğru şık açılır." },
     { m: 3, h: "Öz değerlendirme", d: "Öz değerlendirme slaytıyla kapanış. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
@@ -96,7 +92,7 @@ BD.lesson({
     tool: "Gözlem ve öz değerlendirme",
     items: [
       "Yapay zekâ girdileri hakkında bilgi aramak için arama motoru, e-ansiklopedi ve resmî siteler gibi uygun araçları belirler. (a)",
-      "Seçtiği araçla bir yapay zekâ uygulamasının girdi türünü ve örnek girdisini bulur. (b)",
+      "Seçtiği araçla bir yapay zekâ uygulamasının girdileri hakkındaki bir iddiayla ilgili bilgiyi bulur. (b)",
       "Bulduğu bilgiyi ikinci bir güvenilir kaynakla karşılaştırarak doğrular. (c)",
       "Bulduğu bilgileri tabloya düzenli biçimde kaydeder. (ç)"
     ]
@@ -104,8 +100,8 @@ BD.lesson({
   teacherNotes: [
     "Laboratuvarda güvenli arama (SafeSearch) ayarının açık olduğunu kontrol edin.",
     "Öğrenciler yapay zekâ sohbet aracı kullanmaz; çoğu üyelik ister. Sohbet aracının cevabının da doğrulanması gerektiği yalnızca konuşulur.",
-    "Tablo tarayıcıda o bilgisayara kaydedilir. Ders sonunda birkaç ikilinin tablosunu tahtaya yansıtabilirsiniz.",
-    "\"Bilgiler uyuşuyor mu?\" sütununa Hayır yazan ikililerle iki kaynağın neden farklı olabileceğini konuşun: tarih, yazar, konunun farklı yanı.",
+    "Tablo tarayıcıda o bilgisayara kaydedilir. Her grup tabloyu bir bilgisayarda açık tutar, diğer bilgisayarda ikinci kaynağı açar.",
+    "Yarışmada hız puanı vermeyin: hız, ilk sonucu ya da reklamı alıp geçmeyi ödüllendirir. \"İki kaynak aynı şeyi söylüyor mu?\" sorusuna Hayır diyen gruplarla iki kaynağın neden farklı olabileceğini konuşun: tarih, yazar, konunun farklı yanı.",
     "7. slayttaki video (71 sn) seslidir: akıllı tahtanın hoparlörünü önceden açın. Video, tanım ve akış slaytlarında anlatılanları kedi örneğiyle toplar; sonra \"Videoda girdi neydi, çıktı neydi?\" diye sorun.",
     "Bu derste Mini test yok. Ölçme sunum sonundaki 4 soru ve öz değerlendirme slaytıyla yapılır."
   ],
@@ -135,14 +131,16 @@ BD.lesson({
     { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim." },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-uygulamalar.png", alt: "ARAŞTIRMA. Hangi uygulama, hangi girdi? Çeviri uygulaması. Metin. Sesli asistan. Ses. Yüz tanıma. Görsel. Akıllı saat. Sensör ve sayısal veri. Öneri sistemi. İzlediğin ve beğendiğin içerikler. 1. derste öğrendiğimiz girdi türleri bu uygulamalarda karşımıza çıkıyor.", b: "b" },
-    { img: "22-kaydet.png", alt: "4. KAYDET. Bulduklarımızı düzenli bir şekilde kaydedelim. Tablonun sütunları: Uygulama, Girdi türü, Örnek girdi, Kaynak 1, Kaynak 2, Bilgiler uyuşuyor mu? Örnek satır: Çeviri uygulaması, Metin, Türkçe cümleler ve İngilizce karşılıkları, Bir e-ansiklopedi, Resmî bir bilim sitesi, Evet. İkinci satır sesli asistan için sınıfça doldurulacak. Üçüncü satır sizin uygulamanız. Çeviri uygulamasını birlikte inceledik, sesli asistanı sınıfça dolduracağız. Sonra sıra sizin uygulamanızda.", b: "ç" },
-    { img: "23-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
+    { img: "21-yarisma.png", alt: "GRUP YARIŞMASI. Doğru mu, yanlış mı? Kanıtla! Grubunuzla. 3-4 kişi, iki bilgisayar. Arayın. İddiayı arama motorunda araştırın. Karşılaştırın. İki farklı site aynı şeyi söylüyor mu? Kaydedin. Kararınızı ve iki sitenin adını yazın. Puan: doğru karar 1 · iki kaynak aynı şeyi söylüyor 1 · sitenin kimin olduğunu söyleyebilmek 1. Hız puanı yok.", b: "ç" },
+    { img: "22-ornek-iddia.png", alt: "ÖNCE BEN GÖSTEREYİM. Örnek iddia. İddia: Sesli asistanlar bizi anlamak için kamerayı kullanır. Doğru mu, yanlış mı? Kanıtla: 1. Ara: arama motorunda arayın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "b" },
+    { img: "23-iddia-1.png", alt: "GRUP YARIŞMASI · 1. İDDİA. Doğru mu, yanlış mı? İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Ara: arama motorunda arayın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "c" },
+    { img: "24-iddia-2.png", alt: "GRUP YARIŞMASI · 2. İDDİA. Doğru mu, yanlış mı? İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle eğitilir. Kanıtla: 1. Ara: arama motorunda arayın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın.", b: "c" },
+    { img: "25-degerlendirme.png", alt: "DERSİN SONU. Değerlendirme. 4 soru: her bölümden bir soru." },
     {soru: {ust: "SORU 1 / 4",opts: ["Görsel","Ses","Sensör verisi","Sayısal veri"],ok: 1,why: "Sesli asistana konuşarak soru sorarız. Mikrofonun kaydettiği ses, yapay zekânın girdisidir."},h: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda yapay zekâya hangi tür girdi verirsin?"},
     {soru: {ust: "SORU 2 / 4",opts: ["Fotoğraf çok olduğu için kedileri doğru tanır","Etiketler önemsiz olduğu için hiçbir şey değişmez","Kedi ile köpeği karıştırabilir, çünkü girdi hatalıdır","Yalnızca köpekleri tanımayı öğrenir"],ok: 2,why: "Çok veri tek başına yetmez. Etiketler yanlışsa yapay zekâ da yanlış öğrenir: çöp girerse çöp çıkar."},h: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor ama yarısının altında \"köpek\" yazıyor. Ne olur?"},
     {soru: {ust: "SORU 3 / 4",opts: ["Bitkiler güneş ışığına ihtiyaç duyar.","Kaktüsler çöl iklimine uyum sağlar.","Mantarlar bir bitki türü değildir.","Lale dünyanın en güzel çiçeğidir."],ok: 3,why: "\"En güzel\" bir beğenidir, kişiden kişiye değişir. Diğer üçü güvenilir kaynaklarda yer alan doğru bilgilerdir."},h: "Hangisi kişisel görüştür?"},
     {soru: {ust: "SORU 4 / 4",opts: ["Aynı bilgiyi ikinci bir güvenilir kaynakta ararım","İlk çıkan sonuca güvenirim","Reklamdaki bilgiyi kullanırım","Bir arkadaşıma sorar, o ne derse kabul ederim"],ok: 0,why: "Bilgiyi doğrulamak için ikinci bir güvenilir kaynakla karşılaştırırız. Bilgiler uyuşmuyorsa üçüncü bir kaynağa bakarız."},h: "Yapay zekâ girdileri hakkında bir sitede bilgi buldun. Bu bilgiyi nasıl doğrularsın?",b: "c"},
-    { img: "28-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Yapay zekânın girdilerle öğrendiğini açıklayabilirim. Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim. Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim. Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim. Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim.", end: true }
+    { img: "30-oz.png", alt: "ÖZ DEĞERLENDİRME. Bugün neler öğrendim? Yapay zekânın girdilerle öğrendiğini açıklayabilirim. Metin, görsel, ses, sayısal veri ve sensör verisine örnek verebilirim. Doğru bilgiyi, yanlış bilgiyi ve kişisel görüşü ayırt edebilirim. Yapay zekâ girdileri hakkında bilgi aramak için uygun aracı seçebilirim. Bulduğum bilgiyi ikinci bir kaynakla doğrulayıp düzenli bir şekilde kaydedebilirim.", end: true }
     // DESTE-BITIR
   ],
 

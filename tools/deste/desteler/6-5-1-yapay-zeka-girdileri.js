@@ -19,12 +19,28 @@
   var avci = '<div style="display:flex;gap:40px;justify-content:center;margin-bottom:22px">' + cip(1, "Doğru bilgi", "#2F7F45") + cip(2, "Yanlış bilgi", "#D94A2B") + cip(3, "Kişisel görüş", "#6448D1") + "</div>" +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">' + CUMLE.map(function (c, i) { return satir(String.fromCharCode(65 + i), c); }).join("") + "</div>";
 
-  var hucre = function (t, bas) { return '<td style="border:2px solid #C9D3E3;padding:14px 16px;font-size:25px;' + (bas ? "background:#1B2440;color:#fff;font-weight:700" : "background:#fff;color:#1B2440") + '">' + t + "</td>"; };
-  var tablo = '<table style="border-collapse:collapse;width:100%;border-radius:18px;overflow:hidden">' +
-    "<tr>" + ["Uygulama", "Girdi türü", "Örnek girdi", "Kaynak 1", "Kaynak 2", "Bilgiler uyuşuyor mu?"].map(function (t) { return hucre(t, true); }).join("") + "</tr>" +
-    "<tr>" + ["Çeviri uygulaması", "Metin", "Türkçe cümleler ve İngilizce karşılıkları", "Bir e-ansiklopedi", "Resmî bir bilim sitesi", "Evet"].map(function (t) { return hucre(t); }).join("") + "</tr>" +
-    "<tr>" + ["Sesli asistan", "?", "?", "?", "?", "?"].map(function (t) { return hucre(t); }).join("") + "</tr>" +
-    "<tr>" + ["Sizin uygulamanız", "", "", "", "", ""].map(function (t) { return hucre(t); }).join("") + "</tr></table>";
+  // "Doğru mu, yanlış mı? Kanıtla!" yarışması: iddia slaytları. Cevaplar öğretmende: örnek yanlış (mikrofon), 1 yanlış (hareket sensörü), 2 doğru.
+  var simge = {
+    asistan: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="34" y="20" width="52" height="84" rx="26" fill="#1B2440"/><circle cx="60" cy="44" r="5" fill="#FFC23D"/><path d="M46 64h28M46 76h28M46 88h28" stroke="#5B6B8C" stroke-width="5" stroke-linecap="round"/><path d="M96 40q10 20 0 40M104 32q16 28 0 56" stroke="#D94A2B" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+    saat: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="42" y="6" width="36" height="108" rx="12" fill="#2F7F45"/><rect x="28" y="30" width="64" height="60" rx="16" fill="#1B2440"/><path d="M44 60h8l5-12l7 24l5-12h8" stroke="#FFC23D" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    ceviri: '<svg viewBox="0 0 120 120" width="150" height="150"><rect x="6" y="14" width="70" height="44" rx="12" fill="#2F6FD6"/><path d="M22 58l-6 14l18-14z" fill="#2F6FD6"/><text x="41" y="43" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" font-family="Nunito">Merhaba</text><rect x="44" y="62" width="70" height="44" rx="12" fill="#6448D1"/><path d="M98 106l6 12l-18-12z" fill="#6448D1"/><text x="79" y="91" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" font-family="Nunito">Hello</text></svg>'
+  };
+  var adim = function (no, b, p, renk) { return '<div style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:18px 22px"><span style="flex:none;width:54px;height:54px;border-radius:50%;background:' + renk + ';color:#fff;font:700 30px Fredoka;display:flex;align-items:center;justify-content:center">' + no + '</span><div><div style="font:600 30px Fredoka;color:#1B2440">' + b + '</div><div style="font-size:24px;color:#4A5672">' + p + "</div></div></div>"; };
+  var secenek = function (t, renk) { return '<span style="flex:1;text-align:center;border:4px solid ' + renk + ";color:" + renk + ';border-radius:999px;padding:12px 0;font:700 34px Fredoka;background:#fff">' + t + "</span>"; };
+  var iddia = function (ic, metin) {
+    return '<div style="display:flex;gap:56px;align-items:center">' +
+      '<div style="flex:1.45;background:#FFF4D6;border-radius:36px;padding:40px 44px">' +
+        '<div style="display:flex;gap:30px;align-items:center"><div style="flex:none;background:#fff;border-radius:50%;width:190px;height:190px;display:flex;align-items:center;justify-content:center">' + simge[ic] + "</div>" +
+        '<div style="font:600 42px/1.25 Fredoka;color:#1B2440">\u201C' + metin + '\u201D</div></div>' +
+        '<div style="display:flex;gap:26px;margin-top:34px">' + secenek("Doğru", "#2F7F45") + secenek("Yanlış", "#D94A2B") + "</div></div>" +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:18px">' +
+        '<div style="font:700 26px Fredoka;letter-spacing:2px;color:#D94A2B">KANITLA</div>' +
+        adim(1, "Ara", "Arama motorunda arayın", "#2F6FD6") +
+        adim(2, "İki site açın", "İki bilgisayarda iki farklı site", "#6448D1") +
+        adim(3, "Karşılaştırın", "İki site aynı şeyi söylüyor mu?", "#2F7F45") +
+        adim(4, "Kaydedin", "Kararınızı ve iki sitenin adını yazın", "#D94A2B") +
+      "</div></div>";
+  };
 
   // "Hangi girdi türü?": durumlar harfle (A-E), cevaplar parmakla (1-5); harf ile parmak sayısı karışmasın. Cevaplar: A3 B4 C1 D5 E2
   var NV = "#1B2440", SK = "#F2C29B";
@@ -147,16 +163,15 @@
       { ill: "takvim", b: "Ne zaman yazılmış?", p: "Bilgi güncel mi?", renk: "purple" },
       { ill: "terazi", b: "Başka kaynak ne diyor?", p: "Aynı bilgiyi ikinci bir güvenilir kaynakta ararız", renk: "green" }
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
-    { tip: "kartlar", ad: "uygulamalar", ust: "Araştırma", baslik: "Hangi uygulama, hangi girdi?", b: "b", kolon: 5, kartlar: [
-      { ill: "dunya", b: "Çeviri uygulaması", p: "Metin", renk: "blue" },
-      { ill: "mikrofon", b: "Sesli asistan", p: "Ses", renk: "coral" },
-      { ill: "kamera", b: "Yüz tanıma", p: "Görsel", renk: "purple" },
-      { ill: "saat", b: "Akıllı saat", p: "Sensör ve sayısal veri", renk: "green" },
-      { ill: "oneri", b: "Öneri sistemi", p: "İzlediğin ve beğendiğin içerikler", renk: "teal" }
-    ], not: "1. derste öğrendiğimiz girdi türleri bu uygulamalarda karşımıza çıkıyor." },
-    { tip: "serbest", ad: "kaydet", ust: "4. Kaydet", baslik: "Bulduklarımızı düzenli bir şekilde kaydedelim", b: "ç", html: tablo,
-      not: "Çeviri uygulamasını birlikte inceledik, sesli asistanı sınıfça dolduracağız. Sonra sıra sizin uygulamanızda.",
-      altEk: "Tablonun sütunları: Uygulama, Girdi türü, Örnek girdi, Kaynak 1, Kaynak 2, Bilgiler uyuşuyor mu? Örnek satır: Çeviri uygulaması, Metin, Türkçe cümleler ve İngilizce karşılıkları, Bir e-ansiklopedi, Resmî bir bilim sitesi, Evet. İkinci satır sesli asistan için sınıfça doldurulacak. Üçüncü satır sizin uygulamanız." },
+    { tip: "kartlar", ad: "yarisma", ust: "Grup yarışması", baslik: "Doğru mu, yanlış mı? Kanıtla!", b: "ç", kolon: 4, kartlar: [
+      { ill: "cocuklar", b: "Grubunuzla", p: "3-4 kişi, iki bilgisayar", renk: "blue" },
+      { ill: "arama", b: "Arayın", p: "İddiayı arama motorunda araştırın", renk: "purple" },
+      { ill: "terazi", b: "Karşılaştırın", p: "İki farklı site aynı şeyi söylüyor mu?", renk: "green" },
+      { ill: "kalem", b: "Kaydedin", p: "Kararınızı ve iki sitenin adını yazın", renk: "coral" }
+    ], not: "Puan: doğru karar 1 · iki kaynak aynı şeyi söylüyor 1 · sitenin kimin olduğunu söyleyebilmek 1. Hız puanı yok." },
+    { tip: "serbest", ad: "ornek-iddia", ust: "Önce ben göstereyim", baslik: "Örnek iddia", b: "b", html: iddia("asistan", "Sesli asistanlar bizi anlamak için kamerayı kullanır."), altEk: "İddia: Sesli asistanlar bizi anlamak için kamerayı kullanır. Doğru mu, yanlış mı? Kanıtla: 1. Ara: arama motorunda arayın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
+    { tip: "serbest", ad: "iddia-1", ust: "Grup yarışması · 1. iddia", baslik: "Doğru mu, yanlış mı?", b: "c", html: iddia("saat", "Akıllı saatler attığın adımları kamerayla sayar."), altEk: "İddia: Akıllı saatler attığın adımları kamerayla sayar. Kanıtla: 1. Ara: arama motorunda arayın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
+    { tip: "serbest", ad: "iddia-2", ust: "Grup yarışması · 2. iddia", baslik: "Doğru mu, yanlış mı?", b: "c", html: iddia("ceviri", "Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle eğitilir."), altEk: "İddia: Çeviri uygulamaları, iki dilde yazılmış çok sayıda metinle eğitilir. Kanıtla: 1. Ara: arama motorunda arayın. 2. İki site açın: iki bilgisayarda iki farklı site. 3. Karşılaştırın: iki site aynı şeyi söylüyor mu? 4. Kaydedin: kararınızı ve iki sitenin adını yazın." },
     { tip: "bolum", ad: "degerlendirme", ust: "Dersin sonu", renk: "navy", baslik: "Değerlendirme", alt: "4 soru: her bölümden bir soru.", ill: "soru" },
     { site: { soru: { ust: "SORU 1 / 4", opts: ["Görsel", "Ses", "Sensör verisi", "Sayısal veri"], ok: 1, why: "Sesli asistana konuşarak soru sorarız. Mikrofonun kaydettiği ses, yapay zekânın girdisidir." }, h: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda yapay zekâya hangi tür girdi verirsin?" } },
     { site: { soru: { ust: "SORU 2 / 4", opts: ["Fotoğraf çok olduğu için kedileri doğru tanır", "Etiketler önemsiz olduğu için hiçbir şey değişmez", "Kedi ile köpeği karıştırabilir, çünkü girdi hatalıdır", "Yalnızca köpekleri tanımayı öğrenir"], ok: 2, why: "Çok veri tek başına yetmez. Etiketler yanlışsa yapay zekâ da yanlış öğrenir: çöp girerse çöp çıkar." }, h: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor ama yarısının altında \"köpek\" yazıyor. Ne olur?" } },

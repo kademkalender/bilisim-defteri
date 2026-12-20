@@ -24,6 +24,8 @@ Kayıt şablonu:
 - "Hangi girdi türü?" slaytı yeniden çizildi (durumlar A-E çizimli, altta 1-5 renkli tür anahtarı); cevap slaytı kaldırıldı, cevapları öğretmen söyler. Sunum 29 slayt
 - "1000 kedi fotoğrafı" slaytı yerine tek sorulu yeni örnek (12. slayt): kardeş senin hesabından hep çocuk şarkısı dinlerse müzik uygulaması ne önerir? Sondaki 2. soru kedi etiketi örneğiyle kaldı (videodaki kedi örneğine bağlanıyor)
 - Girdi avcıları cevap slaytı kaldırıldı (cevaplar ders akışında ve planda); slaytlardan "Parmağınla göster" ifadeleri çıkarıldı. Sunum 28 slayt
+- Kaydet adımı "Bulduklarımı düzenli bir şekilde kaydederim" oldu (Efe: tabloya yazmak şart değil).
+- 2. dersin ikili tablo araştırması kaldırıldı, yerine grup yarışması geldi (Efe'nin kararı; education-agent corroboration skill'iyle değerlendirildi): "Doğru mu, yanlış mı? Kanıtla!". 3-4 kişilik gruplar, rol yok, grup başına iki bilgisayar, gerçek arama motoru. Öğretmen önce örnek iddiayı gösterir (sesli asistan kamera kullanır: yanlış), gruplar iki iddia çözer (akıllı saat adımları kamerayla sayar: yanlış; çeviri uygulamaları iki dilli metinle eğitilir: doğru). Puan kanıta göre, hız puanı yok; her iddiadan sonra sınıfça karşılaştırma. Slaytlar 21-24 (yarisma, ornek-iddia, iddia-1, iddia-2), sunum 30 slayt. Etkinlik tablosu 5 sütun (iddia, karar, kaynak 1, kaynak 2, aynı şeyi söylüyor mu), 2 görev. Akış, tahta etkinliği, çalışma kâğıdının 3. bölümü ve Word plan buna göre güncellendi. Not: daha önceki "grup çalışması yok" kararının bu derste istisnası.
 - Günlük plan Word şablonuyla yazıldı (12. haftanın planı şablon): İndirilenler/BTY.6.5.1_GunlukPlan.docx (repoda değil). Beceriler MEB tymm sayfasından (tema 5, ünite 687)
 
 **Kararlar**
