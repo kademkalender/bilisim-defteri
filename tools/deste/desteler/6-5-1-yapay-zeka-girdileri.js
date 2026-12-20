@@ -35,6 +35,40 @@
     "<tr>" + ["Sesli asistan", "?", "?", "?", "?", "?"].map(function (t) { return hucre(t); }).join("") + "</tr>" +
     "<tr>" + ["Sizin uygulamanız", "", "", "", "", ""].map(function (t) { return hucre(t); }).join("") + "</tr></table>";
 
+  // "Hangi girdi türü?": durumlar harfle (A-E), cevaplar parmakla (1-5); harf ile parmak sayısı karışmasın. Cevaplar: A3 B4 C1 D5 E2
+  var NV = "#1B2440", SK = "#F2C29B";
+  var sv = function (b) { return '<svg viewBox="0 0 200 150" width="220" height="165">' + b + "</svg>"; };
+  var sahne = {
+    ses: sv('<rect x="22" y="20" width="62" height="112" rx="12" fill="' + NV + '"/><rect x="29" y="34" width="48" height="82" rx="6" fill="#DCE8FB"/><rect x="45" y="58" width="16" height="28" rx="8" fill="#D94A2B"/><path d="M39 78a14 14 0 0 0 28 0M53 92v10" stroke="#D94A2B" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M96 60q10 15 0 30M110 50q18 25 0 50" stroke="#D94A2B" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="160" cy="58" r="20" fill="#FFC23D"/><path d="M134 98a18 18 0 0 1 8 -30a22 22 0 0 1 40 6a14 14 0 0 1 2 24z" fill="#fff" stroke="#BFE0F5" stroke-width="5"/>'),
+    sayi: sv('<path d="M40 64a20 20 0 0 1 4 -38a28 28 0 0 1 52 -4a20 20 0 0 1 6 42z" fill="#BFE0F5"/><path d="M52 78l-6 14M72 78l-6 14M92 78l-6 14" stroke="#2F6FD6" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="120" y="20" width="66" height="112" rx="10" fill="#fff" stroke="#C9D1DC" stroke-width="4"/>' + [0, 1, 2, 3, 4].map(function (i) { return '<rect x="130" y="' + (32 + i * 19) + '" width="22" height="10" rx="3" fill="#C9D1DC"/><rect x="158" y="' + (32 + i * 19) + '" width="' + [18, 12, 20, 9, 15][i] + '" height="10" rx="3" fill="#0E7C7C"/>'; }).join("") +
+      '<text x="70" y="132" font-family="Fredoka" font-weight="700" font-size="26" fill="' + NV + '" text-anchor="middle">10 yıl</text>'),
+    metin: sv('<rect x="2" y="30" width="96" height="54" rx="14" fill="#fff" stroke="#2F6FD6" stroke-width="5"/><text x="50" y="64" font-family="Nunito" font-weight="800" font-size="17" fill="' + NV + '" text-anchor="middle">Merhaba</text>' +
+      '<path d="M102 76h18M112 66l10 10l-10 10" stroke="#8A94A6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="126" y="56" width="66" height="54" rx="14" fill="#2F6FD6"/><text x="159" y="91" font-family="Nunito" font-weight="800" font-size="19" fill="#fff" text-anchor="middle">Hello</text>'),
+    sensor: sv('<rect x="70" y="8" width="44" height="30" rx="8" fill="' + NV + '"/><rect x="70" y="112" width="44" height="30" rx="8" fill="' + NV + '"/><rect x="58" y="32" width="68" height="86" rx="20" fill="' + NV + '"/><rect x="66" y="40" width="52" height="70" rx="14" fill="#0F1730"/>' +
+      '<text x="92" y="72" font-family="Fredoka" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">4.218</text><text x="92" y="94" font-family="Nunito" font-weight="800" font-size="13" fill="#FFC23D" text-anchor="middle">ADIM</text>' +
+      '<path d="M140 60q10 15 0 30M154 50q18 25 0 50M44 60q-10 15 0 30M30 50q-18 25 0 50" stroke="#2F7F45" stroke-width="6" fill="none" stroke-linecap="round"/>'),
+    gorsel: sv('<rect x="64" y="8" width="76" height="136" rx="14" fill="' + NV + '"/><rect x="72" y="24" width="60" height="104" rx="8" fill="#DCE8FB"/><circle cx="102" cy="66" r="20" fill="' + SK + '"/><path d="M82 64q0 -24 20 -24q20 0 20 24q-8 -10 -20 -10q-12 0 -20 10z" fill="#3B2A20"/>' +
+      '<circle cx="95" cy="68" r="3" fill="' + NV + '"/><circle cx="109" cy="68" r="3" fill="' + NV + '"/><path d="M78 40v-8h8M126 40v-8h-8M78 92v8h8M126 92v8h-8" stroke="#6448D1" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<rect x="92" y="106" width="20" height="16" rx="4" fill="#6448D1"/><path d="M96 106v-5a6 6 0 0 1 12 0" stroke="#6448D1" stroke-width="4" fill="none"/>')
+  };
+  var DURUM = [["A", "ses", "Sesli asistana <b>\"Yarın hava nasıl?\"</b> demek"], ["B", "sayi", "Son 10 yılın <b>yağış miktarları</b>"], ["C", "metin", "Çeviri uygulamasına <b>bir cümle yazmak</b>"],
+    ["D", "sensor", "Akıllı saatin <b>attığın adımları</b> sayması"], ["E", "gorsel", "Telefonun kilidini <b>yüzünle açmak</b>"]];
+  var TUR = [["Metin", "#2F6FD6"], ["Görsel", "#6448D1"], ["Ses", "#D94A2B"], ["Sayısal veri", "#0E7C7C"], ["Sensör verisi", "#2F7F45"]];
+  var hangiTur = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px">' + DURUM.map(function (d) {
+      return '<div style="background:#fff;border-radius:26px;box-shadow:0 2px 0 #E1E7EE;padding:20px 18px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative">' +
+        '<div style="position:absolute;left:16px;top:16px;width:52px;height:52px;border-radius:50%;background:' + NV + ';color:#fff;font-family:Fredoka;font-weight:600;font-size:32px;display:flex;align-items:center;justify-content:center">' + d[0] + "</div>" +
+        '<div style="margin-top:14px">' + sahne[d[1]] + '</div><div style="font-size:26px;line-height:1.35;text-align:center;color:' + NV + '">' + d[2] + "</div></div>";
+    }).join("") + "</div>" +
+    '<div style="margin-top:30px;background:#fff;border-radius:24px;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px">' +
+    '<div style="font-family:Fredoka;font-weight:600;font-size:28px;color:' + NV + '">Kaç parmak?</div>' + TUR.map(function (t, i) {
+      return '<div style="display:flex;align-items:center;gap:14px;background:' + t[1] + '1A;border:3px solid ' + t[1] + ';border-radius:18px;padding:10px 18px">' +
+        '<div style="width:52px;height:52px;border-radius:50%;background:' + t[1] + ';color:#fff;font-family:Fredoka;font-weight:600;font-size:32px;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</div>' +
+        '<div style="font-family:Fredoka;font-weight:600;font-size:28px;color:' + t[1] + '">' + t[0] + "</div></div>";
+    }).join("") + "</div>";
+
   window.DESTE = { id: "6-5-1-yapay-zeka-girdileri", hafta: 14, slaytlar: [
     { tip: "kapak", ad: "kapak", baslik: "Yapay Zekâ Girdileri", alt: "Yapay zekâ neyle öğrenir? · Girdiler hakkında bilgi toplama", ill: "yapayzeka" },
     { tip: "akis", ad: "dusunelim", ust: "Düşünelim", baslik: "Telefon yüzünü nereden tanıyor?", adimlar: [
@@ -66,20 +100,7 @@
       { ill: "grafik", b: "Sayısal veri", p: "Hava sıcaklığı ölçümleri", renk: "teal" },
       { ill: "saat", b: "Sensör verisi", p: "Akıllı saatin hareket sensörü", renk: "green" }
     ] },
-    { tip: "kartlar", ad: "hangi-tur", ust: "Söz sende", baslik: "Hangi girdi türü? Parmağınla göster", kolon: 5, kartlar: [
-      { b: "1", p: "Çeviri uygulamasına bir cümle yazmak", renk: "beyaz" },
-      { b: "2", p: "Telefonun kilidini yüzünle açmak", renk: "beyaz" },
-      { b: "3", p: "Sesli asistana \"Yarın hava nasıl?\" demek", renk: "beyaz" },
-      { b: "4", p: "Akıllı saatin attığın adımları sayması", renk: "beyaz" },
-      { b: "5", p: "Son 10 yılın yağış miktarları", renk: "beyaz" }
-    ], not: "1 parmak: metin · 2 parmak: görsel · 3 parmak: ses · 4 parmak: sayısal veri · 5 parmak: sensör verisi" },
-    { tip: "kartlar", ad: "hangi-tur-cevap", ust: "Cevaplar", baslik: "Hangi girdi türü?", kolon: 5, kartlar: [
-      { ill: "yazi", b: "Metin", p: "Çeviri uygulamasına bir cümle yazmak", renk: "blue" },
-      { ill: "resim", b: "Görsel", p: "Telefonun kilidini yüzünle açmak", renk: "purple" },
-      { ill: "mikrofon", b: "Ses", p: "Sesli asistana \"Yarın hava nasıl?\" demek", renk: "coral" },
-      { ill: "saat", b: "Sensör verisi", p: "Akıllı saatin attığın adımları sayması", renk: "green" },
-      { ill: "grafik", b: "Sayısal veri", p: "Son 10 yılın yağış miktarları", renk: "teal" }
-    ] },
+    { tip: "serbest", ad: "hangi-tur", ust: "Söz sende", baslik: "Hangi girdi türü?", html: hangiTur, altEk: "A. Sesli asistana \"Yarın hava nasıl?\" demek. B. Son 10 yılın yağış miktarları. C. Çeviri uygulamasına bir cümle yazmak. D. Akıllı saatin attığın adımları sayması. E. Telefonun kilidini yüzünle açmak. Kaç parmak? 1 metin, 2 görsel, 3 ses, 4 sayısal veri, 5 sensör verisi" },
     { tip: "bolum", ad: "b2", no: 2, renk: "green", baslik: "İyi Girdi", alt: "Çok veri yetmez, doğru veri gerekir", ill: "tamam" },
     { tip: "karsi", ad: "miktar", ust: "Veri miktarı", baslik: "Bitkileri tanıyan bir yapay zekâ",
       sol: { renk: "coral", ill: "yanlis", b: "100 bitki resmi", maddeler: ["Az sayıda örnek", "Bitkileri sık sık karıştırır"] },
