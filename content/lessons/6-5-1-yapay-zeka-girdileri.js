@@ -19,21 +19,21 @@ BD.lesson({
   uygulama: { tur: "puanli", sure: 60,
     aciklama: "Bilgi yarışması! Adını yaz ve başla. 10 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
-      { q: "Yapay zekâya öğrenmesi için verilen örneklere ne denir?", opts: ["Çıktı", "Model", "Girdi", "Program"], ok: 2, why: "Yapay zekâya verilen metin, görsel, ses ve sayılar girdidir. Yapay zekâ girdilerle öğrenir." },
-      { q: "Sesli asistana \"Yarın hava nasıl?\" diye sorduğunda hangi tür girdi verirsin?", opts: ["Görsel", "Ses", "Sensör verisi", "Metin"], ok: 1, why: "Mikrofonun kaydettiği konuşma ses girdisidir." },
-      { q: "Akıllı saat attığın adımları neyle sayar?", opts: ["Hareket sensörüyle", "Kamerayla", "Mikrofonla", "Klavyeyle"], ok: 0, why: "Akıllı saatin hareket sensörü her adımı algılar. Bu, sensör verisidir." },
-      { q: "Telefonun kilidini yüzünle açarken yapay zekâya hangi tür girdi verilir?", opts: ["Ses", "Metin", "Sayısal veri", "Görsel"], ok: 3, why: "Kamera yüzünün görüntüsünü alır. Görüntü, görsel girdidir." },
-      { q: "Bir yapay zekâya 1000 kedi fotoğrafı veriliyor ama yarısının altında \"köpek\" yazıyor. Ne olur?", opts: ["Kedileri çok iyi tanır", "Kedi ile köpeği karıştırır", "Hiçbir şey değişmez", "Yalnızca renkleri öğrenir"], ok: 1, why: "Etiketler yanlışsa yapay zekâ da yanlış öğrenir: çöp girerse çöp çıkar." },
-      { q: "Hangisi kişisel görüştür?", opts: ["Bitkiler güneş ışığına ihtiyaç duyar.", "Lale dünyanın en güzel çiçeğidir.", "Kaktüsler çöl iklimine uyum sağlar.", "Örümceklerin sekiz bacağı vardır."], ok: 1, why: "\"En güzel\" bir beğenidir, kişiden kişiye değişir." },
-      { q: "Hangisi yanlış bilgidir?", opts: ["Mantarlar bir bitki türüdür.", "Arılar çiçeklerden nektar toplar.", "Su 100 derecede kaynar.", "Ay, Dünya'nın çevresinde döner."], ok: 0, why: "Mantarlar bitki değildir, ayrı bir canlı grubudur." },
-      { q: "Bir sitede yapay zekâ hakkında bilgi buldun. Bu bilgiyi nasıl doğrularsın?", opts: ["İlk çıkan sonuca güvenirim", "Reklamdaki bilgiyi kullanırım", "Aynı bilgiyi ikinci bir güvenilir sitede ararım", "Bir arkadaşıma sorarım, o ne derse kabul ederim"], ok: 2, why: "Bilgiyi ikinci bir güvenilir kaynakla karşılaştırırız. Uyuşmuyorsa üçüncü bir kaynağa bakarız." },
-      { q: "Müzik uygulaması sana şarkı önermek için neyi girdi olarak kullanır?", opts: ["Telefonunun rengini", "Hava durumunu", "Saatin kaç olduğunu", "Dinlediğin şarkıları"], ok: 3, why: "Öneri sistemi dinlediğin ve beğendiğin içeriklere bakar. Başkası senin hesabından dinlerse öneriler de değişir." },
-      { q: "Bilgi ararken hangisi güvenilir bir kaynak sayılmaz?", opts: ["E-ansiklopedi", "Resmî bir kurumun sitesi", "Sponsorlu reklam", "Bir üniversitenin sitesi"], ok: 2, why: "Reklamlar bir şey satmak için yazılır. \"Sponsorlu\" diye işaretli sonuçlar kaynak değildir." }
+      { q: "Yüz tanıma uygulamalarının hangi girdilerle öğrendiğini araştıracaksın. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Oyun uygulaması", "Arama motoru"], ok: 3, why: "Arama motoru anahtar kelimelerle bilgi bulmamızı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
+      { q: "\"Girdi\" kelimesinin anlamını kısaca öğrenmek istiyorsun. En uygun araç hangisi?", opts: ["E-ansiklopedi", "Müzik uygulaması", "Fotoğraf galerisi", "Takvim"], ok: 0, why: "E-ansiklopedi kavramların anlamını ve temel bilgileri verir." },
+      { q: "Akıllı saatlerin adımları nasıl saydığını arayacaksın. Hangi arama daha iyi sonuç verir?", opts: ["saat", "adımsayar nedir", "spor ayakkabı", "akıllı saat fiyatları"], ok: 1, why: "Konunun adını yazıp \"nedir\" eklersek bilgi veren sayfalara ulaşırız." },
+      { q: "Sesli asistanların hangi girdiyle çalıştığını aradın, sonuçlar alışveriş sitelerine gidiyor. Ne yaparsın?", opts: ["Aramayı bırakırım", "Ürün yorumlarını okurum", "Konunun adıyla yeniden ararım: \"sesli asistan nedir\"", "İlk sonucu kaydederim"], ok: 2, why: "Konunun adıyla ararsak bilgi veren sayfalar gelir. Gerekirse sonuna \"vikipedi\" ekleriz." },
+      { q: "Arama sonuçlarında en üstte \"Sponsorlu\" yazan bir sonuç var. Bu nedir?", opts: ["Reklam", "En güvenilir kaynak", "Bir ansiklopedi", "Okulun sitesi"], ok: 0, why: "\"Sponsorlu\" sonuçlar reklamdır, bir şey satmak için oradadır. Bilgi için kaynak sayılmaz." },
+      { q: "Yapay zekâ sohbet aracı sana bir bilgi verdi. Ne yapmalısın?", opts: ["Hemen deftere yazarım", "Arkadaşlarıma gönderirim", "Güvenilir bir kaynakta kontrol ederim", "Sohbet aracı yanılmaz, bir şey yapmam"], ok: 2, why: "Sohbet araçları da yanlış bilgi verebilir. Cevabı mutlaka güvenilir bir kaynakla doğrularız." },
+      { q: "Çeviri uygulamaları hakkında iki site farklı şeyler söylüyor. Ne yaparsın?", opts: ["İlk açtığım siteye inanırım", "Daha uzun yazıya inanırım", "Hangisi hoşuma giderse onu seçerim", "Kimin ve ne zaman yazdığına bakar, üçüncü bir kaynağa bakarım"], ok: 3, why: "Kaynaklar uyuşmazsa yazarına ve tarihine bakar, başka bir güvenilir kaynakla karşılaştırırız." },
+      { q: "Yapay zekâ hakkındaki bir sayfa 15 yıl önce yazılmış. Neden dikkat etmeliyiz?", opts: ["Eski sayfalar hep doğrudur", "Teknoloji değiştiği için bilgi güncel olmayabilir", "Tarihin hiçbir önemi yoktur", "Eski sayfalar açılmaz"], ok: 1, why: "Yapay zekâ hızla değişiyor. Bilginin ne zaman yazıldığına bakarız: güncel mi?" },
+      { q: "Yapay zekâ girdileri hakkında bulduğun bilgiyi nasıl kaydedersin?", opts: ["Aklımda tutarım", "Yalnızca sayfanın rengini not alırım", "Bilgiyi ve kaynağın adını düzenli bir şekilde yazarım", "Hiçbir şey yazmam, sonra yine ararım"], ok: 2, why: "Bulduğumuzu kaynağıyla birlikte düzenli yazarsak sonra kolayca kullanırız." },
+      { q: "Bilgiyi kaydederken neden sitenin adını da yazarız?", opts: ["Sayfa dolsun diye", "Gerektiğinde yeniden bakıp kontrol edebilmek için", "Site sahibi istediği için", "Yazı daha uzun görünsün diye"], ok: 1, why: "Kaynağın adı yazılıysa bilgiye yeniden ulaşır, kontrol edebiliriz." }
     ] },
 
   activities: {
     lab: {
-      title: "Bilgi yarışması", b: ["a", "c"],
+      title: "Bilgi yarışması", b: ["a", "b", "c", "ç"],
       goal: "Kendi bilgisayarında 10 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
