@@ -141,7 +141,7 @@
       { ill: "terazi", b: "Başka kaynak ne diyor?", p: "Aynı bilgiyi ikinci bir güvenilir kaynakta ararız", renk: "green" }
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
     { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "ç", kolon: 4, kartlar: [
-      { ill: "oynat", b: "Başla", p: "Etkinlik bölümünde Başla'ya tıkla", renk: "blue" },
+      { ill: "kalem", b: "Adını yaz", p: "Etkinlik bölümünde adını yaz, Başla'ya tıkla", renk: "blue" },
       { ill: "soru", b: "8 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
       { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
       { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }

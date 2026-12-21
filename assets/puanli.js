@@ -1,5 +1,5 @@
 /* Puanlı bilgi yarışması (uygulama türü "puanli"): her öğrenci kendi bilgisayarında, kendi hızında oynar.
-   Akış: Başla → sorular sırayla, her biri cfg.sure saniye (varsayılan 60), dört şık → cevaptan sonra doğru şık, gerekçe ve puan,
+   Akış: adını yazar → Başla → sorular sırayla, her biri cfg.sure saniye (varsayılan 60), dört şık → cevaptan sonra doğru şık, gerekçe ve puan,
    "Sonraki soru" → sonda toplam puan ve doğru sayısı (öğretmen dolaşıp bakar). Doğru cevap 500 + kalan süreye göre en çok 500 puan.
    İsteğe bağlı araştırmacı görevi (cfg.gorev): yarışma bitince sonucun altında, bu bilgisayara rastgele düşen bir araştırma konusu ve
    adım adım yönerge çıkar. Öğrenci gerçek bir arama motorunda araştırır; 1-4. adımları "Yaptım" ile işaretler, son adımda bulduğu bilgiyi
@@ -7,7 +7,7 @@
    Ders dosyasında: uygulama: { tur: "puanli", aciklama, sure: 60, sorular: [{ q, opts: [4 şık], ok: 0-3, why }],
      gorev: { baslik, konular: [{ t: "görev cümlesi", ara: "örnek arama" }], adimlar: [{ t, y }] } }   (y içinde {ara} konunun örnek aramasıyla değişir;
      son adım kayıt adımıdır: altında "Bulduğun bilgi" ve "Sitenin adı" kutuları çıkar)
-   Kayıt: bd:puanli:<id> (sıradaki soru, sorunun başladığı an, cevaplar); sayfa yenilenince kaldığı yerden sürer.
+   Kayıt: bd:puanli:<id> (ad, sıradaki soru, sorunun başladığı an, cevaplar); sayfa yenilenince kaldığı yerden sürer.
    bd:puanli-gorev:<id> (konu sırası, işaretli adımlar, bilgi, site).
    Durum fonksiyonları (yeni, basla, kalan, cevapla, ileri, toplam, gorevYeni, gorevBitti) DOM'a dokunmaz. Test: node --test tools/puanli.test.js */
 (function () {
@@ -16,8 +16,8 @@
   var HARF = "ABCD";
 
   var sureOf = function (cfg) { return cfg.sure || 60; };
-  var yeni = function () { return { q: -1, t: 0, cevap: [] }; };            // q: -1 giriş, sorular.length bitti
-  var basla = function (st, t) { st.q = 0; st.t = t; st.cevap = []; return st; };
+  var yeni = function () { return { ad: "", q: -1, t: 0, cevap: [] }; };            // q: -1 giriş, sorular.length bitti
+  var basla = function (st, ad, t) { st.ad = ad; st.q = 0; st.t = t; st.cevap = []; return st; };
   var kalan = function (st, cfg, t) { return Math.max(0, Math.ceil(sureOf(cfg) - (t - st.t) / 1000)); };
   var puan = function (ok, k, S) { return ok ? 500 + Math.round(500 * Math.max(0, Math.min(k, S)) / S) : 0; };
   // Cevap ya da süre dolması (sec: null). Aynı soruya ikinci cevap sayılmaz.
@@ -71,9 +71,10 @@
 
     var html = function () {
       if (st.q < 0) return '<div class="pu-giris"><p class="pu-yon">' + N + " soru, her soru için " + sureOf(cfg) + " saniye. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.</p>" +
-        '<button type="button" class="btn primary pu-basla">Başla</button></div>';
-      if (st.q >= N) return '<div class="pu-son"><p>Yarışma bitti!</p><div class="pu-buyuk">' + toplam(st) + ' <small>puan</small></div><p>' + N + " sorudan " + dogru(st) + ' doğru. Puanını öğretmenine göster.</p>' +
-        '<button type="button" class="btn pu-yeni">Yeniden oyna</button></div>';
+        '<label class="pu-etiket" for="pu-ad">Adın</label><input id="pu-ad" class="pu-yazi" maxlength="30" autocomplete="off" value="' + esc(st.ad) + '">' +
+        '<p class="pu-hata" role="alert"></p><button type="button" class="btn primary pu-basla">Başla</button></div>';
+      if (st.q >= N) return '<div class="pu-son"><p>Yarışma bitti, <b>' + esc(st.ad) + '</b>!</p><div class="pu-buyuk">' + toplam(st) + ' <small>puan</small></div><p>' + N + " sorudan " + dogru(st) + ' doğru. Puanını öğretmenine göster.</p>' +
+        '<button type="button" class="btn pu-yeni">Sıradaki öğrenci</button></div>';
       var Q = cfg.sorular[st.q], c = st.cevap[st.q];
       var h = '<div class="pu-ust"><span>Soru ' + (st.q + 1) + " / " + N + "</span><span>" + toplam(st) + " puan</span>" + (c ? "" : '<span class="pu-sayac" aria-label="Kalan süre">' + kalan(st, cfg, Date.now()) + "</span>") + "</div>" +
         '<p class="pu-soru">' + esc(Q.q) + '</p><div class="pu-siklar">' + Q.opts.map(function (x, i) {
@@ -100,14 +101,16 @@
       var b = e.target.closest ? e.target.closest("button") : null; if (!b) return;
       var c = b.classList;
       if (c.contains("pu-basla")) {
-        basla(st, Date.now()); kaydet(); ciz(".pu-sik");
+        var ad = el.querySelector("#pu-ad").value.replace(/\s+/g, " ").trim();
+        if (!ad) { el.querySelector(".pu-hata").textContent = "Önce adını yaz."; el.querySelector("#pu-ad").focus(); return; }
+        basla(st, ad, Date.now()); kaydet(); ciz(".pu-sik");
       } else if (b.hasAttribute("data-i")) { if (cevapla(st, cfg, +b.getAttribute("data-i"), Date.now())) { kaydet(); ciz(".pu-sonraki"); } }
       else if (c.contains("pu-sonraki")) {
         ileri(st, cfg, Date.now()); kaydet(); ciz(st.q < N ? ".pu-sik" : ".pu-yeni");
         if (st.q >= N && o.onDone) o.onDone(true);
       } else if (c.contains("pu-gtik")) {
         var gi = +b.getAttribute("data-g"); gs.tik[gi] = !gs.tik[gi]; depo.koy(gkey, gs); ciz('.pu-gtik[data-g="' + gi + '"]');
-      } else if (c.contains("pu-yeni")) { st = yeni(); kaydet(); ciz(".pu-basla"); }
+      } else if (c.contains("pu-yeni")) { st = yeni(); kaydet(); ciz("#pu-ad"); } // sıradaki öğrenci kendi adıyla baştan oynar
     });
     // Kayıt kutuları: yazdıkça saklanır; yeniden çizmeden adım durumu güncellenir
     el.addEventListener("input", function (e) {
@@ -118,6 +121,7 @@
       el.querySelector(".pu-gdurum").textContent = durum();
       el.querySelector(".pu-gson").hidden = !gorevBitti(gs, G);
     });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "pu-ad") { var b = el.querySelector(".pu-basla"); if (b) b.click(); } });
     ciz();
     if (st.q >= N && o.onDone) o.onDone(true);
     timer = setInterval(tik, 250);
