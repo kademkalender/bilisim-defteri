@@ -22,7 +22,7 @@
           '<div class="uy-simdi">' + esc(g.metin) + '</div>' +
           (ipucuAcik ? '<div class="uy-ipucu">' + esc(g.ipucu) + '</div>' : '<button type="button" class="btn uy-ipb">İpucu göster</button>')) +
         (son ? '<div class="uy-son" aria-hidden="true">' + esc(son) + '</div>' : "") +
-        '<ol class="uy-liste">' + gorevler.map(function (x, i) { return '<li class="' + (i < idx || bitti ? "done" : i === idx ? "now" : "next") + '"><span>' + (i < idx || bitti ? "✓" : i + 1) + '</span>' + esc(x.metin) + '</li>'; }).join("") + '</ol>' +
+        (n < 2 ? "" : '<ol class="uy-liste">' + gorevler.map(function (x, i) { return '<li class="' + (i < idx || bitti ? "done" : i === idx ? "now" : "next") + '"><span>' + (i < idx || bitti ? "✓" : i + 1) + '</span>' + esc(x.metin) + '</li>'; }).join("") + '</ol>') +
         (o.onReset ? '<button type="button" class="btn uy-reset">Baştan başla</button>' : "") +
         '<div class="sr" role="status" aria-live="polite"></div>';
       var ipb = el.querySelector(".uy-ipb"); if (ipb) ipb.onclick = function () { ipucuAcik = true; ciz(); var x = el.querySelector(".uy-ipucu"); if (x) { x.tabIndex = -1; x.focus(); } };

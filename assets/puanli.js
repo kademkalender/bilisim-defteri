@@ -78,7 +78,7 @@
       var h = '<div class="pu-ust"><span>Soru ' + (st.q + 1) + " / " + N + "</span><span>" + toplam(st) + " puan</span>" + (c ? "" : '<span class="pu-sayac" aria-label="Kalan süre">' + kalan(st, cfg, Date.now()) + "</span>") + "</div>" +
         '<p class="pu-soru">' + esc(Q.q) + '</p><div class="pu-siklar">' + Q.opts.map(function (x, i) {
           var cls = c ? (i === Q.ok ? " dogru" : c.sec === i ? " yanlis" : " soluk") : "";
-          return '<button type="button" class="pu-sik pu-s' + i + cls + '" data-i="' + i + '"' + (c ? " disabled" : "") + '><b aria-hidden="true">' + HARF[i] + "</b><span>" + esc(x) + "</span></button>";
+          return '<button type="button" class="pu-sik pu-s' + i + cls + '" data-i="' + i + '"' + (c ? " disabled" : "") + '><b aria-hidden="true">' + (c && c.sec === i && i !== Q.ok ? "✗" : c && i === Q.ok ? "✓" : HARF[i]) + "</b><span>" + esc(x) + "</span></button>";
         }).join("") + "</div>";
       if (c) h += '<p class="pu-not ' + (c.ok ? "ok" : "no") + '" role="status">' + (c.ok ? "✓ Doğru! +" + c.puan + " puan." : c.sec == null ? "Süre doldu." : "Bu sefer olmadı.") + " " + esc(Q.why || "") + "</p>" +
         '<div class="pu-ileri"><button type="button" class="btn primary pu-sonraki">' + (st.q + 1 < N ? "Sonraki soru" : "Sonucu gör") + "</button></div>";

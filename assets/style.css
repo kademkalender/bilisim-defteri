@@ -1330,7 +1330,7 @@ select{font:inherit;min-height:var(--size-control-sm);padding:0 var(--space-3);b
 html.role-ogrenci .tabs.uy-asamalar,.uy-asamalar{display:flex;margin-bottom:var(--space-4)} /* öğrencide ders sekmeleri gizli, aşama sekmeleri görünür */
 .uy-asamalar .tab span{background:var(--sec-etkinlik);color:var(--action-on-primary)}
 .uy-asamalar .tab.done span{background:var(--feedback-success)}
-.uy-asamalar .tab:disabled{opacity:.5;cursor:not-allowed}
+.uy-asamalar .tab:disabled{opacity:.6;cursor:not-allowed}.uy-asamalar .tab:disabled span{background:var(--text-secondary)}.uy-asamalar .tab span .ico{width:18px;height:18px}
 .uy-gec{display:flex;justify-content:flex-end;margin-top:var(--space-4)}
 .uy-gec:empty{display:none}
 .uy-alan{min-width:0}
@@ -1372,7 +1372,7 @@ html.role-ogrenci .tabs.uy-asamalar,.uy-asamalar{display:flex;margin-bottom:var(
 .pu-sik:not([disabled]):hover{background:var(--action-primary-subtle)}
 .pu-sik[disabled]{cursor:default}
 .pu-sik.dogru{border-color:var(--feedback-success);background:#E3F4EA}.pu-sik.dogru b{background:var(--feedback-success);color:#fff}
-.pu-sik.yanlis{border-style:dashed}
+.pu-sik.yanlis{border-color:var(--feedback-error);background:var(--feedback-error-subtle)}.pu-sik.yanlis b{background:var(--feedback-error);color:#fff}
 .pu-sik.soluk{opacity:.45}
 .pu-not{margin:0;font-weight:700;line-height:1.45}.pu-not.ok{color:var(--feedback-success)}.pu-not.no{color:#A3401F}
 .pu-ileri{display:flex;justify-content:flex-end}
@@ -1400,7 +1400,7 @@ textarea.pu-yazi{padding:var(--space-2) var(--space-3);resize:vertical}
 @media (max-width:900px){.uy{grid-template-columns:1fr}.uy-panel{position:static;order:-1}.uy-liste{display:none}}
 
 /* Gruplama (assets/grupla.js) */
-.gr-havuz{display:flex;flex-wrap:wrap;gap:var(--space-2);min-height:56px;padding:var(--space-3);background:var(--surface-subtle);border-radius:var(--radius-md)}
+.gr-havuz{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-2);min-height:56px;padding:var(--space-3);background:var(--surface-subtle);border-radius:var(--radius-md)}
 .gr-kart{font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border-radius:var(--radius-sm);border:2px solid var(--border-default);background:var(--surface-default);color:var(--text-primary);cursor:grab;text-align:left}
 .gr-kart:hover{border-color:var(--action-primary)}
 .gr-kart.sec{border-color:var(--action-primary);background:var(--action-primary-subtle);box-shadow:0 0 0 3px rgba(30,79,163,.25)}

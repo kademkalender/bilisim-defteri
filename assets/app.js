@@ -860,7 +860,7 @@
         var bar = simEl.querySelector(".uy-asamalar"), pano = simEl.querySelectorAll(".uy-asama");
         var cizBar = function () {
           bar.innerHTML = parca.map(function (x, i) { var on = i === simdi, ok = acilabilir(i);
-            return '<button type="button" class="tab' + (bitti(i) ? " done" : "") + '" role="tab" id="uyt' + i + '" aria-controls="uya' + i + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '"' + (ok ? "" : ' disabled title="Önceki aşamayı bitirince açılır"') + ' data-asama="' + i + '"><span>' + (bitti(i) ? "✓" : i + 1) + "</span>" + (i + 1) + ". aşama: " + esc(x.baslik || "") + "</button>"; }).join("");
+            return '<button type="button" class="tab' + (bitti(i) ? " done" : "") + '" role="tab" id="uyt' + i + '" aria-controls="uya' + i + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '"' + (ok ? "" : ' disabled title="Önceki aşamayı bitirince açılır"') + ' data-asama="' + i + '" aria-label="' + (i + 1) + ". aşama: " + esc(x.baslik || "") + (bitti(i) ? ", bitti" : ok ? "" : ", önceki aşamayı bitirince açılır") + '"><span>' + (bitti(i) ? "✓" : ok ? i + 1 : icon("lock")) + "</span>" + esc(x.baslik || "") + "</button>"; }).join("");
         };
         var gecDugmesi = function (i) {
           var g = pano[i].querySelector(".uy-gec");
