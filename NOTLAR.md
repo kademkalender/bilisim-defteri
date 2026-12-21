@@ -16,6 +16,19 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-21 · 14. hafta: arama etkinliği kaldırıldı (Efe, Claude ile)
+**Ne yapıldı**
+- Yarışmadan önceki internetsiz arama görevi (Etkinlik 1, sesli asistanlar, güvenilir/güvenilmez işaretleme) Efe'nin isteğiyle dersten kaldırıldı. Ders dosyası ve deste aramadan önceki hâline döndü: Etkinlik yine yalnızca 8 soruluk bilgi yarışması, sunum 21 slayt. Word plan da geri alındı.
+- Kod yerinde kaldı, başka derslerde kullanılabilir: çok parçalı `uygulama` dizisi, `arama` türünde `operatorler: false`, `etiket`, `acildi { ids, en }` ve `degerlendir: true` (işaretleme ve sonuç ekranı). Katalog ve testleri duruyor.
+
+**Kararlar**
+- 14. haftada öğrenciler derste bilgi toplamıyor; kazanımın uygulaması yarışma sorularıyla sınırlı kalıyor (Efe'nin kararı).
+
+**Yarım kalan işler**
+- [ ] Değerlendirmenin diğer önerileri (çeldiriciler, hız puanı, 3. ve 4. sorular, 1. ders kavram yükü, Girdi avcıları cümleleri) yapılmadı.
+
+---
+
 ## 2026-12-20 · 6. sınıf 14. hafta: Yapay Zekâ Girdileri (Efe, Claude ile)
 **Ne yapıldı**
 - a0f6020 6. sınıf 14. hafta (BTY.6.5.1 a-ç) eklendi: ders dosyası `content/lessons/6-5-1-yapay-zeka-girdileri.js`, deste `tools/deste/desteler/6-5-1-yapay-zeka-girdileri.js`, `content/plan.js` ve `index.html` bağlandı.

@@ -140,14 +140,8 @@
       { ill: "takvim", b: "Ne zaman yazılmış?", p: "Bilgi güncel mi?", renk: "purple" },
       { ill: "terazi", b: "Başka kaynak ne diyor?", p: "Aynı bilgiyi ikinci bir güvenilir kaynakta ararız", renk: "green" }
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
-    { tip: "kartlar", ad: "arastir", ust: "Etkinlik 1", baslik: "Sesli asistanlar hangi girdiyi kullanır?", b: "c", kolon: 4, kartlar: [
-      { ill: "arama", b: "Ara", p: "Konunun adıyla ara: sesli asistan nedir", renk: "blue" },
-      { ill: "buyutec", b: "İncele", p: "Sayfayı aç: kim yazmış, ne zaman, reklam mı?", renk: "purple" },
-      { ill: "guvenilir", b: "İşaretle", p: "Her sonuç güvenilir mi, güvenilmez mi?", renk: "green" },
-      { ill: "kalem", b: "Sonucu gör ve kaydet", p: "Bulduğunu ve iki sitenin adını defterine yaz", renk: "coral" }
-    ], not: "Arama internetsiz çalışır, sonuçlar örnektir. Sonucunu görünce bilgi yarışması açılır." },
-    { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik 2", baslik: "Bilgi yarışması", b: "ç", kolon: 4, kartlar: [
-      { ill: "kalem", b: "Adını yaz", p: "Araştırmanın altında adını yaz, Başla'ya tıkla", renk: "blue" },
+    { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "ç", kolon: 4, kartlar: [
+      { ill: "kalem", b: "Adını yaz", p: "Etkinlik bölümünde adını yaz, Başla'ya tıkla", renk: "blue" },
       { ill: "soru", b: "8 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
       { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
       { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }

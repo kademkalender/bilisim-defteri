@@ -3,8 +3,7 @@
    c) ulaşılan bilgileri doğrular  ç) ulaşılan bilgileri kaydeder
    1. ders: girdi kavramı, girdi türleri, doğru ve güvenilir girdi, doğru bilgi / yanlış bilgi / kişisel görüş (tüm sınıfla, parmak kaldırarak).
    2. ders: dört adımda bilgi toplama (araç belirle, bul, doğrula, kaydet).
-   Etkinlik: önce internetsiz arama benzetiminde sesli asistanların girdisini araştırma (iki güvenilir sayfa), sonra her öğrencinin
-   kendi bilgisayarında oynadığı puanlı bilgi yarışması (8 soru, 1'er dakika).
+   Ders, her öğrencinin kendi bilgisayarında oynadığı puanlı bilgi yarışmasıyla biter (8 soru, 1'er dakika).
    Hiçbir araç üyelik istemez. */
 BD.lesson({
   id: "6-5-1-yapay-zeka-girdileri",
@@ -16,30 +15,8 @@ BD.lesson({
   yakinda: true,
   testYok: true,
 
-  // Etkinlik iki parça, sırayla: 1. internetsiz arama benzetiminde araştırma (assets/arama.js), 2. puanlı bilgi yarışması (assets/puanli.js).
-  // Yarışma araştırma görevi bitince açılır. İnternet gerekmez; sonuçlar örnek sayfalardır.
-  uygulama: [{ tur: "arama", baslik: "Araştır", adres: "ara.okul", operatorler: false, degerlendir: true,
-    aciklama: "Önce araştır, sonra yarış! Sesli asistanlar hangi girdiyi kullanır? Ara, sayfaları aç ve her sonucu güvenilir ya da güvenilmez diye işaretle. Arama internetsiz çalışır, sonuçlar örnektir. Sonucunu görünce bilgi yarışması açılır.",
-    sonuclar: [
-      { id: "rek", guvenilir: false, etiket: "Sponsorlu", baslik: "Sesli Asistan Nedir? Akıllı Hoparlörde %40 İndirim", url: "www.ornekmarket.com/akilli-hoparlor", ozet: "Sesli asistanlı akıllı hoparlör kampanyası! Hemen satın al, kargo bedava.", icerik: "Akıllı hoparlörde büyük indirim! Sesli asistanlı hoparlörün şimdi %40 indirimli. Stoklar sınırlı, hemen sepete ekle. Kargo bedava.",
-        neden: "Sponsorlu sonuç bir reklamdır. Satış yapar, sesli asistanın nasıl çalıştığını anlatmaz." },
-      { id: "sos", guvenilir: false, baslik: "Sesli asistanlar seni kamerayla izliyor!!! HERKESE PAYLAŞ", url: "www.ornekpaylas.com/gonderi/48213", ozet: "Sesli asistan nedir biliyor musun? Ne dediğini anlamak için kameranı kullanıyormuş. Bunu herkes bilmeli!", icerik: "Paylaşan: @gizemli_hesap. \"Sesli asistan ne dediğini anlamak için kameranı kullanıyor, kesin bilgi! Herkese paylaşın!!!\"",
-        neden: "Yazanın kim olduğu belli değil, tarih ve kaynak yok. Üstelik yanlış: sesli asistan seni sesinden anlar." },
-      { id: "ans", guvenilir: true, baslik: "Sesli Asistan Nedir?", url: "www.cocukansiklopedisi.ornek.org/sesli-asistan", ozet: "Sesli asistan, konuşarak verilen komutları anlayıp cevap veren bir yapay zekâ uygulamasıdır.", icerik: "Yazar: Ansiklopedi yazı kurulu · Güncelleme: 2026. Sesli asistan, konuşarak verilen komutları anlayıp cevap veren bir yapay zekâ uygulamasıdır. Girdi olarak senin sesini kullanır: mikrofon sesi alır, yapay zekâ sesi yazıya çevirir ve ne istediğini anlar. Farklı kişilerin konuşmalarını tanımayı, binlerce ses kaydıyla öğrenmiştir.",
-        neden: "Ansiklopedi: yazarı ve tarihi belli, güncel. Bilim merkezinin sayfasıyla aynı şeyi söylüyor." },
-      { id: "eski", guvenilir: false, baslik: "Bilgisayarlar konuşmayı asla anlayamayacak", url: "www.eskiblog.ornek.net/2009/konusan-bilgisayar", ozet: "2009: Sesli asistan gibi konuşan bilgisayarlar daha çok uzak bir hayal.", icerik: "Yazı tarihi: 2009. Bilgisayarların insan sesini anlaması çok uzak bir hayal. Belki yıllar sonra konuşan bilgisayarlar olur ama bugün bu mümkün değil.",
-        neden: "Yazı 2009'dan, çok eski. Bugün sesli asistanlar telefonlarda ve hoparlörlerde var; eski bilgi artık doğru değil." },
-      { id: "bil", guvenilir: true, baslik: "Sesli Asistanlar Nasıl Çalışır?", url: "www.bilimmerkezi.ornek.gov.tr/sesli-asistanlar", ozet: "Bilim merkezinden: sesli asistanın girdisi nedir, sesini nasıl anlar?", icerik: "Hazırlayan: Bilim Merkezi eğitim ekibi · 2025. Sesli asistana \"Yarın hava nasıl?\" dediğinde girdi senin sesindir. Mikrofon sesi kaydeder, yapay zekâ onu yazıya çevirir, sorunu anlar ve cevap verir. Sesli asistan bunu, çok sayıda ses kaydı ve yazılı metinle eğitilerek öğrenir. Bazı cihazlarda ekran ya da kamera olsa da sesli komutu anlamak için kullanılan girdi sestir.",
-        neden: "Resmî bir kurumun sitesi (gov.tr): hazırlayanı ve tarihi belli. Ansiklopediyle aynı şeyi söylüyor." },
-      { id: "mes", guvenilir: false, baslik: "Asistanlık Mesleği Nedir?", url: "www.meslekrehberi.ornek.org/asistan", ozet: "Asistan ne iş yapar, nasıl asistan olunur? Meslek rehberi.", icerik: "Asistan, bir kişiye ya da ekibe işlerinde yardım eden kişidir. Asistan olmak için düzenli çalışmak ve iletişim becerileri gerekir.",
-        neden: "Konuyla ilgisiz: insan asistanlık mesleğini anlatıyor, sesli asistanları değil. Aradığın bilgi için güvenilir kaynak değil." }
-    ],
-    gorevler: [
-      { metin: "Sesli asistanlar hangi girdiyi kullanır? Ara, her sonucu güvenilir ya da güvenilmez diye işaretle, sonra Sonucu gör'e bas.", ipucu: "Kutuya konunun adını yaz. Sayfaları aç ve bak: Kim yazmış? Ne zaman yazılmış? Reklam mı? Konuyla ilgili mi?",
-        sart: { tip: "degerlendirildi" }, cozum: [{ ara: "sesli asistan nedir" }, { isaret: { rek: false, sos: false, ans: true, eski: false, bil: true, mes: false } }, { degerlendir: true }] }
-    ],
-    bitis: "Görev tamam! Güvenilir iki sayfaya göre sesli asistanın girdisi senin sesin. Bunu ve iki sitenin adını defterine yaz."
-  }, { tur: "puanli", baslik: "Bilgi yarışması", sure: 60,
+  // Etkinlik: puanlı bilgi yarışması (assets/puanli.js). Her öğrenci kendi bilgisayarında, kendi hızında; internet gerekmez.
+  uygulama: { tur: "puanli", sure: 60,
     aciklama: "Bilgi yarışması! Adını yaz ve başla. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmamızı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
@@ -50,32 +27,26 @@ BD.lesson({
       { q: "İki farklı internet sitesinde yapay zekânın kullanabildiği girdiler hakkında farklı bilgiler buldun. Ne yaparsın?", opts: ["İlk okuduğuma inanırım", "Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Daha uzun yazılmış olana inanırım", "Hoşuma gidene inanırım"], ok: 1, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
       { q: "Araştırmanda yapay zekânın metin, fotoğraf ve sesleri girdi olarak kullanabildiğini öğrendin. Bu bilgileri daha sonra kullanmak üzere nasıl kaydedersin?", opts: ["Kısa notlar alır ya da bir belgeye yazarım", "Aklımda tutmaya çalışırım", "Tarayıcıyı kapatırım", "Hiçbir şey yapmam, sonra yine ararım"], ok: 0, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
       { q: "Araştırmanda yararlandığın internet sitesinin adını neden not etmelisin?", opts: ["Sayfa dolsun diye", "Site sahibi istediği için", "Yazı daha uzun görünsün diye", "Bilginin nereden geldiğini göstermek ve gerektiğinde yeniden kontrol edebilmek için"], ok: 3, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
-    ] }],
+    ] },
 
   activities: {
     lab: {
-      title: "Araştır, sonra yarış", b: ["a", "b", "c", "ç"],
-      goal: "Önce sesli asistanların hangi girdiyi kullandığını ara, her sonucun güvenilir olup olmadığına karar ver. Sonra 8 soruluk bilgi yarışmasını oyna.",
+      title: "Bilgi yarışması", b: ["a", "b", "c", "ç"],
+      goal: "Kendi bilgisayarında 8 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
-        "Etkinlik bölümündeki arama kutusuna konunun adını yaz ve ara.",
-        "Sayfaları aç: kim yazmış, ne zaman yazılmış, reklam mı, konuyla ilgili mi? Her sonucu Güvenilir ya da Güvenilmez diye işaretle.",
-        "Hepsini işaretleyince Sonucu gör'e bas; doğru ve yanlış işaretlerini nedenleriyle oku.",
-        "Bulduğunu ve iki sitenin adını defterine yaz.",
-        "Bilgi yarışmasında adını yaz ve Başla'ya tıkla. Soruyu oku, dört şıktan birine tıkla.",
+        "Etkinlik bölümünde adını yaz ve Başla'ya tıkla.",
+        "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
         "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
         "Yarışma bitince puanını öğretmenine göster."
       ]
     },
     tahta: {
-      title: "Sınıfça araştır, sonra yarış", b: ["a", "b", "c", "ç"],
-      goal: "Aramayı sınıfça yap, hangi sayfaya güvenileceğine birlikte karar ver. Sonra bilgi yarışmasını sınıfça oyna.",
+      title: "Bilgi yarışması sınıfça", b: ["a", "b", "c", "ç"],
+      goal: "Bilgi yarışmasını sınıfça oyna: soruyu oku, cevabını parmağınla göster.",
       needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet gerekmez"],
       steps: [
-        "Öğretmen Etkinlik bölümünü tahtada açar. Bir öğrenci arama kutusuna ne yazılacağını söyler, öğretmen yazar.",
-        "Sonuçlar sırayla açılır, yazar ve tarih okunur. Sınıf her sonuç için parmakla oy verir (1 güvenilir, 2 güvenilmez); öğretmen çoğunluğun kararını işaretler.",
-        "Hepsi işaretlenince Sonucu gör'e basılır, nedenler sesli okunur. İki güvenilir sayfanın aynı şeyi söyleyip söylemediği konuşulur.",
-        "Bilgi yarışmasında öğretmen ad yerine sınıfın adını yazar ve Başla'ya tıklar.",
+        "Öğretmen Etkinlik bölümünü tahtada açar, ad yerine sınıfın adını yazar ve Başla'ya tıklar.",
         "Bir öğrenci soruyu sesli okur. Herkes cevabını parmakla gösterir: A için 1, B için 2, C için 3, D için 4.",
         "Öğretmen sınıfın çoğunluğunun gösterdiği şıkka tıklar.",
         "Doğru cevap ve nedeni sesli okunur. Yanlış seçen öğrencilerden biri doğru cevabın nedenini kendi sözleriyle söyler.",
@@ -108,12 +79,11 @@ BD.lesson({
     { m: 3, h: "Kapanış", d: "\"Yapay zekâya hangi girdileri vermeliyiz?\" sorusuyla özet." },
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
-    { m: 8, h: "Araştır", d: "Araştırma görevi (21. slayt). Etkinlik bölümünde internetsiz arama: \"Sesli asistanlar hangi girdiyi kullanır?\" Öğrenciler konunun adıyla arar (sesli asistan nedir), sayfaları açar ve altı sonucun her birini Güvenilir ya da Güvenilmez diye işaretler. Site doğru cevabı önceden söylemez. Hepsi işaretlenince Sonucu gör: kaç tanesi doğru, her sonucun nedeni (reklam, kaynağı belirsiz sosyal medya, 2009 tarihli eski yazı, ilgisiz sayfa; güvenilir olanlar ansiklopedi ve bilim merkezi). Öğrenci bulduğunu iki sitenin adıyla defterine yazar; sonucu görünce yarışma açılır. Öğretmen dolaşırken \"Bu sayfaya neden güvendin?\" diye sorar." },
-    { m: 13, h: "Bilgi yarışması", d: "Kurallar (22. slayt). Araştırmayı bitiren her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 8 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 8 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
     { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
-    tool: "Araştırma sırasında gözlem ve bilgi yarışması puanları",
+    tool: "Gözlem ve bilgi yarışması puanları",
     items: [
       "Yapay zekâ girdileri hakkında bilgi aramak için arama motoru, e-ansiklopedi ve resmî siteler gibi uygun araçları belirler. (a)",
       "Yapay zekâ girdileri hakkında bilgi bulmak için uygun arama ifadesini ve siteyi seçer. (b)",
@@ -125,10 +95,9 @@ BD.lesson({
     "Laboratuvarda güvenli arama (SafeSearch) ayarının açık olduğunu kontrol edin.",
     "Gündelik sorular sosyal medya ve alışveriş sonuçları getirebilir. Konunun adıyla aratın: \"sesli asistan nedir\", \"yüz tanıma sistemi nedir\". Gerekirse sonuna \"vikipedi\" eklenir.",
     "Öğrenciler yapay zekâ sohbet aracı kullanmaz; çoğu üyelik ister. Sohbet aracının cevabının da doğrulanması gerektiği yalnızca konuşulur.",
-    "Araştırma görevi internetsiz arama benzetimidir; sonuçlar ders dosyasındaki örnek sayfalardır, reklam ve sosyal medya sonucu bilerek konmuştur. Site hangi sayfanın güvenilir olduğunu önceden söylemez; öğrenci altı sonucu da işaretleyip Sonucu gör'e basınca doğru sayısını ve nedenleri görür, yarışma o zaman açılır. Sonuç ekranındaki doğru sayısı dolaşırken bakılacak ikinci ölçüdür. Hızlı bitirenler bulduklarını deftere yazar.",
     "Bilgi yarışması internet gerektirmez; her bilgisayar kendi puanını tutar, sayfa yenilense de kaldığı yerden sürer. Bilgisayarlar birbirini görmez: bitirenlerin puanına dolaşarak bakın.",
     "7. slayttaki video (71 sn) seslidir: akıllı tahtanın hoparlörünü önceden açın. Video, tanım ve akış slaytlarında anlatılanları kedi örneğiyle toplar; sonra \"Videoda girdi neydi, çıktı neydi?\" diye sorun.",
-    "Bu derste Mini test ve sunum sonu soruları yok; ders bilgi yarışmasıyla biter. Ölçme araştırma sırasındaki gözlem ve yarışma puanlarıyla yapılır."
+    "Bu derste Mini test ve sunum sonu soruları yok; ders bilgi yarışmasıyla biter. Ölçme gözlem ve yarışma puanlarıyla yapılır."
   ],
 
   hook: "Telefon yüzünü tanıyıp kilidi açıyor, sesli asistan sorunu anlıyor. Yapay zekâ bunları neyle öğrendi?",
@@ -156,8 +125,7 @@ BD.lesson({
     { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim.", b: "b" },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-arastir.png", alt: "ETKİNLİK 1. Sesli asistanlar hangi girdiyi kullanır? Ara. Konunun adıyla ara: sesli asistan nedir. İncele. Sayfayı aç: kim yazmış, ne zaman, reklam mı? İşaretle. Her sonuç güvenilir mi, güvenilmez mi? Sonucu gör ve kaydet. Bulduğunu ve iki sitenin adını defterine yaz. Arama internetsiz çalışır, sonuçlar örnektir. Sonucunu görünce bilgi yarışması açılır.", b: "c" },
-    { img: "22-bilgi-yarismasi.png", alt: "ETKİNLİK 2. Bilgi yarışması. Adını yaz. Araştırmanın altında adını yaz, Başla'ya tıkla. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "ç", end: true }
+    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "ç", end: true }
     // DESTE-BITIR
   ],
 
