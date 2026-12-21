@@ -37,7 +37,7 @@ BD.lesson({
         ] }
     ]
   }, { tur: "puanli", baslik: "Bilgi yarışması", sure: 60,
-    aciklama: "Bilgi yarışması! Bilgisayarda iki kişiyseniz ikinizin adını yazın; önce biriniz 8 sorunun hepsini çözer, sonra öbürünüz başlar. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
+    aciklama: "Bilgi yarışması! Bilgisayarda iki kişiyseniz ikinizin adını yazın; önce biriniz 8 sorunun hepsini çözer, sonra öbürünüz başlar. İkinizin soruları farklı ama aynı zorlukta. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmanı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
       { q: "Yapay zekâda kullanılan \"girdi\" kelimesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["E-ansiklopedi ya da sözlük", "Oyun uygulaması", "Fotoğraf galerisi", "Hesap makinesi"], ok: 0, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
@@ -47,6 +47,17 @@ BD.lesson({
       { q: "İki farklı internet sitesinde yapay zekânın kullanabildiği girdiler hakkında farklı bilgiler buldun. Ne yaparsın?", opts: ["İlk okuduğuma inanırım", "Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Daha uzun yazılmış olana inanırım", "Hoşuma gidene inanırım"], ok: 1, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
       { q: "Araştırmanda yapay zekânın metin, fotoğraf ve sesleri girdi olarak kullanabildiğini öğrendin. Bu bilgileri daha sonra kullanmak üzere nasıl kaydedersin?", opts: ["Kısa notlar alır ya da bir belgeye yazarım", "Aklımda tutmaya çalışırım", "Tarayıcıyı kapatırım", "Hiçbir şey yapmam, sonra yine ararım"], ok: 0, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
       { q: "Araştırmanda yararlandığın internet sitesinin adını neden not etmelisin?", opts: ["Sayfa dolsun diye", "Site sahibi istediği için", "Yazı daha uzun görünsün diye", "Bilginin nereden geldiğini göstermek ve gerektiğinde yeniden kontrol edebilmek için"], ok: 3, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
+    ],
+    // 2. öğrencinin soruları: her biri üstteki aynı sıradaki soruyla aynı süreç bileşenini, aynı düzeyde sorar
+    sorular2: [
+      { q: "Sesli asistanların nasıl çalıştığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Arama motoru", "Hesap makinesi", "Fotoğraf makinesi uygulaması", "Oyun uygulaması"], ok: 0, why: "Arama motoru anahtar kelimelerle bilgi bulmanı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
+      { q: "Yapay zekâda kullanılan \"sensör verisi\" ifadesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["Müzik uygulaması", "Resim programı", "Hesap makinesi", "E-ansiklopedi ya da sözlük"], ok: 3, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
+      { q: "Akıllı saat attığın adımları sayıyor. Yapay zekâya hangi bilgi ulaşır? Bunu öğrenmek için arama motoruna ne yazarsın?", opts: ["Ses; \"akıllı saat modelleri\" diye ararım", "Görsel; \"saat\" diye ararım", "Sensör verisi; \"akıllı saat adımları nasıl sayar\" diye ararım", "Metin; \"spor yap\" diye ararım"], ok: 2, why: "Akıllı saat adımlarını hareket sensörüyle algılar; bu sensör verisidir. Konuyu açıkça yazan bir arama doğru sayfalara götürür." },
+      { q: "Bir çeviri uygulamasına bir cümle yazıyorsun, uygulama cümleyi İngilizceye çeviriyor. Yazdığın cümle yapay zekâ için ne ifade eder?", opts: ["Çıktı", "Girdi", "Program", "Model"], ok: 1, why: "Yapay zekâya yazdığımız cümle girdidir. Uygulamanın verdiği çeviri ise çıktıdır." },
+      { q: "Bir videoda yapay zekânın sesleri hiç anlayamadığı söyleniyor. Bu bilginin doğruluğunu nasıl kontrol edersin?", opts: ["Videonun kaç kez izlendiğine bakarım", "Videoyu arkadaşlarıma gönderirim", "Hemen inanırım", "Başka güvenilir kaynaklardan araştırırım"], ok: 3, why: "Bir bilgiyi tek kaynağa bakarak kabul etmeyiz. Başka güvenilir kaynaklar, sesli asistanların sesi girdi olarak kullandığını gösterir." },
+      { q: "Bir sitede yüz tanıma sistemlerinin sesle çalıştığı, başka bir sitede kamera görüntüsüyle çalıştığı yazıyor. Ne yaparsın?", opts: ["Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Resimleri daha güzel olana inanırım", "İlk açtığıma inanırım", "İkisine de inanırım"], ok: 0, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
+      { q: "Araştırmanda akıllı saatin hareket sensörü verisini girdi olarak kullandığını öğrendin. Bu bilgiyi sonra kullanmak için ne yaparsın?", opts: ["Sayfayı kapatır, sonra hatırlamaya çalışırım", "Kısa notlar alır ya da bir belgeye yazarım", "Hiçbir şey yapmam, sonra yine ararım", "Sadece sayfanın rengini not ederim"], ok: 1, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
+      { q: "Bulduğun bilgiyi not ederken yanına ne yazarsan sonra o bilgiyi kolayca yeniden kontrol edebilirsin?", opts: ["En sevdiğin rengi", "Bilgisayarın markasını", "Bilgiyi aldığın sitenin adını", "O gün havanın nasıl olduğunu"], ok: 2, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
     ] }],
 
   activities: {
@@ -60,7 +71,7 @@ BD.lesson({
         "Bilgi yarışmasında ikinizin adını yazın ve Başla'ya tıklayın. Önce 1. öğrenci 8 sorunun hepsini çözer.",
         "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
         "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
-        "1. öğrenci bitince sıra arkadaşına geçer: arkadaşın bilgisayarın başına geçer ve kendi adının yazdığı Başla düğmesine tıklar. İkiniz de bitince puanlarınızı öğretmeninize gösterin."
+        "1. öğrenci bitince sıra arkadaşına geçer: arkadaşın bilgisayarın başına geçer ve kendi adının yazdığı Başla düğmesine tıklar. Onun soruları farklıdır, cevapları izleyip ezberlemek işe yaramaz. İkiniz de bitince puanlarınızı öğretmeninize gösterin."
       ]
     },
     tahta: {

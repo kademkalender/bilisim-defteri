@@ -6,7 +6,7 @@
    İsteğe bağlı araştırmacı görevi (cfg.gorev): yarışma bitince sonucun altında, bu bilgisayara rastgele düşen bir araştırma konusu ve
    adım adım yönerge çıkar. Öğrenci gerçek bir arama motorunda araştırır; 1-4. adımları "Yaptım" ile işaretler, son adımda bulduğu bilgiyi
    ve sitenin adını yazar. Konu bilgisayarda saklanır, sayfa yenilense ya da yarışma yeniden oynansa da değişmez.
-   Ders dosyasında: uygulama: { tur: "puanli", aciklama, sure: 60, sorular: [{ q, opts: [4 şık], ok: 0-3, why }],
+   Ders dosyasında: uygulama: { tur: "puanli", aciklama, sure: 60, sorular: [{ q, opts: [4 şık], ok: 0-3, why }], sorular2 (isteğe bağlı, 2. öğrencinin aynı sayıda sorusu),
      gorev: { baslik, konular: [{ t: "görev cümlesi", ara: "örnek arama" }], adimlar: [{ t, y }] } }   (y içinde {ara} konunun örnek aramasıyla değişir;
      son adım kayıt adımıdır: altında "Bulduğun bilgi" ve "Sitenin adı" kutuları çıkar)
    Kayıt: bd:puanli:<id> (adlar, sıradaki öğrenci, sıradaki soru, sorunun başladığı an, cevaplar); sayfa yenilenince kaldığı yerden sürer.
@@ -18,6 +18,8 @@
   var HARF = "ABCD";
 
   var sureOf = function (cfg) { return cfg.sure || 60; };
+  // 2. öğrenci cfg.sorular2 varsa onu çözer (aynı sayıda, aynı düzeyde farklı sorular)
+  var setOf = function (cfg, o) { return o === 1 && cfg.sorular2 ? cfg.sorular2 : cfg.sorular; };
   // q: -1 giriş, sorular.length o öğrenci bitti; o: sıradaki öğrenci; sonuc: bitenlerin { ad, puan, dogru }
   var yeni = function () { return { adlar: [], o: 0, q: -1, t: 0, cevap: [], sonuc: [] }; };
   var basla = function (st, adlar, t) { st.adlar = adlar.slice(0, 2); st.o = 0; st.q = 0; st.t = t; st.cevap = []; st.sonuc = []; return st; };
@@ -34,8 +36,9 @@
   var puan = function (ok, k, S) { return ok ? 500 + Math.round(500 * Math.max(0, Math.min(k, S)) / S) : 0; };
   // Cevap ya da süre dolması (sec: null). Aynı soruya ikinci cevap sayılmaz.
   var cevapla = function (st, cfg, sec, t) {
-    if (st.q < 0 || st.q >= cfg.sorular.length || st.cevap[st.q]) return null;
-    var Q = cfg.sorular[st.q], k = kalan(st, cfg, t), ok = sec != null && k > 0 && sec === Q.ok;
+    var S = setOf(cfg, st.o);
+    if (st.q < 0 || st.q >= S.length || st.cevap[st.q]) return null;
+    var Q = S[st.q], k = kalan(st, cfg, t), ok = sec != null && k > 0 && sec === Q.ok;
     st.cevap[st.q] = { sec: k > 0 ? sec : null, ok: ok, puan: puan(ok, k, sureOf(cfg)) };
     return st.cevap[st.q];
   };
@@ -100,7 +103,7 @@
       if (st.q >= N) return '<div class="pu-son"><p class="pu-adim" tabindex="-1">Yarışma bitti!</p><div class="pu-skorlar">' + st.sonuc.map(sonucKart).join("") + '</div><p>' + (iki() ? "Puanlarınızı öğretmeninize gösterin." : "Puanını öğretmenine göster.") + "</p>" +
         (yeniSor ? '<div class="confirm-box pu-onay"><p><b>Emin misin?</b> Bu puanlar silinecek ve yarışma yeni adlarla baştan açılacak.</p><div class="row"><button type="button" class="btn primary pu-yenievet">Evet, baştan başla</button><button type="button" class="btn pu-vazgec">Vazgeç</button></div></div>'
           : '<button type="button" class="btn pu-yeni">Yeni oyuncularla baştan başla</button>') + "</div>";
-      var Q = cfg.sorular[st.q], c = st.cevap[st.q];
+      var Q = setOf(cfg, st.o)[st.q], c = st.cevap[st.q];
       var h = '<div class="pu-ust">' + (iki() ? '<span class="pu-kimde">Sıra: ' + esc(st.adlar[st.o]) + " (" + (st.o + 1) + ". öğrenci)</span>" : "") + "<span>Soru " + (st.q + 1) + " / " + N + "</span><span>" + toplam(st) + " puan</span>" + (c ? "" : '<span class="pu-sayac" aria-label="Kalan süre">' + kalan(st, cfg, Date.now()) + "</span>") + "</div>" +
         '<p class="pu-soru">' + esc(Q.q) + '</p><div class="pu-siklar">' + Q.opts.map(function (x, i) {
           var cls = c ? (i === Q.ok ? " dogru" : c.sec === i ? " yanlis" : " soluk") : "";
@@ -156,6 +159,6 @@
     timer = setInterval(tik, 250);
   }
 
-  BD.puanli = { yeni: yeni, basla: basla, adHata: adHata, siraGec: siraGec, siradaBiri: siradaBiri, hepsiBitti: hepsiBitti, kalan: kalan, puan: puan, cevapla: cevapla, ileri: ileri, toplam: toplam, dogru: dogru, gorevYeni: gorevYeni, gorevBitti: gorevBitti, mount: mount };
+  BD.puanli = { setOf: setOf, yeni: yeni, basla: basla, adHata: adHata, siraGec: siraGec, siradaBiri: siradaBiri, hepsiBitti: hepsiBitti, kalan: kalan, puan: puan, cevapla: cevapla, ileri: ileri, toplam: toplam, dogru: dogru, gorevYeni: gorevYeni, gorevBitti: gorevBitti, mount: mount };
   if (BD.uyg) BD.uyg.kayit("puanli", { mount: mount, sayi: function (cfg) { return cfg.sorular.length; } });
 })();
