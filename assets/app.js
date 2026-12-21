@@ -353,7 +353,7 @@
   // Sanal masaüstü: lab'da ana etkinlik, tahtada tam genişlikte. Gerçek bilgisayar adımları altta düğmesiz kalır.
   // Gmail simülasyonu (L.gmail, assets/gmail.js) da aynı yerde: rehberli ilk e-posta; altında gerçek bilgisayar adımları yok
   // Etkinlik uygulamaları (L.uygulama, assets/uyg.js): tablo, arama, ses, video, gruplama benzetimleri; altında gerçek bilgisayar adımları kalır (puanlı yarışmada kalmaz).
-  // L.uygulama bir dizi de olabilir: parçalar sırayla açılır, bir sonraki parça öncekisi bitince gelir.
+  // L.uygulama bir dizi de olabilir: parçalar aşama aşama, ayrı sayfalarda gelir; sıradaki aşama öncekisi bitince açılır.
   var uygList = function (L) { return L.uygulama ? [].concat(L.uygulama) : []; };
   var uygOf = function (L) { var u = uygList(L); return u.length && BD.uyg && u.every(function (x) { return BD.uyg.al(x.tur); }) ? BD.uyg.al(u[0].tur) : null; };
   var uygPuanli = function (L) { return uygList(L).some(function (x) { return x.tur === "puanli"; }); };
@@ -851,20 +851,48 @@
       if (simLab) setTabDone("etkinlik", !!store.get("uyg:" + L.id, false));
       var parca = uygList(L);
       if (parca.length === 1) uygOf(L).mount(simEl, parca[0], { id: L.id, img: "content/img/" + L.id + "/", wide: envNow() === "tahta", onDone: function (d) { if (d) { store.set("uyg:" + L.id, true); if (simLab) setTabDone("etkinlik", true); } } });
-      else { // birden çok parça: her biri kendi kartında; sıradaki parça öncekisi bitince (ya da daha önce bitmişse hemen) açılır
-        simEl.innerHTML = parca.map(function (x, i) { return '<section class="uy-parca" aria-labelledby="uyp' + i + '"><h3 id="uyp' + i + '">' + (i + 1) + ". " + esc(x.baslik || "") + '</h3><div class="uy-yer"></div></section>'; }).join("");
-        var yer = simEl.querySelectorAll(".uy-yer");
-        var ac = function (i) {
-          if (i >= parca.length || yer[i].getAttribute("data-acik")) return;
-          yer[i].setAttribute("data-acik", "1");
-          BD.uyg.al(parca[i].tur).mount(yer[i], parca[i], { id: L.id, img: "content/img/" + L.id + "/", wide: envNow() === "tahta", onDone: function (d) {
-            if (!d) return;
-            store.set("uyg:" + L.id + ":" + i, true);
-            if (i === parca.length - 1) { store.set("uyg:" + L.id, true); if (simLab) setTabDone("etkinlik", true); } else ac(i + 1);
-          } });
+      else { // birden çok parça: aşamalar. Üstte aşama sekmeleri, altta yalnızca açık aşama; sıradaki aşama öncekisi bitince açılır
+        var bitti = function (i) { return !!store.get("uyg:" + L.id + ":" + i, false); };
+        var acilabilir = function (i) { return i === 0 || bitti(i - 1); };
+        var simdi = 0; while (simdi < parca.length - 1 && bitti(simdi)) simdi++;
+        simEl.innerHTML = '<div class="tabs uy-asamalar" role="tablist" aria-label="Etkinlik aşamaları"></div>' + parca.map(function (x, i) {
+          return '<div class="uy-asama" id="uya' + i + '" role="tabpanel" aria-labelledby="uyt' + i + '" hidden><div class="uy-yer"></div><div class="uy-gec"></div></div>'; }).join("");
+        var bar = simEl.querySelector(".uy-asamalar"), pano = simEl.querySelectorAll(".uy-asama");
+        var cizBar = function () {
+          bar.innerHTML = parca.map(function (x, i) { var on = i === simdi, ok = acilabilir(i);
+            return '<button type="button" class="tab' + (bitti(i) ? " done" : "") + '" role="tab" id="uyt' + i + '" aria-controls="uya' + i + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '"' + (ok ? "" : ' disabled title="Önceki aşamayı bitirince açılır"') + ' data-asama="' + i + '"><span>' + (bitti(i) ? "✓" : i + 1) + "</span>" + (i + 1) + ". aşama: " + esc(x.baslik || "") + "</button>"; }).join("");
         };
-        parca.forEach(function (x, i) { if (i && !store.get("uyg:" + L.id + ":" + (i - 1), false)) yer[i].innerHTML = '<p class="hint">' + (i === 1 ? "Önce yukarıdaki görevi bitir, sonra burası açılır." : "Önceki bölümü bitirince burası açılır.") + "</p>"; });
-        ac(0); parca.forEach(function (x, i) { if (i && store.get("uyg:" + L.id + ":" + (i - 1), false)) ac(i); });
+        var gecDugmesi = function (i) {
+          var g = pano[i].querySelector(".uy-gec");
+          g.innerHTML = i < parca.length - 1 && bitti(i) ? '<button type="button" class="btn primary uy-sonraki" data-asama="' + (i + 1) + '">' + (i + 2) + ". aşamaya geç: " + esc(parca[i + 1].baslik || "") + " →</button>" : "";
+        };
+        var goster = function (i, odak) {
+          simdi = i; cizBar();
+          for (var k = 0; k < pano.length; k++) pano[k].hidden = k !== i;
+          var yer = pano[i].querySelector(".uy-yer");
+          if (!yer.getAttribute("data-acik")) {
+            yer.setAttribute("data-acik", "1");
+            BD.uyg.al(parca[i].tur).mount(yer, parca[i], { id: L.id, img: "content/img/" + L.id + "/", wide: envNow() === "tahta", onDone: function (d) {
+              if (!d) return;
+              store.set("uyg:" + L.id + ":" + i, true);
+              if (i === parca.length - 1) { store.set("uyg:" + L.id, true); if (simLab) setTabDone("etkinlik", true); }
+              cizBar(); gecDugmesi(i);
+            } });
+          }
+          gecDugmesi(i);
+          if (odak) { var t = bar.querySelector('[data-asama="' + i + '"]'); if (t) t.focus(); }
+        };
+        simEl.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-asama]"); if (!b || b.disabled) return;
+          var i = +b.getAttribute("data-asama");
+          goster(i, true); if (b.classList.contains("uy-sonraki")) simEl.scrollIntoView({ block: "start" });
+        });
+        bar.addEventListener("keydown", function (e) { // sekmelerde sağ/sol ok
+          var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+          var n = simdi + d; if (n < 0 || n >= parca.length || !acilabilir(n)) return;
+          e.preventDefault(); goster(n, true);
+        });
+        goster(simdi);
       }
     } else if (simEl) window.SimUI.mount(simEl, { lesson: L, os: osNow(), wide: envNow() === "tahta", store: store, onDone: function (d) { if (simLab) setTabDone("etkinlik", d); } });
     var ol = simLab ? null : $(".act-steps");
