@@ -3,7 +3,8 @@
    c) ulaşılan bilgileri doğrular  ç) ulaşılan bilgileri kaydeder
    1. ders: girdi kavramı, girdi türleri, doğru ve güvenilir girdi, doğru bilgi / yanlış bilgi / kişisel görüş (tüm sınıfla, parmak kaldırarak).
    2. ders: dört adımda bilgi toplama (araç belirle, bul, doğrula, kaydet).
-   Ders, her öğrencinin kendi bilgisayarında oynadığı puanlı bilgi yarışmasıyla biter (8 soru, 1'er dakika).
+   Etkinlik iki parça: önce bilgisayarda ikili "Hangi girdi türü?" (10 durum, beş girdi türü), sonra her öğrencinin kendi
+   bilgisayarında oynadığı puanlı bilgi yarışması (8 soru, 1'er dakika). Ders yarışmayla biter.
    Hiçbir araç üyelik istemez. */
 BD.lesson({
   id: "6-5-1-yapay-zeka-girdileri",
@@ -15,8 +16,27 @@ BD.lesson({
   yakinda: true,
   testYok: true,
 
-  // Etkinlik: puanlı bilgi yarışması (assets/puanli.js). Her öğrenci kendi bilgisayarında, kendi hızında; internet gerekmez.
-  uygulama: { tur: "puanli", sure: 60,
+  // Etkinlik iki parça, sırayla (internet gerekmez): 1. ikili gruplama "Hangi girdi türü?" (assets/grupla.js), 2. puanlı bilgi yarışması (assets/puanli.js).
+  // Yarışma, gruplama bitince açılır. 9. slayttaki durumlar burada tekrar edilmez.
+  uygulama: [{ tur: "grupla", baslik: "Hangi girdi türü?",
+    aciklama: "Önce yanındaki arkadaşınla girdi türlerini ayır, sonra bilgi yarışmasında yarış! Her durumu doğru girdi türüne yerleştir; site her kartı kontrol eder. Bitince bilgi yarışması açılır.",
+    turlar: [
+      { baslik: "Her durumda yapay zekâya hangi girdi veriliyor? Kartı doğru girdi türüne yerleştir.", ipucu: "Kendine sor: Yapay zekâ ne alıyor? Yazı mı, resim mi, ses mi, ölçülüp kaydedilmiş sayılar mı, yoksa bir cihazın o anda ölçtüğü bir şey mi?",
+        gruplar: ["Metin", "Görsel", "Ses", "Sayısal veri", "Sensör verisi"],
+        kartlar: [
+          ["Sohbet robotuna ödev sorusu yazmak", 0, "Soruyu klavyeyle yazıyorsun: yapay zekâya yazı gidiyor."],
+          ["Arama kutusuna \"hava durumu\" yazmak", 0, "Kutuya kelimeler yazılıyor."],
+          ["Bitki uygulamasına yaprak fotoğrafı çekmek", 1, "Uygulama fotoğrafa bakarak tanıyor."],
+          ["Galerinin fotoğraflarda kedileri bulması", 1, "Yapay zekâ resimlere bakıyor."],
+          ["Telefona sesli mesajı yazıya çevirtmek", 2, "Önce senin konuşman alınıyor."],
+          ["Müzik uygulamasına çalan şarkıyı dinletmek", 2, "Uygulama şarkıyı mikrofonla duyuyor."],
+          ["Bir şehrin son 5 yılda ölçülen sıcaklıkları", 3, "Bunlar önceden ölçülüp kaydedilmiş sayılar."],
+          ["Kırtasiyenin her ay sattığı defter sayısı", 3, "Bir tabloya yazılmış sayılar."],
+          ["Robot süpürgenin engele uzaklığı ölçmesi", 4, "Cihaz o anda bir şey ölçüyor: bu sensör verisi."],
+          ["Akıllı saatin uyurken kalp atışını ölçmesi", 4, "Saat bileğindeki ölçerle o anda ölçüyor."]
+        ] }
+    ]
+  }, { tur: "puanli", baslik: "Bilgi yarışması", sure: 60,
     aciklama: "Bilgi yarışması! Adını yaz ve başla. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmamızı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
@@ -27,26 +47,29 @@ BD.lesson({
       { q: "İki farklı internet sitesinde yapay zekânın kullanabildiği girdiler hakkında farklı bilgiler buldun. Ne yaparsın?", opts: ["İlk okuduğuma inanırım", "Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Daha uzun yazılmış olana inanırım", "Hoşuma gidene inanırım"], ok: 1, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
       { q: "Araştırmanda yapay zekânın metin, fotoğraf ve sesleri girdi olarak kullanabildiğini öğrendin. Bu bilgileri daha sonra kullanmak üzere nasıl kaydedersin?", opts: ["Kısa notlar alır ya da bir belgeye yazarım", "Aklımda tutmaya çalışırım", "Tarayıcıyı kapatırım", "Hiçbir şey yapmam, sonra yine ararım"], ok: 0, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
       { q: "Araştırmanda yararlandığın internet sitesinin adını neden not etmelisin?", opts: ["Sayfa dolsun diye", "Site sahibi istediği için", "Yazı daha uzun görünsün diye", "Bilginin nereden geldiğini göstermek ve gerektiğinde yeniden kontrol edebilmek için"], ok: 3, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
-    ] },
+    ] }],
 
   activities: {
     lab: {
-      title: "Bilgi yarışması", b: ["a", "b", "c", "ç"],
-      goal: "Kendi bilgisayarında 8 soruluk bilgi yarışmasını oyna. Her soru için 1 dakikan var; hızlı ve doğru cevap daha çok puan getirir.",
+      title: "Hangi girdi türü? ve bilgi yarışması", b: ["a", "b", "c", "ç"],
+      goal: "Önce yanındaki arkadaşınla 10 durumu doğru girdi türüne yerleştir. Sonra 8 soruluk bilgi yarışmasını oyna; her soru için 1 dakikan var.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
-        "Etkinlik bölümünde adını yaz ve Başla'ya tıkla.",
+        "Etkinlik bölümünde arkadaşınla her kartı okuyun, hangi girdi türü olduğuna birlikte karar verin ve karta, sonra türe tıklayın (ya da kartı sürükleyin).",
+        "Yanlışta çıkan ipucunu okuyun ve yeniden deneyin. On kart bitince bilgi yarışması açılır.",
+        "Bilgi yarışmasında adını yaz ve Başla'ya tıkla.",
         "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
         "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
         "Yarışma bitince puanını öğretmenine göster."
       ]
     },
     tahta: {
-      title: "Bilgi yarışması sınıfça", b: ["a", "b", "c", "ç"],
-      goal: "Bilgi yarışmasını sınıfça oyna: soruyu oku, cevabını parmağınla göster.",
+      title: "Hangi girdi türü? ve bilgi yarışması sınıfça", b: ["a", "b", "c", "ç"],
+      goal: "Durumları sınıfça girdi türlerine ayır, sonra bilgi yarışmasını sınıfça oyna: cevabını parmağınla göster.",
       needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet gerekmez"],
       steps: [
-        "Öğretmen Etkinlik bölümünü tahtada açar, ad yerine sınıfın adını yazar ve Başla'ya tıklar.",
+        "Öğretmen Etkinlik bölümünü tahtada açar. Bir öğrenci kartı okur, sıra arkadaşıyla 10 saniye konuşur; herkes girdi türünü parmakla gösterir (metin 1, görsel 2, ses 3, sayısal veri 4, sensör verisi 5). Öğretmen çoğunluğun cevabını yerleştirir.",
+        "Bilgi yarışmasında öğretmen ad yerine sınıfın adını yazar ve Başla'ya tıklar.",
         "Bir öğrenci soruyu sesli okur. Herkes cevabını parmakla gösterir: A için 1, B için 2, C için 3, D için 4.",
         "Öğretmen sınıfın çoğunluğunun gösterdiği şıkka tıklar.",
         "Doğru cevap ve nedeni sesli okunur. Yanlış seçen öğrencilerden biri doğru cevabın nedenini kendi sözleriyle söyler.",
@@ -79,6 +102,7 @@ BD.lesson({
     { m: 3, h: "Kapanış", d: "\"Yapay zekâya hangi girdileri vermeliyiz?\" sorusuyla özet." },
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
+    { m: 7, h: "Hangi girdi türü?", d: "Bilgisayardaki ikililer Etkinlik bölümünde 10 durumu beş girdi türüne yerleştirir; birlikte karar verip karta ve türe tıklarlar. Yanlış yerleştirmede site ipucu verir, kart geri döner. 9. slayttaki durumlardan farklı yeni durumlar: sohbet robotuna soru yazmak, yaprak fotoğrafı, sesli mesaj, şehrin sıcaklık kayıtları, robot süpürgenin uzaklık ölçmesi gibi. Sayısal veri ile sensör verisini en çok karıştırırlar: \"Önceden ölçülüp kaydedilmiş mi, cihaz o anda mı ölçüyor?\" diye sorun. Bitirince yarışma açılır." },
     { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Her öğrenci (bilgisayarda ikiyse ikili) Etkinlik bölümünde adını yazar ve 8 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
     { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],

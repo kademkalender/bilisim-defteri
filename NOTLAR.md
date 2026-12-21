@@ -21,6 +21,8 @@ Kayıt şablonu:
 - Yarışmadan önceki internetsiz arama görevi (Etkinlik 1, sesli asistanlar, güvenilir/güvenilmez işaretleme) Efe'nin isteğiyle dersten kaldırıldı. Ders dosyası ve deste aramadan önceki hâline döndü: Etkinlik yine yalnızca 8 soruluk bilgi yarışması, sunum 21 slayt. Word plan da geri alındı.
 - Kod yerinde kaldı, başka derslerde kullanılabilir: çok parçalı `uygulama` dizisi, `arama` türünde `operatorler: false`, `etiket`, `acildi { ids, en }` ve `degerlendir: true` (işaretleme ve sonuç ekranı). Katalog ve testleri duruyor.
 
+- Etkinlik'e yarışmadan önce ikili "Hangi girdi türü?" eklendi (Efe seçti): gruplama uygulamasında 10 yeni durum (9. slayttakilerden farklı) beş girdi türüne yerleştirilir, yanlışta ipucu çıkar; bitince yarışma açılır. Sunuma slayt eklenmedi (Efe: "sunuma etkinlikle ilgili bir şey eklemene gerek yok"). Akışta 2. derse 7 dk, tahta etkinliğinde sınıfça parmakla 1-5. Word plan 6. adım olarak güncellendi. Gruplama artık 5 gruba kadar (katalog ve test).
+
 **Kararlar**
 - 14. haftada öğrenciler derste bilgi toplamıyor; kazanımın uygulaması yarışma sorularıyla sınırlı kalıyor (Efe'nin kararı).
 

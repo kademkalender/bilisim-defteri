@@ -40,11 +40,11 @@ test("derslerdeki gruplama verisi: her kartın grubu var, ipucu var, metin kısa
   });
   var n = 0;
   dersler.forEach(function (L) {
-    if (!L.uygulama || L.uygulama.tur !== "grupla") return;
-    L.uygulama.turlar.forEach(function (T, i) {
+    [].concat(L.uygulama || []).forEach(function (U) { if (U.tur !== "grupla") return;
+    U.turlar.forEach(function (T, i) {
       var yer = L.id + " tur " + (i + 1);
       assert.ok(T.baslik && T.ipucu, yer + ": başlık ve ipucu");
-      assert.ok(T.gruplar.length >= 2 && T.gruplar.length <= 4, yer + ": 2-4 grup");
+      assert.ok(T.gruplar.length >= 2 && T.gruplar.length <= 5, yer + ": 2-5 grup");
       T.gruplar.forEach(function (g, gi) { assert.ok(T.kartlar.some(function (k) { return k[1] === gi; }), yer + ": boş grup " + g); });
       T.kartlar.forEach(function (k) {
         assert.ok(k[1] >= 0 && k[1] < T.gruplar.length, yer + ": grup sırası " + k[0]);
@@ -52,6 +52,7 @@ test("derslerdeki gruplama verisi: her kartın grubu var, ipucu var, metin kısa
         assert.ok(k[0].length <= 45, yer + ": kart metni uzun " + k[0]);
       });
       n++;
+    });
     });
   });
   assert.ok(n > 0, "en az bir gruplama turu");
