@@ -23,6 +23,7 @@ Kayıt şablonu:
 
 - Etkinlik'e yarışmadan önce ikili "Hangi girdi türü?" eklendi (Efe seçti): gruplama uygulamasında 10 yeni durum (9. slayttakilerden farklı) beş girdi türüne yerleştirilir, yanlışta ipucu çıkar; bitince yarışma açılır. Sunuma slayt eklenmedi (Efe: "sunuma etkinlikle ilgili bir şey eklemene gerek yok"). Akışta 2. derse 7 dk, tahta etkinliğinde sınıfça parmakla 1-5. Word plan 6. adım olarak güncellendi. Gruplama artık 5 gruba kadar (katalog ve test).
 - Etkinlik aşamalara ayrıldı (Efe: "farklı sayfalarda olsun, aşama gibi"): üstte "1. aşama: Hangi girdi türü?" ve "2. aşama: Bilgi yarışması" sekmeleri, altta yalnızca açık aşama. 2. aşama 1. bitene kadar kapalı; bitince "2. aşamaya geç" düğmesi çıkar, geri dönülebilir, yenilenince ilk bitmemiş aşama açılır. Katalog (uyg-panel, "Aşamalar" çeşidi) ve CLAUDE.md güncellendi.
+- Bilgi yarışmasında ad kutusu kaldırıldı (Efe: "ikili için ad girmeye gerek yok, Başla der başlar"): `puanli` artık ad sormaz, sonuçta "Yarışma bitti!" yazar. 21. slayttaki "Adını yaz" kartı "Başla" oldu; ders metinleri, katalog ve Word plan güncellendi.
 
 **Kararlar**
 - 14. haftada öğrenciler derste bilgi toplamıyor; kazanımın uygulaması yarışma sorularıyla sınırlı kalıyor (Efe'nin kararı).

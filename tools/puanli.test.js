@@ -10,7 +10,7 @@ var P = box.BD.puanli;
 var cfg = { sure: 60, sorular: [{ q: "1", opts: ["a", "b", "c", "d"], ok: 1 }, { q: "2", opts: ["a", "b", "c", "d"], ok: 0 }] };
 
 test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap sayılmaz", function () {
-  var st = P.basla(P.yeni(), "Ada", 0);
+  var st = P.basla(P.yeni(), 0);
   assert.strictEqual(P.kalan(st, cfg, 10000), 50);
   var c = P.cevapla(st, cfg, 1, 10000);
   assert.strictEqual(c.ok, true); assert.strictEqual(c.puan, 500 + Math.round(500 * 50 / 60));
@@ -22,7 +22,7 @@ test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap say�
 });
 
 test("süre dolunca cevap 0 puan sayılır, cevapsız soruda ilerlenmez", function () {
-  var st = P.basla(P.yeni(), "Can", 0);
+  var st = P.basla(P.yeni(), 0);
   P.ileri(st, cfg, 5000); assert.strictEqual(st.q, 0, "cevap yokken ilerlemez");
   var c = P.cevapla(st, cfg, 1, 61000);
   assert.strictEqual(c.ok, false); assert.strictEqual(c.sec, null); assert.strictEqual(c.puan, 0);
