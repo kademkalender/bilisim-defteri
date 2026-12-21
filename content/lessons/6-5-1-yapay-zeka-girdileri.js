@@ -37,7 +37,7 @@ BD.lesson({
         ] }
     ]
   }, { tur: "puanli", baslik: "Bilgi yarışması", sure: 60,
-    aciklama: "Bilgi yarışması! Adını yaz ve başla. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
+    aciklama: "Bilgi yarışması! Bilgisayarda iki kişiyseniz ikinizin adını yazın; önce biriniz 8 sorunun hepsini çözer, sonra öbürünüz başlar. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmanı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
       { q: "Yapay zekâda kullanılan \"girdi\" kelimesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["E-ansiklopedi ya da sözlük", "Oyun uygulaması", "Fotoğraf galerisi", "Hesap makinesi"], ok: 0, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
@@ -52,15 +52,15 @@ BD.lesson({
   activities: {
     lab: {
       title: "Hangi girdi türü? ve bilgi yarışması", b: ["a", "b", "c", "ç"],
-      goal: "Önce yanındaki arkadaşınla 10 durumu doğru girdi türüne yerleştir. Sonra 8 soruluk bilgi yarışmasını sırayla, kendi adınla oyna; her soru için 1 dakikan var.",
+      goal: "Önce yanındaki arkadaşınla 10 durumu doğru girdi türüne yerleştir. Sonra 8 soruluk bilgi yarışmasını sırayla oynayın: önce biriniz bütün soruları çözer, sonra öbürünüz; her soru için 1 dakikan var.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
         "Etkinlik bölümünde arkadaşınla her kartı okuyun, hangi girdi türü olduğuna birlikte karar verin ve karta, sonra türe tıklayın (ya da kartı sürükleyin).",
         "Yanlışta çıkan ipucunu okuyun ve yeniden deneyin. On kart bitince bilgi yarışması açılır.",
-        "Bilgi yarışmasında adını yaz ve Başla'ya tıkla.",
+        "Bilgi yarışmasında ikinizin adını yazın ve Başla'ya tıklayın. Önce 1. öğrenci 8 sorunun hepsini çözer.",
         "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
         "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
-        "Yarışma bitince puanını öğretmenine göster, sonra Sıradaki öğrenci'ye tıkla; arkadaşın kendi adıyla oynar."
+        "1. öğrenci bitince sıra arkadaşına geçer: arkadaşın bilgisayarın başına geçer ve kendi adının yazdığı Başla düğmesine tıklar. İkiniz de bitince puanlarınızı öğretmeninize gösterin."
       ]
     },
     tahta: {
@@ -103,7 +103,7 @@ BD.lesson({
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
     { m: 7, h: "Hangi girdi türü?", d: "Bilgisayardaki ikililer Etkinlik bölümünde 10 durumu beş girdi türüne yerleştirir; birlikte karar verip karta ve türe tıklarlar. Yanlış yerleştirmede site ipucu verir, kart geri döner. 9. slayttaki durumlardan farklı yeni durumlar: sohbet robotuna soru yazmak, yaprak fotoğrafı, sesli mesaj, şehrin sıcaklık kayıtları, robot süpürgenin uzaklık ölçmesi gibi. Sayısal veri ile sensör verisini en çok karıştırırlar: \"Önceden ölçülüp kaydedilmiş mi, cihaz o anda mı ölçüyor?\" diye sorun. Bitirince yarışma açılır." },
-    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Bilgisayardaki öğrenciler sırayla, adını yazarak 8 soruluk yarışmayı kendi hızında oynar: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Bilgisayardaki iki öğrenci adlarını yazar; önce 1. öğrenci 8 sorunun hepsini, sonra 2. öğrenci aynı soruları kendi hızında çözer: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
     { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
@@ -149,7 +149,7 @@ BD.lesson({
     { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim.", b: "b" },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adını yaz. Etkinlik bölümünde adını yaz, Başla'ya tıkla. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "ç", end: true }
+    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adları yaz. İkinizin adını yazın; önce biriniz 8 soruyu bitirir. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "ç", end: true }
     // DESTE-BITIR
   ],
 

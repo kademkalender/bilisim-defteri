@@ -10,7 +10,7 @@ var P = box.BD.puanli;
 var cfg = { sure: 60, sorular: [{ q: "1", opts: ["a", "b", "c", "d"], ok: 1 }, { q: "2", opts: ["a", "b", "c", "d"], ok: 0 }] };
 
 test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap sayılmaz", function () {
-  var st = P.basla(P.yeni(), "Ada", 0);
+  var st = P.basla(P.yeni(), ["Ada"], 0);
   assert.strictEqual(P.kalan(st, cfg, 10000), 50);
   var c = P.cevapla(st, cfg, 1, 10000);
   assert.strictEqual(c.ok, true); assert.strictEqual(c.puan, 500 + Math.round(500 * 50 / 60));
@@ -21,8 +21,27 @@ test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap say�
   assert.strictEqual(P.dogru(st), 1); assert.strictEqual(P.toplam(st), c.puan);
 });
 
+test("iki öğrenci: önce biri bütün soruları çözer, sonra sıra öbürüne geçer", function () {
+  var st = P.basla(P.yeni(), ["Ada", "Can"], 0), N = cfg.sorular.length;
+  P.cevapla(st, cfg, 1, 1000); P.ileri(st, cfg, 2000); P.cevapla(st, cfg, 0, 3000); P.ileri(st, cfg, 4000);
+  assert.strictEqual(st.q, N); assert.ok(P.siradaBiri(st, N)); assert.ok(!P.hepsiBitti(st, N));
+  assert.strictEqual(st.sonuc[0].ad, "Ada"); assert.strictEqual(st.sonuc[0].dogru, 2);
+  P.siraGec(st, N, 10000); assert.strictEqual(st.o, 1); assert.strictEqual(st.q, 0); assert.strictEqual(st.cevap.length, 0);
+  assert.strictEqual(P.kalan(st, cfg, 10000), 60, "süre ikinci öğrenci başlayınca işler");
+  P.cevapla(st, cfg, 3, 11000); P.ileri(st, cfg, 12000); P.cevapla(st, cfg, 0, 13000); P.ileri(st, cfg, 14000);
+  assert.ok(P.hepsiBitti(st, N)); assert.strictEqual(st.sonuc[1].ad, "Can"); assert.strictEqual(st.sonuc[1].dogru, 1);
+  assert.strictEqual(st.sonuc[0].dogru, 2, "ilk öğrencinin sonucu korunur");
+});
+
+test("ad denetimi: ilk ad zorunlu, ikinci boş olabilir, aynı ad olmaz", function () {
+  assert.strictEqual(P.adHata("", "").alan, 0);
+  assert.strictEqual(P.adHata("Ada", ""), null);
+  assert.strictEqual(P.adHata("Ada", "Can"), null);
+  assert.strictEqual(P.adHata("İrem", "irem").alan, 1);
+});
+
 test("süre dolunca cevap 0 puan sayılır, cevapsız soruda ilerlenmez", function () {
-  var st = P.basla(P.yeni(), "Can", 0);
+  var st = P.basla(P.yeni(), ["Can"], 0);
   P.ileri(st, cfg, 5000); assert.strictEqual(st.q, 0, "cevap yokken ilerlemez");
   var c = P.cevapla(st, cfg, 1, 61000);
   assert.strictEqual(c.ok, false); assert.strictEqual(c.sec, null); assert.strictEqual(c.puan, 0);
