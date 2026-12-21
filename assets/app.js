@@ -864,7 +864,9 @@
         };
         var gecDugmesi = function (i) {
           var g = pano[i].querySelector(".uy-gec");
-          g.innerHTML = i < parca.length - 1 && bitti(i) ? '<button type="button" class="btn primary uy-sonraki" data-asama="' + (i + 1) + '">' + (i + 2) + ". aşamaya geç: " + esc(parca[i + 1].baslik || "") + " →</button>" : "";
+          g.innerHTML = i < parca.length - 1 && bitti(i) ? '<p><b>✓ ' + (i + 1) + '. aşama tamam!</b> Sırada: ' + esc(parca[i + 1].baslik || "") + '</p><button type="button" class="btn primary uy-sonraki" data-asama="' + (i + 1) + '">' + (i + 2) + ". aşamaya geç →</button>" : "";
+          // tek birincil düğme: aşamalar bitene dek alttaki "Sonraki bölüm" ikincil görünür
+          var nb = simEl.closest(".block"); nb = nb && nb.querySelector(".tab-next .btn"); if (nb) nb.classList.toggle("primary", bitti(parca.length - 1));
         };
         var goster = function (i, odak) {
           simdi = i; cizBar();
