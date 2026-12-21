@@ -160,25 +160,36 @@ BD.lesson({
     { t: "Bilgi toplama: <mark>aracı belirle</mark>, <mark>bul</mark>, <mark>doğrula</mark> (ikinci kaynak), <mark>kaydet</mark>.", b: "a" },
     { t: "Bulduklarımızı <mark>düzenli bir şekilde kaydederiz</mark>: ne aradık, iki sitenin adı, <mark>iki site aynı şeyi söylüyor mu?</mark>, kararımız", b: "ç" }
   ],
-  defterSayfa: [
+  defterSayfa: [ // kaynak: öğretmenin "Yapay Zekâda Verinin Rolü" defter notu (sadeleştirildi)
     { h: "Yapay zekâ ve girdi" },
-    { p: "Yapay zekâ, bilgisayarların görüntü tanıma, çeviri yapma, öneri sunma gibi normalde insan zekâsı gerektiren işleri yapmasını sağlayan teknolojidir. Girdi, yapay zekâya öğrenmesi ya da işlemesi için verilen her türlü veridir." },
-    { p: "Yapay zekâ şu sırayla çalışır: girdi → öğrenme → model → çıktı." },
-    { tablo: { bas: ["Girdi türü", "Örnek"], satir: [
-      ["Metin", "Sohbet robotuna yazılan soru"],
-      ["Görsel", "Yüz tanımaya verilen fotoğraf"],
-      ["Ses", "Sesli asistana söylenen komut"],
-      ["Sayısal veri", "Hava sıcaklığı ölçümleri"],
-      ["Sensör verisi", "Akıllı saatin hareket sensörü"]
-    ] } },
-    { h: "Doğru ve güvenilir girdi" },
-    { p: "Çok veri vermek tek başına yetmez. Veriler doğru etiketlenmiş, güncel ve konuya uygun olmalıdır. Çöp girerse çöp çıkar: hatalı girdi yanlış sonuç verir." },
-    { cols: [
-      [{ alt: "Doğru bilgi" }, { ul: ["Güvenilir kaynaklarda yer alır", "Kaktüsler çöl iklimine uyum sağlar."] }],
-      [{ alt: "Yanlış bilgi" }, { ul: ["Bilimsel olarak hatalıdır", "Mantarlar bir bitki türüdür. (Yanlış)"] }],
-      [{ alt: "Kişisel görüş" }, { ul: ["Beğeniye dayanır", "En güzel mevsim ilkbahardır."] }]
+    { dl: [
+      ["Yapay zekâ", "Bilgisayarların görüntü tanıma, metin oluşturma, çeviri yapma, öneri sunma ve soruları cevaplama gibi insan zekâsı gerektiren görevleri yerine getirmesini sağlayan teknoloji ve yöntemlerdir. Yapay zekâ verilerden <b>öğrenir</b> ve <b>karar verebilir</b>."],
+      ["Girdi (input)", "Bir sisteme işlenmek üzere verilen her türlü bilgi, veri, komut, görsel veya sestir. Yapay zekâ girdileri işleyerek <b>çıktı (sonuç)</b> üretir."],
+      ["Yapay zekânın öğrenmesi", "Girdi (veri) → Öğrenme → Model → Çıktı (sonuç). Bir bebek çevresini görerek ve dinleyerek öğrenir; yapay zekâ da veriyle beslenerek öğrenir."]
     ] },
-    { h: "Bilgi toplama adımları" },
-    { ul: ["1. Aracı belirle: arama motoru, e-ansiklopedi, resmî web siteleri.", "2. Bilgiyi bul: seçtiğin araçla ara.", "3. Doğrula: kim yazmış, ne zaman yazılmış, ikinci bir kaynak ne diyor?", "4. Kaydet: bulduklarını düzenli bir şekilde kaydet; örneğin bir tabloya."] }
+    { h: "Girdi türleri" },
+    { tablo: { bas: ["Girdi türü", "Örnek"], satir: [
+      ["Metin", "Sohbet ve çeviri uygulamasına yazılan cümleler"],
+      ["Görsel", "Yüz tanıma ile telefon kilidini açmak"],
+      ["Ses", "Sesli asistana \"Bugün hava nasıl?\" demek"],
+      ["Sayısal veri", "Hava durumu tahmininde kullanılan ölçümler"],
+      ["Sensör verisi", "Akıllı saatin attığın adımları sayması"],
+      ["Video", "Trafik kameralarındaki hareketli görüntüler"]
+    ] } },
+    { p: "<b>Veri miktarı önemlidir:</b> 100 bitki resmiyle eğitilen yapay zekâ sık hata yapar; 500.000 doğru etiketlenmiş resimle eğitilen yapay zekâ bitkileri doğru tanır." },
+    { h: "Etkili girdinin özellikleri" },
+    { cols: [
+      [{ ul: ["<b>Doğru etiketleme:</b> Köpek fotoğrafı \"köpek\" olarak etiketlenir.", "<b>Çeşitli kaynaklar:</b> Farklı kaynaklardan farklı veri türleri kullanılır.", "<b>Güncellik:</b> Veriler güncel olmalıdır."] }],
+      [{ ul: ["<b>Durum bilgisi:</b> Verinin hangi durumda ve koşulda oluştuğu bilinmelidir.", "<b>Net ifade:</b> Komutlar ve sorular açık, anlaşılır olmalıdır.", "<b>Sadelik:</b> Gereksiz bilgi çıkarılmalıdır."] }]
+    ] },
+    { p: "<b>Çöp girerse çöp çıkar:</b> Yanlış, eksik veya belirsiz veri verilirse yapay zekâ hatalı sonuç üretir. Bilgi; <b>doğru bilgi</b> (güvenilir, bilimsel), <b>yanlış bilgi</b> (hatalı, yanıltıcı) veya <b>kişisel görüş</b> (düşünce, yorum) olabilir. Yapay zekâya yalnızca doğru ve güvenilir bilgi verilmelidir." },
+    { h: "Girdiler hakkında bilgi toplama" },
+    { dl: [
+      ["Adımlar", "1. Aracı belirle → 2. Bilgiyi bul → 3. Doğrula → 4. Kaydet"],
+      ["Bilgi toplama araçları", "Arama motoru · E-ansiklopedi · Resmî web siteleri · Anket · Dergi ve kitaplar · Yapay zekâ araçları (verdiği bilgi mutlaka doğrulanır)"],
+      ["Doğrulama", "Güvenilir kaynaklarla karşılaştır, güncel mi kontrol et, aynı bilgiyi en az iki farklı kaynakta bul. (Örnek: AFAD, Sağlık Bakanlığı, BTK web siteleri)"],
+      ["Kaydetme", "Toplanan veriler tablolama programında tabloya kaydedilir; çubuk, sütun veya pasta grafikle gösterilir."],
+      ["Anket yaparken", "Katılımcıların mahremiyetine saygı göster; nesnel ve dürüst ol, sonuçları değiştirmeden kaydet."]
+    ] }
   ]
 });
