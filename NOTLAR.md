@@ -20,6 +20,7 @@ Kayıt şablonu:
 **Ne yapıldı**
 - Hoca bilgi yarışması için "ayrı ayrı 8 farklı soru yerine grup olarak birlikte çözsünler" dedi. `puanli` ikili takıma döndü: iki ad, aynı 8 soru, ortak cevap, tek puan ("Takım: Ada ve Can"). Sıra geçişi ekranı ve `sorular2` kaldırıldı (eski hâli a56c5df). 21. slayt "Takım olun". Ders metinleri, katalog ve testler güncel.
 - Word plan yeni dosyada: `Downloads/BTY.6.5.1_GunlukPlan_hoca-yorumlari.docx`. Eski plan ve hocanın yorumladığı dosya değişmedi.
+- Girişte iki öğrenci adı yerine tek "Takımınızın adı" kutusu (Efe: "tek takım ismi istesin").
 **Kararlar** (Efe)
 - Yarışma ikili birlikte; Bireysel Öğrenme satırı ve bireysel ölçme plandan kalktı; Gözden Geçirme bağlantısı "fotoğraf, ses ve yazılarımız yapay zekâ için birer girdidir"; site de planla aynı olsun.
 

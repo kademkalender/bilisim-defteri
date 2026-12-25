@@ -1382,7 +1382,6 @@ html.role-ogrenci .tabs.uy-asamalar,.uy-asamalar{display:flex;margin-bottom:var(
 .pu-son p{margin:0}
 .pu-buyuk{font-size:3.4rem;font-weight:800;color:var(--action-primary);line-height:1.1}
 .pu-buyuk small{font-size:1.2rem}
-.pu-ist{font-weight:400;color:var(--text-secondary)}
 .pu-kimde{background:var(--action-primary-subtle);color:var(--action-primary);border-radius:var(--radius-sm);padding:4px 10px}
 .pu-adim{font-size:var(--fs-lg);font-weight:700}.pu-adim:focus{outline:none}
 .pu-skor{min-width:220px;padding:var(--space-4) var(--space-5);border:2px solid var(--border-default);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;gap:2px}

@@ -21,23 +21,15 @@ test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap say�
   assert.strictEqual(P.dogru(st), 1); assert.strictEqual(P.toplam(st), c.puan);
 });
 
-test("iki öğrenci tek takım: aynı sorular, tek puan", function () {
-  var st = P.basla(P.yeni(), ["Ada", "Can"], 0);
-  assert.strictEqual(P.takim(st), "Ada ve Can");
+test("takım tek ad ve tek puanla oynar", function () {
+  var st = P.basla(P.yeni(), "Mavi Takım", 0);
+  assert.strictEqual(st.ad, "Mavi Takım");
   P.cevapla(st, cfg, 1, 1000); P.ileri(st, cfg, 2000); P.cevapla(st, cfg, 0, 3000); P.ileri(st, cfg, 4000);
   assert.strictEqual(st.q, cfg.sorular.length); assert.strictEqual(P.dogru(st), 2);
-  assert.strictEqual(P.takim(P.basla(P.yeni(), ["Ada"], 0)), "Ada", "tek öğrenci de oynar");
-});
-
-test("ad denetimi: ilk ad zorunlu, ikinci boş olabilir, aynı ad olmaz", function () {
-  assert.strictEqual(P.adHata("", "").alan, 0);
-  assert.strictEqual(P.adHata("Ada", ""), null);
-  assert.strictEqual(P.adHata("Ada", "Can"), null);
-  assert.strictEqual(P.adHata("İrem", "irem").alan, 1);
 });
 
 test("süre dolunca cevap 0 puan sayılır, cevapsız soruda ilerlenmez", function () {
-  var st = P.basla(P.yeni(), ["Can"], 0);
+  var st = P.basla(P.yeni(), "Mavi Takım", 0);
   P.ileri(st, cfg, 5000); assert.strictEqual(st.q, 0, "cevap yokken ilerlemez");
   var c = P.cevapla(st, cfg, 1, 61000);
   assert.strictEqual(c.ok, false); assert.strictEqual(c.sec, null); assert.strictEqual(c.puan, 0);

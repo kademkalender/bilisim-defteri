@@ -37,7 +37,7 @@ BD.lesson({
         ] }
     ]
   }, { tur: "puanli", baslik: "Bilgi yarışması", sure: 60,
-    aciklama: "Bilgi yarışması! Bilgisayarda iki kişiyseniz tek takımsınız: ikinizin adını yazın, soruları konuşup birlikte cevaplayın. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
+    aciklama: "Bilgi yarışması! İkiniz tek takımsınız: takımınıza bir ad bulun, soruları konuşup birlikte cevaplayın. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirseniz o kadar çok puan alırsınız.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmanı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
       { q: "Yapay zekâda kullanılan \"girdi\" kelimesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["E-ansiklopedi ya da sözlük", "Oyun uygulaması", "Fotoğraf galerisi", "Hesap makinesi"], ok: 0, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
@@ -57,7 +57,7 @@ BD.lesson({
       steps: [
         "Etkinlik bölümünde arkadaşınla her kartı okuyun, hangi girdi türü olduğuna birlikte karar verin ve karta, sonra türe tıklayın (ya da kartı sürükleyin).",
         "Yanlışta çıkan ipucunu okuyun ve yeniden deneyin. On kart bitince bilgi yarışması açılır.",
-        "Bilgi yarışmasında ikinizin adını yazın ve Başla'ya tıklayın. İkiniz tek takımsınız.",
+        "Bilgi yarışmasında ikiniz tek takımsınız. Takımınızın adını yazın ve Başla'ya tıklayın.",
         "Soruyu birlikte okuyun, konuşun ve ortak cevabınıza tıklayın. Süre sağ üstte.",
         "Doğru cevabı ve nedenini okuyun, Sonraki soru'ya tıklayın.",
         "Yarışma bitince takım puanınızı öğretmeninize gösterin."
@@ -69,7 +69,7 @@ BD.lesson({
       needs: ["Etkileşimli tahta ya da projeksiyon", "İnternet gerekmez"],
       steps: [
         "Öğretmen Etkinlik bölümünü tahtada açar. Bir öğrenci kartı okur, sıra arkadaşıyla 10 saniye konuşur; herkes girdi türünü parmakla gösterir (metin 1, görsel 2, ses 3, sayısal veri 4, sensör verisi 5). Öğretmen çoğunluğun cevabını yerleştirir.",
-        "Bilgi yarışmasında öğretmen ad yerine sınıfın adını yazar ve Başla'ya tıklar.",
+        "Bilgi yarışmasında öğretmen takım adı olarak sınıfın adını yazar ve Başla'ya tıklar.",
         "Bir öğrenci soruyu sesli okur. Herkes cevabını parmakla gösterir: A için 1, B için 2, C için 3, D için 4.",
         "Öğretmen sınıfın çoğunluğunun gösterdiği şıkka tıklar.",
         "Doğru cevap ve nedeni sesli okunur. Yanlış seçen öğrencilerden biri doğru cevabın nedenini kendi sözleriyle söyler.",
@@ -103,7 +103,7 @@ BD.lesson({
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
     { m: 7, h: "Hangi girdi türü?", d: "Bilgisayardaki ikililer Etkinlik bölümünde 10 durumu beş girdi türüne yerleştirir; birlikte karar verip karta ve türe tıklarlar. Yanlış yerleştirmede site ipucu verir, kart geri döner. 9. slayttaki durumlardan farklı yeni durumlar: sohbet robotuna soru yazmak, yaprak fotoğrafı, sesli mesaj, şehrin sıcaklık kayıtları, robot süpürgenin uzaklık ölçmesi gibi. Sayısal veri ile sensör verisini en çok karıştırırlar: \"Önceden ölçülüp kaydedilmiş mi, cihaz o anda mı ölçüyor?\" diye sorun. Bitirince yarışma açılır." },
-    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Bilgisayardaki iki öğrenci tek takım olur, adlarını yazar ve 8 soruyu konuşarak birlikte çözer: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşırken iki öğrencinin de karara katılmasına dikkat eder, bitiren takımların puanına bakar." },
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Bilgisayardaki iki öğrenci tek takım olur, takım adını yazar ve 8 soruyu konuşarak birlikte çözer: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşırken iki öğrencinin de karara katılmasına dikkat eder, bitiren takımların puanına bakar." },
     { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
@@ -149,7 +149,7 @@ BD.lesson({
     { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim.", b: "b" },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Takım olun. İkinizin adını yazın, soruları birlikte çözün. 8 soru. Her soru için 1 dakikanız var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanınız. Bitince öğretmeninize gösterin. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini okuyun.", b: "ç", end: true }
+    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Takım olun. Takım adınızı yazın, soruları birlikte çözün. 8 soru. Her soru için 1 dakikanız var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanınız. Bitince öğretmeninize gösterin. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini okuyun.", b: "ç", end: true }
     // DESTE-BITIR
   ],
 
