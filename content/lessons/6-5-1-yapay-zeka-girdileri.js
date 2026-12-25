@@ -37,7 +37,7 @@ BD.lesson({
         ] }
     ]
   }, { tur: "puanli", baslik: "Bilgi yarışması", sure: 60,
-    aciklama: "Bilgi yarışması! Bilgisayarda iki kişiyseniz ikinizin adını yazın; önce biriniz 8 sorunun hepsini çözer, sonra öbürünüz başlar. İkinizin soruları farklı ama aynı zorlukta. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
+    aciklama: "Bilgi yarışması! Bilgisayarda iki kişiyseniz tek takımsınız: ikinizin adını yazın, soruları konuşup birlikte cevaplayın. 8 soru, her soru için 1 dakika. Ne kadar hızlı doğru cevap verirsen o kadar çok puan alırsın.",
     sorular: [
       { q: "Bir yüz tanıma sisteminin insanları nasıl tanıdığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Hesap makinesi", "Resim programı", "Arama motoru", "Müzik uygulaması"], ok: 2, why: "Arama motoru anahtar kelimelerle bilgi bulmanı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
       { q: "Yapay zekâda kullanılan \"girdi\" kelimesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["E-ansiklopedi ya da sözlük", "Oyun uygulaması", "Fotoğraf galerisi", "Hesap makinesi"], ok: 0, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
@@ -47,31 +47,20 @@ BD.lesson({
       { q: "İki farklı internet sitesinde yapay zekânın kullanabildiği girdiler hakkında farklı bilgiler buldun. Ne yaparsın?", opts: ["İlk okuduğuma inanırım", "Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Daha uzun yazılmış olana inanırım", "Hoşuma gidene inanırım"], ok: 1, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
       { q: "Araştırmanda yapay zekânın metin, fotoğraf ve sesleri girdi olarak kullanabildiğini öğrendin. Bu bilgileri daha sonra kullanmak üzere nasıl kaydedersin?", opts: ["Kısa notlar alır ya da bir belgeye yazarım", "Aklımda tutmaya çalışırım", "Tarayıcıyı kapatırım", "Hiçbir şey yapmam, sonra yine ararım"], ok: 0, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
       { q: "Araştırmanda yararlandığın internet sitesinin adını neden not etmelisin?", opts: ["Sayfa dolsun diye", "Site sahibi istediği için", "Yazı daha uzun görünsün diye", "Bilginin nereden geldiğini göstermek ve gerektiğinde yeniden kontrol edebilmek için"], ok: 3, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
-    ],
-    // 2. öğrencinin soruları: her biri üstteki aynı sıradaki soruyla aynı süreç bileşenini, aynı düzeyde sorar
-    sorular2: [
-      { q: "Sesli asistanların nasıl çalıştığını araştırmak istiyorsun. Hangi aracı kullanırsın?", opts: ["Arama motoru", "Hesap makinesi", "Fotoğraf makinesi uygulaması", "Oyun uygulaması"], ok: 0, why: "Arama motoru anahtar kelimelerle bilgi bulmanı sağlar. Ötekiler bilgi aramak için yapılmamıştır." },
-      { q: "Yapay zekâda kullanılan \"sensör verisi\" ifadesinin anlamını öğrenmek istiyorsun. Hangi kaynaktan yararlanabilirsin?", opts: ["Müzik uygulaması", "Resim programı", "Hesap makinesi", "E-ansiklopedi ya da sözlük"], ok: 3, why: "E-ansiklopedi ve sözlük, kelimelerin ve kavramların anlamını verir." },
-      { q: "Akıllı saat attığın adımları sayıyor. Yapay zekâya hangi bilgi ulaşır? Bunu öğrenmek için arama motoruna ne yazarsın?", opts: ["Ses; \"akıllı saat modelleri\" diye ararım", "Görsel; \"saat\" diye ararım", "Sensör verisi; \"akıllı saat adımları nasıl sayar\" diye ararım", "Metin; \"spor yap\" diye ararım"], ok: 2, why: "Akıllı saat adımlarını hareket sensörüyle algılar; bu sensör verisidir. Konuyu açıkça yazan bir arama doğru sayfalara götürür." },
-      { q: "Bir çeviri uygulamasına bir cümle yazıyorsun, uygulama cümleyi İngilizceye çeviriyor. Yazdığın cümle yapay zekâ için ne ifade eder?", opts: ["Çıktı", "Girdi", "Program", "Model"], ok: 1, why: "Yapay zekâya yazdığımız cümle girdidir. Uygulamanın verdiği çeviri ise çıktıdır." },
-      { q: "Bir videoda yapay zekânın sesleri hiç anlayamadığı söyleniyor. Bu bilginin doğruluğunu nasıl kontrol edersin?", opts: ["Videonun kaç kez izlendiğine bakarım", "Videoyu arkadaşlarıma gönderirim", "Hemen inanırım", "Başka güvenilir kaynaklardan araştırırım"], ok: 3, why: "Bir bilgiyi tek kaynağa bakarak kabul etmeyiz. Başka güvenilir kaynaklar, sesli asistanların sesi girdi olarak kullandığını gösterir." },
-      { q: "Bir sitede yüz tanıma sistemlerinin sesle çalıştığı, başka bir sitede kamera görüntüsüyle çalıştığı yazıyor. Ne yaparsın?", opts: ["Kaynakları karşılaştırır, başka güvenilir bir kaynaktan kontrol ederim", "Resimleri daha güzel olana inanırım", "İlk açtığıma inanırım", "İkisine de inanırım"], ok: 0, why: "Kaynaklar uyuşmazsa kimin ve ne zaman yazdığına bakar, başka güvenilir bir kaynakla karşılaştırırız." },
-      { q: "Araştırmanda akıllı saatin hareket sensörü verisini girdi olarak kullandığını öğrendin. Bu bilgiyi sonra kullanmak için ne yaparsın?", opts: ["Sayfayı kapatır, sonra hatırlamaya çalışırım", "Kısa notlar alır ya da bir belgeye yazarım", "Hiçbir şey yapmam, sonra yine ararım", "Sadece sayfanın rengini not ederim"], ok: 1, why: "Bulduklarımızı kısa notlarla ya da bir belgeye düzenli yazarsak sonra kolayca kullanırız." },
-      { q: "Bulduğun bilgiyi not ederken yanına ne yazarsan sonra o bilgiyi kolayca yeniden kontrol edebilirsin?", opts: ["En sevdiğin rengi", "Bilgisayarın markasını", "Bilgiyi aldığın sitenin adını", "O gün havanın nasıl olduğunu"], ok: 2, why: "Kaynağı yazarsak bilginin nereden geldiği bellidir; gerektiğinde tekrar bakıp kontrol ederiz." }
     ] }],
 
   activities: {
     lab: {
       title: "Hangi girdi türü? ve bilgi yarışması", b: ["a", "b", "c", "ç"],
-      goal: "Önce yanındaki arkadaşınla 10 durumu doğru girdi türüne yerleştir. Sonra 8 soruluk bilgi yarışmasını sırayla oynayın: önce biriniz bütün soruları çözer, sonra öbürünüz; her soru için 1 dakikan var.",
+      goal: "Önce yanındaki arkadaşınla 10 durumu doğru girdi türüne yerleştir. Sonra tek takım olun ve 8 soruluk bilgi yarışmasını birlikte çözün; her soru için 1 dakikanız var.",
       needs: ["Her iki öğrenciye bir bilgisayar", "Tarayıcı (Firefox ya da Chrome)", "İnternet gerekmez"],
       steps: [
         "Etkinlik bölümünde arkadaşınla her kartı okuyun, hangi girdi türü olduğuna birlikte karar verin ve karta, sonra türe tıklayın (ya da kartı sürükleyin).",
         "Yanlışta çıkan ipucunu okuyun ve yeniden deneyin. On kart bitince bilgi yarışması açılır.",
-        "Bilgi yarışmasında ikinizin adını yazın ve Başla'ya tıklayın. Önce 1. öğrenci 8 sorunun hepsini çözer.",
-        "Soruyu oku, dört şıktan birine tıkla. Süre sağ üstte.",
-        "Doğru cevabı ve nedenini oku, Sonraki soru'ya tıkla.",
-        "1. öğrenci bitince sıra arkadaşına geçer: arkadaşın bilgisayarın başına geçer ve kendi adının yazdığı Başla düğmesine tıklar. Onun soruları farklıdır, cevapları izleyip ezberlemek işe yaramaz. İkiniz de bitince puanlarınızı öğretmeninize gösterin."
+        "Bilgi yarışmasında ikinizin adını yazın ve Başla'ya tıklayın. İkiniz tek takımsınız.",
+        "Soruyu birlikte okuyun, konuşun ve ortak cevabınıza tıklayın. Süre sağ üstte.",
+        "Doğru cevabı ve nedenini okuyun, Sonraki soru'ya tıklayın.",
+        "Yarışma bitince takım puanınızı öğretmeninize gösterin."
       ]
     },
     tahta: {
@@ -114,7 +103,7 @@ BD.lesson({
     { part: "2. ders" },
     { m: 4, h: "Dört adım", d: "Aracı belirle, bul, doğrula, kaydet (18. slayt). Araçlar (19. slayt), doğrulama (20. slayt)." },
     { m: 7, h: "Hangi girdi türü?", d: "Bilgisayardaki ikililer Etkinlik bölümünde 10 durumu beş girdi türüne yerleştirir; birlikte karar verip karta ve türe tıklarlar. Yanlış yerleştirmede site ipucu verir, kart geri döner. 9. slayttaki durumlardan farklı yeni durumlar: sohbet robotuna soru yazmak, yaprak fotoğrafı, sesli mesaj, şehrin sıcaklık kayıtları, robot süpürgenin uzaklık ölçmesi gibi. Sayısal veri ile sensör verisini en çok karıştırırlar: \"Önceden ölçülüp kaydedilmiş mi, cihaz o anda mı ölçüyor?\" diye sorun. Bitirince yarışma açılır." },
-    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Bilgisayardaki iki öğrenci adlarını yazar; önce 1. öğrenci 8 sorunun hepsini, sonra 2. öğrenci aynı soruları kendi hızında çözer: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşıp bitirenlerin puanına bakar." },
+    { m: 13, h: "Bilgi yarışması", d: "Kurallar (21. slayt). Bilgisayardaki iki öğrenci tek takım olur, adlarını yazar ve 8 soruyu konuşarak birlikte çözer: her soru 1 dakika, hızlı ve doğru cevap daha çok puan. Öğretmen dolaşırken iki öğrencinin de karara katılmasına dikkat eder, bitiren takımların puanına bakar." },
     { m: 3, h: "Kapanış", d: "En yüksek puanlar söylenir. \"Bir bilgiyi neden ikinci bir siteden kontrol ederiz?\" Ders yarışmayla biter. Deftere yaz bölümü evde ya da sonraki dersin başında." }
   ],
   assessment: {
@@ -160,7 +149,7 @@ BD.lesson({
     { img: "18-adimlar.png", alt: "BİLGİ TOPLAMA. Dört adımda bilgi toplarız. 1. Aracı belirle. Bilgiyi nerede arayacağım? 2. Bilgiyi bul. Seçtiğim araçla ararım. 3. Doğrula. İkinci bir güvenilir kaynakla karşılaştırırım. 4. Kaydet. Bulduklarımı düzenli bir şekilde kaydederim.", b: "b" },
     { img: "19-araclar.png", alt: "1. ARACI BELİRLE. Bilgiyi nerede arayabiliriz? Arama motoru. Anahtar kelimelerle sayfaları buluruz. E-ansiklopedi. Kavramların anlamını ve temel bilgileri öğreniriz. Resmî web siteleri. Kurumların kendi sitelerinde güvenilir bilgi. Yapay zekâ sohbet aracı. Hızlı cevap verir ama cevabı mutlaka doğrularız.", b: "a" },
     { img: "20-dogrula.png", alt: "3. DOĞRULA. Bilgiyi nasıl doğrularız? Kim yazmış? Bir kurum ya da uzman mı, adı belli mi? Ne zaman yazılmış? Bilgi güncel mi? Başka kaynak ne diyor? Aynı bilgiyi ikinci bir güvenilir kaynakta ararız. Reklamlar ve “sponsorlu” diye işaretli sonuçlar kaynak değildir.", b: "c" },
-    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Adları yaz. İkinizin adını yazın; önce biriniz 8 soruyu bitirir. 8 soru. Her soru için 1 dakikan var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanını göster. Bitince puanını öğretmenine göster. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku.", b: "ç", end: true }
+    { img: "21-bilgi-yarismasi.png", alt: "ETKİNLİK. Bilgi yarışması. Takım olun. İkinizin adını yazın, soruları birlikte çözün. 8 soru. Her soru için 1 dakikanız var. Hızlı ve doğru. Hızlı doğru cevap daha çok puan getirir. Puanınız. Bitince öğretmeninize gösterin. Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini okuyun.", b: "ç", end: true }
     // DESTE-BITIR
   ],
 

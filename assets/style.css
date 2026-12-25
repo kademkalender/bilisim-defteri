@@ -1385,13 +1385,9 @@ html.role-ogrenci .tabs.uy-asamalar,.uy-asamalar{display:flex;margin-bottom:var(
 .pu-ist{font-weight:400;color:var(--text-secondary)}
 .pu-kimde{background:var(--action-primary-subtle);color:var(--action-primary);border-radius:var(--radius-sm);padding:4px 10px}
 .pu-adim{font-size:var(--fs-lg);font-weight:700}.pu-adim:focus{outline:none}
-.pu-ok{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--feedback-success);color:#fff;align-items:center;justify-content:center;font-size:1rem}
-.pu-skorlar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-4)}
 .pu-skor{min-width:220px;padding:var(--space-4) var(--space-5);border:2px solid var(--border-default);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;gap:2px}
 .pu-kim{font-size:var(--fs-sm);font-weight:700;color:var(--text-secondary)}
 .pu-skad{font-size:1.3rem;overflow-wrap:anywhere}
-.pu-sira{margin-top:var(--space-3);padding:var(--space-4) var(--space-5);border-radius:var(--radius-md);background:var(--action-primary-subtle);display:flex;flex-direction:column;align-items:center;gap:var(--space-3)}
-.pu-sira .btn{min-height:56px;font-size:var(--fs-lg);padding-left:var(--space-6);padding-right:var(--space-6)}
 .pu-onay{max-width:520px;text-align:left}.pu-onay p{margin:0 0 var(--space-2)}
 /* Araştırmacı görevi (puanlı yarışmanın sonunda) */
 .pu-gorev{max-width:860px;margin-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);background:#FFF6DB;border-color:#F2D58A}

@@ -21,26 +21,12 @@ test("hızlı doğru cevap çok puan, yanlış 0; aynı soruya ikinci cevap say�
   assert.strictEqual(P.dogru(st), 1); assert.strictEqual(P.toplam(st), c.puan);
 });
 
-test("iki öğrenci: önce biri bütün soruları çözer, sonra sıra öbürüne geçer", function () {
-  var st = P.basla(P.yeni(), ["Ada", "Can"], 0), N = cfg.sorular.length;
-  P.cevapla(st, cfg, 1, 1000); P.ileri(st, cfg, 2000); P.cevapla(st, cfg, 0, 3000); P.ileri(st, cfg, 4000);
-  assert.strictEqual(st.q, N); assert.ok(P.siradaBiri(st, N)); assert.ok(!P.hepsiBitti(st, N));
-  assert.strictEqual(st.sonuc[0].ad, "Ada"); assert.strictEqual(st.sonuc[0].dogru, 2);
-  P.siraGec(st, N, 10000); assert.strictEqual(st.o, 1); assert.strictEqual(st.q, 0); assert.strictEqual(st.cevap.length, 0);
-  assert.strictEqual(P.kalan(st, cfg, 10000), 60, "süre ikinci öğrenci başlayınca işler");
-  P.cevapla(st, cfg, 3, 11000); P.ileri(st, cfg, 12000); P.cevapla(st, cfg, 0, 13000); P.ileri(st, cfg, 14000);
-  assert.ok(P.hepsiBitti(st, N)); assert.strictEqual(st.sonuc[1].ad, "Can"); assert.strictEqual(st.sonuc[1].dogru, 1);
-  assert.strictEqual(st.sonuc[0].dogru, 2, "ilk öğrencinin sonucu korunur");
-});
-
-test("2. öğrenci sorular2 varsa onu çözer", function () {
-  var c2 = { sure: 60, sorular: cfg.sorular, sorular2: [{ q: "x", opts: ["a", "b", "c", "d"], ok: 3 }, { q: "y", opts: ["a", "b", "c", "d"], ok: 2 }] };
+test("iki öğrenci tek takım: aynı sorular, tek puan", function () {
   var st = P.basla(P.yeni(), ["Ada", "Can"], 0);
-  assert.strictEqual(P.setOf(c2, 0), c2.sorular);
-  P.cevapla(st, c2, 1, 1000); P.ileri(st, c2, 2000); P.cevapla(st, c2, 0, 3000); P.ileri(st, c2, 4000);
-  P.siraGec(st, 2, 5000); assert.strictEqual(P.setOf(c2, st.o), c2.sorular2);
-  assert.strictEqual(P.cevapla(st, c2, 3, 6000).ok, true, "ikinci setin doğru şıkkı");
-  assert.strictEqual(P.setOf(cfg, 1), cfg.sorular, "sorular2 yoksa aynı sorular");
+  assert.strictEqual(P.takim(st), "Ada ve Can");
+  P.cevapla(st, cfg, 1, 1000); P.ileri(st, cfg, 2000); P.cevapla(st, cfg, 0, 3000); P.ileri(st, cfg, 4000);
+  assert.strictEqual(st.q, cfg.sorular.length); assert.strictEqual(P.dogru(st), 2);
+  assert.strictEqual(P.takim(P.basla(P.yeni(), ["Ada"], 0)), "Ada", "tek öğrenci de oynar");
 });
 
 test("ad denetimi: ilk ad zorunlu, ikinci boş olabilir, aynı ad olmaz", function () {
@@ -79,14 +65,6 @@ test("derslerdeki puanli verisi: dört şık, geçerli ok, soru metni", function
       assert.ok(Q.q, f + " " + i + ": soru"); assert.strictEqual(Q.opts.length, 4, f + " " + i + ": dört şık");
       assert.ok(Q.ok >= 0 && Q.ok < 4, f + " " + i + ": ok");
     });
-    if (U.sorular2) {
-      assert.strictEqual(U.sorular2.length, U.sorular.length, f + ": sorular2 aynı sayıda");
-      U.sorular2.forEach(function (Q, i) {
-        assert.ok(Q.q, f + " 2." + i + ": soru"); assert.strictEqual(Q.opts.length, 4, f + " 2." + i + ": dört şık");
-        assert.ok(Q.ok >= 0 && Q.ok < 4, f + " 2." + i + ": ok");
-        assert.notStrictEqual(Q.q, U.sorular[i].q, f + " 2." + i + ": ilk setten farklı");
-      });
-    }
     var G = U.gorev;
     if (G) {
       assert.ok(G.konular.length >= 2, f + ": görevde en az iki konu");

@@ -141,10 +141,10 @@
       { ill: "terazi", b: "Başka kaynak ne diyor?", p: "Aynı bilgiyi ikinci bir güvenilir kaynakta ararız", renk: "green" }
     ], not: "Reklamlar ve \"sponsorlu\" diye işaretli sonuçlar kaynak değildir." },
     { tip: "kartlar", ad: "bilgi-yarismasi", ust: "Etkinlik", baslik: "Bilgi yarışması", b: "ç", kolon: 4, kartlar: [
-      { ill: "kalem", b: "Adları yaz", p: "İkinizin adını yazın; önce biriniz 8 soruyu bitirir", renk: "blue" },
-      { ill: "soru", b: "8 soru", p: "Her soru için 1 dakikan var", renk: "purple" },
+      { ill: "kalem", b: "Takım olun", p: "İkinizin adını yazın, soruları birlikte çözün", renk: "blue" },
+      { ill: "soru", b: "8 soru", p: "Her soru için 1 dakikanız var", renk: "purple" },
       { ill: "hizli", b: "Hızlı ve doğru", p: "Hızlı doğru cevap daha çok puan getirir", renk: "green" },
-      { ill: "tamam", b: "Puanını göster", p: "Bitince puanını öğretmenine göster", renk: "coral" }
-    ], not: "Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini oku." },
+      { ill: "tamam", b: "Puanınız", p: "Bitince öğretmeninize gösterin", renk: "coral" }
+    ], not: "Yanlış cevapta puan yok. Her sorudan sonra doğru cevabı ve nedenini okuyun." },
   ] };
 })();

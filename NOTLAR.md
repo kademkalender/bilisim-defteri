@@ -16,6 +16,13 @@ Kayıt şablonu:
 
 ---
 
+## 2026-12-25 · 14. hafta: hocanın plan yorumları (Efe, Claude ile)
+**Ne yapıldı**
+- Hoca bilgi yarışması için "ayrı ayrı 8 farklı soru yerine grup olarak birlikte çözsünler" dedi. `puanli` ikili takıma döndü: iki ad, aynı 8 soru, ortak cevap, tek puan ("Takım: Ada ve Can"). Sıra geçişi ekranı ve `sorular2` kaldırıldı (eski hâli a56c5df). 21. slayt "Takım olun". Ders metinleri, katalog ve testler güncel.
+- Word plan yeni dosyada: `Downloads/BTY.6.5.1_GunlukPlan_hoca-yorumlari.docx`. Eski plan ve hocanın yorumladığı dosya değişmedi.
+**Kararlar** (Efe)
+- Yarışma ikili birlikte; Bireysel Öğrenme satırı ve bireysel ölçme plandan kalktı; Gözden Geçirme bağlantısı "fotoğraf, ses ve yazılarımız yapay zekâ için birer girdidir"; site de planla aynı olsun.
+
 ## 2026-12-21 · 14. hafta: arama etkinliği kaldırıldı (Efe, Claude ile)
 **Ne yapıldı**
 - Yarışmadan önceki internetsiz arama görevi (Etkinlik 1, sesli asistanlar, güvenilir/güvenilmez işaretleme) Efe'nin isteğiyle dersten kaldırıldı. Ders dosyası ve deste aramadan önceki hâline döndü: Etkinlik yine yalnızca 8 soruluk bilgi yarışması, sunum 21 slayt. Word plan da geri alındı.
